@@ -69,7 +69,7 @@ header{position:relative;z-index:4}
 .art .code,.art .abv{position:absolute;top:0;left:0}
 .art .abv{left:auto;right:0;font-size:.75rem;letter-spacing:.014em}
 .art svg{height:clamp(140px,14vw,178px);width:100%;margin-top:8px;transition:transform .26s}
-.art .bottle{height:clamp(182px,15vw,216px);margin-top:0}
+.art .bottle{height:clamp(142px,12vw,177px);margin-top:0}
 .card:hover h3,.card:hover .fwd{color:var(--red)}
 .cardText{width:100%}
 .tags{display:block;color:var(--green);font-size:clamp(.76rem,.94vw,1.04rem);font-weight:480;letter-spacing:.04em;line-height:1.65;margin-top:.78em}
@@ -136,7 +136,7 @@ summary span{font-size:.86em;font-weight:460;color:var(--muted);margin-left:.65e
 .compare .rows>div{flex-wrap:wrap;gap:.2em}
 .compare .rows dd{text-align:left;max-width:100%}
 .bottles{gap:6vw}
-.bottles .bottle{height:clamp(140px,16vw,260px);display:block;margin:0 auto 1.5rem}
+.bottles .bottle{height:clamp(136px,13vw,200px);display:block;margin:0 auto 1.5rem}
 .bottles h3{font-size:clamp(2rem,3.4vw,3.8rem);margin-bottom:.5rem}
 .bottles p,.bottles dl{margin:1.25rem 0}
 .picker{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
@@ -195,7 +195,7 @@ body:has(dialog[open]){overflow:hidden}
  .card h3{font-size:clamp(1.4rem,5.2vw,2rem)}.card .tags{font-size:.68rem;letter-spacing:.04em}
  .art .code,.art .abv{font-size:.68rem}
  .art svg{height:130px;margin-top:24px}
- .quart .art .bottle{height:158px;margin-top:12px}
+ .quart .art .bottle{height:131px;margin-top:14px}
  .card .fwd{font-size:.82rem;gap:.65rem}
  .cols.spread{grid-template-columns:1fr}
  .spread .card{display:grid;grid-template-columns:28% 1fr;align-items:start;gap:.6rem 1rem;padding:1.75rem 0}
@@ -361,6 +361,93 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media print{.menuIndex{display:none}}
 
+
+/* Two recipe columns stay adjacent at every width. Both strips use one ml scale. */
+.compareLink{display:inline-flex;align-items:center;gap:.54em;text-align:left;color:var(--red);font-size:.92rem;min-height:38px;margin-top:.45rem}
+.compareLink:hover,.compareLink:focus-visible{color:var(--dark);text-decoration:underline;text-underline-offset:.22em}
+.compareLink small{letter-spacing:.045em;margin-left:.42rem;font-size:.79em;color:var(--muted);white-space:nowrap}
+.recipeCompare{max-width:988px;margin:auto;--space:clamp(14px,2.3vw,34px)}
+.pairTop,.pairTools,.pairPick,.pairLegend,.pour,.quantity,.changes,.swap{display:flex;align-items:center;justify-content:space-between}
+.pairTop{gap:.75rem}
+.pairTop h1{font-size:clamp(2.02rem,5vw,3.9rem);letter-spacing:-.055em}
+.pairTools{justify-content:flex-start;gap:1.65rem;margin:.9rem 0 1.12rem;font-size:.93rem}
+.pairTools>*{min-height:38px}
+.pairTools button:first-child{color:var(--red)}
+.pairTools button:first-child:hover{color:var(--dark)}
+.swap{margin-left:auto;gap:.5rem;font-weight:500}
+.pairTable{border-top:1.6px solid var(--dark);border-spacing:0;width:100%;table-layout:fixed;text-align:left;overflow-wrap:anywhere}
+.pairTable :is(th,td){--ink:#286655;width:50%;padding:0 var(--space) 0 0;font-weight:400}
+.pairTable :is(th,td)+:is(th,td){--ink:#aa3c26;padding:0 0 0 var(--space);border-left:1px solid var(--line)}
+.pairTable th{vertical-align:top;border-bottom:1px solid var(--dark)}
+.pairPick{gap:.35rem;padding-top:.7rem}
+.pairPick button{font-size:.85rem;text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#979187;min-height:36px}
+.pairPick button:hover{text-decoration-color:currentColor}
+.pairCode{font:600 .74rem var(--sans);letter-spacing:.055em;text-transform:uppercase;color:var(--ink)}
+.pairTitle{display:flex;align-items:center;gap:clamp(.5rem,1.2vw,1.3rem);padding:1.05rem 0 1.7rem}
+.pairTitle>div{min-width:0}
+.pairTitle h2{font-size:clamp(1.6rem,2.72vw,2.3rem);line-height:1.08;letter-spacing:-.04em}
+.pairTitle h2 .icon{width:.45em;height:.45em;vertical-align:top;margin:.13em 0 0 .06em;stroke-width:2}
+.pairTitle .tags{font:italic 1.07rem/1.33 var(--serif);letter-spacing:0;margin-top:.45em}
+.pairProof,.versionLabel{display:block;font-size:.79rem;margin-top:.44rem;letter-spacing:.02em;color:var(--muted)}
+.versionLabel{color:var(--ink)}
+.pairGlass{flex:none;width:clamp(80px,8.2vw,102px);height:clamp(80px,8.2vw,102px)}
+.pairTable td{vertical-align:middle;position:relative;border-bottom:1px solid var(--line)}
+.pour{gap:.9em;line-height:1.43;padding:1.12rem 0 1.16rem;min-height:3.8rem}
+.pour>span{min-width:0}
+.pour i{position:absolute;left:0;bottom:-1px;background:var(--ink);height:2px;pointer-events:none;opacity:.88}
+.pour{position:relative}
+.quantity{gap:.75em;flex-shrink:0;max-width:56%;justify-content:flex-end;text-align:right;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.quantity b{font-weight:580;color:var(--ink)}
+.delta{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.recipeCompare td.notListed{padding-block:.95rem;color:var(--muted);font-size:.9rem}
+.recipeCompare td[rowspan]{vertical-align:top}
+.pairTable tr:has(>td:only-child) td:only-child{--ink:#aa3c26;padding-left:var(--space);padding-right:0;border-left:1px solid var(--line)}
+.pairTable:has(td:nth-child(2)[rowspan]) td:only-child{--ink:#286655;padding-left:0;padding-right:var(--space);border-left:0}
+.pairLegend{gap:1.4rem;margin:1.25rem 0 2rem;font-size:.85rem;color:var(--muted)}
+.changes{color:var(--dark);cursor:pointer;gap:.48rem;white-space:nowrap;min-height:36px}
+.changes input{width:16px;height:16px;accent-color:var(--dark);margin:0;cursor:pointer}
+.recipeCompare:has(#changesOnly:checked) .samePour{display:none}
+.pairMethods{border-top:1px solid var(--dark)}
+.pairMethods>div{display:grid;grid-template-columns:1fr 1fr;gap:calc(2 * var(--space));margin:1.1rem 0}
+.pairMethods section{min-width:0;overflow-wrap:anywhere}.pairMethods h3{font-size:1.55rem}
+.pairMethods p{margin:.66rem 0 .8rem;white-space:pre-line}
+.pairMethods .under{font-size:.9rem}
+#pairResults .hit>.code{min-width:5em}
+#pairResults .hit>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .recipeCompare{--space:clamp(10px,3.35vw,18px)}
+ .pairTop h1{font-size:clamp(1.9rem,8.4vw,3rem)}
+ .pairTools{font-size:.85rem;margin:.65rem 0 .8rem;gap:1.15rem}
+ .pairPick{padding-top:.32rem}
+ .pairPick button{font-size:.77rem}.pairCode{font-size:.7rem;letter-spacing:.02em}
+ .pairCode>span{display:none}
+ .pairTitle{display:block;padding:.3rem 0 1rem}
+ .pairGlass{display:block;width:62px;height:62px;margin:0 0 .45rem}
+ .pairTitle h2{font-size:clamp(1.23rem,5.7vw,1.72rem);line-height:1.09}
+ .pairTitle .tags{font-size:.94rem}
+ .pairProof,.versionLabel{font-size:.74rem}
+ .pour{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:.8rem 0;gap:.22rem;font-size:.93rem}
+ .pairTable td{vertical-align:top}
+ .quantity{justify-content:flex-start;text-align:left;max-width:100%;gap:.2rem .55rem}
+ .quantity b{order:-1}.delta{font-size:.76rem}
+ .pairLegend{font-size:.78rem;flex-direction:column;align-items:flex-start;gap:.55rem;margin:1rem 0 1.6rem}
+ .pairMethods>div{display:block}.pairMethods section+section{margin-top:1.8rem}
+ .pairMethods h3{font-size:1.38rem}
+ .pairMethods p{font-size:.95rem}
+ #pairResults .hit>.code{min-width:4.5em}
+ #pairResults .hit{gap:.75em}
+}
+@media(max-width:360px){
+ .pairTools{gap:.74rem;font-size:.8rem}
+ .pairPick button{font-size:.74rem}.pairCode{font-size:.65rem}
+ .pairTable .pairPick{flex-wrap:wrap}
+ .pairTop h1{font-size:1.75rem}
+}
+@media print{
+ .pairTools,.changes,.pairPick button,.compareLink{display:none}
+ .pairTable tr{break-inside:avoid}
+}
+
 </style>
 </head>
 <body>
@@ -476,174 +563,36 @@ function glassPrint(d,cls='glass'){
  return `<svg class="${cls}" viewBox="0 -2 220 230" aria-hidden="true" stroke-linejoin="round">${art}</svg>`
 }
 // Amaro shelf. The right outline of each bottle runs from the lip to the foot.
-// Store the artwork by name so a filtered or re-ordered list keeps the right label.
+// Store the artwork by name so a filtered or re-ordered list keeps the right silhouette.
 const flasks={
- // [rim height, cap half-width, neck, cap height, foot, glass, cap, collar, contour, label center, scale]
- Nonino:[45,26,18,23,48,'#b95b18','#242121','#c69c4f','V85Q18 92 34 96C57 102 61 105 61 126L60 235Q60 252 48 252',166,1.09],
- Montenegro:[10,17,13,21,43,'#89401f','#ae2822','#bf983d','L15 73C16 91 26 105 43 120C69 143 66 185 51 211Q42 226 48 234Q57 247 43 252',165,.98],
- 'Del Capo':[32,22,16,28,43,'#ce7820','#132b43','#ddba69','V85Q16 93 39 97Q53 100 53 113L52 239Q52 252 43 252',168,1.1],
- Cardamaro:[8,16,13,25,35,'#423b22','#be9343','#e2c588','L16 80C17 107 43 103 43 135V243Q43 252 35 252',177,.89],
- Meletti:[18,19,15,28,39,'#be531b','#fff0cb','#a33d25','V73C15 88 47 87 47 113L46 241Q46 252 39 252',164,.99],
- Averna:[29,23,18,23,44,'#381e19','#211f1e','#d7a452','L19 84Q19 91 33 93Q57 96 57 114L55 238Q55 252 44 252',169,1.16],
- Ramazzotti:[15,18,15,25,38,'#49251e','#142642','#b92124','V77L19 85L42 95L48 105V240L44 249L38 252',161,1.03],
- CioCiaro:[21,18,14,26,36,'#733415','#952723','#c59941','L15 71Q15 86 31 90Q49 95 48 118L45 241Q45 252 36 252',162,1],
- Lucano:[13,19,15,24,37,'#361b18','#ba2720','#da9f3a','V65C15 87 51 76 51 111L45 231Q49 252 37 252',163,1],
- Angostura:[11,17,14,28,37,'#542518','#eab029','#26324a','V81Q14 93 32 96C43 98 47 103 47 119V232Q50 252 37 252',166,.99],
- Nardini:[7,15,12,26,33,'#37231b','#302622','#c67949','L15 81C16 112 41 99 41 126L40 242Q40 252 33 252',173,.88],
- Cynar:[28,21,16,21,45,'#442520','#b82221','#e5cba0','V73Q16 84 33 88C49 92 56 99 56 119L55 241Q55 252 45 252',166,1.17],
- Braulio:[12,18,15,25,36,'#154436','#bcbdac','#b62622','L16 70Q16 76 24 81L40 90Q50 95 50 107L46 241Q46 252 36 252',159,1.03],
- 'Fernet-Branca':[7,16,13,26,35,'#30391d','#1f2720','#d2a045','L15 82Q15 90 20 95C30 103 44 99 44 125L43 243Q43 252 35 252',176,.96],
- Zucca:[22,20,16,25,40,'#43201c','#221b19','#c9a058','V71Q16 80 34 83L47 88L53 98L50 232L53 240L49 249L40 252',160,1.02],
- Sfumato:[24,19,15,19,40,'#62291d','#332623','#b3833b','V71C15 92 51 80 51 114L48 239Q48 252 40 252',163,1.06]
+ // [rim height, cap half-width, neck, cap height, foot, glass, cap, contour]
+ Nonino:[45,26,18,23,48,'#b95b18','#242121','V85Q18 92 34 96C57 102 61 105 61 126L60 235Q60 252 48 252'],
+ Montenegro:[10,17,13,21,43,'#89401f','#ae2822','L15 73C16 91 26 105 43 120C69 143 66 185 51 211Q42 226 48 234Q57 247 43 252'],
+ 'Del Capo':[32,22,16,28,43,'#ce7820','#132b43','V85Q16 93 39 97Q53 100 53 113L52 239Q52 252 43 252'],
+ Cardamaro:[8,16,13,25,35,'#423b22','#be9343','L16 80C17 107 43 103 43 135V243Q43 252 35 252'],
+ Meletti:[18,19,15,28,39,'#be531b','#fff0cb','V73C15 88 47 87 47 113L46 241Q46 252 39 252'],
+ Averna:[29,23,18,23,44,'#381e19','#211f1e','L19 84Q19 91 33 93Q57 96 57 114L55 238Q55 252 44 252'],
+ Ramazzotti:[15,18,15,25,38,'#49251e','#142642','V77L19 85L42 95L48 105V240L44 249L38 252'],
+ CioCiaro:[21,18,14,26,36,'#733415','#952723','L15 71Q15 86 31 90Q49 95 48 118L45 241Q45 252 36 252'],
+ Lucano:[13,19,15,24,37,'#361b18','#ba2720','V65C15 87 51 76 51 111L45 231Q49 252 37 252'],
+ Angostura:[11,17,14,28,37,'#542518','#eab029','V81Q14 93 32 96C43 98 47 103 47 119V232Q50 252 37 252'],
+ Nardini:[7,15,12,26,33,'#37231b','#302622','L15 81C16 112 41 99 41 126L40 242Q40 252 33 252'],
+ Cynar:[28,21,16,21,45,'#442520','#b82221','V73Q16 84 33 88C49 92 56 99 56 119L55 241Q55 252 45 252'],
+ Braulio:[12,18,15,25,36,'#154436','#bcbdac','L16 70Q16 76 24 81L40 90Q50 95 50 107L46 241Q46 252 36 252'],
+ 'Fernet-Branca':[7,16,13,26,35,'#30391d','#1f2720','L15 82Q15 90 20 95C30 103 44 99 44 125L43 243Q43 252 35 252'],
+ Zucca:[22,20,16,25,40,'#43201c','#221b19','V71Q16 80 34 83L47 88L53 98L50 232L53 240L49 249L40 252'],
+ Sfumato:[24,19,15,19,40,'#62291d','#332623','V71C15 92 51 80 51 114L48 239Q48 252 40 252']
 };
 function bottlePrint(b){
- const [top,cap,n,capH,foot,glass,lid,band,outline,cy,s]=flasks[b.name],lip=top+capH;
- const mirror=art=>art+`<g transform="scale(-1 1)">${art}</g>`;
- const rect=(w,y,h,fill,r=0)=>`<rect x="${-w}" width="${w*2}" y="${y}" height="${h}" rx="${r}" fill="${fill}"/>`;
- const contour=`M${n} ${lip-2}${outline}`,side=`M-.4 ${lip-2}H${n}${outline}H-.4Z`;
- const edge=(x,y,stroke,w,opacity)=>`<g transform="translate(0 ${y}) scale(${x} 1)" opacity="${opacity}">${path(contour,'none',stroke,w)}</g>`;
- const surface=mirror(path(side,glass)+edge(.925,-2,'#1b1211',6,.42)+edge(.8,-3,'#f0b84b',1,.19)+edge(1,0,'#201c18',2.2,1))
-   +edge(.82,-1,'#1c1315',8,.22)+`<g transform="scale(-1 1)">${edge(.84,-2,'#ffedc3',3.8,.37)}${edge(.74,-3,'#fff4d4',1.2,.33)}</g>`;
- const ridged=['Zucca','Angostura','Averna','Braulio'].includes(b.name);
- const grooves=ridged?`<g opacity=".45">${seq(11,i=>{
-  const x=(i-5)*foot*.2;
-  return path(`M${x} 103v13M${x} 216v19`,'none','#d6af72',1.4)
- })}</g>`:'';
- const base=rect(foot+2,244,7,'#231816',2)+path(`M-${foot} 241Q0 245 ${foot} 241`,'none','#c89b59',1.6)
-   +`<g opacity=".48">${seq(15,i=>path(`M${(i-7)*(foot-2)/7} 246v2.5`,'none',band,1.15))}</g>`
-   +path(`M-${foot} 252H${foot}`,'none',pine,2.2);
- const capArt=rect(cap,top,capH,lid,3).replace('/>',` stroke="${pine}" stroke-width="2"/>`)
-   +`<g opacity=".38">${seq(cap-3,i=>path(`M${2*i-cap+4} ${top+4}v${capH-10}`,'none',i<cap*.5?'#fff2bf':'#160d0a',1.1))}</g>`
-   +rect(cap-1,lip-4.6,2.6,band)+rect(n+2,lip+1,3,'#251c15',1)
-   +rect(n,lip+6,10,band)+rect(n,lip+8,6,lid)+rect(n,lip+10.5,1.3,'#f8e0ac')
-   +path(`M${4-cap} ${top+2}h${cap*.89}`,'none','#fcf1d5',1.6);
- let neck='';
- if(b.name==='Fernet-Branca')neck=rect(8,lip+5,97,'#163878')+rect(1,lip+9,86,'#edc56e')+circle(0,86,10,'#d1a347')+circle(0,86,6,'#1c4075');
- else if(b.name==='Montenegro'||b.name==='Lucano'||b.name==='Averna')neck=circle(0,lip+32,12,'#dfb960')+circle(0,lip+32,9,'#9e2623')+path(`M0 ${lip+25}l4 7-4 7-4-7Z`,'#ffdf84');
- else if(b.name==='Cardamaro'||b.name==='Sfumato')neck=rect(n+.5,lip+4,b.name==='Cardamaro'?42:19,lid)+rect(n+.5,b.name==='Cardamaro'?lip+40:lip+21,1.8,'#ffe090');
- else if(b.name==='Braulio'||b.name==='Cynar'||b.name==='Ramazzotti')neck=rect(n+.5,lip+8,14,band)+rect(n+.5,lip+11,8,'#f5e6bd')+circle(0,lip+15,5,'#b42e1d');
- return `<svg class="bottle" viewBox="0 0 160 270" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
- <g transform="translate(80 0)"><ellipse cx="4" cy="254" rx="${foot+15}" ry="4.2" fill="#543820" opacity=".14"/>
- ${surface}${grooves}${base}${capArt}${neck}
- <g transform="translate(0 ${cy}) scale(${s})">${bottleLabel(b.name)}</g></g></svg>`;
-}
-function bottleLabel(name){
- // Little prints on an 80 × 94 ground. All paths, so they also work inside the wheel.
- const cream='#fff0cd',ink='#212724',lake='#235579',vermilion='#bf3320',gold='#daa238',leaf='#315639',sky='#a6cdcf';
- const group=(attr,content)=>`<g transform="${attr}">${content}</g>`;
- const pair=f=>f+group('scale(-1 1)',f);
- const stroke=(d,c=ink,w=1.6)=>path(d,'none',c,w);
- const ring=(x,y,r,c=gold,w=1.6)=>circle(x,y,r,'none',`stroke="${c}" stroke-width="${w}"`);
- const panel=(fill,trim,r=2)=>`<rect x="-41" y="-47" width="82" height="94" rx="${r}" fill="${fill}"/><rect x="-37" y="-43" width="74" height="86" rx="${Math.max(0,r-2)}" fill="none" stroke="${trim}" stroke-width="1.5"/>`;
- const sun=(x,y,r,c)=>circle(x,y,r,c)+group(`translate(${x} ${y})`,seq(12,i=>group(`rotate(${i*30})`,stroke(`M0 -${r+2}v-3`,c,1.6))));
- const star=(x,y,r,c)=>group(`translate(${x} ${y}) scale(${r/10})`,path('M0-10L2-2 9 0 2 2 0 10-2 2-9 0-2-2Z',c));
- const sprig=(c)=>stroke('M-6 32Q-41 13-21-22',c,1.7)+seq(6,i=>group(`translate(${[-10,-17,-23,-26,-26,-24][i]} ${[29,23,14,5,-5,-15][i]}) rotate(${-48+15*i})`,path('M0 0Q-10-1-9-12Q-1-9 0 0M0 0Q0-11 8-14Q9-4 0 0',c)));
- const waves=(y,c)=>seq(3,i=>stroke(`M-30 ${y+i*5}q5-4 10 0t10 0t10 0t10 0t10 0t10 0`,c,1.25));
- const pines=(x,y,s,c)=>group(`translate(${x} ${y}) scale(${s})`,path('M-1 0V-4H-9L-4-12H-7L-3-20H-5L0-32 5-20H3L7-12H4L9-4H1V0Z',c));
- const berries=(x,y,c)=>circle(x,y,4.6,c)+circle(x-1.4,y-1.5,1.1,cream);
- switch(name){
-  case 'Nonino':
-    return panel('#ffefc7','#936832',4)+stroke('M-33-39H33M-33 39H33','#ab762d',1)
-     +circle(0,0,20,sky)+ring(0,0,18,cream)+pair(sprig('#87621c'))+star(0,-29,6,gold)
-     +stroke('M6-12Q0-8 0-1M0-8Q-9-15-14-8Q-11-3 0-8',leaf,2)
-     +seq(3,j=>seq(3-j,i=>berries((i-1+j/2)*8.5,j*7-2,'#3d3e47')))+star(0,32,4,gold);
-  case 'Montenegro':
-    return `<ellipse cy="2" rx="48" ry="55" fill="#e4ac45"/><ellipse cy="2" rx="45" ry="52" fill="${cream}" stroke="#452b1e" stroke-width="1.5"/>`
-     +circle(0,2,37,'#183b37')+ring(0,2,33,gold)+ring(0,2,29,'#d9b355',1)
-     +group('translate(0 2)',citrus(0,0,21,'#f68322','#edc26d',9))
-     +pair(path('M0-19Q7-36 22-24Q14-15 0-19','#92a85a'))
-     +seq(5,i=>star((i-2)*11,-41+1.35*(i-2)**2,4,vermilion))
-     +path('M-28 33Q0 46 28 33L24 46Q0 55-24 46Z',vermilion)+star(0,44,5,cream);
-  case 'Del Capo':
-    return panel(cream,'#195975',7)+path('M-33 19V-13A33 26 0 0 1 33-13V19Z',sky)
-     +circle(13,-18,10,'#ffe3a3')+path('M-33-3H33V32H-33Z','#238691')
-     +path('M-33-13L-12-8-5 3 10 7-33 21Z','#334e36')+path('M-33 9L-21-1-13 3 2 7-33 21Z','#b08551')
-     +path('M-26-9V-21H-20V-13H-15V-18H-11V-8Z',cream)+path('M-28-21L-23-27-18-21Z',vermilion)
-     +path('M17 8L23-2V8ZM14 10H30L26 14H18Z',cream)+waves(20,cream)+star(0,37,4,vermilion);
-  case 'Cardamaro':
-    return panel('#f7edcd','#a68a3d')+ring(0,-7,27,'#d99c47',1.4)+ring(0,-7,24,'#d99c47',1)
-     +pair(path('M1 35Q-9 25-31 25L-22 20-33 11-24 12-26 1Q-12 2 0 23',leaf))
-     +pair(stroke('M0 29L-23 10M-13 18L-14 11M-15 17L-25 19','#a2b36c',1.4))
-     +stroke('M0 36V-7',leaf,4)+seq(11,i=>stroke(`M${i-5} -12l${(i-5)*2} ${-15+Math.abs(i-5)*1.55}`,'#98465b',2.7))
-     +path('M-15-18L-6-12 0-21 6-12 15-18Q15-1 0 3Q-15-1-15-18','#729143',leaf,1.8)+star(0,-37,3.5,leaf);
-  case 'Meletti':
-    return panel('#ef9140','#802c1c',6)+path('M-35-24Q0-48 35-24V26Q0 45-35 26Z',cream)
-     +pair(sprig(leaf))+group('translate(0 -4)',seq(8,i=>group(`rotate(${i*45})`,path('M0 0C-18-21 18-21 0 0',vermilion))))
-     +circle(0,-4,5,gold)+stroke('M0 2V20M0 17Q-14 16-14 6Q-2 6 0 17M0 12Q8 4 14 6Q11 15 0 12',leaf,2.8)
-     +star(0,-29,5,vermilion)+star(0,30,5,vermilion);
-  case 'Averna':
-    return path('M-40-35L-29-39Q-24-55 0-45Q24-55 29-39L40-35V34L28 39Q20 53 0 46Q-20 53-28 39L-40 34Z','#ffe7ad',gold,2)
-     +pair(sprig('#9a6127'))+path('M0-33L21-5 0 24-21-5Z',vermilion,'#8b4129',2)
-     +path('M0-27L16-5 0 18-16-5Z','none',cream,1.6)+sun(0,-5,6,cream)
-     +seq(3,i=>circle((i-1)*14,33-Math.abs(i-1)*4,8,gold)+ring((i-1)*14,33-Math.abs(i-1)*4,5,'#8a461f',1.2))+star(0,-39,4,'#995524');
-  case 'Ramazzotti':
-    return panel('#182a51',gold)+pair(stroke('M-33-38H0M-33 38H0',cream,1))
-     +path('M-41 2L41-29V-1L-41 30Z',vermilion,cream,2.2)
-     +seq(5,i=>star((i-2)*13,1-(i-2)*4.8,i===2?10:5,cream))+sun(-17,-21,6,gold)
-     +seq(6,i=>stroke(`M${i*6} 30v${-4-i*3}`,gold,2));
-  case 'CioCiaro':
-    return panel('#fae4b6','#87422b',9)+circle(0,-4,32,'#ebaf54')+circle(13,-18,9,cream)
-     +path('M-32 4L-18-15 0 1 14-7 32 9V22H-32Z','#a74930')+path('M-32 2Q0 15 32 4V33H-32Z','#475237')
-     +pair(stroke('M-9 32L0 12M-24 32L0 12',cream,1.2))+path('M-22-1V-11H-14V-20H-8V-2Z',cream)
-     +pair(path('M-30 6Q-25-35-21 6','#263b32'))+star(0,-38,4,vermilion);
-  case 'Lucano':
-    return panel('#f6c336','#862a23',4)+circle(0,-8,31,'#f9e4a8')
-     +path('M-10-21Q-1-39 10-20L5-11-9-5Z',vermilion)+circle(0,-15,6,'#b66c48')
-     +path('M-8-9L5-10 14 2 6 1 23 29Q1 38-21 29L-8 1-16-1Z','#245044')
-     +path('M-5-4L5-3 12 25Q4 29-9 26Z',cream)+stroke('M-5-6L9 8 23-16',vermilion,3.5)
-     +pair(stroke('M-29 20Q-36 8-31-5','#842e26',2))
-     +seq(5,i=>berries(16+i%3*6,-10-Math.floor(i/3)*7-i%2*3,i%2?vermilion:leaf))
-     +star(0,39,3,vermilion);
-  case 'Angostura':
-    return panel('#f9e4b2','#9b6221')+path('M-40-29H40V-14Q0-27-40-14ZM-40 21Q0 12 40 21V33H-40Z','#183a57')
-     +circle(0,0,27,gold)+circle(0,0,23,cream)+circle(0,0,18,'#193653')
-     +seq(20,i=>group(`rotate(${i*18})`,circle(0,21,1.3,'#b07b29')))
-     +star(0,0,17,gold)+star(0,0,9,cream)+circle(0,0,3.5,vermilion)
-     +seq(3,i=>star((i-1)*10,-36,4,'#174062'))+stroke('M-33 38H33','#b19039',1.6);
-  case 'Nardini':
-    return panel('#161c1c','#b87d4b')+ring(0,0,30,'#b87d4b',1.2)+sun(14,-15,5,'#edb678')
-     +path('M-34-7L-29-13H29L34-7Z','#d08c54')+stroke('M-34-5H34M-34 4H34M-34 7H34','#df995d',2)
-     +seq(5,i=>stroke(`M${(i-2)*14} -5v22m-6-10 6 7 6-7`,'#d89963',2.5))+waves(20,'#c19469')
-     +star(0,-36,5,cream)+stroke('M-30 36H30','#bd8c4c',1);
-  case 'Cynar':
-    return path('M-40-34L0-49 40-34V29L0 49-40 29Z','#ce2c20',cream,2.4)
-     +stroke('M-36-30L0-44 36-30V26L0 43-36 26Z','#ebb655',1.6)
-     +circle(0,-2,29,cream)+path('M-7 35L-3 9H4L2 34Z','#31503a','#fff7de',1.5)
-     +path('M-18 0Q-20-20-10-24L-6-19 0-30 7-20 13-23Q23-9 20 1Z','#6e943c',leaf,2)
-     +pair(path('M0 12Q-20 6-22-16Q-6-14 0 12','#97ad51','#243f32',1.6))
-     +path('M0 17Q-19 0 0-22Q17 1 0 17Z','#4d773d','#e1df8a',1.25)
-     +pair(path('M1 21Q-22 18-25-6Q-9-5 1 21','#365e3c','#c7d585',1.5))
-     +path('M0 23Q-17 13 0-5Q17 12 0 23Z','#87a349','#213e24',1.6)+stroke('M0 16V6',cream,1.4);
-  case 'Braulio':
-    return panel('#f3eed6','#b69c57',5)+path('M-34-24Q0-52 34-24V30H-34Z','#89c3d0')
-     +circle(18,-22,8,'#fff4d3')+path('M-34 5L-22-14-15-8-2-33 10-13 17-19 34 4V24H-34Z','#265176')
-     +path('M-25-3L-15-8-2-33 10-13 17-19 26-7 17-11 9-5-2-23-6-6-12-8Z',paper)
-     +path('M-34 7L-2-10-13 11 7-2 34 3V24H-34Z','#56848e')
-     +seq(5,i=>pines(-27+i*14,24,[.92,.56,.34,.63,.97][i],'#163d37'))
-     +path('M-41 19Q0 27 41 19V34Q0 42-41 34Z',vermilion,cream,1.6)
-     +seq(3,i=>star((i-1)*9,30,4,cream));
-  case 'Fernet-Branca':
-    return panel('#f6d866','#193773',4)+path('M-41-31H41V-22H-41ZM-41 26H41V37H-41Z','#fef1be')
-     +circle(0,11,21,'#175898')+ring(0,11,22,cream,2)+stroke('M-19 9H19M-15 20H16M0-10Q-22 12 0 32Q22 12 0-10V32','#98c7d5',1.2)
-     +path('M-19 5L-9-5 0 1-4 9-11 9-4 18-9 24-16 16ZM6 8L12 2 19 4 14 11 6 17Z','#a6be70')
-     +pair(path('M0-14C-12-35-26-18-37-24L-31-15-36-15-27-9-30-7Q-14-3 0-6Z','#252522'))
-     +pair(stroke('M-9-13L-28-17M-11-10L-26-12','#ae7843',1.6))
-     +path('M-7-13L-1-23 7-18 4-12 9 0 0-4-7-1Z',ink)+path('M-3-18Q0-26 10-19L6-17 1-17 0-12Z',cream)+star(0,-37,5,vermilion);
-  case 'Zucca':
-    return panel('#f3e6c7','#44362a')+path('M-35-40H35L-35 12ZM35 40H-35L35-12Z',ink)
-     +path('M-35 23L33-27 35-19-33 32Z',vermilion)
-     +group('rotate(27)',stroke('M0 30L0-17M0 25L-13-11M0 25L16-8','#c72827',4.8)
-     +path('M0-8Q-22-24-7-26Q5-43 10-25Q22-21 0-8M-11-7Q-22-2-26-14Q-18-29-11-7M14-5Q12-25 26-18Q32-4 14-5','#385638','#fff0bd',1.3))
-     +star(-25,-30,6,gold)+star(25,30,6,gold);
-  case 'Sfumato':
-    return panel('#f1d7a1','#82271f',4)+ring(0,-1,33,'#81281c',2)
-     +seq(8,i=>stroke(`M${-18-i*1.5} ${-22+i*4}h${36+i*3}`,'#c59c5d',1))
-     +circle(15,-13,9,'#b23e29')+path('M-33 8L-23-1-14 2-4-10 5 2 16-4 33 8V25H-33Z','#5a3625')
-     +path('M-18 20L-15 12-6 7 0 13V22Z','#f1d7a1')+stroke('M-11 10C11 0-22-5-5-15Q7-21-5-30','#f5dcab',6)
-     +stroke('M-10 8C10-1-22-5-5-15Q7-21-5-30','#854331',1.6)
-     +pines(23,21,.88,'#272622')+pines(10,23,.65,'#272622')+path('M-36 18Q0 28 36 16V30Q0 40-36 30Z','#8b211a')
-     +star(0,28,5,cream)+star(0,-38,4,'#80271a');
- }
+ const [top,cap,n,capH,foot,glass,lid,outline]=flasks[b.name],lip=top+capH+3;
+ const side=`M${n} ${lip}${outline}`;
+ return `<svg class="bottle" viewBox="0 0 160 270" aria-hidden="true" stroke-linejoin="round">
+ <g transform="translate(80 0)">
+ ${[1,-1].map(sign=>`<g transform="scale(${sign} 1)">${path(`M-.5 ${lip}H${n}${outline}H-.5Z`,glass)}${path(side,'none',pine,2)}</g>`).join('')}
+ ${path(`M-${foot} 252H${foot}M-${n} ${lip}h${2*n}`,'none',pine,2)}
+ <path transform="translate(0 4) scale(-.81 .94)" d="${side}" stroke="#fff5db" stroke-opacity=".35" stroke-width="4" fill="none"/>
+ <rect x="${-cap}" width="${2*cap}" y="${top}" height="${capH-1}" rx="3" fill="${lid}" stroke="${pine}" stroke-width="2"/>
+ </g></svg>`
 }
 // Ten sensory families. Ingredient contributions and the menu's three descriptors
 // determine a relative profile. A selected sector exposes the signals behind it.
@@ -739,7 +688,7 @@ function top(section){
  ${btn('nav',ic('menu'),'toggle square','aria-label="Menu" aria-controls="nav" aria-expanded="false"')}
  <nav id="nav" aria-label="Sections">${nav.map(([url,n])=>a(url,n,'',section===url?'aria-current="page"':'')).join('')}${a('finder','Cocktail Finder','mobileFinder')}</nav></div>`
 }
-const footer=()=>`<div class="wrap foot">${a('','James’ Bar Notes','footmark')}<div>${a('practice','Tasting exercises')}${a('guide','Field guide')}${btn('about','About')}</div>${btn('share',ic('share')+' Share','')}</div>`;
+const footer=()=>`<div class="wrap foot">${a('','James’ Bar Notes','footmark')}<div>${a('compare','Compare recipes')}${a('practice','Tasting exercises')}${a('guide','Field guide')}${btn('about','About')}</div>${btn('share',ic('share')+' Share','')}</div>`;
 const pool=[...logs.map(d=>getVer(d)),...refs,...bottles.map(d=>({...d.recipe,id:d.id+'/recipe'})),...db.extras].filter(d=>d.items.length);
 const finderState={include:'',avoid:'',flavor:'',strength:'',glass:'',source:''};
 const options=(list,k)=>list.map(([v,label])=>`<option value="${e(v)}" ${finderState[k]===v?'selected':''}>${e(label)}</option>`).join('');
@@ -826,7 +775,7 @@ function browse(page){
  catalog=bs?bottles:ref?refs:original?[...logs.filter(d=>d.kind==='original'),...ideas]:classic?logs.filter(d=>d.kind==='classic'):logs;
  const opts=bs?[['all','Book order'],['sweet','Sweetest'],['bitter','Most bitter'],['abv','Highest ABV']]:ref?[['all','By number'],['az','A–Z']]:original?[['all','All'],['Milk wash','Milk wash'],['Fat wash','Fat wash'],['Infusion','Creative infusions']]:[['all','All'],['spec','With measures'],['pair','Atlas match'],['multi','Versions']];
  return head(ref?a('atlas','Flavor Atlas'):'',title,original?'Ideas I’m working on. Measures are still open.':'',bs?btn('extras','Other modifiers '+ic('next'),'under'):ref?btn('indexes','Browse by ingredient '+ic('filter'),'under'):barSearch())+
- `<div class="filterRow">${filterRow(opts)}${bs||ref?barSearch():!original?btn('topics','Themes '+ic('filter'),'minor'):''}<span class="code" id="count"></span></div><div id="shelf"></div>`
+ `<div class="filterRow">${filterRow(opts)}${bs||ref?barSearch():!original?a('compare',pairIcon+' Compare','minor')+btn('topics','Themes '+ic('filter'),'minor'):''}<span class="code" id="count"></span></div><div id="shelf"></div>`
 }
 function shelf(){
  let data=catalog.filter(d=>matches(d,$('#q')?.value||''));
@@ -867,7 +816,7 @@ function wheelPane(d,custom,customCenter){
 }
 function singleHead(d){
  return `<h1 class="name ${d.title.length>19?'long':''}">${e(d.title)}</h1>${tags(d)}
- <div class="meta">${[alcohol(d),d.versions&&!d.givenGlass?'':e(d.glass),e(d.ice)].filter(Boolean).join('<span>/</span>')}</div>`
+ <div class="meta">${[alcohol(d),d.versions&&!d.givenGlass?'':e(d.glass),e(d.ice)].filter(Boolean).join('<span>/</span>')}</div>${d.items?compareLink(d):''}`
 }
 const captionLink=(s,t)=>a(s,t,'minor');
 function previousNext(d,arr){
@@ -899,9 +848,9 @@ function single(d){
  ${d.versions?.length>1?`<div class="filters">${d.versions.map((v,i)=>a(d.id+'/v'+(i+1),'V'+(i+1),'',i===d.ver?'aria-current="page"':'')).join('')}</div>`:''}
  ${basicSpec(d)}</section></div>
  <div class="further"><div>
- ${ref?`<details class="block"><summary>Compare with ${e(ref.title)} <span>${ref.id}</span></summary><div class="compare"><section><h3>${e(d.title)}</h3>${spec(d.items)}</section><section><h3>${e(ref.title)}</h3>${spec(ref.items)}</section></div>${relatedLink(ref)}</details>`:''}
  ${bookNotes(d)}${methodology(d)}</div>
  <div class="also">
+ ${ref?'<div class="kicker">Flavor Atlas</div>'+relatedLink(ref):''}
  ${isR?`<div class="kicker">${a(setPath(d.set),'Set '+pad(d.set+1)+' / '+e(sets[d.set]))}</div>${sides.map(relatedLink).join('')}`:''}
  ${related.length?'<div class="kicker">From the journal</div>'+related.map(relatedLink).join(''):''}
  ${matchesB.map(v=>a(v.id,'Amaro Guide / '+e(v.name)+' '+ic('next'),'related')).join('')}
@@ -1016,6 +965,159 @@ function indexed(group,i){
  if(!v)return atlasPage(0);
  return head(a('atlas','Flavor Atlas')+' / '+group,e(v[0]),v[1].length+' recipes',btn('indexes','Change filter '+ic('filter'),'under'))+`<div class="compactList">${v[1].map(id=>hit(byId.get(id))).join('')}</div>`
 }
+ // Comparisons live entirely in the public edition. Keep both version numbers
+ // in the link so a later edit to the Journal won't change a saved comparison.
+ const pairKey=d=>d.versions?`${d.id}-v${d.ver+1}`:d.id.replace(/^amaro\/(.+)\/recipe$/,'amaro-$1').replace(/^serve\//,'serve-');
+ const recipePath=d=>d.versions?`${d.id}/v${d.ver+1}`:d.id;
+ const pairLabel=d=>d.versions?d.id+(d.versions.length>1?' · V'+(d.ver+1):''):d.id.startsWith('R')?d.id:'Amaro';
+ const pairSource=d=>d.versions?'Journal':d.id.startsWith('R')?'Flavor Atlas':'Amaro Guide';
+ const pairChoices=[
+  ...logs.flatMap(d=>d.versions.map((_,i)=>getVer(d,i)).reverse()),
+  ...refs,...pool.filter(d=>d.id.includes('/'))
+ ];
+ const pairMap=new Map(pairChoices.map(d=>[pairKey(d),d]));
+ const pairByKey=k=>pairMap.get(k)||(byId.get(k)?.versions?getVer(byId.get(k)):null);
+ const pairPath=(l,r)=>`compare/${pairKey(l)}/${pairKey(r)}`;
+ const pairIcon=`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4.5h19v15h-19zM12 5v14M5.5 9h3M5.5 12.5h2M15.5 9h2M15.5 12.5h3"/></svg>`;
+ const swapIcon=`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg>`;
+ const pairings=[];
+ for(const log of logs){
+  const latest=getVer(log);
+  for(let v=1;v<log.versions.length;v++)pairings.push([getVer(log,v-1),getVer(log,v)]);
+  // An exact title is also useful for comparison, without assigning a new source.
+  const match=byId.get(log.ref)||refs.find(d=>fold(d.title)===fold(log.title));
+  if(match)pairings.push([match,latest]);
+ }
+ for(const d of pairChoices.filter(d=>d.id.includes('/'))){
+  const match=refs.find(r=>fold(r.title)===fold(d.title));
+  if(match)pairings.push([match,d]);
+ }
+ const pairsFor=d=>pairings.filter(pair=>pair.some(v=>pairKey(v)===pairKey(d)));
+ function compareLink(d){
+  const pair=pairsFor(d)[0];
+  if(!pair)return btn('pickOther',pairIcon+' Compare recipes','compareLink');
+  const [l,r]=pair,other=pairKey(d)===pairKey(l)?r:l;
+  const label=l.id===r.id?'Compare versions':`Compare with ${e(other.title===d.title?pairSource(other):other.title)} <small>${e(pairLabel(other))}</small>`;
+  return a(pairPath(l,r),pairIcon+`<span>${label}</span>`,'compareLink');
+ }
+
+ // Exact names take precedence. Align selected related pours only when there
+ // is a single unambiguous match on each side. Always print both original names.
+ const pourGroups=[
+  ['London dry gin','Tanqueray No. Ten','Tanqueray London Dry Gin','The Botanist gin','Hendrick’s gin','Monkey 47 gin'],
+  ['Amaro Nonino','Amaro Nonino Quintessentia'],['Vodka','Grey Goose vodka'],
+  ['Blanco tequila','Volcán de Mi Tierra Blanco','818 tequila'],
+  ['White rum','Planteray rum','Planteray 3 Stars','Bacardí white rum'],['Gold rum','Bacardí Gold'],
+  ['Blended whisky','Blended Scotch'],['Peated whisky','Peated Scotch','Laphroaig 10'],
+  ['Cognac','Hennessy V.S. Cognac'],['Honey syrup','Rich honey syrup','Honey'],
+  ['Plain yogurt','Yogurt'],['Fresh orange juice','Orange juice']
+ ];
+ const families=new Map(pourGroups.flatMap((group,i)=>group.map(k=>[fold(k),i])));
+ const exactPour=item=>item&&/^\d+(?:\.\d+)? ml$/.test(item[1])?parseFloat(item[1]):null;
+ function alignIngredients(l,r){
+  const left=l.items,right=r.items,matched=new Map(),used=new Set();
+  const join=(i,j)=>{matched.set(i,j);used.add(j)};
+  left.forEach(([k],i)=>{
+   const j=right.findIndex(([n],j)=>!used.has(j)&&fold(k)===fold(n));
+   if(j>=0)join(i,j);
+  });
+  const family=([k])=>families.get(fold(k));
+  left.forEach((item,i)=>{
+   const f=family(item);
+   if(matched.has(i)||f===undefined||left.some((v,p)=>p!==i&&!matched.has(p)&&family(v)===f))return;
+   const matches=right.map((v,j)=>!used.has(j)&&family(v)===f?j:-1).filter(j=>j>=0);
+   if(matches.length===1)join(i,matches[0]);
+  });
+  const combined=[...left.map((v,i)=>[v,right[matched.get(i)]]),...right.flatMap((v,i)=>used.has(i)?[]:[[null,v]])];
+  return combined.map(([x,y])=>{
+   const m=exactPour(x),n=exactPour(y);
+   const same=!!x&&!!y&&x[0]===y[0]&&x[1]===y[1]&&!/unrecorded|unmeasured|unknown|to top/i.test(x[1]);
+   const change=m===null||n===null||fold(x[0])!==fold(y[0])?null:+(n-m).toFixed(6);
+   return {x,y,same,change};
+  });
+ }
+ const pairHeading=d=>`${e(d.title)}${d.versions?.length>1?' · V'+(d.ver+1):''}`;
+ function sideHeading(d,side){
+  const source=pairSource(d),code=pairLabel(d);
+  const subtitle=d.versions?.length>1?`<span class="versionLabel">${e(d.label)}</span>`:'';
+  const drawing=printedMenu.includes(d.id)?menuGlass(d.id,'pairGlass'):glassPrint(d,'pairGlass');
+  return `<th scope="col"><div class="pairPick">
+    <span class="pairCode">${code==='Amaro'?'Amaro':`<span>${source} · </span>${e(code)}`}</span>
+    ${btn('pickSide','Change','',`data-slot="${side}" aria-label="Change ${side?'right':'left'} recipe"`)}</div>
+   ${a(recipePath(d),`${drawing}<div><h2>${e(d.title)} ${ic('up')}</h2>${subtitle}${tags(d)}<div class="pairProof">${alcohol(d)||'ABV —'}</div></div>`,'pairTitle')}</th>`;
+ }
+ function pourCell(item,delta,max,missing,span){
+  if(missing)return span?`<td class="notListed" rowspan="${span}">No measures recorded</td>`:'';
+  if(!item)return '<td class="notListed"><span aria-hidden="true">—</span><span class="srOnly">Not listed</span></td>';
+  const [ingredient,q]=item,value=exactPour(item);
+  const difference=delta?`<span class="delta" aria-label="${delta>0?'Increase':'Decrease'} of ${e(measure(Math.abs(delta)+' ml'))}">${delta>0?'+':'−'}${e(measure(Math.abs(delta)+' ml'))}</span>`:'';
+  const bar=value?`<i aria-hidden="true" style="width:${(value*100/max).toFixed(2)}%"></i>`:'';
+  return `<td><div class="pour"><span>${e(ingredient)}</span><div class="quantity">${difference}<b>${e(measure(q))}</b></div>${bar}</div></td>`;
+ }
+ function sideNotes(d){
+  return `<section><h3>${pairHeading(d)}</h3><p>${e(measure(d.method||'No method recorded.'))}</p>${d.garnish?`<p>${e(measure(d.garnish))}</p>`:''}${a(recipePath(d),'Full recipe '+ic('next'),'under')}</section>`;
+ }
+ function readPair(){
+  const [,a,b]=route().split('/');
+  if(!a&&!b)return [byId.get('R050'),getVer(byId.get('C013'))];
+  return [pairByKey(a),pairByKey(b)];
+ }
+ function pairPage(){
+  const [left,right]=readPair();
+  if(!left||!right||pairKey(left)===pairKey(right))return head('Bar Notes','Pair not found','',a('compare','Browse comparisons','under'));
+  const rows=alignIngredients(left,right);
+  const largest=Math.max(1,...[...left.items,...right.items].map(exactPour));
+  const same=rows.filter(row=>row.same).length,hasMeasures=left.items.length>0&&right.items.length>0;
+  const changes=same&&same!==rows.length?`<label class="changes"><input id="changesOnly" type="checkbox"> Changes only</label>`:'';
+  const message=!hasMeasures?'Only recorded details are shown.':same===rows.length?'The listed ingredients and measures match.':'';
+  const legend=[rows.some(row=>row.change)?'± compares matching ingredients from left to right.':'',largest>1?'Lines show relative pour size.':'',rows.some(row=>!row.x||!row.y)&&hasMeasures?'A dash means the ingredient is not listed.':''].filter(Boolean).join(' ');
+  const content=rows.map(({x,y,same,change},i)=>`<tr${same?' class="samePour"':''}>${pourCell(x,null,largest,!left.items.length,i===0?rows.length:0)}${pourCell(y,change,largest,!right.items.length,i===0?rows.length:0)}</tr>`).join('');
+  const method=`<details class="block pairMethods" ${!hasMeasures?'open':''}><summary>Preparation</summary><div>${sideNotes(left)}${sideNotes(right)}</div></details>`;
+  return `<div class="recipeCompare">
+   <div class="pairTop"><h1>Side by side</h1>${units()}</div>
+   <div class="pairTools">${btn('viewPairs','Browse pairs '+ic('filter'))}${a(pairPath(right,left),swapIcon+' Swap','swap')}${btn('share',ic('share')+' Share link')}</div>
+   <table class="pairTable"><caption class="srOnly">${pairHeading(left)} compared with ${pairHeading(right)}</caption>
+   <thead><tr>${sideHeading(left,0)}${sideHeading(right,1)}</tr></thead>
+   <tbody>${content||'<tr><td class="notListed">No measures recorded</td><td class="notListed">No measures recorded</td></tr>'}</tbody></table>
+   <div class="pairLegend"><p>${message||legend}</p>${changes}</div>
+   ${method}</div>`;
+ }
+ function browsePairs(){
+  const groups=[['Journal versions',pairings.filter(([l,r])=>l.id===r.id)],
+   ['Flavor Atlas & Journal',pairings.filter(([l,r])=>l.id!==r.id&&r.versions)],
+   ['Flavor Atlas & Amaro Guide',pairings.filter(([,r])=>!r.versions)]];
+  show('Browse pairs',groups.filter(([,pairs])=>pairs.length).map(([title,pairs])=>`<div class="kicker">${title}</div>${pairs.map(([l,r])=>
+   a(pairPath(l,r),`<span><strong>${pairHeading(r)}</strong><small>${e(pairLabel(l))} · ${pairHeading(l)} ${ic('next')} ${e(pairLabel(r))}</small></span>${pairIcon}`,'hit')
+  ).join('')}`).join(''));
+ }
+ let choosingSide=1,fixedRecipe=null;
+ function pickRecipe(side,base){
+  choosingSide=side;
+  fixedRecipe=base;
+  show('Compare with '+e(base.title),`<label class="inSearch">${ic('search')}<input type="search" autocomplete="off" id="pairQuery" aria-label="Find a recipe to compare" placeholder="Name, ingredient or recipe number"></label><div id="pairResults"></div>`);
+  pairResults('');$('#pairQuery').focus();
+ }
+ function pairResults(q){
+  const current=pairKey(fixedRecipe);
+  const related=new Set(pairsFor(fixedRecipe).flat().map(pairKey));
+  const terms=q.split(/[,，、\s·]+/).map(fold).filter(Boolean),t=fold(q);
+  const choices=pairChoices.filter(d=>{
+   if(pairKey(d)===current)return false;
+   const words=(d.versions||!index.has(d.id))?fold([d.id,d.title,d.zhName,d.method,d.tags,d.items,d.zh?.items,d.label,d.id.includes('/')?'Amaro':'Journal'].join(' ')):index.get(d.id);
+   return terms.every(term=>(aliases.find(g=>g.includes(term))||[term]).some(x=>words.includes(x)||fold(pairKey(d)).includes(x)||fold(pairLabel(d)).includes(x)));
+  });
+  const title=fold(fixedRecipe.title);
+  const rank=d=>t?(fold(pairLabel(d))===t||fold(d.title)===t?0:fold(d.title).includes(t)?1:2):
+   related.has(pairKey(d))?0:
+   d.ref&&d.ref===fixedRecipe.ref?1:
+   Math.min(title.length,fold(d.title).length)>4&&(title.includes(fold(d.title))||fold(d.title).includes(title))?2:
+   d.set!=null&&d.set===fixedRecipe.set?3:printedMenu.includes(d.id)?4:5;
+  choices.sort((a,b)=>rank(a)-rank(b));
+  $('#pairResults').innerHTML=`<p class="kicker" role="status">${choices.length} ${choices.length===1?'recipe':'recipes'}</p>`+
+   (choices.length?choices.map(d=>a(choosingSide?pairPath(fixedRecipe,d):pairPath(d,fixedRecipe),
+    `<span class="code">${e(pairLabel(d))}</span><span><strong>${e(d.title)}</strong><small>${d.versions?.length>1?e(d.label):e(d.tags.split(' ').join(' · '))}</small></span>${ic('next')}`,'hit')).join(''):'<p>Try another name, ingredient or number.</p>');
+ }
+
 function render(keep=false){
  const hash=route(),[id,key,sub]=hash.split('/'),obj=byId.get(id),match=byId.get(id+'/'+key);
  const page=({set:'atlas',guide:'atlas',catalog:'atlas',index:'atlas',practice:'atlas',idea:'original',serve:'amaro'})[id]||(obj?.versions?(obj.kind==='classic'?'classic':'journal'):obj?'atlas':id);
@@ -1026,6 +1128,7 @@ function render(keep=false){
  if(!keep){listFilter='all';searchText=''}
  let html;
  if(isFront)html=home();
+ else if(id==='compare')html=pairPage();
  else if(obj)html=single(getVer(obj,obj.versions&&/^v\d+$/.test(key)&&obj.versions[+key.slice(1)-1]?+key.slice(1)-1:undefined));
  else if(match?.name)html=bottlePage(match,sub);
  else if(id==='serve'&&match){drinkNow=match;html='<div class="context">'+a('amaro','Amaro Guide','kicker')+'</div><div class="reading"><section class="recipeTitle">'+singleHead(match)+'</section>'+wheelPane(match)+'<section class="formula">'+basicSpec(match)+'</section></div>'+methodology(match)}
@@ -1043,21 +1146,26 @@ function render(keep=false){
  if(catalog){$('#q').value=searchText;$$('[data-act=filter]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.value===listFilter)));shelf()}
  document.title=(drinkNow?.title||match?.name||match?.title||main.querySelector('h1')?.textContent||'')+(isFront?' · Cocktail Journal':' — James’ Bar Notes');
  if(isFront)document.title='James’ Bar Notes · Cocktail Journal';
+ if(id==='compare'&&readPair().every(Boolean))document.title=readPair().map(d=>d.title+(d.versions?.length>1?' V'+(d.ver+1):'')).join(' vs. ')+' — James’ Bar Notes';
  if(!keep&&document.activeElement?.tagName==='A')main.focus({preventScroll:true});window.scrollTo(0,keep?oldY:0);
 }
 function setUnit(u){
  if(u===unit)return;
  unit=u;
  try{sessionStorage.setItem('measure',u)}catch{}
- const open=$$('main details').map(d=>d.open),compare=$('#versus')?.value;
+ const open=$$('main details').map(d=>d.open),compare=$('#versus')?.value,changes=$('#changesOnly')?.checked;
  const y=window.scrollY;
  render(true);$$('main details').forEach((d,i)=>d.open=open[i]);
 
+ if(changes&&$('#changesOnly'))$('#changesOnly').checked=true;
  if(compare!==undefined&&$('#versus')){$('#versus').value=compare;comparison()}
  window.scrollTo(0,y)
 }
 function comparison(){$('#comparison').innerHTML=compareBottles(byId.get(route().split('/').slice(0,2).join('/')),bottles[+$('#versus').value])}
 const acts={
+ viewPairs:browsePairs,
+ pickOther:()=>pickRecipe(1,drinkNow),
+ pickSide(b){const n=Number(b.dataset.slot);pickRecipe(n,readPair()[1-n])},
  clearFinder(){for(const k in finderState){finderState[k]='';$('#'+k).value=''}refilter()},
  nav(){menuOpen=!menuOpen;$('#nav').classList.toggle('show',menuOpen);$('.toggle').setAttribute('aria-expanded',String(menuOpen))},
  find:b=>find(b?.dataset.q||''),unit:b=>setUnit(b.dataset.unit),close:()=>modal.close(),
@@ -1085,11 +1193,15 @@ document.addEventListener('input',ev=>{
  if(ev.target.dataset.filter){finderState[ev.target.dataset.filter]=ev.target.value;refilter()}
  else if(ev.target.id==='q'){searchText=ev.target.value;shelf()}
  else if(ev.target.id==='lookup')showHits(ev.target.value);
+ else if(ev.target.id==='pairQuery')pairResults(ev.target.value);
 });
 document.addEventListener('change',ev=>{if(ev.target.id==='versus')comparison();else if(ev.target.tagName==='SELECT'&&ev.target.dataset.filter){finderState[ev.target.dataset.filter]=ev.target.value;refilter()}});
 document.addEventListener('keydown',ev=>{
  if(ev.isComposing)return;
- if(modal.open){if(ev.target.id==='lookup'&&ev.key==='Enter'){ev.preventDefault();$('#hits a')?.click()}return}
+ if(modal.open){
+  if(ev.key==='Enter'&&['lookup','pairQuery'].includes(ev.target.id)){ev.preventDefault();$(ev.target.id==='lookup'?'#hits a':'#pairResults a')?.click()}
+  return
+ }
  if(ev.key==='Enter'&&ev.target.dataset.filter&&ev.target.tagName==='INPUT'){$('#foundList a')?.click();return}
  if(ev.key==='Escape'&&menuOpen)acts.nav();
  if((ev.key==='/'&&ev.target.tagName!=='INPUT')||((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k')){ev.preventDefault();find()}
