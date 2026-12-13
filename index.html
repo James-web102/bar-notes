@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://james-web102.github.io/bar-notes/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2070%2069%22%20class%3D%22cherries%22%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%0A%3Cg%20fill%3D%22%23c43224%22%3E%0A%20%3Cpath%20d%3D%22M17%2037C6%2035%201%2043%204%2051C7%2061%2016%2064%2023%2059C31%2053%2031%2043%2026%2039C23%2036%2020%2037%2017%2037Z%22/%3E%0A%20%3Cpath%20d%3D%22M43%2041C35%2039%2030%2044%2031%2051C32%2061%2042%2067%2049%2064C59%2060%2061%2045%2052%2042C49%2040%2046%2042%2043%2041Z%22/%3E%0A%3C/g%3E%0A%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%0A%20%3Cpath%20d%3D%22M18%2041Q33%2028%2038%206C37%2017%2036%2030%2045%2046M35%206Q39%205%2041%208%22%20stroke%3D%22%23242620%22%20stroke-width%3D%222.15%22/%3E%0A%20%3Cpath%20d%3D%22M38%208C44%208%2059%207%2067%2022C54%2021%2045%2019%2038%208Z%22%20fill%3D%22%23242620%22%20stroke%3D%22%23242620%22/%3E%0A%20%3Cpath%20d%3D%22M8%2047Q8%2043%2012%2041M36%2051Q35%2047%2039%2046%22%20stroke%3D%22%23fff9ee%22%20stroke-width%3D%222.65%22/%3E%0A%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23fcfaf4%22/%3E%3Cpath%20fill%3D%22%2324231e%22%20d%3D%22M19%206H36L35%208H31L26%2026Q23%2036%2013%2036Q4%2036%205%2030C6%2025%2013%2026%2011%2031Q10%2034%2014%2034Q18%2034%2020%2026L25%208H18Z%22/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
 :root{--paper:#fcfaf4;--dark:#25241f;--green:#514b41;--muted:#67655f;--line:#dbd7cd;--red:#b32f21;--cream:#fffef9;--serif:Georgia,'Iowan Old Style','Baskerville','Songti SC','Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang SC",sans-serif;--mono:"SFMono-Regular",Menlo,Consolas,monospace;--bar:78px;--gutter:clamp(24px,4.5vw,88px);font:16px var(--sans);color:var(--dark);background:var(--paper);-webkit-font-smoothing:antialiased}
 body,h1,h2,h3,p,figure,dl,dd{margin:0}
@@ -69,7 +69,7 @@ header{position:relative;z-index:4}
 .art .code,.art .abv{position:absolute;top:0;left:0}
 .art .abv{left:auto;right:0;font-size:.75rem;letter-spacing:.014em}
 .art svg{height:clamp(140px,14vw,178px);width:100%;margin-top:8px;transition:transform .26s}
-.art .bottle{height:clamp(130px,12vw,213px);margin-top:0}
+.art .bottle{height:clamp(182px,15vw,216px);margin-top:0}
 .card:hover h3,.card:hover .fwd{color:var(--red)}
 .cardText{width:100%}
 .tags{display:block;color:var(--green);font-size:clamp(.76rem,.94vw,1.04rem);font-weight:480;letter-spacing:.04em;line-height:1.65;margin-top:.78em}
@@ -194,7 +194,8 @@ body:has(dialog[open]){overflow:hidden}
  .cols:not(.spread) .card:nth-child(odd):not(:last-child):after{display:block!important}
  .card h3{font-size:clamp(1.4rem,5.2vw,2rem)}.card .tags{font-size:.68rem;letter-spacing:.04em}
  .art .code,.art .abv{font-size:.68rem}
- .art svg,.art .bottle{height:130px;margin-top:24px}
+ .art svg{height:130px;margin-top:24px}
+ .quart .art .bottle{height:158px;margin-top:12px}
  .card .fwd{font-size:.82rem;gap:.65rem}
  .cols.spread{grid-template-columns:1fr}
  .spread .card{display:grid;grid-template-columns:28% 1fr;align-items:start;gap:.6rem 1rem;padding:1.75rem 0}
@@ -255,9 +256,8 @@ body:has(dialog[open]){overflow:hidden}
 .mast{position:relative;display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"search mark finder" "nav nav nav";align-items:center;padding-top:1.75rem;row-gap:1.4rem}
 .mast h1,.mast>.wordmark{grid-area:mark;justify-self:center}
 .mast h1{font-size:inherit;line-height:1}
-.wordmark{display:inline-flex;align-items:center;white-space:nowrap;gap:.11em;font-size:2.2rem;letter-spacing:-.06em;line-height:1.15}
+.wordmark{display:inline-flex;align-items:center;white-space:nowrap;gap:.19em;font-size:2.2rem;letter-spacing:-.06em;line-height:1.15}
 .wordmark em{font-weight:400;letter-spacing:-.06em;padding-right:.03em}
-.wordmark .cherries{width:.82em;height:.82em;transform:translateY(-.065em) rotate(5deg);margin-inline:.045em}
 .front .wordmark{font-size:clamp(3.35rem,5.45vw,4.6rem)}
 .front .mast{padding-top:clamp(2rem,4.9vh,3.75rem);row-gap:clamp(1.6rem,3.75vh,2.8rem)}
 .lookup,.finderLink,.moreJournal,.menuEnd .mobileFinder{font-size:.93rem;font-weight:480;gap:.55em;align-items:center;min-height:40px}
@@ -329,6 +329,38 @@ body:has(dialog[open]){overflow:hidden}
  .atlasControls .units{margin-left:0}
 }
 @media(max-width:360px){.wordmark,.front .wordmark{font-size:7.35vw}.menuLine,.colheads{column-gap:.44rem}.drinkName{font-size:1.23rem}.menuLine .tags{font-size:.96rem}}
+
+/* Keep the drink, flavor and ABV columns aligned when the glass is present. */
+.bill{--drawing:clamp(42px,4.55vw,54px)}
+.bill .menuLine,.bill .colheads{padding-left:calc(var(--drawing) + 1rem);position:relative}
+.bill .menuGlass{width:var(--drawing);height:var(--drawing);position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.menuIndex{display:flex;align-items:center;justify-self:end;max-width:100%;border-bottom:1px solid var(--line)}
+.menuIndex a{display:grid;place-items:center;width:clamp(42px,4.6vw,56px);height:48px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.menuIndex svg{width:32px;height:32px;opacity:.48;filter:grayscale(1);transition:opacity .18s}
+.menuIndex a:hover svg,.menuIndex a:focus-visible svg,.menuIndex a[aria-current] svg{opacity:1;filter:none}
+.menuIndex a[aria-current]{border-color:var(--red)}
+@media(max-width:900px) and (min-width:741px){
+ .bill .drinkName{font-size:1.31rem}
+}
+@media(max-width:740px){
+ .bill{--drawing:clamp(34px,10.25vw,46px)}
+ .bill .menuLine{padding-left:calc(var(--drawing) + .66rem);column-gap:.5rem}
+ .bill .colheads{padding-left:0}
+ .bill .drinkName{font-size:clamp(1.17rem,5.36vw,1.67rem)}
+ .bill .menuLine .tags{font-size:clamp(.91rem,3.96vw,1.1rem)}
+ .context:has(.menuIndex){gap:.5rem;margin-bottom:1.25rem}
+ .context:has(.menuIndex) .kicker{display:none}
+ .menuIndex{flex:1;max-width:345px}
+ .menuIndex a{width:auto;flex:1;height:44px}
+ .menuIndex svg{width:clamp(24px,7.5vw,32px)}
+}
+@media(max-width:359px){
+ .bill .menuLine{padding-left:0}
+ .bill .menuGlass{display:none}
+ .context:has(.menuIndex) .code{display:none}
+}
+@media print{.menuIndex{display:none}}
+
 </style>
 </head>
 <body>
@@ -351,16 +383,6 @@ const path=(d,fill='none',stroke='none',w=1)=>`<path d="${d}" fill="${fill}" str
 function citrus(x,y,r,fill='#ff8b51',skin='#e9a52a',n=12){
  return `<g transform="translate(${x} ${y}) scale(${r/100})">${circle(0,0,100,skin)}${circle(0,0,91,'#ffcf87')}${circle(0,0,87,paper)}${circle(0,0,84,fill)}${seq(n,i=>`<path transform="rotate(${(i+.38)*360/n})" stroke="${paper}" stroke-width="1.7" d="M0 0V-85"/>`)}${circle(0,0,7,paper)}</g>`;
 }
-const cherries=`<svg viewBox="0 0 70 69" class="cherries" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<g fill="#c43224">
- <path d="M17 37C6 35 1 43 4 51C7 61 16 64 23 59C31 53 31 43 26 39C23 36 20 37 17 37Z"/>
- <path d="M43 41C35 39 30 44 31 51C32 61 42 67 49 64C59 60 61 45 52 42C49 40 46 42 43 41Z"/>
-</g>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path d="M18 41Q33 28 38 6C37 17 36 30 45 46M35 6Q39 5 41 8" stroke="#242620" stroke-width="2.15"/>
- <path d="M38 8C44 8 59 7 67 22C54 21 45 19 38 8Z" fill="#242620" stroke="#242620"/>
- <path d="M8 47Q8 43 12 41M36 51Q35 47 39 46" stroke="#fff9ee" stroke-width="2.65"/>
-</g></svg>`;
 const shapes={
  'Flute':['M81 44H139Q140 158 110 158Q80 158 81 44Z','M86 60H134Q134 153 110 153Q86 153 86 60Z',158,139,44],
  'Coupe':['M39 68H181Q180 124 110 124Q40 124 39 68Z','M45 80H175Q168 119 110 119Q52 119 45 80Z',124,181,68],
@@ -380,7 +402,51 @@ function beverage(d){
  const list=[[/blue curaçao/,'#55bdb0'],[/cream of coconut|yogurt|condensed milk/,'#ffdf98'],[/cassis|crème de mûre|blackberry|blackberr|violette/,'#955481'],[/raspberry|grenadine|strawberry|cranberry|watermelon|hibiscus|clover club/,'#ed6b69'],[/midori|melon|basil|green chartreuse|cucumber|crème de menthe/,'#aec34e'],[/coffee|stout|cola|espresso|cacao/,'#804331'],[/tomato|campari|negroni|aperol|cherry heering|select |bloody/,'#ed512e'],[/martini|gibson|vesper|vodka soda/,'#cddac9'],[/orange juice|passion fruit|marmalade/,'#ff903e'],[/vermouth|averna|fernet|port|rum|whisk|bourbon|cognac|brandy/,'#cc6d23'],[/lime|mint/,'#d9cf65']];
  return exact[d.id]||list.find(([rg])=>rg.test(a))?.[1]||'#fac44b'
 }
+// Small menu drawings double as a visual index of the seven drinks.
+function menuGlass(id,cls='menuGlass'){
+ const ink=(d,w=1.65,c=pine)=>path(d,'none',c,w);
+ const coupe=ink('M8 15Q10 37 32 37T56 15M32 37V56M19 58Q32 54 45 58M13 15H51');
+ const low=ink('M12 14L15 55H49L52 14M16 15H48M15 50H49M11 58H53');
+ const z=(d,c)=>path(d,c);
+ let art;
+ switch(id){
+  case 'C013': // honey, a hexagonal cell and a trail of drops
+   art=z('M13 22H51Q47 34 32 34Q17 34 13 22','#f4b92c')+coupe
+    +ink('M15 28Q24 23 32 28T49 27',1.8,'#d68115')
+    +path('M40 5L47 9V17L40 21 33 17V9Z','#ffe690',pine,1.5)
+    +circle(25,9,2,'#d98a12')+circle(17,6,1.3,pine)+circle(32,44,2.6,pine);break;
+  case 'C017': // apple
+   art=z('M14 21H50Q44 35 32 35Q20 35 14 21','#da7826')
+    +z('M19 26H45Q32 42 19 26','#a7431e')+coupe+ink('M32 39Q26 44 32 47T32 54M25 51H39',1.3)
+    +path('M18 12C5 4 7 24 17 23C26 24 30 6 18 12Z','#c4cd69',pine,1.6)+ink('M18 12Q17 5 25 4Q25 10 18 10');break;
+  case 'C016': // blackberry
+   art=z('M16 22H48L46 47H18Z','#783c64')+z('M17 35Q23 28 32 35T47 33L46 47H18Z','#a34666')
+    +low+ink('M22 26L37 22L41 36L26 40Z',1.5,paper)+ink('M35 12L49 4')
+    +seq(3,j=>seq(3-j,i=>circle(32+j*3.3+i*6.6,j*5.9+10,3.9,'#452437',`stroke="${paper}" stroke-width="1"`)));break;
+  case 'C014': // two-tone melon highball
+   art=z('M22 20H42L41 48H23Z','#a4c547')+z('M23 34L42 28 41 48H23Z','#439d74')
+    +ink('M18 10L20 55H44L46 10M22 12H42M21 51H44M15 58H49M31 42L40 6H52')
+    +path('M10 9Q11 28 30 22Z','#d5e077','#306343',2)+circle(26,26,1.6,paper)+circle(36,36,2,paper)+circle(27,40,1,paper);break;
+  case 'C015': // foam and bitters
+   art=z('M14 23H50Q44 35 32 35Q18 35 14 23','#bf6227')+coupe
+    +path('M10 18Q14 8 24 11T39 11Q51 9 54 18L51 22H13Z','#fee09d',pine,1.4)
+    +seq(3,i=>circle(25+i*7,16,2,'#a53c24'))+ink('M26 42L32 38 38 42 32 46Z',1.4)
+    +ink('M43 8L55 4M49 10L58 7',1.7,'#c77b25');break;
+  case 'C018': // a half moon of blood orange
+   art=z('M16 24H48L46 47H18Z','#ef5931')+z('M17 33L47 40 46 47H18Z','#c93823')+low
+    +path('M26 8A15 15 0 0 0 55 15Z','#bd3120','#f99326',3)
+    +ink('M40 12L33 19M40 12L38 25M40 12L46 23M40 12L51 19',1.4,paper)
+    +seq(4,i=>circle(12+4*i,i%2?13:16,1.3,pine));break;
+  case 'C019': // peel over one big cube
+   art=z('M16 22H48L46 47H18Z','#ce3221')+z('M17 33H47L46 47H18Z','#8c211c')+low
+    +path('M23 20H43V40H23Z','#ff8753',paper,1.5)+ink('M20 10Q29 3 44 10T54 17Q52 22 45 20',4,'#f19019')
+    +ink('M21 13Q31 7 42 13M12 52H7M52 52H57',1.35);break;
+  default:return '';
+ }
+ return `<svg class="${cls}" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art}</svg>`;
+}
 function glassPrint(d,cls='glass'){
+ if(cls==='miniGlass'&&printedMenu.includes(d.id))return menuGlass(d.id,cls);
  let [rim,liquid,stem,x,y]=shapes[d.glass]||shapes.Coupe;
  const c=beverage(d),lemon='#e7a31d';
  const hints=String(d.garnish||d.tags||'').toLowerCase();
@@ -409,18 +475,175 @@ function glassPrint(d,cls='glass'){
  }
  return `<svg class="${cls}" viewBox="0 -2 220 230" aria-hidden="true" stroke-linejoin="round">${art}</svg>`
 }
-function bottlePrint(b,idx){
- const colors=['#b45025','#80381b','#c5831f','#53633f','#a55120','#4f3326','#613729','#86321f','#542623','#773222','#7c412a','#35281e','#385242','#284939','#391e1f','#7a4525'];
- const label=['#f5c869','#fdf1d4','#e6cb8c','#e5c373','#ffd696','#f5b877','#fff4c4','#fad4a1','#f3d28a','#ffe6ab','#e6dfba','#dc693d','#f6dd9b','#f9db65','#dca552','#f1ddb6'];
- const sh=[90,67,58,80,63,72,69,59][idx%8],w=[47,51,39,36,41,50,46,39][idx%8],h=sh+12;
- return `<svg viewBox="0 0 210 234" class="bottle" aria-hidden="true"><ellipse cx="116" cy="218" rx="66" ry="6" fill="#b1a173" opacity=".32"/>
- <g transform="translate(102 0)">
- ${path(`M-15 21V${sh-28}C-15 ${sh-8} -${w} ${sh-20} -${w} ${sh+7}V207Q-${w} 217 -${w-10} 217H${w-10}Q${w} 217 ${w} 207V${sh+7}C${w} ${sh-20} 15 ${sh-8} 15 ${sh-28}V21Z`,colors[idx],pine,2.5)}
- <rect x="-18" y="10" width="36" height="19" fill="${idx%2?'#b53625':pine}" rx="3"/><rect x="-15" y="32" width="30" height="10" fill="${label[idx]}"/>
- <path d="M-${w-9} ${h-3}V200" stroke="#fff" stroke-opacity=".22" stroke-width="4"/>
- <rect x="-${w-4}" y="${h}" width="${w*2-8}" height="${184-h}" rx="${idx%3===0?25:1}" fill="${label[idx]}"/>
- <path d="M-${w-11} ${h+13}H${w-11}M-${w-11} 172H${w-11}" stroke="${pine}" stroke-width="1.3"/>
- <text x="0" y="${(h+184)/2+11}" text-anchor="middle" fill="${pine}" font-family="Georgia,serif" font-size="32" font-weight="bold">${b.name[0]}</text></g></svg>`
+// Amaro shelf. The right outline of each bottle runs from the lip to the foot.
+// Store the artwork by name so a filtered or re-ordered list keeps the right label.
+const flasks={
+ // [rim height, cap half-width, neck, cap height, foot, glass, cap, collar, contour, label center, scale]
+ Nonino:[45,26,18,23,48,'#b95b18','#242121','#c69c4f','V85Q18 92 34 96C57 102 61 105 61 126L60 235Q60 252 48 252',166,1.09],
+ Montenegro:[10,17,13,21,43,'#89401f','#ae2822','#bf983d','L15 73C16 91 26 105 43 120C69 143 66 185 51 211Q42 226 48 234Q57 247 43 252',165,.98],
+ 'Del Capo':[32,22,16,28,43,'#ce7820','#132b43','#ddba69','V85Q16 93 39 97Q53 100 53 113L52 239Q52 252 43 252',168,1.1],
+ Cardamaro:[8,16,13,25,35,'#423b22','#be9343','#e2c588','L16 80C17 107 43 103 43 135V243Q43 252 35 252',177,.89],
+ Meletti:[18,19,15,28,39,'#be531b','#fff0cb','#a33d25','V73C15 88 47 87 47 113L46 241Q46 252 39 252',164,.99],
+ Averna:[29,23,18,23,44,'#381e19','#211f1e','#d7a452','L19 84Q19 91 33 93Q57 96 57 114L55 238Q55 252 44 252',169,1.16],
+ Ramazzotti:[15,18,15,25,38,'#49251e','#142642','#b92124','V77L19 85L42 95L48 105V240L44 249L38 252',161,1.03],
+ CioCiaro:[21,18,14,26,36,'#733415','#952723','#c59941','L15 71Q15 86 31 90Q49 95 48 118L45 241Q45 252 36 252',162,1],
+ Lucano:[13,19,15,24,37,'#361b18','#ba2720','#da9f3a','V65C15 87 51 76 51 111L45 231Q49 252 37 252',163,1],
+ Angostura:[11,17,14,28,37,'#542518','#eab029','#26324a','V81Q14 93 32 96C43 98 47 103 47 119V232Q50 252 37 252',166,.99],
+ Nardini:[7,15,12,26,33,'#37231b','#302622','#c67949','L15 81C16 112 41 99 41 126L40 242Q40 252 33 252',173,.88],
+ Cynar:[28,21,16,21,45,'#442520','#b82221','#e5cba0','V73Q16 84 33 88C49 92 56 99 56 119L55 241Q55 252 45 252',166,1.17],
+ Braulio:[12,18,15,25,36,'#154436','#bcbdac','#b62622','L16 70Q16 76 24 81L40 90Q50 95 50 107L46 241Q46 252 36 252',159,1.03],
+ 'Fernet-Branca':[7,16,13,26,35,'#30391d','#1f2720','#d2a045','L15 82Q15 90 20 95C30 103 44 99 44 125L43 243Q43 252 35 252',176,.96],
+ Zucca:[22,20,16,25,40,'#43201c','#221b19','#c9a058','V71Q16 80 34 83L47 88L53 98L50 232L53 240L49 249L40 252',160,1.02],
+ Sfumato:[24,19,15,19,40,'#62291d','#332623','#b3833b','V71C15 92 51 80 51 114L48 239Q48 252 40 252',163,1.06]
+};
+function bottlePrint(b){
+ const [top,cap,n,capH,foot,glass,lid,band,outline,cy,s]=flasks[b.name],lip=top+capH;
+ const mirror=art=>art+`<g transform="scale(-1 1)">${art}</g>`;
+ const rect=(w,y,h,fill,r=0)=>`<rect x="${-w}" width="${w*2}" y="${y}" height="${h}" rx="${r}" fill="${fill}"/>`;
+ const contour=`M${n} ${lip-2}${outline}`,side=`M-.4 ${lip-2}H${n}${outline}H-.4Z`;
+ const edge=(x,y,stroke,w,opacity)=>`<g transform="translate(0 ${y}) scale(${x} 1)" opacity="${opacity}">${path(contour,'none',stroke,w)}</g>`;
+ const surface=mirror(path(side,glass)+edge(.925,-2,'#1b1211',6,.42)+edge(.8,-3,'#f0b84b',1,.19)+edge(1,0,'#201c18',2.2,1))
+   +edge(.82,-1,'#1c1315',8,.22)+`<g transform="scale(-1 1)">${edge(.84,-2,'#ffedc3',3.8,.37)}${edge(.74,-3,'#fff4d4',1.2,.33)}</g>`;
+ const ridged=['Zucca','Angostura','Averna','Braulio'].includes(b.name);
+ const grooves=ridged?`<g opacity=".45">${seq(11,i=>{
+  const x=(i-5)*foot*.2;
+  return path(`M${x} 103v13M${x} 216v19`,'none','#d6af72',1.4)
+ })}</g>`:'';
+ const base=rect(foot+2,244,7,'#231816',2)+path(`M-${foot} 241Q0 245 ${foot} 241`,'none','#c89b59',1.6)
+   +`<g opacity=".48">${seq(15,i=>path(`M${(i-7)*(foot-2)/7} 246v2.5`,'none',band,1.15))}</g>`
+   +path(`M-${foot} 252H${foot}`,'none',pine,2.2);
+ const capArt=rect(cap,top,capH,lid,3).replace('/>',` stroke="${pine}" stroke-width="2"/>`)
+   +`<g opacity=".38">${seq(cap-3,i=>path(`M${2*i-cap+4} ${top+4}v${capH-10}`,'none',i<cap*.5?'#fff2bf':'#160d0a',1.1))}</g>`
+   +rect(cap-1,lip-4.6,2.6,band)+rect(n+2,lip+1,3,'#251c15',1)
+   +rect(n,lip+6,10,band)+rect(n,lip+8,6,lid)+rect(n,lip+10.5,1.3,'#f8e0ac')
+   +path(`M${4-cap} ${top+2}h${cap*.89}`,'none','#fcf1d5',1.6);
+ let neck='';
+ if(b.name==='Fernet-Branca')neck=rect(8,lip+5,97,'#163878')+rect(1,lip+9,86,'#edc56e')+circle(0,86,10,'#d1a347')+circle(0,86,6,'#1c4075');
+ else if(b.name==='Montenegro'||b.name==='Lucano'||b.name==='Averna')neck=circle(0,lip+32,12,'#dfb960')+circle(0,lip+32,9,'#9e2623')+path(`M0 ${lip+25}l4 7-4 7-4-7Z`,'#ffdf84');
+ else if(b.name==='Cardamaro'||b.name==='Sfumato')neck=rect(n+.5,lip+4,b.name==='Cardamaro'?42:19,lid)+rect(n+.5,b.name==='Cardamaro'?lip+40:lip+21,1.8,'#ffe090');
+ else if(b.name==='Braulio'||b.name==='Cynar'||b.name==='Ramazzotti')neck=rect(n+.5,lip+8,14,band)+rect(n+.5,lip+11,8,'#f5e6bd')+circle(0,lip+15,5,'#b42e1d');
+ return `<svg class="bottle" viewBox="0 0 160 270" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+ <g transform="translate(80 0)"><ellipse cx="4" cy="254" rx="${foot+15}" ry="4.2" fill="#543820" opacity=".14"/>
+ ${surface}${grooves}${base}${capArt}${neck}
+ <g transform="translate(0 ${cy}) scale(${s})">${bottleLabel(b.name)}</g></g></svg>`;
+}
+function bottleLabel(name){
+ // Little prints on an 80 × 94 ground. All paths, so they also work inside the wheel.
+ const cream='#fff0cd',ink='#212724',lake='#235579',vermilion='#bf3320',gold='#daa238',leaf='#315639',sky='#a6cdcf';
+ const group=(attr,content)=>`<g transform="${attr}">${content}</g>`;
+ const pair=f=>f+group('scale(-1 1)',f);
+ const stroke=(d,c=ink,w=1.6)=>path(d,'none',c,w);
+ const ring=(x,y,r,c=gold,w=1.6)=>circle(x,y,r,'none',`stroke="${c}" stroke-width="${w}"`);
+ const panel=(fill,trim,r=2)=>`<rect x="-41" y="-47" width="82" height="94" rx="${r}" fill="${fill}"/><rect x="-37" y="-43" width="74" height="86" rx="${Math.max(0,r-2)}" fill="none" stroke="${trim}" stroke-width="1.5"/>`;
+ const sun=(x,y,r,c)=>circle(x,y,r,c)+group(`translate(${x} ${y})`,seq(12,i=>group(`rotate(${i*30})`,stroke(`M0 -${r+2}v-3`,c,1.6))));
+ const star=(x,y,r,c)=>group(`translate(${x} ${y}) scale(${r/10})`,path('M0-10L2-2 9 0 2 2 0 10-2 2-9 0-2-2Z',c));
+ const sprig=(c)=>stroke('M-6 32Q-41 13-21-22',c,1.7)+seq(6,i=>group(`translate(${[-10,-17,-23,-26,-26,-24][i]} ${[29,23,14,5,-5,-15][i]}) rotate(${-48+15*i})`,path('M0 0Q-10-1-9-12Q-1-9 0 0M0 0Q0-11 8-14Q9-4 0 0',c)));
+ const waves=(y,c)=>seq(3,i=>stroke(`M-30 ${y+i*5}q5-4 10 0t10 0t10 0t10 0t10 0t10 0`,c,1.25));
+ const pines=(x,y,s,c)=>group(`translate(${x} ${y}) scale(${s})`,path('M-1 0V-4H-9L-4-12H-7L-3-20H-5L0-32 5-20H3L7-12H4L9-4H1V0Z',c));
+ const berries=(x,y,c)=>circle(x,y,4.6,c)+circle(x-1.4,y-1.5,1.1,cream);
+ switch(name){
+  case 'Nonino':
+    return panel('#ffefc7','#936832',4)+stroke('M-33-39H33M-33 39H33','#ab762d',1)
+     +circle(0,0,20,sky)+ring(0,0,18,cream)+pair(sprig('#87621c'))+star(0,-29,6,gold)
+     +stroke('M6-12Q0-8 0-1M0-8Q-9-15-14-8Q-11-3 0-8',leaf,2)
+     +seq(3,j=>seq(3-j,i=>berries((i-1+j/2)*8.5,j*7-2,'#3d3e47')))+star(0,32,4,gold);
+  case 'Montenegro':
+    return `<ellipse cy="2" rx="48" ry="55" fill="#e4ac45"/><ellipse cy="2" rx="45" ry="52" fill="${cream}" stroke="#452b1e" stroke-width="1.5"/>`
+     +circle(0,2,37,'#183b37')+ring(0,2,33,gold)+ring(0,2,29,'#d9b355',1)
+     +group('translate(0 2)',citrus(0,0,21,'#f68322','#edc26d',9))
+     +pair(path('M0-19Q7-36 22-24Q14-15 0-19','#92a85a'))
+     +seq(5,i=>star((i-2)*11,-41+1.35*(i-2)**2,4,vermilion))
+     +path('M-28 33Q0 46 28 33L24 46Q0 55-24 46Z',vermilion)+star(0,44,5,cream);
+  case 'Del Capo':
+    return panel(cream,'#195975',7)+path('M-33 19V-13A33 26 0 0 1 33-13V19Z',sky)
+     +circle(13,-18,10,'#ffe3a3')+path('M-33-3H33V32H-33Z','#238691')
+     +path('M-33-13L-12-8-5 3 10 7-33 21Z','#334e36')+path('M-33 9L-21-1-13 3 2 7-33 21Z','#b08551')
+     +path('M-26-9V-21H-20V-13H-15V-18H-11V-8Z',cream)+path('M-28-21L-23-27-18-21Z',vermilion)
+     +path('M17 8L23-2V8ZM14 10H30L26 14H18Z',cream)+waves(20,cream)+star(0,37,4,vermilion);
+  case 'Cardamaro':
+    return panel('#f7edcd','#a68a3d')+ring(0,-7,27,'#d99c47',1.4)+ring(0,-7,24,'#d99c47',1)
+     +pair(path('M1 35Q-9 25-31 25L-22 20-33 11-24 12-26 1Q-12 2 0 23',leaf))
+     +pair(stroke('M0 29L-23 10M-13 18L-14 11M-15 17L-25 19','#a2b36c',1.4))
+     +stroke('M0 36V-7',leaf,4)+seq(11,i=>stroke(`M${i-5} -12l${(i-5)*2} ${-15+Math.abs(i-5)*1.55}`,'#98465b',2.7))
+     +path('M-15-18L-6-12 0-21 6-12 15-18Q15-1 0 3Q-15-1-15-18','#729143',leaf,1.8)+star(0,-37,3.5,leaf);
+  case 'Meletti':
+    return panel('#ef9140','#802c1c',6)+path('M-35-24Q0-48 35-24V26Q0 45-35 26Z',cream)
+     +pair(sprig(leaf))+group('translate(0 -4)',seq(8,i=>group(`rotate(${i*45})`,path('M0 0C-18-21 18-21 0 0',vermilion))))
+     +circle(0,-4,5,gold)+stroke('M0 2V20M0 17Q-14 16-14 6Q-2 6 0 17M0 12Q8 4 14 6Q11 15 0 12',leaf,2.8)
+     +star(0,-29,5,vermilion)+star(0,30,5,vermilion);
+  case 'Averna':
+    return path('M-40-35L-29-39Q-24-55 0-45Q24-55 29-39L40-35V34L28 39Q20 53 0 46Q-20 53-28 39L-40 34Z','#ffe7ad',gold,2)
+     +pair(sprig('#9a6127'))+path('M0-33L21-5 0 24-21-5Z',vermilion,'#8b4129',2)
+     +path('M0-27L16-5 0 18-16-5Z','none',cream,1.6)+sun(0,-5,6,cream)
+     +seq(3,i=>circle((i-1)*14,33-Math.abs(i-1)*4,8,gold)+ring((i-1)*14,33-Math.abs(i-1)*4,5,'#8a461f',1.2))+star(0,-39,4,'#995524');
+  case 'Ramazzotti':
+    return panel('#182a51',gold)+pair(stroke('M-33-38H0M-33 38H0',cream,1))
+     +path('M-41 2L41-29V-1L-41 30Z',vermilion,cream,2.2)
+     +seq(5,i=>star((i-2)*13,1-(i-2)*4.8,i===2?10:5,cream))+sun(-17,-21,6,gold)
+     +seq(6,i=>stroke(`M${i*6} 30v${-4-i*3}`,gold,2));
+  case 'CioCiaro':
+    return panel('#fae4b6','#87422b',9)+circle(0,-4,32,'#ebaf54')+circle(13,-18,9,cream)
+     +path('M-32 4L-18-15 0 1 14-7 32 9V22H-32Z','#a74930')+path('M-32 2Q0 15 32 4V33H-32Z','#475237')
+     +pair(stroke('M-9 32L0 12M-24 32L0 12',cream,1.2))+path('M-22-1V-11H-14V-20H-8V-2Z',cream)
+     +pair(path('M-30 6Q-25-35-21 6','#263b32'))+star(0,-38,4,vermilion);
+  case 'Lucano':
+    return panel('#f6c336','#862a23',4)+circle(0,-8,31,'#f9e4a8')
+     +path('M-10-21Q-1-39 10-20L5-11-9-5Z',vermilion)+circle(0,-15,6,'#b66c48')
+     +path('M-8-9L5-10 14 2 6 1 23 29Q1 38-21 29L-8 1-16-1Z','#245044')
+     +path('M-5-4L5-3 12 25Q4 29-9 26Z',cream)+stroke('M-5-6L9 8 23-16',vermilion,3.5)
+     +pair(stroke('M-29 20Q-36 8-31-5','#842e26',2))
+     +seq(5,i=>berries(16+i%3*6,-10-Math.floor(i/3)*7-i%2*3,i%2?vermilion:leaf))
+     +star(0,39,3,vermilion);
+  case 'Angostura':
+    return panel('#f9e4b2','#9b6221')+path('M-40-29H40V-14Q0-27-40-14ZM-40 21Q0 12 40 21V33H-40Z','#183a57')
+     +circle(0,0,27,gold)+circle(0,0,23,cream)+circle(0,0,18,'#193653')
+     +seq(20,i=>group(`rotate(${i*18})`,circle(0,21,1.3,'#b07b29')))
+     +star(0,0,17,gold)+star(0,0,9,cream)+circle(0,0,3.5,vermilion)
+     +seq(3,i=>star((i-1)*10,-36,4,'#174062'))+stroke('M-33 38H33','#b19039',1.6);
+  case 'Nardini':
+    return panel('#161c1c','#b87d4b')+ring(0,0,30,'#b87d4b',1.2)+sun(14,-15,5,'#edb678')
+     +path('M-34-7L-29-13H29L34-7Z','#d08c54')+stroke('M-34-5H34M-34 4H34M-34 7H34','#df995d',2)
+     +seq(5,i=>stroke(`M${(i-2)*14} -5v22m-6-10 6 7 6-7`,'#d89963',2.5))+waves(20,'#c19469')
+     +star(0,-36,5,cream)+stroke('M-30 36H30','#bd8c4c',1);
+  case 'Cynar':
+    return path('M-40-34L0-49 40-34V29L0 49-40 29Z','#ce2c20',cream,2.4)
+     +stroke('M-36-30L0-44 36-30V26L0 43-36 26Z','#ebb655',1.6)
+     +circle(0,-2,29,cream)+path('M-7 35L-3 9H4L2 34Z','#31503a','#fff7de',1.5)
+     +path('M-18 0Q-20-20-10-24L-6-19 0-30 7-20 13-23Q23-9 20 1Z','#6e943c',leaf,2)
+     +pair(path('M0 12Q-20 6-22-16Q-6-14 0 12','#97ad51','#243f32',1.6))
+     +path('M0 17Q-19 0 0-22Q17 1 0 17Z','#4d773d','#e1df8a',1.25)
+     +pair(path('M1 21Q-22 18-25-6Q-9-5 1 21','#365e3c','#c7d585',1.5))
+     +path('M0 23Q-17 13 0-5Q17 12 0 23Z','#87a349','#213e24',1.6)+stroke('M0 16V6',cream,1.4);
+  case 'Braulio':
+    return panel('#f3eed6','#b69c57',5)+path('M-34-24Q0-52 34-24V30H-34Z','#89c3d0')
+     +circle(18,-22,8,'#fff4d3')+path('M-34 5L-22-14-15-8-2-33 10-13 17-19 34 4V24H-34Z','#265176')
+     +path('M-25-3L-15-8-2-33 10-13 17-19 26-7 17-11 9-5-2-23-6-6-12-8Z',paper)
+     +path('M-34 7L-2-10-13 11 7-2 34 3V24H-34Z','#56848e')
+     +seq(5,i=>pines(-27+i*14,24,[.92,.56,.34,.63,.97][i],'#163d37'))
+     +path('M-41 19Q0 27 41 19V34Q0 42-41 34Z',vermilion,cream,1.6)
+     +seq(3,i=>star((i-1)*9,30,4,cream));
+  case 'Fernet-Branca':
+    return panel('#f6d866','#193773',4)+path('M-41-31H41V-22H-41ZM-41 26H41V37H-41Z','#fef1be')
+     +circle(0,11,21,'#175898')+ring(0,11,22,cream,2)+stroke('M-19 9H19M-15 20H16M0-10Q-22 12 0 32Q22 12 0-10V32','#98c7d5',1.2)
+     +path('M-19 5L-9-5 0 1-4 9-11 9-4 18-9 24-16 16ZM6 8L12 2 19 4 14 11 6 17Z','#a6be70')
+     +pair(path('M0-14C-12-35-26-18-37-24L-31-15-36-15-27-9-30-7Q-14-3 0-6Z','#252522'))
+     +pair(stroke('M-9-13L-28-17M-11-10L-26-12','#ae7843',1.6))
+     +path('M-7-13L-1-23 7-18 4-12 9 0 0-4-7-1Z',ink)+path('M-3-18Q0-26 10-19L6-17 1-17 0-12Z',cream)+star(0,-37,5,vermilion);
+  case 'Zucca':
+    return panel('#f3e6c7','#44362a')+path('M-35-40H35L-35 12ZM35 40H-35L35-12Z',ink)
+     +path('M-35 23L33-27 35-19-33 32Z',vermilion)
+     +group('rotate(27)',stroke('M0 30L0-17M0 25L-13-11M0 25L16-8','#c72827',4.8)
+     +path('M0-8Q-22-24-7-26Q5-43 10-25Q22-21 0-8M-11-7Q-22-2-26-14Q-18-29-11-7M14-5Q12-25 26-18Q32-4 14-5','#385638','#fff0bd',1.3))
+     +star(-25,-30,6,gold)+star(25,30,6,gold);
+  case 'Sfumato':
+    return panel('#f1d7a1','#82271f',4)+ring(0,-1,33,'#81281c',2)
+     +seq(8,i=>stroke(`M${-18-i*1.5} ${-22+i*4}h${36+i*3}`,'#c59c5d',1))
+     +circle(15,-13,9,'#b23e29')+path('M-33 8L-23-1-14 2-4-10 5 2 16-4 33 8V25H-33Z','#5a3625')
+     +path('M-18 20L-15 12-6 7 0 13V22Z','#f1d7a1')+stroke('M-11 10C11 0-22-5-5-15Q7-21-5-30','#f5dcab',6)
+     +stroke('M-10 8C10-1-22-5-5-15Q7-21-5-30','#854331',1.6)
+     +pines(23,21,.88,'#272622')+pines(10,23,.65,'#272622')+path('M-36 18Q0 28 36 16V30Q0 40-36 30Z','#8b211a')
+     +star(0,28,5,cream)+star(0,-38,4,'#80271a');
+ }
 }
 // Ten sensory families. Ingredient contributions and the menu's three descriptors
 // determine a relative profile. A selected sector exposes the signals behind it.
@@ -480,11 +703,25 @@ function route(){
 }
 let unit='ml',drinkNow=null,wheelNow=[],timer,searchText='',menuOpen=false;
 try{unit=sessionStorage.getItem('measure')==='oz'?'oz':'ml'}catch{}
-const units=()=>`<div class="units" role="group" aria-label="Volume unit">${['ml','oz'].map(u=>btn('unit',u,'',`data-unit="${u}" aria-pressed="${unit===u}" title="${u==='oz'?'US fluid ounces':'Milliliters'}"`)).join('')}</div>`;
+const units=()=>`<div class="units" role="group" aria-label="Volume unit">${['ml','oz'].map(u=>btn('unit',u,'',`data-unit="${u}" aria-pressed="${unit===u}" title="${u==='oz'?'Bar measures (1 oz = 30 ml)':'Milliliters'}"`)).join('')}</div>`;
+// Use the menu’s 30 ml jigger. Work in integer ticks so small pours keep their ratio.
+const fractionGlyphs={'1/2':'½','1/4':'¼','3/4':'¾','1/3':'⅓','2/3':'⅔','1/6':'⅙','5/6':'⅚',
+ '1/8':'⅛','3/8':'⅜','5/8':'⅝','7/8':'⅞','1/5':'⅕','2/5':'⅖','3/5':'⅗','4/5':'⅘','1/10':'⅒'};
+function barOz(raw){
+ const [ml,decimal='']=raw.split('.');
+ const total=Number(ml+decimal),perOz=30*10**decimal.length;
+ const whole=Math.floor(total/perOz),rest=total%perOz;
+ if(!rest)return String(whole);
+ let a=rest,b=perOz;
+ while(b)[a,b]=[b,a%b];
+ const fraction=(rest/a)+'/'+(perOz/a);
+ const glyph=fractionGlyphs[fraction];
+ return (whole?whole+(glyph?'':' '):'')+(glyph||fraction);
+}
 function measure(s,u=unit){
  if(u==='ml')return s??'';
- const oz=v=>String(Number((Number(v)/29.5735295625).toFixed(Number(v)<1?3:2)));
- return String(s??'').replace(/(\d+(?:\.\d+)?)(?:([–-])(\d+(?:\.\d+)?))?\s*ml\b/gi,(_,x,d,y)=>oz(x)+(y?d+oz(y):'')+' oz');
+ const amounts=/(\d+(?:\.\d+)?(?:[ \t]*(?:[–—至与和、-]|to)[ \t]*\d+(?:\.\d+)?)*)\s*(?:ml\b|毫升)/gi;
+ return String(s??'').replace(amounts,(_,values)=>values.replace(/\d+(?:\.\d+)?/g,barOz)+' oz');
 }
 const spec=(items)=>`<dl class="rows">${items.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(measure(v))}</dd></div>`).join('')}</dl>`;
 const tags=d=>`<span class="tags">${e(d.tags.split(' ').join(' · '))}</span>`;
@@ -493,7 +730,7 @@ const chip=(q,n)=>btn('find',e(n||q),'chip',`data-q="${e(q)}"`);
 
 function top(section){
  const front=!route()||route()==='main';
- const mark=a('',`<em>James’</em> ${cherries} <span>Bar Notes</span>`,'wordmark','aria-label="James’ Bar Notes home"');
+ const mark=a('','<em>James’</em> <span>Bar Notes</span>','wordmark','aria-label="James’ Bar Notes home"');
  const lookup=btn('find',ic('search')+'<span>Search</span>','lookup','aria-label="Search all recipes" title="Search (⌘ K or Ctrl K)"');
  return `<div class="wrap mast">
  ${front?'<h1>'+mark+'</h1>':mark}
@@ -550,18 +787,24 @@ function refilter(){
 
 
 const printedMenu=['C013','C017','C016','C014','C015','C018','C019'];
-function menuLine(d){
+function menuIndex(d){
+ return `<nav class="menuIndex" aria-label="On the menu">${printedMenu.map(id=>{
+  const label=e(byId.get(id).title);
+  return a(id,menuGlass(id),'',`aria-label="${label}" title="${label}"${d.id===id?' aria-current="page"':''}`)
+ }).join('')}</nav>`
+}
+function menuLine(d,illustrate=false){
  const idea=!!(d.tech&&!d.versions);
  const sub=idea?d.tech:d.abv==null?'':`<span class="srOnly">Approximate alcohol by volume </span>${d.abv}%`;
- return a(d.id,`<span class="drinkName">${e(d.title)}</span>${tags(d)}<span class="proof">${sub}</span>`,'menuLine');
+ return a(d.id,`${illustrate===true?menuGlass(d.id):''}<span class="drinkName">${e(d.title)}</span>${tags(d)}<span class="proof">${sub}</span>`,'menuLine');
 }
-function menuSheet(drinks,label='Cocktail'){
+function menuSheet(drinks,label='Cocktail',illustrate=false){
  return `<div class="menuSheet"><div class="colheads" aria-hidden="true"><span>${label}</span><span>Flavor</span><span>Est. ABV</span></div>
- ${drinks.map(menuLine).join('')}</div>`
+ ${drinks.map(d=>menuLine(d,illustrate)).join('')}</div>`
 }
 function home(){
  return `<section class="wrap bill" aria-label="James’ seven-drink menu">
- ${menuSheet(printedMenu.map(id=>getVer(byId.get(id))),'On the menu')}
+ ${menuSheet(printedMenu.map(id=>getVer(byId.get(id))),'On the menu',true)}
  <div class="menuEnd">${a('journal','All '+logs.length+' drinks '+ic('next'),'moreJournal')}${a('finder','Cocktail Finder '+ic('up'),'mobileFinder')}</div></section>`
 }
 function head(tag,title,sub='',tools=''){
@@ -596,7 +839,7 @@ function shelf(){
   $('#shelf').innerHTML='<div class="'+(catalog===refs?'compactList':'cols quart')+'">'+data.map(catalog===refs?hit:bottleCard).join('')+'</div>';
  }else{
   const finished=data.filter(d=>d.versions),ideas=data.filter(d=>!d.versions);
-  $('#shelf').innerHTML=(finished.length?menuSheet(finished.map(d=>getVer(d))):'')+(ideas.length?'<div class="menuSheet lab">'+ideas.map(menuLine).join('')+'</div>':'');
+  $('#shelf').innerHTML=(finished.length?menuSheet(finished.map(d=>getVer(d))):'')+(ideas.length?'<div class="menuSheet lab">'+ideas.map(d=>menuLine(d)).join('')+'</div>':'');
  }
 }
 function pager(prev,next,label){
@@ -640,7 +883,7 @@ function methodology(d){
  const list=(d.items||[]).filter(([k,v])=>db.proof[k]&&!/drop|dash/.test(v)).map(([k])=>k+' '+db.proof[k]+'%');
  return `<details class="block"><summary>Reading this profile</summary><div class="prose"><p>The wheel uses the ingredients and the three flavor words. Longer segments suggest a stronger flavor, on a scale of 1 to 5.</p>
  ${d.printed?'<p>The approximate ABV comes from the original menu.</p>':d.abv==null?'<p>ABV is omitted where the quantities are incomplete or the dilution is uncertain.</p>':d.abv===0?'<p>This recipe has no listed alcoholic base.</p>':`<p>Approximate ABV uses nominal ingredient strengths${d.water?' and a 20% water allowance for the mixed base before topping':' and no extra dilution'}. Actual strength varies with bottles, technique and ice.</p><p>${e(list.join(' · '))}</p>`}
- <p>Ounces are US fluid ounces. Values are rounded from the original metric measures. Counts and spoon measures stay as written.</p></div></details>`
+ <p>Bar measures use 1 oz = 30 ml. A quarter ounce is 7.5 ml. Spoons, dashes, drops and weights stay as written.</p></div></details>`
 }
 function single(d){
  drinkNow=d;
@@ -648,7 +891,7 @@ function single(d){
  const sides=isR?refs.filter(v=>v.set===d.set&&v.id!==d.id):[];
  const matchesB=bottles.filter(v=>fold(d.items.map(x=>x[0]).join(' ')).includes(fold(v.name)));
  const indexLink=isR?a('atlas','Flavor Atlas')+' <i>/</i> '+a(setPath(d.set),two(d.part+1)+' '+e(chapters[d.part])):a('journal','Journal')+(d.kind==='classic'?' <i>/</i> '+a('classic','Classic Riffs'):'');
- return `<div class="context"><div class="kicker">${indexLink}</div><span class="code">${e(d.id)}</span></div>
+ return `<div class="context"><div class="kicker">${indexLink}</div>${printedMenu.includes(d.id)?menuIndex(d):''}<span class="code">${e(d.id)}</span></div>
  <div class="reading">
  <section class="recipeTitle">${singleHead(d)}</section>
  ${wheelPane(d)}
@@ -672,13 +915,13 @@ const bottleFlavors=['Citrus','Flowers','Spice','Menthol','Roots','Caramel','Roa
 const cuesByBottle=[[0,2,5],[0,1,2],[0,1,2],[1,2,4],[1,2,5,6],[0,4,5,6],[0,2,6],[0,2,4,7],[0,1,4],[2,4,5,6],[0,3,4,6],[1,4,5],[1,3,4],[1,3,4],[0,4,5,7],[4,7]];
 function bottleCard(b){
  const i=bottles.indexOf(b);
- return a(b.id,`<div class="art"><span class="code">${b.abv}%</span>${bottlePrint(b,i)}</div><h3>${e(b.name)}</h3><span class="tags">${cuesByBottle[i].map(j=>bottleFlavors[j]).join(' · ')}</span><span class="fwd">Profile ${ic('next')}</span>`,'card');
+ return a(b.id,`<div class="art"><span class="code">${b.abv}%</span>${bottlePrint(b)}</div><h3>${e(b.name)}</h3><span class="tags">${cuesByBottle[i].map(j=>bottleFlavors[j]).join(' · ')}</span><span class="fwd">Profile ${ic('next')}</span>`,'card');
 }
 function bottleRatings(b){
  return `<div class="ratings">${['sweet','bitter'].map(k=>`<span>${k} <b aria-label="${b[k]} of 5">${seq(5,i=>i<b[k]?'●':'○')}</b></span>`).join('')}</div>`;
 }
 function compareBottles(x,y){
- return [x,y].map(b=>`<section>${bottlePrint(b,bottles.indexOf(b))}<h3>${a(b.id,e(b.name))}</h3><div class="code">${b.abv}% ABV</div>${bottleRatings(b)}<p>${e(b.desc)}</p><dl>${fact('Pairings',b.pair)}${fact('Swap',b.sub+' · '+b.delta)}${fact('Drink',b.recipe.title)}</dl></section>`).join('')
+ return [x,y].map(b=>`<section>${bottlePrint(b)}<h3>${a(b.id,e(b.name))}</h3><div class="code">${b.abv}% ABV</div>${bottleRatings(b)}<p>${e(b.desc)}</p><dl>${fact('Pairings',b.pair)}${fact('Swap',b.sub+' · '+b.delta)}${fact('Drink',b.recipe.title)}</dl></section>`).join('')
 }
 function bottlePage(b,tab='profile'){
  const i=bottles.indexOf(b),aromas=cuesByBottle[i].map(j=>bottleFlavors[j]);
@@ -695,7 +938,7 @@ function bottlePage(b,tab='profile'){
  }
  if(tab==='compare')return prefix+`<label class="picker">Compare ${b.name} with <select id="versus">${bottles.map((v,j)=>v===b?'':`<option value="${j}">${v.name}</option>`).join('')}</select></label><div class="compare bottles" id="comparison">${compareBottles(b,other)}</div>`+end;
  return prefix+`<div class="reading"><section class="recipeTitle"><h1 class="name">${e(b.name)}</h1><span class="tags">${e(aromas.join(' · '))}</span><div class="meta">${b.abv}% ABV &nbsp; / &nbsp; ${e(b.variant)}</div>${bottleRatings(b)}</section>
- ${wheelPane(b,wheelProfile,bottlePrint(b,i))}
+ ${wheelPane(b,wheelProfile,bottlePrint(b))}
  <section class="formula prose"><div class="specHead"><h2>Flavor</h2>${units()}</div><p>${e(b.desc)}</p><dl>${fact('Pairs with',b.pair)}</dl>
  <h2>Substitute</h2><p><strong>${buddy?a(buddy.id,b.sub+' ↗','under'):e(b.sub)}</strong> &nbsp; ${e(b.delta)}</p>
  ${b.blend?'<h3>Trial blend</h3><p>'+e(measure(b.blend))+'</p>':''}
@@ -705,9 +948,17 @@ function bottlePage(b,tab='profile'){
  <details class="block"><summary>中文 · 风味与替代</summary><div class="prose"><p>${e(b.zh.desc)}</p><p>${e(b.zh.pairs)}</p><p>${e(measure(b.zh.delta))} ${e(measure(b.zh.blend))}</p></div></details>
  ${links.map(relatedLink).join('')}${end}`
 }
+// Preserve the unit definition and expand omitted volume units in two prose examples.
+function guideMeasures(text){
+ if(unit==='ml')return text;
+ const prose=text.replace('1 美制液盎司在本书按 30 ml 换算。','本书按每盎司三十毫升换算。')
+   .replace('金酒 22.5、龙胆开胃酒 22.5、白\n甜味美思 15、柚子利口酒','金酒 22.5 ml、龙胆开胃酒 22.5 ml、白甜味美思 15 ml、柚子利口酒')
+   .replace('柠檬汁 30、糖浆','柠檬汁 30 ml、糖浆');
+ return measure(prose);
+}
 function fieldGuide(){
- const guide=['Use C numbers for journal entries and R numbers for Atlas references. Versions keep measurements separate.','Coffee, tea and fruit change with temperature. Keep one ingredient constant and compare two small batches.','Measure the still ingredients first. Add sparkling ingredients last when the recipe calls for topping.','Record ratios, the weight of your ingredients and whether a syrup was heated.','Read the proof on the particular bottle. Barspoons, dashes and drops vary with the tool.','Each Atlas entry names its source. A journal recipe can differ from its Atlas counterpart.','On a second pass, compare the first aroma, body and finish.'];
- return head(a('atlas','Flavor Atlas'),'Field guide','English summaries with the original Chinese chapters.',units())+`<div class="lessons">${db.lessons.map((l,i)=>`<details class="block" ${i?'':'open'}><summary>${two(i+1)} &nbsp; ${['Introduction','Coffee & kitchen','Measuring & serving','Syrups & prep','Bottles & tools','Versions & sources','Tasting'][i]}</summary><p>${guide[i]}</p><div class="prose" lang="zh-CN">${e(measure(l.text)).replace(/\bR\d{3}\b/g,id=>a(id,id,'under'))}</div></details>`).join('')}</div>`
+ const guide=['Use C numbers for journal entries and R numbers for Atlas references. Versions keep measurements separate.','Coffee, tea and fruit change with temperature. Keep one ingredient constant and compare two small batches.','This book uses 1 oz = 30 ml. Measure the still ingredients first. Add sparkling ingredients last when the recipe calls for topping.','Record ratios, the weight of your ingredients and whether a syrup was heated.','Read the proof on the particular bottle. Barspoons, dashes and drops vary with the tool.','Each Atlas entry names its source. A journal recipe can differ from its Atlas counterpart.','On a second pass, compare the first aroma, body and finish.'];
+ return head(a('atlas','Flavor Atlas'),'Field guide','English summaries with the original Chinese chapters.',units())+`<div class="lessons">${db.lessons.map((l,i)=>`<details class="block" ${i?'':'open'}><summary>${two(i+1)} &nbsp; ${['Introduction','Coffee & kitchen','Measuring & serving','Syrups & prep','Bottles & tools','Versions & sources','Tasting'][i]}</summary><p>${guide[i]}</p><div class="prose" lang="zh-CN">${e(guideMeasures(l.text)).replace(/\bR\d{3}\b/g,id=>a(id,id,'under'))}</div></details>`).join('')}</div>`
 }
 function practice(){
  return head(a('atlas','Flavor Atlas'),'Tasting exercises','30 short comparisons from the Atlas.')+db.questions.map(([ids,prompt,note,z],i)=>`<details class="block" ${!i?'open':''}><summary>${two(i+1)} &nbsp; ${e(byId.get(ids[0]).title)}</summary><p>${e(prompt)}</p><p class="muted">${e(note)} · ${e(z)}</p><div class="chips">${ids.map(id=>a(id,e(byId.get(id).title),'chip')).join('')}</div></details>`).join('');
@@ -750,7 +1001,7 @@ function showHits(q){
 }
 function notify(s){$('#toast').textContent=s;$('#toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('on'),2400)}
 function recipeText(d){
- return [d.title,d.tags.split(' ').join(' · '),d.abv!=null?'ABV ~ '+d.abv+'%':'',...d.items.map(([k,q])=>k+' — '+measure(q)),measure(d.method),d.garnish&&'Garnish · '+d.garnish].filter(Boolean).join('\n');
+ return [d.title,d.tags.split(' ').join(' · '),d.abv!=null?'ABV ~ '+d.abv+'%':'',...d.items.map(([k,q])=>k+' — '+measure(q)),measure(d.method),d.garnish&&'Garnish · '+measure(d.garnish)].filter(Boolean).join('\n');
 }
 async function copy(text,title){
  try{await navigator.clipboard.writeText(text);notify(title+' copied')}
