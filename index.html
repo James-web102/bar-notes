@@ -1431,6 +1431,203 @@ html:lang(zh) #nav a{letter-spacing:.015em}
  .marketPrint .fruitLink{margin-inline:-4%}
 }
 @media print{.pausePrint,.cDraft,#pourMenu{display:none!important}}
+
+/* Only the glass opens navigation. */
+#top .mast{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"mark search";gap:10px;padding-block:clamp(10px,1.15vw,16px)}
+#top .mast>.wordmark{justify-self:start}
+#top .wordmark .martiniBtn{margin-right:9px}
+#top .martiniBtn:after{content:"";position:absolute;right:-3px;bottom:11px;width:5px;height:5px;border:solid var(--red);border-width:0 1.8px 1.8px 0;transform:rotate(45deg)}
+#top .martiniBtn[aria-expanded=true]:after{transform:rotate(225deg)}
+#pourMenu{z-index:50}
+#pourMenu .mPlaces a:nth-child(-n+2){color:var(--red);min-height:55px;font-weight:720}
+#pourMenu .mPlaces a:focus-visible{outline-offset:-2px}
+.mHead{font-size:1.1rem}
+.littlePour,.littlePour .pressSeal{display:inline-block;width:52px;height:52px;overflow:visible;vertical-align:middle}
+.littlePour .flyingOlive{transform-origin:67px 24px}
+#toast{display:flex;gap:.6rem;align-items:center;padding:.65rem 1.2rem;font-size:1rem;max-width:94vw;white-space:normal;z-index:99}
+#toast .littlePour,#toast .pressSeal{width:36px;height:36px}
+.empty .littlePour{transform:rotate(16deg);margin-bottom:.6rem}
+@media(prefers-reduced-motion:no-preference){
+ .littlePour .oliveEyes,#top .martiniBtn[aria-expanded=false] .oliveEyes{transform-box:fill-box;transform-origin:center;animation:houseBlink 6.9s ease-in-out infinite}
+ #top .martiniBtn[aria-expanded=false]:hover .flyingOlive{animation:leanOut .7s both}
+ .littlePour .flyingOlive{animation:leanOut 3.9s ease infinite}
+ #toast.on .littlePour{animation:clink .7s ease both}
+ @keyframes clink{0%{transform:rotate(0)}40%{transform:translate(2px,-4px) rotate(21deg)}70%{transform:rotate(-8deg)}100%{transform:none}}
+ @keyframes leanOut{0%,100%{transform:translateY(0)}24%{transform:translateY(-14px) rotate(11deg)}39%{transform:translateY(-8px) rotate(-6deg)}62%{transform:translateY(-2px)}}
+ @keyframes houseBlink{0%,65%,69%,72%,76%,100%{transform:scaleY(1)}67%,74%{transform:scaleY(.075)}}
+}
+#coverPour .marketPrint .plateGlass{transform-origin:50% 52%}
+#coverPour .coverTitle .titleCut{max-width:100%;max-height:100%}
+#coverPour .coverDetails p{min-height:4.4em;max-width:39ch}
+#coverPour .coverDetails .seasonCredit{letter-spacing:0;min-height:1.5em}
+.coverKicker .under{font-size:.82rem;text-transform:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.rollItem svg{transition:none!important}.rollItem:hover svg{transform:none!important}}
+.marketPrint .pausePrint{right:4%;bottom:-6px;display:grid}
+.foodTabs{display:flex;justify-content:center;align-items:center;margin:-.2rem auto -.45rem;width:max-content}
+.foodTabs .foodDot{display:grid;place-items:center;width:29px;height:38px;padding:0}
+.foodDot span{width:7px;height:7px;border:1.2px solid var(--dark);border-radius:50%;background:transparent}
+.foodDot[aria-pressed=true] span,.foodDot:hover span{background:var(--red);border-color:var(--red);transform:scale(1.3)}
+.drinkRail{position:relative;display:flex;align-items:center;gap:6px;border-top:1px solid var(--dark);width:100%;min-width:0;height:62px;isolation:isolate;z-index:2}
+.railMask{overflow:clip;min-width:0;flex:1;mask-image:linear-gradient(to right,transparent,#000 2.4%,#000 97.6%,transparent)}
+.railBelt{display:flex;width:max-content;align-items:center;will-change:transform;touch-action:pan-y pinch-zoom}
+.rollItem{width:clamp(62px,6vw,79px);height:60px;display:grid;place-items:center;flex:none;outline-offset:-4px}
+.rollItem svg{width:48px;height:48px;transition:transform .22s;overflow:visible}
+.rollItem .rollingArt>path[stroke-width="2.65"]{stroke:#25231c;stroke-width:5.2}
+.rollItem:hover svg,.rollItem:focus-visible svg{transform:translateY(-2px) rotate(-8deg) scale(1.09)}
+.holdRail{display:grid;place-items:center;width:38px;height:40px;color:var(--muted)}
+.holdRail:hover{color:var(--red)}
+.railCaption{position:absolute;bottom:95%;padding:.4rem .75rem;max-width:100%;font:600 .91rem/1.3 var(--typewriter);color:var(--cream);background:var(--dark);pointer-events:none;border-radius:2px}
+.homeArchive{margin-top:1rem;border-block:1px solid var(--line);padding:1rem 0}
+.homeArchive summary{font:700 1.22rem/1.45 var(--display)}
+.homeArchive .menuSheet{margin-top:1.3rem}
+#main .quickBrowse{margin-bottom:0;border-bottom:0}
+.printedRow .styleNotes{font-size:clamp(.93rem,1.18vw,1.13rem);line-height:1.48;letter-spacing:-.006em;text-wrap:pretty}
+#main .printedRow{grid-template-columns:clamp(58px,7.5vw,95px) minmax(0,.92fr) minmax(0,1.84fr) minmax(70px,12%) 24px}
+.pourStory{font:400 clamp(1.02rem,1.32vw,1.23rem)/1.55 var(--display);letter-spacing:-.006em;max-width:54ch;text-wrap:pretty;color:var(--green);margin:1.15rem 0}
+.saveBlock{margin:1.3rem 0 1.6rem;min-width:0}
+.bPage>.saveBlock{display:flex;align-items:center;justify-content:space-between;gap:0 1rem;flex-wrap:wrap;margin:0 0 1.4rem}
+.bPage>.saveBlock .myMix{width:100%}
+.saveBar,.bookNav,.bookTitle,.bookTools,.bookFilters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bookPage,.editBook,.saveBlock,.pickList{font:400 1rem/1.5 var(--display);letter-spacing:0;color:var(--dark);overflow-wrap:anywhere}
+.inkBtn,.restoreFile{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.42em;min-height:40px;padding:.52rem .82rem;border:1px solid var(--dark);border-radius:3px;font:600 .93rem/1.24 var(--display);background:transparent;color:var(--dark);cursor:pointer}
+.inkBtn .icon,.bookPage .icon{height:1.07em;width:1.07em;flex:none}
+.inkBtn:is(:hover,:focus-visible),.inkBtn[aria-pressed=true],.inkBtn.marked{background:var(--dark);color:var(--paper)}
+.inkBtn:has([style*="fill:currentColor"]){color:var(--red);border-color:var(--red)}
+.inkBtn:has([style*="fill:currentColor"]):hover{background:var(--red);color:var(--paper)}
+.bookPage{max-width:960px;margin:0 auto 3rem}
+.bookTitle,.bookNav{justify-content:space-between;gap:1rem}
+.bookNav{border-bottom:1px solid var(--line);padding:0 0 1rem;margin:0 0 1.2rem}
+.bookNav>a,.bookNav>span,.guestTitle .kicker,.bookPage small,.pickList small,.guestEnd{font:700 .98rem/1.4 var(--typewriter)}
+.bookNav>a,.blankBook .under{display:inline-flex;align-items:center;gap:.4em}
+.bookTitle{margin:clamp(1.4rem,3vw,3.3rem) 0 1rem}
+.bookTitle h1,.guestTitle h1,.winter h1{font:770 clamp(2.45rem,6vw,5.4rem)/1.03 var(--display);letter-spacing:-.065em;text-wrap:balance}
+.bookTitle sup{font:500 .34em var(--typewriter);vertical-align:top;color:var(--red);letter-spacing:0}
+.bookHint,.bookPage small,.pickList small,.bookBackup p,.editDoses p{font-size:.94rem;line-height:1.5;color:var(--muted)}
+.bookPage>.bookHint,.bookBackup p{margin:.5rem 0 1.45rem}
+.bookFilters{margin:1rem 0}
+.bookTools .under{padding:.55rem .4rem}
+.bookPage .solid,.editBook .solid{font:600 1rem/1.3 var(--display);min-height:44px;padding:.8rem 1.2rem}
+.bookPage .blankBook,.pickList .blankBook{padding:clamp(2rem,6vw,5rem) .75rem;text-align:center;border-top:1px solid var(--line)}
+.blankBook .littlePour,.blankBook .pressSeal,.guestTitle .pressSeal,.guestTitle .littlePour{width:74px;height:74px}
+.blankBook h2,.guestLine h2,.winter h2{font:700 clamp(1.42rem,2.8vw,2.15rem)/1.18 var(--display);letter-spacing:-.036em;margin:.8rem 0}
+.blankBook p{margin:.6rem auto 1.35rem;max-width:44ch;color:var(--green);text-wrap:balance}
+.ticket{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;border-top:1px solid var(--line);gap:1rem;padding:1.35rem 0}
+.ticketName{display:flex;align-items:center;gap:1rem;text-align:left;min-width:0}
+.ticketName>span{flex:1;min-width:0}
+.ticketName .ticketArt{flex:none;width:64px;height:64px}
+.ticketName strong,.ticketName small{display:block}
+.ticketName strong{font:700 clamp(1.25rem,2.2vw,1.8rem)/1.18 var(--display);letter-spacing:-.033em}
+.ticketName small{margin-top:.32em}
+.ticketName:hover strong,.rating,.guestLine h2 a:hover,.dropRound:hover{color:var(--red)}
+.ticket .rating,.privateNote,.ticket .myMix{margin:.5rem 0 0 80px}
+.rating{font-weight:600;font-size:.91rem}
+.privateNote{white-space:pre-wrap;color:var(--green);max-width:48ch}
+.ticket .bookTools{justify-content:flex-end}
+.myMix,.shopBook,.bookBackup{border-top:1px solid var(--dark);margin-top:1.25rem;padding:1.15rem 0}
+.myMix{border-color:var(--line);padding:.55rem 0}
+.shopBook summary,.bookBackup summary{font:700 1.32rem/1.34 var(--display);letter-spacing:-.025em}
+.myMix summary,.editDoses summary{font:600 .99rem/1.35 var(--display)}
+.restoreFile{overflow:hidden}
+.restoreFile input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.restoreFile:focus-within{outline:2px solid var(--red);outline-offset:3px}
+.editBook label{font-size:.98rem;font-weight:600;display:block}
+.editBook input,.editBook textarea,.editBook select,.stepBook input{font:400 1rem/1.4 var(--display);border:1px solid var(--line);border-radius:3px;background:var(--cream);color:var(--dark);padding:.65rem;width:100%;display:block;margin-top:.4rem;min-width:0}
+.editBook textarea{resize:vertical}
+.bookFields{display:grid;grid-template-columns:3fr minmax(114px,1fr);gap:1rem;margin-bottom:1rem}
+.editDoses{margin:1.25rem 0;padding:1.1rem 0;border-block:1px solid var(--line)}
+.editDoses label{display:grid;grid-template-columns:1fr 124px;gap:.75rem;align-items:center}
+.editBook>.bookTools{justify-content:space-between;margin-top:1.1rem}
+.pickList .ticketName{width:100%;border-bottom:1px solid var(--line);padding:.65rem 0}
+.pickList .ticketName strong{font-size:1.21rem}
+.pickList .ticketArt{height:46px;width:46px}
+.pickList b{color:var(--red);font-size:1.3rem}
+.stepBook{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.stepBook button,.dropRound{width:36px;height:40px;display:grid;place-items:center;font-size:1.14rem}
+.stepBook button:disabled{opacity:.38}
+.stepBook input{width:46px;padding:.5rem .1rem;margin:0;border:0;appearance:textfield;text-align:center;font-weight:650}
+.stepBook input::-webkit-inner-spin-button,.stepBook input::-webkit-outer-spin-button{-webkit-appearance:none}
+.served .ticketName{opacity:.66}
+.shopBook .bookNav{padding:.8rem 0 .3rem;margin:0;border:0}
+.shopBook p{margin:.9rem 0}
+.shopBook h3{margin-top:1.5rem}
+.shopBook ul{padding-left:1rem}
+.amountList{font-size:1rem;margin:.65rem 0 1rem}
+.amountList>div{display:flex;justify-content:space-between;align-items:baseline;gap:.9rem;border-bottom:1px dashed var(--line);padding:.58rem 0}
+.amountList dd{font:700 1.07rem/1.4 var(--typewriter);text-align:right;flex-shrink:0;max-width:48%}
+.guestBook{max-width:800px}
+.guestTitle,.guestEnd{text-align:center;padding:2rem 0}
+.guestTitle .kicker{margin:1rem 0 .55rem;letter-spacing:.1em;color:var(--red)}
+.guestLine{display:grid;grid-template-columns:auto 94px 1fr auto;align-items:center;gap:1.25rem;padding:1.55rem 0;border-top:1px solid var(--dark);break-inside:avoid}
+.guestLine>b,.guestLine>span{font:700 1.08rem var(--typewriter);color:var(--red)}
+.guestLine .ticketArt{width:100%;height:auto}
+.guestLine p{font:400 1.09rem/1.56 var(--display);color:var(--green);margin:.25rem 0 .52rem;text-wrap:pretty}
+.guestLine h2{margin:0}
+.guestEnd{border-top:1px solid var(--dark);letter-spacing:.15em}
+.winter{max-width:850px}
+.winterGrid{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;margin:2.3rem 0}
+.winter h1{margin:.5rem 0}
+.winter p{line-height:1.64;font-size:1.13rem}
+.winter .drinkPlate{width:100%}
+@media(max-width:820px){
+ #main .printedRow{grid-template-columns:68px minmax(0,1fr) 22px;grid-template-areas:"art name arrow" "art notes arrow";row-gap:5px;padding:.95rem 0}
+ #main .printedRow .miniPrint{grid-area:art;width:98%}
+ #main .printedRow strong{grid-area:name;align-self:end}
+ #main .printedRow .styleNotes{display:block;grid-area:notes;align-self:start}
+ #main .printedRow>.icon{grid-area:arrow}
+ #main .printedRow .serveStyle{display:none}
+ .nightLine{grid-template-columns:1fr;gap:.7rem}
+ .nightLine .bookTools{justify-content:flex-start}
+ .guestLine{grid-template-columns:68px minmax(0,1fr) auto;gap:.85rem}
+ .guestLine>b{display:none}
+ .guestLine p{font-size:1rem}
+ .shopBook .bookNav{gap:0}
+}
+@media(max-width:650px){
+ #top .mast{padding:7px 0}
+ #top .mast .wordmark{width:clamp(160px,51vw,196px)}
+ #top .wordmark .martiniBtn{margin-right:7px}
+ #top .mast .langTools{gap:0}
+ #pourMenu{padding:0 12px 10px;width:min(370px,89vw)}
+ #pourMenu .mPlaces{column-gap:10px}
+ #pourMenu .mPlaces a{font-size:.86rem}
+ .coverKicker{letter-spacing:.045em}
+ #coverPour .coverDetails p{min-height:4.32em;margin:1.05rem auto .8rem}
+ .marketPrint .pausePrint{right:-3%;bottom:-6px}
+ .foodTabs{margin-top:-6px}
+ .foodTabs .foodDot{height:34px;width:28px}
+ .drinkRail{height:54px;gap:2px}
+ .rollItem{width:54px;height:52px}
+ .rollItem svg{width:42px;height:42px}
+ .holdRail{width:31px}
+ .ticket{grid-template-columns:1fr;gap:.8rem}
+ .ticket .bookTools{justify-content:flex-start;gap:.65rem}
+ .stepBook button,.dropRound{width:34px}
+ .stepBook input{width:38px}
+ .guestLine{grid-template-columns:54px minmax(0,1fr) auto;gap:.42rem;align-items:start}
+ .guestLine>span{font-size:.94rem;margin-top:.28rem}
+ .guestLine p{line-height:1.48;margin:.5rem 0}
+ .guestLine small{font-size:.85rem}
+ .bookTitle,.bookNav{gap:.65rem}
+ .ticketName{gap:.65rem}
+ .ticketName .ticketArt{width:50px;height:52px}
+ .ticket .rating,.privateNote,.ticket .myMix{margin-left:61px}
+ .winterGrid{grid-template-columns:1fr;margin-top:1rem}
+ .winter .drinkPlate{max-width:250px;margin:auto}
+ .homeArchive summary{font-size:1.04rem}
+ .editDoses label{grid-template-columns:1fr 96px}
+}
+@media print{
+ .drinkRail,.saveBar,.foodTabs,.bookNav,.guestBook .bookNav,#top,footer,#toast,.bookTools,.bookBackup{display:none!important}
+ .guestBook{width:100%;max-width:100%;color:#211f18}
+ .guestTitle{padding:.6rem 0 1rem}
+ .guestTitle h1{font-size:36pt}
+ .guestLine{padding:.8rem 0;grid-template-columns:66px 1fr auto}
+ .guestLine>b{display:none}
+ .guestLine h2{font-size:18pt}
+ .guestLine p{font-size:11pt}
+ .guestLine small{font-size:9pt}
+ .guestBook *{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
@@ -1764,12 +1961,12 @@ const ic=i=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="$
 const a=(url,label,cls='',attrs='')=>`<a class="${cls}" href="#${e(encodeURI(url))}" ${attrs}>${label}</a>`;
 const btn=(id,html,cls='',attrs='')=>`<button type="button" class="${cls}" data-act="${id}" ${attrs}>${html}</button>`;
 const ext=(url,label)=>/^https:\/\/[^\s"<>]+$/.test(url)?`<a href="${e(url)}" target="_blank" rel="noopener noreferrer" class="under">${label} ${ic('up')}</a>`:'';
-const nav=[['drinks','Cocktails','酒单'],['explore','By flavor','按风味'],['batch','Batching','预调酒'],['bars','Bar map','酒吧地图'],['pantry','My bar','我的酒柜'],['frameworks','Frameworks'],['bottles','Ingredients'],['techniques','Techniques']];
+const nav=[['drinks','Cocktails','全部酒款'],['explore','By flavor','按风味'],['batch','Batching','预调酒'],['bars','Bar map','酒吧地图'],['pantry','My bar','我的酒柜'],['frameworks','Frameworks','鸡尾酒框架'],['bottles','Ingredients','原料图鉴'],['techniques','Techniques','调制技法']];
 const getVer=(r,n)=>r.versions?{...r,...r.versions[n??r.versions.length-1],ver:n??r.versions.length-1}:r;
 function route(){
  try{return decodeURIComponent(location.hash.slice(1)).replace(/^([cr])(?=\d\d\d)/,s=>s.toUpperCase())}catch{return ''}
 }
-let unit='ml',drinkNow=null,wheelNow=[],timer,searchText='',menuOpen=false;
+let unit='ml',drinkNow=null,wheelNow=[],timer,searchText='';
 try{unit=sessionStorage.getItem('measure')==='oz'?'oz':'ml'}catch{}
 const units=()=>`<div class="units" role="group" aria-label="Volume unit">${['ml','oz'].map(u=>btn('unit',u,'',`data-unit="${u}" aria-pressed="${unit===u}" title="${u==='oz'?'Bar measures (1 oz = 30 ml)':'Milliliters'}"`)).join('')}</div>`;
 // Use the menu’s 30 ml jigger. Work in integer ticks so small pours keep their ratio.
@@ -1791,7 +1988,7 @@ function measure(s,u=unit){
  const amounts=/(\d+(?:\.\d+)?(?:[ \t]*(?:[–—至与和、-]|to)[ \t]*\d+(?:\.\d+)?)*)\s*(?:ml\b|毫升)/gi;
  return String(s??'').replace(amounts,(_,values)=>values.replace(/\d+(?:\.\d+)?/g,barOz)+' oz');
 }
-const spec=(items)=>`<dl class="rows">${items.map(row=>`<div><dt>${ingredientButton(row)}</dt><dd>${e(measure(row[1]))}</dd></div>`).join('')}</dl>`;
+const spec=(items)=>`<dl class="rows">${items.map(row=>`<div><dt>${chinese&&row[0]==='Orange'&&/ml/.test(row[1])?'<span translate="no">橙</span>':ingredientButton(row)}</dt><dd>${e(measure(row[1]))}</dd></div>`).join('')}</dl>`;
 const tags=d=>`<span class="tags">${e(d.tags.split(' ').join(' · '))}</span>`;
 const alcohol=d=>d.abv==null?'':`<span>ABV ${+d.abv?'~ ':''}${e(d.abv)}%</span>`;
 const chip=(q,n)=>btn('find',e(n||q),'chip',`data-q="${e(q)}"`);
@@ -1806,10 +2003,9 @@ function top(section){
  return `<div class="wrap mast">
  ${mark}
  <div class="langTools">${lookup}${btn('language',chinese?'EN':'中文','language','aria-label="'+(chinese?'Switch to English':'切换到中文')+'" lang="'+(chinese?'en':'zh-CN')+'"')}</div>
- ${btn('nav',ic('menu'),'toggle square','aria-label="Menu" aria-controls="nav" aria-expanded="false"')}
- <nav id="nav" aria-label="Sections">${nav.map(([url,n,cn])=>a(url,chinese&&cn?cn:n,'',section===url?'aria-current="page"':front&&url==='drinks'?'data-cover':'')).join('')}</nav></div>`
+</div>`
 }
-const footer=()=>`<div class="wrap foot">${a('','Flavor Atlas','footmark')}<div>${a('compare','Compare recipes')}${a('practice','Tasting exercises')}${a('guide','Field guide')}${btn('about','About')}</div>${btn('share',ic('share')+' Share','')}</div>`;
+const footer=()=>`<div class="wrap foot">${a('','Flavor Atlas','footmark')}<div>${a('compare','Compare recipes')}${a('practice','Tasting exercises')}${a('guide','Field guide')}${btn('about','About')}</div>${['collection','tonight'].includes(route())?'':btn('share',ic('share')+' Share','')}</div>`;
 const pool=[...logs.map(d=>getVer(d)),...refs,...bottles.map(d=>({...d.recipe,id:d.id+'/recipe'})),...db.extras].filter(d=>d.items.length);
 const finderState={include:'',avoid:'',flavor:'',strength:'',glass:'',source:''};
 const options=(list,k)=>list.map(([v,label])=>`<option value="${e(v)}" ${finderState[k]===v?'selected':''}>${e(label)}</option>`).join('');
@@ -1927,6 +2123,9 @@ const starsBanner=()=>a('stars',`<span><b>★</b> Difford’s <i>Five stars &amp
 // Hand-cut display letters for the masthead and the six illustrated titles.
 function titleCut(name){
  const font={
+ E:[69,'M1 1H69V22H25V40H63V60H25V79H69V100H1Z'],
+ Y:[88,'M0 1H27L44 38L61 1H88L56 62V100H32V62Z'],
+ k:[73,'M0 0H23V54L43 27H72L45 59L73 100H45L29 75L23 82V100H0Z'],
  O:[94,'M0 51Q0 0 47 0T94 51T47 102T0 51ZM26 51C26 91 68 91 68 51S26 11 26 51Z'],
  G:[94,'M92 34H66Q62 21 48 21Q26 21 26 51T48 81Q66 81 69 63H46V44H93V100H76L73 91Q64 102 44 102Q0 102 0 51Q0 0 48 0Q87 0 92 34Z'],
  C:[90,'M90 38H64Q62 21 46 21Q26 21 26 51Q26 81 46 81Q61 81 64 63H90Q86 102 46 102Q0 102 0 51T46 0Q86 0 90 38Z'],
@@ -2106,11 +2305,11 @@ const featured=[
 ];
 function turnPour(button){
  const step=+button.dataset.step;
- plateIndex=(plateIndex+step+seasonBook.length)%seasonBook.length;
+ foodIndex=0;lastFood=Date.now();plateIndex=(plateIndex+step+seasonBook.length)%seasonBook.length;
  const panel=$('#coverPour');
  panel.innerHTML=featuredPour();
  if(!button.touch)panel.querySelector(`[data-step="${step}"]`)?.focus({preventScroll:true});
- if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ if(artStill||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
  for(const [part,x,spin] of [['.coverDetails p',8,0],['.plateSun',-20,-2],['.plateGlass',26,3]]){
   panel.querySelector(part)?.animate?.([{opacity:.24,transform:`translateX(${x*step}px) rotate(${spin*step}deg)`},{opacity:1,transform:'translateX(0) rotate(0deg)'}],{duration:365,easing:'cubic-bezier(.17,.78,.25,1)'});
  }
@@ -2118,7 +2317,7 @@ function turnPour(button){
 function printedRow([id,name],i){
  const d=byId.get(id);
  return a(id,`<span class="miniPrint">${drinkPlate(i,true)}</span>
- <strong>${chinese?e(d.cnTitle):e(name)}</strong><span class="styleNotes">${e(d.tags.split(' ').join(' · '))}</span>
+ <strong>${chinese?e(d.cnTitle):e(name)}</strong><span class="styleNotes" translate="no">${e(menuWords(atKey(myKey(d))))}</span>
  <span class="serveStyle">${/^Stir/i.test(d.method)?(chinese?'搅拌':'Stirred'):(chinese?'摇和':'Shaken')}</span>${ic('up')}`,'printedRow');
 }
 function filterHome(value){
@@ -2126,14 +2325,14 @@ function filterHome(value){
  $('#indexDefault').hidden=!!query;
  result.hidden=!query;
  if(!query){result.innerHTML='';return}
- const found=allDrinks.filter(d=>matches(d,query)),more=creatorHits(query)+bSearchResult(query);
+ const found=allDrinks.filter(d=>matches(d,query)),more=winterHit(query)+creatorHits(query)+bSearchResult(query);
  const count=`<div class="resultCount code" role="status">${found.length} ${chinese?'款':found.length===1?'drink':'drinks'}</div>`;
  result.innerHTML=more+(found.length?count+`<div class="compactList">${found.map(indexHit).join('')}</div>`:more?'':emptyResult('clearHome'));
 }
 function illustratedIndex(){
  const hint=chinese?'酒名、原料或风味':'Name, ingredient or flavor';
  return `<div id="coverPour" class="pourCover" translate="no">${featuredPour()}</div>
- <div class="indexBar"><h2>${chinese?'鸡尾酒索引':'Cocktail index'}</h2>
+ ${drinkRail()}<div class="indexBar"><h2>${chinese?'鸡尾酒索引':'Cocktail index'}</h2>
  <label class="indexLookup">${ic('search')}<input type="search" id="indexQuery" autocomplete="off" aria-label="${hint}" placeholder="${hint}"></label></div>
  <div id="indexResults" hidden></div>
  <div id="indexDefault">${featured.map(printedRow).join('')}
@@ -2142,7 +2341,7 @@ function illustratedIndex(){
  ${a('stars',`<b>★</b> Difford’s ${chinese?'五星精选':'Five stars &amp; up'} <span>${starRefs.length}</span>`+ic('next'))}
  ${a('creators',(chinese?'博主特调':'Creator recipes')+' <span>'+creatorCards.length+'</span>'+ic('next'))}
  ${a('finder',(chinese?'高级筛选':'Advanced filters')+ic('filter'))}</nav>
- ${menuSheet(printedMenu.map(id=>getVer(byId.get(id))),'On the menu')}</div>`;
+ <details class="homeArchive"><summary>${bi('Seven house pours','七杯招牌酒')}</summary>${menuSheet(printedMenu.map(id=>getVer(byId.get(id))),'On the menu')}</details></div>`;
 }
 
 
@@ -2160,29 +2359,52 @@ const seasonBook=[
  ['September','Pear','秋月梨','batch/RB02','Juice a crisp pear at the last minute. The gentle bitterness of matcha makes the pear taste sweeter.','脆梨临用前再榨汁。抹茶的微苦，把秋月梨清透的甜味衬得更明显。'],
  ['October','Apple','苹果','batch/RB06','Pair a tart green apple with a fragrant red one. Jasmine tea ties their bright and mellow notes together.','青苹果给酸度，红苹果给甜香。用茉莉花茶把两种果香接起来。'],
  ['November','Pomegranate','石榴','R238','Try fresh pomegranate juice alongside grenadine. In a Jack Rose, pomegranate meets apple brandy and lime.','把鲜石榴汁和红石榴糖浆放在一起尝尝。杰克玫瑰里，石榴的酸甜与苹果白兰地、青柠相遇。'],
- ['December','Lemon','柠檬','R050','Twist a strip of lemon peel over the glass. Fresh juice cuts through honey and brings the juniper in gin into focus.','在杯口轻挤一片柠檬皮。鲜汁的酸度让蜂蜜更轻盈，也带出金酒里的杜松香。']
+['December','Persimmon','柿子','season/persimmon','Wait until the fruit gives like jelly. A spoonful of ripe persimmon turns bourbon and lemon the color of a December sunset.','等柿子熟软得像果冻。挖一勺果肉，和波本、柠檬一起摇，把十二月的落日装进杯子。']
+];
+const persimmonGuide='https://ucanr.edu/program/uc-master-food-preserver-program/article/its-persimmon-season-november-2024';
+const winterBerryGuide='https://floridastrawberry.org/selection-storage-and-handling-of-florida-strawberries/';
+const sidePlates=[
+ ['Cinnamon','肉桂','R166','Break a cinnamon stick and smell the fresh edge. Its dry warmth catches the butter melting into dark rum.','折开一根肉桂，闻闻新鲜断口的暖香。让它跟着热朗姆里的黄油一起融开。'],
+ ['Egg Yolk','蛋黄','R244','In a Porto Flip, a single golden yolk turns the dark fruit of ruby port into something you can almost spoon.','一颗金黄的蛋黄，让红宝石波特的深色果香变得浓稠。一杯 Porto Flip，几乎想拿小勺来吃。'],
+ ['Cream','奶油','R063','Think of a cloud scented with orange blossom. A little cream gives a Ramos Gin Fizz its long, silky lift.','想象一朵有橙花香的云。奶油让拉莫斯金菲士的泡沫绵密又轻盈，慢慢升过杯口。'],
+ ['Bacon','烟熏培根','R028','A savory counterpoint to maple. Bacon-washed bourbon carries a whisper of the skillet into an Old Fashioned.','枫糖的甜，正好衬出培根的咸鲜。用培根油洗过的波本，把一丝煎锅里的烟香带进古典杯。'],
+ ['Basil','罗勒','R058','Rub a leaf between your palms. Basil’s peppery perfume sits beautifully against the juniper in a Gin Basil Smash.','在掌心轻揉一片罗勒。新鲜叶片的胡椒辛香，恰好与金酒的杜松子合拍。'],
+ ['Coffee','咖啡','R032','A freshly pulled espresso brings a fine brown foam and a dark, toasty finish to an ice-cold martini.','趁浓缩咖啡香气正盛，摇出一层细细的棕色泡沫。冰冷的马天尼里，还藏着深烘的暖香。'],
+ ['Milk','牛奶','R245','Cold milk and brandy meet halfway between a nightcap and a vanilla dessert. Serve with plenty of ice.','冰牛奶与白兰地，在睡前小酌和香草甜点之间碰头。杯子里多留些冰。'],
+ ['Mint','薄荷','R059','Clap a sprig between your hands. In a Southside, that first cool breath lands before the gin does.','把一小枝薄荷放在掌心轻拍。端起一杯南区，鼻尖先碰到清凉，舌尖才尝到金酒。'],
+ ['Butter','黄油','R166','Watch a small knob of butter melt across dark rum. Brown sugar gives the drink the smell of a warm bakery.','看一小块黄油在深色朗姆表面化开。红糖一加，空气里就有了面包房刚开门时的香气。']
+];
+const monthlyPlates=[
+ [0,2,13,19,14,18],[1,2,15,16,18,13],[2,17,15,20,14,18],[3,2,17,19,20,14],[4,3,15,17,18,20],[5,4,20,17,19,15],
+ [6,5,17,20,18,15],[7,5,20,19,17,18],[8,7,16,13,14,18],[9,8,13,16,21,18],[10,11,21,18,14,19],[11,2,13,14,15,16]
 ];
 const thisPlate=()=>new Date().getMonth();
-let calendarMonth=thisPlate(),plateIndex=calendarMonth,artStill=false;
+let calendarMonth=thisPlate(),plateIndex=calendarMonth,foodIndex=0,lastFood=Date.now();
+const quietScreen=()=>!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+let artStill=quietScreen(),railStill=quietScreen();
 function refreshMonth(){
  if(thisPlate()===calendarMonth)return;
- plateIndex=calendarMonth=thisPlate();
- const panel=$('#coverPour');if(panel)panel.innerHTML=featuredPour();
+ plateIndex=calendarMonth=thisPlate();foodIndex=0;
+ if($('#coverPour'))paintSeason();
 }
 document.addEventListener('visibilitychange',refreshMonth);
 window.addEventListener('pageshow',refreshMonth);
 window.setInterval?.(refreshMonth,60000);
+function foodInfo(i){return i<12?seasonBook[i].slice(1):sidePlates[i-13]}
 function featuredPour(){
- const [month,name,cn,id,english,zhText]=seasonBook[plateIndex];
- const drink=id.startsWith('batch/')?bName(bGet(id.split('/')[1])):(chinese?byId.get(id).cnTitle:byId.get(id).title);
+ const list=monthlyPlates[plateIndex],i=list[foodIndex],month=seasonBook[plateIndex][0],preview=plateIndex!==calendarMonth;
+ const [name,cn,id,english,zhText]=foodInfo(i);
+ const drink=id.startsWith('batch/')?bName(bGet(id.split('/')[1])):id===winterSour.id?myTitle(atKey(id)):(chinese?byId.get(id).cnTitle:byId.get(id).title);
  const label=bi('View recipe','查看配方'),aria=`aria-label="${label} · ${e(drink)}"`;
+ const tab=preview?bi(month+' preview',(plateIndex+1)+' 月预览'):bi(month,(plateIndex+1)+' 月');
+ const credit=i===11?ext(persimmonGuide,bi('California persimmons','加州柿子季')):i===2?ext(winterBerryGuide,bi('Florida strawberries','佛州草莓季')):i<11?ext(marketGuide,bi('Market guide','时令参考')):bi('Pairing inspiration','搭配灵感');
  return `<div class="coverTitle">
- <div class="coverKicker">${bi('In season','当季食材')}　/　${bi(month,(plateIndex+1)+' 月')}</div>
- <h2 aria-live="polite" aria-atomic="true">${titleCut(name)}</h2>
- ${chinese?`<div class="cnPour">${cn}</div>`:''}</div>
+ <div class="coverKicker">${tab}　/　${i<12?bi('In season','当季食材'):bi('Bar pairing','本月搭配')}${preview?btn('currentMonth',bi('Today','回到本月'),'under'):''}</div>
+ <h2>${titleCut(name)}</h2>${chinese?`<div class="cnPour">${cn}</div>`:''}</div>
  <div class="poster marketPrint${artStill?' artStill':''}">
- ${a(id,marketPrint(plateIndex),'fruitLink',aria)}
- ${btn('still',motionLabel(),'pausePrint',`aria-pressed="${artStill}"`)}</div>
+ ${a(id,marketPrint(i),'fruitLink',aria)}
+ <div class="foodTabs" role="group" aria-label="${bi('This month’s ingredients','本月食材')}">${list.map((j,n)=>{const item=foodInfo(j),hint=bi(item[0],item[1]);return btn('chooseFood','<span></span>','foodDot',`data-food="${n}" aria-pressed="${n===foodIndex}" aria-label="${hint}" title="${hint}"`)}).join('')}</div>
+ ${btn('still',motionLabel(artStill),'pausePrint',`aria-pressed="${artStill}"`)}</div>
  <div class="coverDetails">
  <p>${bi(english,zhText)}</p><div class="pourActions">
  ${a(id,label+ic('next'),'solid pourLink',aria)}
@@ -2190,16 +2412,40 @@ function featuredPour(){
  ${btn('turnPour',ic('prev'),'flip',`data-step="-1" aria-label="${bi('Previous month','上个月')}"`)}
  <span>${two(plateIndex+1)} <i>/</i> 12</span>
  ${btn('turnPour',ic('next'),'flip',`data-step="1" aria-label="${bi('Next month','下个月')}"`)}</div></div>
- <div class="seasonCredit">${a(id,e(drink),'seasonDrink')} <i>·</i> ${ext(marketGuide,bi('S. California market guide','南加州时令参考'))}</div></div>`;
+ <div class="seasonCredit">${a(id,e(drink),'seasonDrink')} <i>·</i> ${credit}</div></div>`;
 }
-function motionLabel(){
- return `<span class="typeText">${bi('Pause animation','暂停动效')}</span><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="${artStill?'M5 2L18 10L5 18Z':'M4 3h4v14H4ZM12 3h4v14h-4Z'}"/></svg>`;
+function motionLabel(paused){
+ return `<span class="typeText">${paused?bi('Play animation','播放动效'):bi('Pause animation','暂停动效')}</span><svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="${paused?'M5 2L18 10L5 18Z':'M4 3h4v14H4ZM12 3h4v14h-4Z'}"/></svg>`;
 }
 function pausePrint(b){
- artStill=!artStill;
- b.innerHTML=motionLabel();
+ artStill=!artStill;lastFood=Date.now();
+ b.innerHTML=motionLabel(artStill);
  b.setAttribute('aria-pressed',String(artStill));
  $('.marketPrint')?.classList.toggle('artStill',artStill);
+}
+function paintSeason(dir=1){
+ const panel=$('#coverPour');if(!panel)return;
+ lastFood=Date.now();
+ panel.innerHTML=featuredPour();
+ if(quietScreen()||artStill)return;
+ const anim=(cls,frames)=>panel.querySelector(cls)?.animate?.(frames,{duration:760,easing:'cubic-bezier(.19,.76,.21,1)'});
+ anim('.marketPrint .plateGlass',[{opacity:0,transform:`translateX(${dir*235}px) rotate(${dir*62}deg)`},{opacity:1,transform:`translateX(${-dir*9}px) rotate(${-dir*4}deg)`,offset:.79},{transform:'translateX(0) rotate(0deg)'}]);
+ for(const sel of ['.coverTitle','.coverDetails'])anim(sel,[{opacity:.2,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}]);
+}
+function chooseFood(b){
+ const k=+b.dataset.food,dir=k<foodIndex?-1:1;
+ foodIndex=k;paintSeason(dir);
+ if(b.matches?.(':focus-visible'))$(`[data-food="${k}"]`)?.focus({preventScroll:true});
+}
+window.setInterval?.(()=>{
+ const panel=$('#coverPour');
+ if(!panel||document.hidden||modal.open||artStill||Date.now()-lastFood<8000)return;
+ const rect=panel.getBoundingClientRect();
+ if(rect.bottom<50||rect.top>window.innerHeight||panel.querySelector('a:hover')||panel.querySelector(':focus-visible:not(.pausePrint)'))return;
+ foodIndex=(foodIndex+1)%monthlyPlates[plateIndex].length;paintSeason();
+},450);
+function winterHit(s){
+ return /柿子|柿肉|persimmon/i.test(s)?a(winterSour.id,e(myTitle(atKey(winterSour.id)))+' · '+myCredit(atKey(winterSour.id))+' '+ic('next'),'related'):'';
 }
 let coverTouch=null;
 document.addEventListener('touchstart',ev=>{
@@ -2211,7 +2457,7 @@ document.addEventListener('touchend',ev=>{
  coverTouch=null;
  if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy)*1.7&&$('#coverPour')){
   if(ev.cancelable)ev.preventDefault();
-  turnPour({dataset:{step:dx<0?1:-1},touch:true});
+  const dir=dx<0?1:-1;foodIndex=(foodIndex+dir+monthlyPlates[plateIndex].length)%monthlyPlates[plateIndex].length;paintSeason(dir);
  }
 },{passive:false});
 document.addEventListener('touchcancel',()=>{coverTouch=null});
@@ -2228,8 +2474,16 @@ function marketPrint(i){
  ['#eca181','#cfb854','#97722b','#fbe288','#fbecb6','#66472a'],
  ['#9eb8a0','#ec4226','#ab211a','#ff9463','#ffe9bb','#673c26'],
  ['#e3b162','#d53230','#97172c','#fc7256','#f6b298','#9c1527'],
- ['#f48655','#ffce25','#dc7814','#ffef8b','#ffcf2b','#d97b0c']
- ][i];
+ null
+ ][i]||({
+  13:['#9db5a0','#c06a33','#914128','#f7b456','#c87736','#581e12'],
+  14:['#92bbaa','#eca665','#8b4b2e','#ffe298','#f8810f','#672816'],
+  15:['#feb933','#c73927','#96b8a3','#ffe49e','#f9ecbe','#541f21'],
+  16:['#f2be58','#c63e27','#8b1b1e','#f69f66','#f78652','#853420'],
+  18:['#dc9c58','#8b4429','#4b2c1b','#e28e53','#d9a560','#291e17'],
+  19:['#97b69f','#81b19d','#96b8a3','#ffe49e','#f9ecbe','#48646a'],
+  21:['#93bca9','#f9ce5b','#ef9123','#ffdc6e','#f4cc65','#8c6a23']
+ }[i]||(i===11?['#afbf96','#fb7023','#c53b13','#ffb722','#ff9f36','#702e15']:['#ffc65b','#6d9936','#466849','#ffea76','#a2be53','#384f27']));
  const ink='#25231c',pale='#fff8db',leaf='#466548',deep='#183e34',lime='#b9c34c',base='market'+i;
  const dot=`url(#${base}Dot)`,speck=`url(#${base}Fleck)`;
  const repeat=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('');
@@ -2318,7 +2572,57 @@ function orchard(){
     repeat(13,k=>at(0,0,(-79+(k%8)*22)+(k>=8?25:0),1,at(0,k<8?101:59,0,1,path('M0-9Q-9 7 0 7Q9 7 0-9Z',core))))+line('M-160 0H160',ink,3);
   return at(228,139,-17,1.14,wedge)+at(334,281,21,.54,wedge);
  }
- const whole=([0,1,11].includes(i)?citrus:i===2?berries:i===4?cherry:i===6?melon:i===7?grapes:orchard)();
+function persimmons(){
+  const skin='M-135-13C-131-84-60-100-5-86C59-104 129-77 134-16C146 71 78 105 14 106C-87 114-149 59-135-13Z';
+  const fruitBody=path(skin,peel,4)+path(skin,speck)+path('M-133 20Q-25 107 119-40L132-15Q145 68 45 101C-46 117-111 85-133 20Z',low)+path('M-126 25Q18 54 104-51Q112 29 29 78Q-80 96-126 25Z',dot)+
+   path('M-118-20Q-102-80-34-74Q-88-54-82-17Q-108 5-118-20Z',high)+line('M-103-29Q-96-49-73-55',pale,7)+oval(-110,-14,5,6,pale)+
+   line('M-26-73Q-68 5-19 91M42-70Q95-7 51 79',low,2.6)+
+   at(0,-77,6,1,repeat(4,k=>at(0,0,k*90+15,1,path('M0 0Q-36-31 0-62Q29-34 0 0Z',k%2?leaf:deep,3)+line('M0-9Q-10-36 1-52',lime,3))))+
+   path('M-9-74L-16-116L-3-119L9-74Z',leaf,3)+line('M-9-107L-5-88',lime,3);
+  const half=circle(91,low,4)+circle(85,high)+circle(77,fruit)+circle(69,dot)+repeat(8,j=>at(0,0,j*45,1,
+   path('M0-5Q-32-58 0-70Q24-58 0-5Z','#ff8a20')+path('M0-8Q-15-41 1-53Q16-39 0-8Z',low)+path('M0-19Q-5-38 0-40Q5-36 0-19Z',core)+line('M-3-22Q-12-46-4-53',high,2.8)))+circle(9,pale)+line('M-63-47Q-46-74-14-77',pale,5);
+  return at(202,213,-14,1.09,fruitBody)+at(336,265,15,1.02,half);
+ }
+ function pantryArt(){
+  const green=i===20?'#719e54':'#66883e';
+  if(i===13){
+   const stick=path('M-127-22Q-119-34 96-26C129-26 133 27 104 28L-115 25Q-141 20-127-22Z',peel,4)+
+    path('M-125 0L123-6Q136 17 107 26L-117 23Z',low)+path('M-125-11Q20-4 91-16L95 13L-123 21Z',dot)+
+    line('M-96-14L70-19M-29-6L40-7M-106-6L-45-6M-63 16L40 14',high,3)+oval(102,0,22,27,fruit,4)+
+    line('M116-15C90-34 81 25 109 15C131 1 103-17 102 0Q108-5 108 4',core,5);
+   const flower=repeat(8,k=>at(0,0,45*k,1,path('M0 0Q-21-21-3-56Q24-27 0 0Z',peel,3)+oval(0,-27,6,16,core)+oval(2,-24,3,9,high)));
+   return at(240,163,-40,1.25,stick)+at(205,216,-32,1.28,stick)+at(251,269,-13,1.14,stick)+at(342,283,8,1.2,flower)+at(147,302,25,.8,flower);
+  }
+  if(i===14){
+   const shell='M-82 0C-83-50-35-122 1-118C57-117 93-26 86 10Q82 95-2 95Q-80 96-82 0Z';
+   return at(176,196,-24,1.14,path(shell,peel,4)+path(shell,speck)+path('M-77 20Q12 65 68-54Q125 72 1 93Q-58 88-77 20Z',dot)+line('M-51-32Q-41-66-11-78',pale,13))+
+    at(307,255,8,1.13,path('M-101-15Q-4-140 100-18C109 54 29 88-17 76Q-98 54-101-15Z',pale,4)+oval(0,-15,99,49,'#ffe4a4',3)+oval(0,-28,63,53,fruit,4)+oval(4,-33,52,44,'#ffb415')+line('M-36-46Q-31-63-8-64',pale,9)+path('M-100-21L-69-6L-58 14L-37 7L-14 29L0 10L29 19L51 2L68 10L99-19Q107 60 5 80Q-94 80-100-21Z',peel,4)+path('M-79 19Q26 78 93-5Q83 67 4 76Q-56 72-79 19Z',dot));
+  }
+  if(i===15||i===19){
+   const jug=path('M50-29Q150-86 136 12Q129 71 58 75L55 47Q115 35 108-8Q108-27 54 3Z',pale,5)+
+    path('M-104-86Q-110-105-69-101L38-97Q82-94 64-65Q54-22 86 20Q123 120 8 124C-114 133-109 64-89 19Q-65-34-104-86Z','#cee1d4',5)+
+    path('M-75-23Q-9-42 62-23Q135 115 5 116Q-129 125-75-23Z',pale,3)+
+    path('M-66 79Q44 131 67-5L89 44Q88 120-13 113Z',dot)+
+    path('M-99-88Q-49-124 56-95Q95-68-75-63Z',low,4)+line('M-54-80L25-86M-51-42L-66 11M-68 24L-68 46',pale,8);
+   const swirl=path('M-82 3Q-100-29-42-43Q-71-68-3-87Q36-96 16-123Q78-107 60-58Q99-43 81 0Z',pale,4)+line('M-49-41Q31-34 55-61M-80-11L83-11',low,4)+path('M-105-15H102Q94 74 1 78Q-84 79-105-15Z',peel,4)+path('M-95-5Q3 63 92 5Q54 86-29 69Z',dot)+line('M-77 6Q-65 30-43 36',pale,6);
+   return at(205,184,-12,1.2,jug)+at(325,282,5,.89,i===15?swirl:path('M-72-88H76L62 66Q-4 92-62 67Z',pale,4)+oval(2,-88,74,15,'#fef7df',4)+line('M-45-59L-37 42',low,6));
+  }
+  if(i===16){
+   const rash=path('M-152-21Q-90-67-23-37Q25-9 83-32L153-46L169 24Q68 58-11 25Q-56 7-146 58Z',peel,5)+
+    path('M-151-6Q-84-42-25-21Q22 7 82-14L156-32L162-11Q49 31-9 2Q-85-21-148 22Z',pale)+
+    path('M-144 28Q-75-6-16 16Q67 39 162 4L167 20Q78 50-11 22Q-81 0-145 53Z',high)+
+    path('M-143-21Q-72-65-13-34Q46-7 149-43L159-10Q46 31-21-2Q-94-28-145 18Z',dot)+line('M-104-24Q-69-39-39-27M44 19L101 10',low,4);
+   return at(219,155,-26,1,rash)+at(267,210,-20,.97,rash)+at(248,267,-8,1.05,rash);
+  }
+  if(i===18){
+   const bean=oval(0,0,63,91,peel,5)+path('M-60 8Q25 53 48-51Q89 34 15 86Q-45 94-60 8Z',dot)+line('M7-85C-43-27 47 29-6 87',core,10)+line('M-44-18Q-48-41-24-55',high,6);
+   return at(200,200,32,1.44,bean)+at(332,213,22,1.09,bean)+at(257,301,72,.78,bean);
+  }
+  if(i===21)return at(250,219,-15,1.04,path('M-153-39L0-121L154-65V47L-6 113L-151 79Z',peel,5)+path('M-153-39L0-121L154-65L-10 4Z',pale,4)+path('M-9 4L154-65V47L-6 113Z',low,4)+path('M-6 27L149-52L152 38L-6 108Z',dot)+line('M-132-13L-135 59L-76 77',pale,6)+path('M55-112C-31-158-138-43-4-48Q-31-63 18-77Q62-84 55-112Z',high,4));
+  const herb=path('M0 0Q-123-76 1-214Q119-65 0 0Z',green,4)+path('M0-1Q-27-109 1-210Q113-68 0-1Z',leaf)+path('M0-4Q-89-113 0-195Z',dot)+line('M0 28Q-9-69 1-195M-3-40L37-101M-4-91L27-141M-4-59L-43-126M-5-106L-25-150',lime,5);
+  return at(236,319,-44,1.1,herb)+at(241,320,3,1.26,herb)+at(243,318,53,1.03,herb)+at(251,325,-7,.74,herb);
+ }
+ const whole=(i===11?persimmons:i>=13?pantryArt:[0,1].includes(i)?citrus:i===2?berries:i===4?cherry:i===6?melon:i===7?grapes:orchard)();
  const zest=at(366,62,26,.85,`<g class="zestLoop">${
   path('M-49 4Q-23-31 8-10Q32 3 48-30L54-17Q38 13 13 1Q-15-15-48 17Z',peel,2.5)+
   line('M-40 4Q-20-18 7-6',pale,2.4)+oval(53,-38,3,4,low)
@@ -2329,15 +2633,15 @@ function orchard(){
  <g class="plateSun">${oval(249,186,165,165,sun)+oval(249,186,165,165,speck)+path('M85 202A165 165 0 0 0 414 184Q204 326 85 202Z',dot)}</g>
  ${at(245,338,-4,1,oval(0,0,188,20,ink)+path('M-164 15L137 17L-122 32L-78 23L-213 25Z',peel)+path('M-59 20L137 13L187 21L-6 30Z',dot))}
  <g class="plateGlass">${whole}</g>
- ${[0,1,11].includes(i)?zest:''}
+ ${[0,1].includes(i)?zest:''}
  <g class="juiceSpark">${shine(i===2?52:73,104,1)+shine(i===2?32:51,131,.46)+shine(i===6?457:432,192,.88)+shine(i===6?474:449,168,.43)}</g>
  <g class="juiceDots">${at(412,147,32,.9,path('M0 16C-23-16 24-25 0 16Z',fruit,2))+oval(431,126,3.5,4,core)+oval(68,183,4,4,leaf)}</g></svg>`;
 }
 
 // The olive on the pick is the existing Atlas mascot, animated out of the bowl.
 const olivePrint='<g stroke="#211f18" stroke-width="3.3" stroke-linejoin="round"><path fill="#faf5e4" d="M59 36 84 9l3 4-25 27Z"/><circle cx="86.4" cy="9.8" r="6.5" fill="#242017" stroke-width="2"/><ellipse cx="84.8" cy="7.5" rx="3.4" ry="2.9" fill="#fbf4da" stroke="none"/><path fill="#aaa52e" d="M16 69C5 53 21 30 43 23c14-5 27-3 35 7 13 18-2 40-24 47-18 6-32 2-38-8Z"/></g><path fill="#74731d" d="M15 62c18 18 48-4 50-14l15-10q5 22-22 36C38 83 18 78 15 62Z"/><path fill="#cfbf39" d="M16 55C18 34 47 18 66 24 48 25 27 37 16 55Z"/><path fill="#484d19" d="M28 76Q44 79 61 68l-1 3q-13 10-32 5M65 65l5-4-1 4-5 3Z"/><path fill="#fff0af" d="M20 48Q28 32 40 32L30 40l-1-1Zm15-8 8-8 2 1Z"/><g transform="rotate(-15 69 41)"><ellipse cx="69.5" cy="41" rx="11.7" ry="15.2" fill="#d2bd46"/><ellipse cx="70" cy="40" rx="10.4" ry="13.7" fill="#282010"/><path fill="#e94510" d="M67 29c11-1 16 22 4 23-7 0-8-12-7-16l3 2-2-6Z"/><path fill="#ff9827" d="M69 31q7 4 7 10Z"/></g><g fill="#191a10" class="oliveEyes"><ellipse cx="35.6" cy="51.6" rx="3.1" ry="6.4"/><ellipse cx="47.2" cy="51" rx="3.1" ry="6.5"/></g><g fill="#4b4f17"><circle cx="27" cy="60" r="1"/><circle cx="30" cy="64" r="1.3"/><circle cx="55" cy="60" r="1.2"/><circle cx="52" cy="63" r=".9"/><circle cx="43" cy="68" r="1.3"/><circle cx="49" cy="66" r="1.2"/><circle cx="39" cy="71" r="1"/></g><circle fill="#3f4212" cx="22" cy="70" r="5.1"/><path fill="#fff7d8" stroke="#242017" stroke-width="2.4" d="m3 92 18-24q4 0 4 4Z" stroke-linejoin="round"/>';
-function brandMark(front,section){
- const glass=`<svg class="pressSeal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" aria-hidden="true">
+function martiniGlass(){
+ return `<svg class="pressSeal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" aria-hidden="true">
  <g stroke="#24221b" stroke-linecap="round" stroke-linejoin="round">
  <path d="M55 57L55 99M32 101Q55 93 78 101Q54 107 32 101Z" fill="#fff4dc" stroke-width="5"/>
  <path d="M5 25L50 67Q55 71 60 67L105 25Z" fill="#fffaf0" stroke-width="4.8"/>
@@ -2347,10 +2651,13 @@ function brandMark(front,section){
  <path d="M13 6V18M7 12H19" stroke-width="3.5"/>
  </g>
  <g class="flyingOlive"><g transform="translate(36 -10) scale(.665)">${olivePrint}</g></g></svg>`;
+ }
+function brandMark(front,section){
+ const glass=martiniGlass();
  const logo=a('',titleCut('Flavor Atlas'),'brandHome','aria-label="Flavor Atlas home"');
  const title=bi('Menu','菜单');
  const button=btn('martini',glass,'martiniBtn',`aria-label="${bi('Martini menu','马天尼菜单')}" aria-controls="pourMenu" aria-expanded="false" title="${title}"`);
- const places=[['','In season','当季食材'],['creators','Creator recipes','博主特调'],...nav];
+ const places=[['collection','My Collection','我的收藏'],['tonight','Tonight’s Menu','今晚酒单'],['','In season','当季食材'],['creators','Creator recipes','博主特调'],...nav,['amaro','Amaro Guide','阿玛罗指南'],['catalog','Recipe index','配方索引']];
  const menu=`<div role="navigation" id="pourMenu" aria-label="${title}" hidden>
  <div class="mHead"><svg viewBox="0 0 96 96" aria-hidden="true">${olivePrint}</svg> ${title} ${btn('martini',ic('close'),'mClose',`aria-label="${bi('Close menu','关闭菜单')}"`)}</div>
  <div class="mPlaces">${places.map(([id,en,cn])=>a(id,(chinese&&cn?cn:en)+ic('next'),'',section===id?'aria-current="page"':'')).join('')}</div></div>`;
@@ -2374,7 +2681,7 @@ document.addEventListener('focusin',ev=>{
 function home(){
  return `<section class="wrap bill" aria-label="House menu">
  ${illustratedIndex()}
- <div class="menuEnd">${a('drinks','All drinks '+ic('next'),'moreJournal')}${a('frameworks','Cocktail frameworks '+ic('next'),'moreJournal')}${a('amaro','Amaro Guide '+ic('next'),'moreJournal')}${a('bottles','Ingredient library '+ic('next'),'moreJournal')}</div></section>`
+ </section>`
 }
 function head(tag,title,sub='',tools=''){
  return `<div class="sectHead"><div>${tag?'<div class="kicker">'+tag+'</div>':''}<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${tools}</div>`;
@@ -2396,7 +2703,7 @@ function browse(page){
  const select=`<select aria-label="${bs||ref?'Sort':'Filter'} ${title}" id="listFilter">${opts.map(([v,l])=>`<option value="${v}" ${v===listFilter?'selected':''}>${l}</option>`).join('')}</select>`;
  const tools=bs?btn('extras','Other modifiers '+ic('next'),'minor'):full?a('finder','Filters '+ic('filter'),'minor')+a('compare','Compare','minor'):ref?a('atlas',sets.length+' sets','minor')+btn('indexes','Filters '+ic('filter'),'minor'):original?'':a('compare',pairIcon+' Compare','minor')+btn('topics','Themes','minor');
  return head(full||bs?'':a('drinks','Drinks'),title,'',barSearch(bs?'Search amaro or flavors':'Search drinks or flavors'))+
- `${ref?starsBanner():''}${full?collectionLinks():bs?amaroIntro():""}<div class="filterRow">${select}${ref?framePicker():''}${tools}<span class="code" id="count" role="status"></span></div><div id="shelf"></div>`
+ `${ref?drinkRail():''}${ref?starsBanner():''}${full?collectionLinks():bs?amaroIntro():""}<div class="filterRow">${select}${ref?framePicker():''}${tools}<span class="code" id="count" role="status"></span></div><div id="shelf"></div>`
 }
 function shelf(){
  let data=catalog.filter(d=>matches(d,$('#q')?.value||''));
@@ -2420,7 +2727,7 @@ const setPath=i=>'set/'+pad((i+sets.length)%sets.length+1);
 function atlasPage(i){
  const group=refs.slice(i*3,i*3+3);
  return head(`Recipes <i>/</i> ${two(group[0].part+1)} &nbsp; ${e(chapters[group[0].part])}`,e(sets[i]),'',pager(setPath(i-1),setPath(i+1),'Set '+pad(i+1)+' / '+sets.length))+
- `<div class="atlasControls">${a('catalog','All '+refs.length+' recipes '+ic('next'),'under')}${btn('sets','Jump to set')}${btn('indexes','Ingredients & flavors')}${a('practice','Exercises')}${a('guide','Field guide')}${units()}</div>
+ `${drinkRail()}<div class="atlasControls">${a('catalog','All '+refs.length+' recipes '+ic('next'),'under')}${btn('sets','Jump to set')}${btn('indexes','Ingredients & flavors')}${a('practice','Exercises')}${a('guide','Field guide')}${units()}</div>
  <div class="cols spread">${group.map(d=>card(d,true)).join('')}</div>`
 }
 const relatedLink=r=>a(r.id,`<span class="code">${e(r.id)}</span> ${e(r.title)} ${ic('next')}`,'related');
@@ -2443,7 +2750,7 @@ function wheelPane(d,custom,customCenter){
 }
 function singleHead(d){
  return `<h1 class="name ${d.title.length>19?'long':''}">${e(d.title)}</h1>${originalTitle(d.title)}${tags(d)}
- <div class="meta">${[alcohol(d),d.versions&&!d.givenGlass?'':e(chinese?({Martini:'马天尼杯',Highball:'高球杯',Collins:'柯林斯杯',Shot:'一口杯',Toddy:'热饮杯'}[d.glass]||zh(d.glass)):d.glass),e(d.ice)].filter(Boolean).join('<span>/</span>')}</div>${familyLink(d)}${d.items?compareLink(d):''}`
+ <div class="meta">${[alcohol(d),d.versions&&!d.givenGlass?'':e(chinese?({Martini:'马天尼杯',Highball:'高球杯',Collins:'柯林斯杯',Shot:'一口杯',Toddy:'热饮杯'}[d.glass]||zh(d.glass)):d.glass),e(d.ice)].filter(Boolean).join('<span>/</span>')}</div>${familyLink(d)}${d.items?compareLink(d):''}${saveBar(myKey(d))}`
 }
 const captionLink=(s,t)=>a(s,t,'minor');
 function previousNext(d,arr){
@@ -2563,7 +2870,7 @@ function hit(d){
  if(d.items||d.versions)return indexHit(getVer(d));
  return a(d.id,`<span class="code">${d.name||d.id.startsWith('serve/')?'Amaro':d.tech&&!d.versions?'Idea':d.id}</span><span><strong>${e(d.title||(chinese?d.cnTitle:d.name))}</strong><small>${e(d.tags?.split(' ').join(' · ')||d.recipe.title)}</small></span>${ic('next')}`,'hit')
 }
-function emptyResult(cmd){return `<div class="empty"><h3>No matches</h3>${btn(cmd,'Clear filters','under')}</div>`}
+function emptyResult(cmd){return `<div class="empty">${miniBartender()}<h3>No matches</h3>${btn(cmd,'Clear filters','under')}</div>`}
 const modal=$('#modal');
 function show(title,content){
  modal.innerHTML=`<div class="modalTop"><h2 id="modalHead">${title}</h2>${btn('close',ic('close'),'square','aria-label="Close"')}</div><div class="modalBody">${content}</div>`;
@@ -2574,14 +2881,14 @@ function find(q=''){
  showHits(q);$('#lookup').focus();$('#lookup').select();
 }
 function showHits(q){
- const r=hits(q),notes=q.trim()?creatorHits(q)+bSearchResult(q)+frameHits(q)+quickNotes(q):'';
+ const r=hits(q),notes=q.trim()?winterHit(q)+creatorHits(q)+bSearchResult(q)+frameHits(q)+quickNotes(q):'';
  $('#hits').innerHTML=!q.trim()?`<div class="kicker">Try an ingredient or flavor</div><div class="chips">${['Marmalade','Smoky','Milk wash','Grapefruit','杏子 朗姆','R071'].map(v=>chip(v)).join('')}</div><div class="kicker">Explore</div><div class="chips">${btn('indexes','Flavor index','chip') }${a('frameworks','Cocktail frameworks','chip')}${a('catalog','A–Z','chip')}${a('bottles','Ingredients','chip')}${a('amaro','Amaro Guide','chip')}</div>`:
  notes+(r.length?`<p class="code" role="status">${r.length} matches</p>`+r.map(hit).join(''):notes?'':emptyResult('find'));
 }
 function notify(s){$('#toast').textContent=s;$('#toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('on'),2400)}
 function recipeText(d){
  const local=s=>chinese?zh(s):s;
- return [chinese?zh(d.title)+' / '+d.title:d.title,d.stars?local(d.source):'',local(d.tags.split(' ').join(' · ')),d.abv!=null?'ABV ~ '+d.abv+'%':'',...d.items.map(([k,q,p])=>local(p||k)+' — '+measure(local(q))),measure(local(d.method)),d.garnish&&local('Garnish')+' · '+measure(chinese&&d.zh?.garnish||local(d.garnish))].filter(Boolean).join('\n');
+ return [chinese?zh(d.title)+' / '+d.title:d.title,d.stars?local(d.source):'',local(d.tags.split(' ').join(' · ')),d.abv!=null?'ABV ~ '+d.abv+'%':'',...d.items.map(([k,q,p])=>(chinese&&k==='Orange'&&/ml/.test(q)?'橙':local(p||k))+' — '+measure(local(q))),measure(local(d.method)),d.garnish&&local('Garnish')+' · '+measure(chinese&&d.zh?.garnish||local(d.garnish))].filter(Boolean).join('\n');
 }
 async function copy(text,title){
  try{await navigator.clipboard.writeText(text);notify(title+' copied')}
@@ -3408,7 +3715,7 @@ function bSpec(c){
  inner+='<section class="bStepCard bPour"><div class="bHead"><span>'+two(steps.length+1)+'</span><h2>'+bi(c.id==='RB22'?'Suggested serve':'To serve',c.id==='RB22'?'单杯搭配建议':'临出杯')+'</h2><small>'+(c.finish.length&&!bOriginal&&n>1?bi('Totals for '+n+' glasses',n+' 杯合计'):bi('Per glass','单杯'))+'</small></div>'+
  (c.finish.length?bQuant(c.finish,bOriginal?1:n):'')+'<p>'+e(bi(c.en[2],c.serve))+'</p></section>';
  const other=(c.related.length?c.related:[batchCatalog[(idx+1)%batchCatalog.length].id,batchCatalog[(idx+2)%batchCatalog.length].id]).map(k=>bGet(k)).filter(Boolean);
- return '<div class="bPage" translate="no">'+intro+'<div class="bBody"><div class="bWork">'+control+'<p class="bTip">'+tip+'</p>'+inner+'</div>'+
+ return '<div class="bPage" translate="no">'+intro+saveBar(bKey(c))+'<div class="bBody"><div class="bWork">'+control+'<p class="bTip">'+tip+'</p>'+inner+'</div>'+
  '<aside class="bAside"><h3>'+bi('Recipe notes','配比说明')+'</h3><p>'+bi('Ingredients and ratios are credited to the named creator. The batch split and trial quantities are editorial suggestions. Service instructions describe one glass.','配比来自署名作者。预调与现加的划分、小批试做量为整理建议，出杯说明按单杯写。')+'</p><p>'+bi('Bar measure 30 ml ≈ 1 oz. Step text keeps ml. Make larger batches for small weights or partial drops.','量杯换算 30 ml ≈ 1 oz。步骤保留 ml，极小克重或半滴建议放大制作。')+'</p>'+
  (c.date?'<p>roof bar　·　'+bi('Xiaohongshu ID','小红书号')+' 1557941200</p>':'')+
  '<h3>'+bi(c.related.length?'Compare variations':'Keep exploring',c.related.length?'对照试做':'继续浏览')+'</h3>'+other.map(m=>a(bKey(m),e(bName(m))+' '+ic('next'),'bRel')).join('')+'<div class="bLinks">'+a('batch/milk',bi('Milk wash','奶洗')+' · 31')+a('batch/fat',bi('Fat wash','油洗')+' · 5')+'</div></aside></div></div>';
@@ -3482,7 +3789,7 @@ function creatorDetail(c){
  <div class="bContext">${a('creators',ic('prev')+bi('Creator recipes','博主特调'))}${btn('share',ic('share')+bi('Copy link','复制链接'))}</div>
  <section class="bSpecHead cHead"><div><div class="kicker">${c.id}　/　${a(cByLink(c),'@'+e(c.by),'under')}</div>
  <h1>${e(cLabel(c))}</h1><div class="cCitation">${ext(search,bi('Search Xiaohongshu','在小红书搜索'))}　<span lang="zh-CN">${e(c.post)}</span></div></div>${units()}</section>
- <div class="cColumns"><section class="cSource"><div class="code">01　/　@${e(c.by)}</div><h2>${bi('From the post','原帖记录')}</h2>
+ ${saveBar(cPath(c))}<div class="cColumns"><section class="cSource"><div class="code">01　/　@${e(c.by)}</div><h2>${bi('From the post','原帖记录')}</h2>
  ${cRows(c.source)}<p>${e(cLang(c.note))}</p></section>
  <section class="cProposed"><div class="code">02　/　${gloss}</div><h2>${c.trial?bi('One-glass trial','单杯试调建议'):bi('To serve','建议做法')}</h2>
  ${c.trial?'<p class="trialNote">'+bi('An estimate based on the listed ingredients. The quantities and method below are Atlas suggestions.','以下用量和做法由 Flavor Atlas 根据原帖配料推算，供第一次试做参考。')+'</p>'+cRows(c.trial):''}
@@ -3503,9 +3810,9 @@ function draftFor(c){
 function trialEditor(c){
  const draft=draftFor(c);
  return `<details class="cDraft"><summary>${bi('Adjust my pour','调整我的用量')}</summary>
- <p>${bi('Edit in ml. Kept in this tab only. Copy your version before closing it.','用毫升修改，仅在当前标签页保留。关闭前可以复制自己的版本。')}</p>
+ <p>${bi('Draft in ml. Save your version to keep it in My Collection.','用毫升修改。临时草稿仅在当前标签页保留，保存后可在我的收藏里查看。')}</p>
  ${(c.trial||c.source).map((r,i)=>cML(r)?`<label>${e(cLang(r))}<input class="cDose" type="number" required step="any" min="0" max="5000" inputmode="decimal" data-row="${i}" value="${draft[i]}"> ml</label>`:'').join('')}
- <div>${btn('copyTrial',bi('Copy my version','复制我的版本'),'chip')}${btn('resetTrial',bi('Reset','恢复初始值'),'under')}</div></details>`;
+ <div>${btn('saveDraft',bi('Save my version','保存我的版本'),'chip')}${btn('copyTrial',bi('Copy my version','复制我的版本'),'chip')}${btn('resetTrial',bi('Reset','恢复初始值'),'under')}</div></details>`;
 }
 function updateDraft(el){
  if(!el.classList.contains('cDose')||!el.validity.valid)return;
@@ -3531,16 +3838,583 @@ const creatorActions={
  }
 };
 
+// Short editorial portraits for the menu. These are independent of anyone’s tasting log.
+const drinkPoems={
+ 'season/persimmon':['A spoonful of sunset. Soft persimmon settles into bourbon, then lemon cuts a bright seam through the maple.','挖一勺快要流出来的夕阳。柿肉在波本里化开，枫糖黏住舌尖，柠檬把天边划亮。'],
+ R043:['An orange peel snaps over a red dusk. Juniper needles poke through the sweetness, and the bitter note stays until the ice goes quiet.','橙皮在绯红的暮色里啪地一响。杜松从甜味美思里露出针尖，冰块安静了，苦味还在。'],
+ R127:['A white shirt in the Caribbean sun. Lime pulls the crease taut, and a little sugar lets the rum breathe.','像海风里晾着的一件白衬衫。青柠把布面绷得笔挺，糖一松手，朗姆的蔗香就透了出来。'],
+ R055:['A herb garden after rain. Lime lights up the wet leaves and a cherry stone clicks against the glass.','雨刚停，草药园里叶片还湿着。青柠照亮一片深绿，末了，樱桃核在杯壁上轻轻一磕。'],
+ R226:['Lemon on the first curve, orange on the second. Cognac leaves a long, warm trail of polished oak.','第一道弯是柠檬，第二道是橙香。车开远了，干邑暖烘烘的木头气息还留在外套上。'],
+ R085:['A corner booth after midnight. Rye has a peppery bite, vermouth the deep red softness of velvet.','午夜过后的角落卡座。黑麦辛辣，甜味美思像暗红丝绒，苦精在灯灭之前又说了一句。'],
+ R050:['A meadow folded into a cold glass. Honey clings to the lip, lemon flickers, and the gin smells of sun-warmed pine.','一小片草甸折进冰凉的杯子。蜂蜜黏在唇边，柠檬一闪，金酒里浮出晒暖的松针香。'],
+ R028:['The last corner of a diner at dawn. Bacon smoke lifts off the bourbon and maple pools at the edges.','清早小餐馆的最后一张空桌。培根烟香从波本里升起来，枫糖沿着杯边淌了一小圈。'],
+ R032:['An espresso pulled after dark. The crema gives way to cold coffee and a clean, hard edge of spirit.','深夜才萃出的浓缩。嘴唇穿过一层绵密的泡，迎面碰上冷咖啡和利落的酒劲。'],
+ R063:['Orange blossom drifts above a cloud of cream. Soda pushes the whole thing just over the rim.','橙花水悬在奶油云上，苏打水悄悄把云顶推过了杯沿。'],
+ R166:['Butter melts into dark rum like a pat of gold on hot toast. Cinnamon follows the steam up to your nose.','黄油在深色朗姆里慢慢融化，像热吐司上的一小块金子。肉桂跟着热气往鼻尖跑。'],
+ R244:['Ruby port slips into a satin jacket of yolk. Dark fruit, a soft weight, and a little brandy heat underneath.','红宝石波特裹上一层蛋黄缎面。深色果香沉甸甸的，底下藏着白兰地的一点热。'],
+ C001:['Roast coffee meets a cold gust of Fernet. A wisp of mezcal smoke is the last thing out the door.','咖啡豆刚出炉，费奈特带来一阵凉风。最后一个溜出门的，是梅斯卡尔那缕烟。'],
+ C002:['Grapefruit at low tide. Lime turns the light up and maraschino leaves a faint almond echo.','退潮时剥开一只西柚。青柠把光线调亮，黑樱桃酒留下淡淡的杏仁尾音。'],
+ C003:['Two rums under an apricot sky. The amari pull the fruit back toward bark, roots and evening shade.','两种朗姆托起一片杏色的天。两支阿玛罗慢慢把果香拉回树皮、根茎和傍晚的阴影。'],
+ C004:['Pink grapefruit fizz, a little yuzu lightning, then a slow bitter sunset of Campari.','粉西柚的气泡噼啪作响，柚子香像一道小闪电。金巴利的苦慢慢落下去，像晚霞。'],
+ C005:['Pineapple rushes in like surf. Three rums pull the tide back, leaving lime and passion fruit on the sand.','菠萝像浪头一样涌上来。三支朗姆把潮水拉回去，沙滩上还留着青柠和百香果。'],
+ C006:['The scent of a tomato vine on your fingers, the chill of a stemmed glass in your hand.','指尖还沾着番茄藤的青气，掌心已经握住冰凉的杯脚。'],
+ C007:['A yellow flash of gentian, then the cool, puckering green of a gimlet.','龙胆亮得发黄，紧接着是让人眯起眼的、冷冽的青绿。'],
+ C008:['A cropped strip of grapefruit peel. Lemon makes it snap and Montenegro slips flowers into the fold.','剪下一截西柚皮，柠檬把它折得脆响。蒙特内罗在折痕里藏了几朵花。'],
+ C009:['A ripe peach left near a dying fire. Cognac warms the fruit, lemon catches on the peach fuzz.','一颗熟桃搁在快要熄灭的炉边。干邑把果肉烘暖，柠檬的酸挂在细细的桃毛上。'],
+ C010:['Two kinds of agave, a spark of orange, a squeeze of lime. Smoke hangs just above the rim.','两种龙舌兰碰出橙油的火花。挤下青柠，杯沿上方还悬着一缕烟。'],
+ C011:['Yuzu peels back the door to a green apothecary. Chartreuse fills the room before you take a sip.','柚子皮推开一间绿色药房的门。还没入口，绿查特的草药香已经占满整间屋子。'],
+ C012:['Lemongrass draws a fine green line through pineapple and cool, tangy yogurt.','菠萝和酸奶像一团冰凉的黄云。柠檬草从中间划过，留下一道纤细的绿线。'],
+ C013:['Orange blossom light in a jar of honey. Lemon cracks the lid and the gin comes rushing out.','一罐透着橙光的蜂蜜。柠檬拧开盖子，金酒的杜松香争先恐后地跑出来。'],
+ C014:['Neon reflected in a puddle after a summer storm. Melon, citrus and a fizz that never quite sits still.','夏夜骤雨过后，霓虹倒映在水洼里。蜜瓜、双柑橘和怎么也坐不住的气泡。'],
+ C015:['A maple breakfast with a salty secret. Miso sinks into bourbon and Parmesan catches in the foam.','枫糖早餐里藏了一点咸。味噌沉进波本，帕玛森的咸鲜却挂在泡沫上。'],
+ C016:['Blackberries crushed on a wooden board. Lemon stains your fingers purple and maple smooths the bourbon.','在木板上压破黑莓，指尖染成紫色。柠檬让果汁明亮起来，枫糖抚平波本的棱角。'],
+ C017:['An orchard at the first cold snap. Apple crunches, brandy glows, and maple lingers like warm pie crust.','初霜落进果园。苹果咔嚓一声，白兰地暖了起来，枫糖留下烤派边一样的香气。'],
+ C018:['A red flare over an agave field. Orange turns bitter, smoke turns sweet, and a grain of salt holds the horizon still.','龙舌兰田上空升起一枚红色信号弹。橙香转苦，烟气回甜，一点盐把地平线稳住。'],
+ C019:['A Sicilian orange, split open in the sun. Campari stains the juice red and the gin dries it to a bitter gleam.','在太阳底下掰开一只西西里橙。金巴利把果汁染红，金酒收尾，干爽又带一点苦光。'],
+ C020:['Cardamom floats over honey and lemon. Bourbon and cognac settle underneath like warm amber.','豆蔻悬在蜂蜜和柠檬上面。波本与干邑沉在底下，像两层温热的琥珀。'],
+ C021:['A winter strawberry with a scorched edge. Mezcal flickers, then lime brings back the fresh red fruit.','一颗边缘微焦的冬草莓。梅斯卡尔的烟光闪了一下，青柠又把鲜红果香带了回来。'],
+ C022:['A round pool of moonlight. Aged rum and brandy glow through a thin veil of lemon and salt.','满月落在杯底。陈年朗姆和白兰地透过柠檬与盐织成的薄雾，发出一点暖光。'],
+ C023:['A spray of elderflower passing through woodsmoke. Aperol leaves the color of evening on your tongue.','一小枝接骨木花穿过柴烟。阿佩罗在舌尖留下傍晚的颜色。'],
+ C024:['The garden gate swings open. Cucumber, torn mint and a fine spray of bubbles.','花园的门一下子打开。黄瓜的水汽、揉开的薄荷和一阵细小的气泡扑面而来。'],
+ C025:['A raspberry thumbprint on a white collar. Under the foam, dry vermouth keeps the gin beautifully crisp.','白领口印上一枚覆盆子指纹。泡沫下面，干味美思让金酒依旧清瘦利落。'],
+ C026:['A grape bursts against a cap of beer foam. Rum warms the middle and lime snaps the finish shut.','葡萄在啤酒泡沫下面迸开。朗姆暖了中段，青柠啪地收尾。'],
+ C027:['Ginger strikes a match. Honey softens its heat and peated whisky leaves smoke on your sleeve.','生姜擦亮一根火柴，蜂蜜把火舌压低。杯子放下，袖口还留着泥煤烟。'],
+ T01:['Watermelon ice at the coffee counter. Red bean slips a soft, nutty note under the roast.','咖啡吧台边的一碗西瓜冰。红豆把绵绵的坚果香垫在烘焙味下面。'],
+ T02:['Pear juice catches the moonlight. Magnolia and oolong carry it back and forth.','梨汁接住一小汪月光，玉兰和单丛托着它来回荡。'],
+ T03:['Jasmine and lychee open the blinds. A tiny spark of wasabi wakes up the coffee.','茉莉与荔枝拉开百叶窗。一星山葵把咖啡叫醒。'],
+ BE01:['Butter and banana caramelize in the imagination. Bitters draw a dark line beneath the sweetness.','黄油和香蕉让人想起烤到焦黄的糖边。苦精在甜味底下细细描了一道。'],
+ BE02:['Lemon breaks through the scent of warm banana bread, leaving the whisky room to glow.','柠檬穿透热香蕉面包的香气，威士忌从中间透出光来。'],
+ BE03:['Cold soda lifts the butter off the banana. The toastiest notes ride the bubbles up.','冰苏打托起香蕉里的黄油香，烤得最香的那一层跟着气泡一路向上。'],
+ BE04:['A strawberry perfume with a peach heart and the dry rustle of tea at the edges.','一瓶草莓香水，桃子是中调，茶叶在边缘发出干爽的窸窣声。'],
+ L01:['Melon and whey on fresh-cut grass. Celery gives the pasture a bright green edge.','刚割过草的牧场，蜜瓜挨着乳清。芹菜给草地勾了一条亮绿的边。'],
+ L02:['Magnolia, jasmine and elderflower open in succession over a pale pool of rum.','玉兰、茉莉、接骨木花依次开放，池水是淡淡的朗姆。'],
+ SF01:['A winter window fogged with jasmine tea. Lychee chills the glass, ginger warms it again.','冬天的窗被茉莉茶熏起薄雾。荔枝让玻璃变凉，姜汁又把它焐热。'],
+ SF02:['Hazelnut and chocolate under a drift of cream. A green glint of Chartreuse comes through the snow.','榛子与巧克力埋在奶油雪堆里，绿查特从雪里透出一点绿光。'],
+ Z01:['Hawthorn and berries bite first. Darjeeling and bergamot linger like the last cup at tea.','山楂和莓果先咬一口，大吉岭和佛手柑留下下午茶最后一杯的余香。'],
+ Z02:['Tomato vines in the sun. Rosemary and litsea ride a lively fizz out of the garden.','太阳晒热番茄藤。迷迭香和木姜子搭着气泡翻出了菜园。'],
+ Z03:['Basil on the fingertips, bergamot in the air. A cool mint trail runs all the way home.','指尖是罗勒，空气里是佛手柑，一条清凉的薄荷小径通到家门口。']
+};
+function menuWords(card){
+ const {d,kind}=card,exact=drinkPoems[d.id];if(exact)return bi(...exact);
+ const ingredients=kind==='batch'?[...d.items,...d.finish,...d.prep.flatMap(p=>p.items)].map(r=>batchWords[r[0]]||r[0]):d.items.map(r=>r[0]);
+ const str=ingredients.join(' ').toLowerCase();
+ const mood=[
+ [/bacon/, 'A curl of smoke rises from a hot skillet','热锅边打了个旋儿的烟'],
+ [/matcha|green tea/,'The bitter green of a tea whisk just lifted from the bowl','茶筅刚离开碗底时那一缕清苦的绿'],
+ [/jasmine|oolong|black tea|earl grey|tea infusion/,'The dry perfume left in an empty teacup','空茶盏里还留着干爽的茶香'],
+ [/coconut/,'Coconut on a salt breeze','海风里有椰子的甜'],
+ [/passion fruit|pineapple/,'A rush of golden fruit, like sunshine through a straw','一口金黄的果汁，像是用吸管喝到了太阳'],
+ [/strawber|raspber|blackber|cranber|cassis|grenadine/,'A splash of berry red on a white tablecloth','白桌布上溅开一抹莓红'],
+ [/basil|mint|cucumber/,'Cool as a handful of leaves under the tap','像刚在水龙头下冲过的一捧叶子那样清凉'],
+ [/coffee|espresso/,'A little corner of the all-night café','深夜咖啡馆里飘来烘焙香'],
+ [/cacao|chocolate/,'A dark square of chocolate melting slowly','一小块黑巧克力在舌尖慢慢化开'],
+ [/mezcal|peated|smok/,'A thin ribbon of smoke on cold glass','一缕烟贴着冰冷的杯壁游走'],
+ [/ginger|cinnamon|cardamom|pepper/,'The warm prickle of a freshly opened spice tin','刚揭开香料罐时，鼻尖那一点暖辣'],
+ [/apricot|peach|pear|apple/,'The scent of an orchard in late afternoon','午后果园里，果香被太阳晒得发暖'],
+ [/elderflower|violet|rose water/,'A handful of petals caught in the ice','冰缝里夹着几片花瓣'],
+ [/cream|milk|yogurt|egg/,'A soft edge, like the first spoonful of custard','柔软得像第一勺布丁'],
+ [/champagne|sparkling|soda|prosecco|tonic/,'A fine crackle of bubbles against the ice','气泡撞在冰上，发出细碎的响声'],
+ [/grapefruit|orange|mandarin|yuzu/,'A flash of oil from a freshly twisted peel','刚扭开的果皮喷出一阵亮晶晶的香气'],
+ [/honey|maple/,'A golden thread caught on the spoon','勺尖牵起一根金色的甜丝'],
+ [/lime|lemon/,'The bright sting of citrus on a cold morning','清晨第一口柑橘，酸得人打了个激灵'],
+ [/chartreuse|campari|amaro|fernet|vermouth/,'A bittersweet walk through the herb garden','沿着草药园那条微苦又回甜的小路'],
+ [/whisk|bourbon|brandy|cognac|scotch|rye/,'A little wood warmth in the late hours','夜深了，还留着一点暖木香']
+ ].find(([re])=>re.test(str));
+ const [x,y]=ingredients.filter(k=>k&&!/^(water|ice|salt|sugar)$/i.test(k));
+ if(!x)return bi(d.title,d.cnTitle||d.title);
+ const style=d.tags&&typeof d.tags==='string'?d.tags.split(' ').join(' · '):'';
+ const scene=mood?bi(mood[1],mood[2]):bi(style,zh(style));
+ const cnIngredients=kind==='batch'?[...d.items,...d.finish,...d.prep.flatMap(p=>p.items)].map(r=>r[0]):[];
+ const xCN=cnIngredients[ingredients.indexOf(x)]||zh(x),yCN=cnIngredients[ingredients.indexOf(y)]||zh(y);
+ const first=x.charAt(0).toUpperCase()+x.slice(1),last=y?y.charAt(0).toLowerCase()+y.slice(1):'';
+ if(!y)return (scene?scene+bi('. ','。'):'')+bi(first,zh(x));
+ const seed=[...d.id].reduce((v,s)=>v+s.charCodeAt(0),0)%4;
+ const proper=txt=>txt.replace(/\blondon\b/g,'London').replace(/\bscotch\b/g,'Scotch').replace(/\bitalian\b/g,'Italian');
+ const pair=[
+  [first+' takes the lead, with '+last+' close behind.',xCN+'走在前面，'+yCN+'紧随其后。'],
+  [first+' and '+last+' share the spotlight.',xCN+'与'+yCN+'在杯中碰头。'],
+  [first+' meets '+last+' halfway.',xCN+'与'+yCN+'各占一边，在舌尖交汇。'],
+  ['Look for '+last+' just behind the '+x.toLowerCase()+'.',xCN+'身后，还有一点'+yCN+'。']
+ ][seed];
+ return (scene?scene+bi('. ','。'):'')+bi(proper(pair[0]),pair[1]);
+}
+
+// The only identifiers allowed in backups, buttons and guest menus come from this edition.
+const winterSour={id:'season/persimmon',title:'Persimmon at Dusk',cnTitle:'柿子落日',tags:'Orchard Maple Tart',glass:'Coupe',items:[['Bourbon','45 ml'],['Ripe persimmon purée','25 ml'],['Lemon juice','20 ml'],['Maple syrup','5 ml']],garnish:'Lemon twist'};
+const myKey=d=>d.stars?d.id+'/'+d.edition:recipePath(d);
+const recipeBook=new Map();
+function registerRecipe(d,kind='drink'){
+ const key=kind==='batch'?bKey(d):kind==='creator'?cPath(d):myKey(d);
+ recipeBook.set(key,{d,key,kind});
+}
+pairChoices.forEach(d=>registerRecipe(d));
+for(const r of starRefs)for(const branch of Object.keys(r.variants))registerRecipe(chosen(r,branch));
+for(const c of batchCatalog)registerRecipe(c,'batch');
+for(const c of creatorCards)registerRecipe(c,'creator');
+registerRecipe(winterSour);
+const publicKeys=[...allDrinks.map(myKey),...batchCatalog.map(bKey),...creatorCards.map(cPath),winterSour.id];
+const myTitle=({d,kind})=>kind==='batch'?bName(d):kind==='creator'?cLabel(d):bi(d.title,d.cnTitle||zh(d.title));
+const myCredit=({d,kind})=>kind==='batch'?'@'+d.by+' · '+d.id+(d.div>1?bi(' · trial split',' · 试分杯'):''):kind==='creator'?'@'+d.by+' · '+cStatus(d):d===winterSour?bi('Atlas trial · untested','Atlas 试调建议 · 未实测'):d.versions?d.id+' · V'+(d.ver+1):d.stars?d.id+' · '+bi(editionName(d),zh(editionName(d))):d.id.includes('/')?'Amaro Guide':d.id;
+const privateLabel=()=>bi('My Collection','我的收藏'),nightLabel=()=>bi('Tonight’s Menu','今晚酒单');
+const saveLabel=()=>bi('Save','收藏');
+const chooseLabel=()=>bi('Add a drink','添加酒款');
+const qSafe=(s,n=1800)=>typeof s==='string'?s.slice(0,n):'';
+const keyAttr=k=>'data-drink="'+e(k)+'"';
+const atKey=k=>recipeBook.get(k);
+function glassFor(card,cls='ticketArt'){
+ const {d,kind}=card;
+ if(printedMenu.includes(d.id))return menuGlass(d.id,cls);
+ if(kind==='drink')return glassPrint(d,cls);
+ const names=kind==='batch'?[...d.items,...d.finish].map(r=>batchWords[r[0]]||r[0]):(d.trial||d.source).map(r=>r[1]);
+ const title=kind==='batch'?d.en[0]:d.title[1],long=/highball|fizz|soda|tonic|sparkling|spritz/i.test([title,...names].join(' '));
+ return glassPrint({title,items:names.map(s=>[s]),glass:long?'Highball':/old.fashioned|negroni|rocks|whisk/i.test(title)?'Rocks':/martini/i.test(title)?'Martini':'Coupe',tags:names.join(' '),ice:long?'ice':''},cls);
+}
+function winterPage(){
+ const d=winterSour;
+ return `<article class="bookPage winter" translate="no"><div class="bookNav">${a('',ic('prev')+bi('In season','当季食材'))} ${units()}</div>
+ <div class="winterGrid"><div><div class="kicker">${myCredit(atKey(d.id))}</div><h1>${myTitle(atKey(d.id))}</h1>${saveBar(d.id)}</div>${marketPrint(11)}</div>
+ <h2>${bi('For one coupe','单杯配方')}</h2>${bQuant([['波本威士忌','ml',45],['熟软柿子果泥','ml',25],['柠檬汁','ml',20],['枫糖浆','ml',5]].map(([k,u,n],i)=>[bi(d.items[i][0],k),u,n]),1)}
+ <p>${bi('Scoop the flesh of a jelly-soft persimmon and purée until smooth. Shake hard with the other ingredients and ice. Double strain into a chilled coupe. Express a lemon peel over the glass. For very sweet fruit, try the first shake without maple.','把完全熟软的柿子挖出果肉打细，和其他材料加冰用力摇匀。双重过滤入冰镇碟形杯，最后挤一片柠檬皮。柿子特别甜的话，第一杯可以先省掉枫糖浆。')}</p></article>`;
+}
+// Rows carry unrounded, per-serve quantities. Keep preparations, top-ups and ambiguous measures separate.
+function parseDose(en,cn,raw,local=raw){
+ const m=String(raw||'').trim().replace(/^(\d+)\s+(\d+)\/(\d+)/,(_,a,b,c)=>String(+a+(+b)/(+c))).match(/^(≈\s*|~\s*)?(\d+(?:\.\d+)?(?:\/\d+)?)(?:\s*(?:[–—-]|to)\s*(\d+(?:\.\d+)?))?\s*(ml|g|dash(?:es)?|drops?|leaves|pinch(?:es)?|pcs?|barspoons?|slices?|pieces?|sprigs?|tsp|tbsp|wedges?|cubes?|scoops?|cloves?|leaf|bsp|cm|small pieces|grinds?|pint|strip|ring|small strip|seeds?|droppers?)?\s*(\*)?$/i);
+ if(!m)return {en,cn,raw:bi(raw,local)||bi('Not stated','未注明')};
+ const [n,den]=m[2].split('/'),u=(m[4]||'pc').toLowerCase();
+ const norm={leaf:'leaves',grinds:'grind',seeds:'seed',droppers:'dropper',dashes:'dash',drops:'drop',pinches:'pinch',pcs:'pc',pieces:'pc',piece:'pc',slices:'slice',barspoons:'barspoon',bsp:'barspoon',sprigs:'sprig',wedges:'wedge',cubes:'cube',scoops:'scoop',cloves:'clove'};
+ return {en,cn,n:Number(n)/(Number(den)||1),to:m[3]?Number(m[3]):null,u:norm[u]||u,approx:!!m[1],star:!!m[5]};
+}
+function doses(card){
+ const {kind,d}=card;
+ if(kind==='batch'){
+  const lines=(arr,div)=>arr.map(([cn,u,n,to,approx])=>{
+   const en=batchWords[cn]||cn,unitName={'甩':'dash','滴':'drop','片':'slice','小撮':'pinch','个':'pc','颗':'pc'}[u]||u;
+   if(n==null||!div)return {en,cn,raw:!div?bi('See batch','见原批'):bConvert([cn,u,null],1)};
+   return {en,cn,u:unitName,n:n/div,to:to==null?null:to/div,approx:!!approx};
+  });
+  return [...lines(d.items,d.div),...lines(d.finish,1)];
+ }
+ if(kind==='creator')return (d.trial||d.source).map(r=>cML(r)?{en:r[1],cn:r[0],u:'ml',n:Number(r[2])}:parseDose(r[1],r[0],r[3]||r[2],r[2]));
+ return d.items.map(([k,v,p])=>parseDose(p||k,d===winterSour&&k==='Ripe persimmon purée'?'熟软柿子果泥':k==='Orange'&&/ml/.test(v)?'橙':zh(p||k),v,zh(v)));
+}
+const doseName=r=>bi(r.en,r.cn);
+const canEdit=r=>r.u==='ml'&&Number.isFinite(r.n);
+function amountOf(r){
+ if(r.raw)return measure(r.raw);
+ const labels={cm:['cm','厘米'],dropper:['dropper','管'],seed:['seed','粒'],grind:['grind','转'],ring:['ring','圈'],strip:['strip','条'],'small strip':['small strip','小片'],'small pieces':['small pieces','小块'],pint:['pint','品脱'],drop:['drop','滴'],dash:['dash','甩'],slice:['slice','片'],pinch:['pinch','撮'],leaves:['leaves','片'],barspoon:['barspoon','吧勺'],pc:['pc','个'],sprig:['sprig','枝'],cube:['cube','块'],scoop:['scoop','勺'],wedge:['wedge','角'],clove:['clove','瓣'],tsp:['tsp','茶匙'],tbsp:['tbsp','汤匙']};
+ if(!labels[r.u])return bConvert(['',r.u,r.n,r.to,r.approx],1)+(r.star?' *':'');
+ const l=labels[r.u],u=bi(r.n===1&&!r.to?(r.u==='leaves'?'leaf':l[0]):({cm:'cm','small pieces':'small pieces',dash:'dashes',pinch:'pinches',leaves:'leaves',tsp:'tsp',tbsp:'tbsp'}[r.u]||l[0]+'s'),l[1]);
+ return bConvert(['',u,r.n,r.to,r.approx],1)+(r.star?' *':'');
+}
+const doseId=(r,i)=>i+'|'+r.en;
+const newRecord=()=>({notes:'',list:'',rating:0,edits:{}});
+let collectionOK=true;
+function readCollection(raw){
+ if(raw?.version!==1||!Array.isArray(raw.saved)||!Array.isArray(raw.menu))throw Error('format');
+ const saved={},menu={};
+ for(const rec of raw.saved){
+  const k=rec?.key;
+  if(!atKey(k))continue;
+  const v=newRecord();
+  v.notes=qSafe(rec.notes);v.list=qSafe(rec.list,40).trim();
+  if(Number.isInteger(rec.rating)&&rec.rating>=1&&rec.rating<=5)v.rating=rec.rating;
+  if(rec.edits&&typeof rec.edits==='object')doses(atKey(k)).forEach((r,i)=>{
+   const id=doseId(r,i),q=rec.edits[id];
+   if(canEdit(r)&&Number.isFinite(q)&&q>=0&&q<=5000)v.edits[id]=q;
+  });
+  saved[k]=v;
+ }
+ for(const rec of raw.menu){
+  const k=rec?.key;
+  if(atKey(k)&&Number.isInteger(rec.cups)&&rec.cups>=1&&rec.cups<=200)menu[k]={cups:rec.cups,served:rec.served===true};
+ }
+ return {saved,menu};
+}
+let libraryState={saved:{},menu:{}};
+function serializeCollection(){
+ return {version:1,saved:Object.entries(libraryState.saved).map(([key,v])=>({key,...v})),menu:Object.entries(libraryState.menu).map(([key,v])=>({key,...v}))};
+}
+function loadCollection(){
+ try{
+  const data=localStorage.getItem('flavor-atlas.collection.v1');
+  libraryState=readCollection(data?JSON.parse(data):{version:1,saved:[],menu:[]});collectionOK=true;
+ }catch{collectionOK=false}
+}
+loadCollection();
+function persistCollection(){
+ try{localStorage.setItem('flavor-atlas.collection.v1',JSON.stringify(serializeCollection()));collectionOK=true}catch{collectionOK=false}
+}
+const tempNotice=()=>bi('Storage unavailable. Export a backup before leaving.','浏览器无法保存，请离开前导出备份。');
+const localBlurb=()=>collectionOK?bi('Saved in this browser. Export a backup before clearing site data or changing devices.','仅保存在当前浏览器。清理网站数据或换设备前，请先导出备份。'):tempNotice();
+const miniBartender=()=>`<span class="littlePour" aria-hidden="true">${martiniGlass()}</span>`;
+function toastPour(message,serve=false){
+ notify(collectionOK?message:tempNotice());
+ const el=$('#toast');
+ el.innerHTML=miniBartender()+e(collectionOK?message:tempNotice());
+ const b=$('.martiniBtn');
+ if(!b?.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ if(serve)b.animate([{transform:'rotate(0)'},{transform:'translate(3px,-4px) rotate(20deg)'},{transform:'rotate(0)'}],{duration:540});
+ else b.querySelector('.flyingOlive')?.animate([{transform:'translateY(0)'},{transform:'translateY(-19px) rotate(16deg)'},{transform:'translateY(1px)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:580});
+}
+function saveBar(key){
+ const card=atKey(key);
+ if(!card)return '';
+ const saved=libraryState.saved[key],onMenu=libraryState.menu[key],line=menuWords(card);
+ const heart=`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3H19V21L12 16L5 21Z" ${saved?'style="fill:currentColor"':''}/></svg>`;
+ return `<div class="saveBlock" translate="no">${line?'<p class="pourStory">'+e(line)+'</p>':''}<div class="saveBar">
+ ${btn(saved?'editSaved':'saveDrink',heart+(saved?bi('Saved · Edit','已收藏 · 编辑'):saveLabel()),'inkBtn',keyAttr(key))}
+ ${onMenu?a('tonight',nightLabel()+' '+ic('next'),'inkBtn marked'):btn('toMenu','＋ '+nightLabel(),'inkBtn',keyAttr(key))}
+ </div>${saved&&Object.keys(saved.edits).length?myMix(key):''}</div>`;
+}
+const customDose=(r,i,v)=>{
+ const n=v?.edits[doseId(r,i)];
+ return n==null?r:{...r,n,to:null,approx:false};
+};
+function myMix(k){
+ return `<details class="myMix"><summary>${bi('My version · 1 serving','我的版本 · 单杯')}</summary>${doseTable(doses(atKey(k)).map((r,i)=>customDose(r,i,libraryState.saved[k])))}</details>`;
+}
+function doseTable(rows){
+ return '<dl class="amountList">'+rows.map(r=>'<div><dt>'+e(doseName(r))+'</dt><dd>'+e(amountOf(r))+'</dd></div>').join('')+'</dl>';
+}
+let listName='',pickMode='saved';
+const bookTop=(night=false)=>`<div class="bookNav">${a('',ic('prev')+bi('Home','首页'))}${a(night?'collection':'tonight',(night?privateLabel():nightLabel())+ic('next'))}</div>`;
+function ticket(card){
+ return a(card.key,glassFor(card)+'<span><strong>'+e(myTitle(card))+'</strong><small>'+e(myCredit(card))+'</small></span>','ticketName');
+}
+function savedPage(){
+ const {saved,menu}=libraryState,keys=Object.keys(saved).reverse();
+ const lists=[...new Set(keys.map(k=>saved[k].list).filter(Boolean))];
+ if(!lists.includes(listName))listName='';
+ const items=keys.filter(k=>!listName||saved[k].list===listName);
+ const buttons=lists.length?'<div class="bookFilters">'+['',...lists].map(l=>btn('filterList',e(l||bi('All','全部')),'inkBtn','data-list="'+e(l)+'" aria-pressed="'+(l===listName)+'"')).join('')+'</div>':'';
+ const lines=items.map(k=>{
+  const v=saved[k];
+  return `<article class="ticket"><div>${ticket(atKey(k))}${v.list||v.rating?'<div class="rating">'+e(v.list)+' '+'★'.repeat(v.rating)+'</div>':''}
+  ${v.notes?'<p class="privateNote">'+e(v.notes)+'</p>':''}${Object.keys(v.edits).length?myMix(k):''}</div>
+  <div class="bookTools">${btn('editSaved',bi('Edit','编辑'),'under',keyAttr(k))}
+  ${menu[k]?a('tonight',bi('On tonight’s menu','已加入酒单')+ic('next'),'inkBtn marked'):btn('toMenu','＋ '+nightLabel(),'inkBtn',keyAttr(k))}</div></article>`;
+ }).join('');
+ return `<section class="bookPage" translate="no">${bookTop()}<div class="bookTitle"><h1>${privateLabel()} <sup>${keys.length}</sup></h1>${btn('chooseSave','＋ '+chooseLabel(),'solid')}</div>
+ <p class="bookHint">${localBlurb()}</p>${buttons}
+ ${lines||emptyBook(false)}
+ <details class="bookBackup"><summary>${bi('Backup & import','导出与导入')}</summary><p>${bi('Your file includes personal notes, quantities, ratings, tonight’s menu and My Bar. Keep it private. Import adds missing entries and keeps existing ones.','文件含个人笔记、调整用量、评分、今晚酒单和酒柜，请妥善保管。导入会补充缺失条目，重名配方以本机为准。')}</p><div class="bookTools">${btn('backupFile',bi('Export JSON','导出 JSON'),'inkBtn')}<label class="inkBtn restoreFile">${bi('Import JSON','导入 JSON')}<input type="file" accept=".json,application/json" id="bookFile"></label></div></details></section>`;
+}
+function emptyBook(night){
+ return `<div class="blankBook">${miniBartender()}<h2>${night?bi('What are we pouring?','今晚，先开哪一瓶？'):bi('Start with a favorite.','先收下你喜欢的那一杯。')}</h2>
+ <p>${night?bi('Pick from your collection or search the full list.','从收藏里挑几杯，或搜索全部配方。'):bi('Save a recipe, fine-tune the pour and jot down what to change next time.','收藏配方，改一改用量，记下下次想试的做法。')}</p>${a('drinks',bi('Browse all drinks','浏览所有酒款')+ic('next'),'under')}</div>`;
+}
+function editSaved(key){
+ const card=atKey(key),v=libraryState.saved[key];
+ if(!card||!v)return;
+ const doseFields=doses(card).map((r,i)=>canEdit(r)?`<label>${e(doseName(r))}<input type="number" step="any" min="0" max="5000" inputmode="decimal" data-amt="${i}" placeholder="${e(bConvert(['','ml',r.n,r.to,r.approx],1,'ml').replace(/ ml$/,''))}" value="${v.edits[doseId(r,i)]??''}"></label>`:'').join('');
+ const groups=[...new Set(Object.values(libraryState.saved).map(r=>r.list).filter(Boolean))];
+ show(e(myTitle(card)),`<div class="editBook" translate="no"><div class="bookFields">
+ <label>${bi('List','分组')}<input type="text" maxlength="40" id="myList" list="listNames" value="${e(v.list)}" placeholder="${bi('e.g. After dinner','例如，餐后酒')}"><datalist id="listNames">${groups.map(l=>'<option value="'+e(l)+'"></option>').join('')}</datalist></label>
+ <label>${bi('Rating','评分')}<select id="myStars">${[0,1,2,3,4,5].map(n=>'<option value="'+n+'" '+(n===v.rating?'selected':'')+'>'+('★'.repeat(n)||'—')+'</option>').join('')}</select></label></div>
+ <label>${bi('My notes','我的笔记')}<textarea id="myNotes" rows="3" maxlength="1800" placeholder="${bi('Try less syrup next time…','下次少加一点糖浆……')}">${e(v.notes)}</textarea></label>
+ ${doseFields?`<details class="editDoses" ${Object.keys(v.edits).length?'open':''}><summary>${bi('My version · ml per serving','我的版本 · 每杯毫升数')}</summary><p>${bi('Leave blank to use the published amount. Your version sets the totals for tonight.','留空沿用公开用量。自订用量会计入今晚的备料合计。')}</p>${doseFields}</details>`:''}
+ <div class="bookTools">${btn('applyEdit',bi('Save changes','保存修改'),'solid',keyAttr(key))}${btn('removeSaved',bi('Remove from collection','移出收藏'),'under',keyAttr(key))}</div></div>`);
+}
+function findBook(mode){
+ pickMode=mode;
+ const hint=bi('Name, ingredient, creator or ID','酒名、原料、作者或编号');
+ show(mode==='menu'?nightLabel():privateLabel(),`<div translate="no"><label class="inSearch">${ic('search')}<input id="pickQuery" type="search" placeholder="${hint}" aria-label="${hint}" autocomplete="off"></label><div class="pickList" id="pickResults"></div></div>`);
+ searchBook('');$('#pickQuery').focus();
+}
+const bookIndex=new Map();
+function searchBook(q){
+ const saved=Object.keys(libraryState.saved).reverse(),picks=libraryState[pickMode],terms=q.trim().split(/[\s,，]+/).map(fold);
+ const initial=[...saved,...printedMenu.map(id=>myKey(getVer(byId.get(id)))),...featured.map(([id])=>myKey(byId.get(id))),...publicKeys,...recipeBook.keys()];
+ const found=[...new Set(initial)].filter(k=>{
+  if(picks[k])return false;
+  if(!q)return true;
+  if(!bookIndex.has(k)){
+   const {d,kind}=atKey(k);
+   bookIndex.set(k,fold([k,d.by,d.title,d.cnTitle,d.tags,kind==='batch'?d.en[0]:null,...doses(atKey(k)).flatMap(r=>[r.en,r.cn])].join(' ')));
+  }
+  return terms.every(t=>bookIndex.get(k).includes(t));
+ });
+ const html=found.slice(0,40).map(k=>{
+  const card=atKey(k);
+  return btn(pickMode==='menu'?'toMenu':'saveDrink',glassFor(card)+'<span><strong>'+e(myTitle(card))+'</strong><small>'+(saved.includes(k)?'★ ':'')+e(myCredit(card))+'</small></span><b>＋</b>','ticketName',keyAttr(k));
+ }).join('');
+ $('#pickResults').innerHTML=(pickMode==='menu'&&saved.length?'<p class="bookHint">★ '+privateLabel()+'</p>':'')+(html||'<div class="blankBook">'+miniBartender()+bi('No more matches','没有其他匹配的酒款')+'</div>')+(found.length>40?'<p class="bookHint">'+bi('Showing the first 40. Type more to narrow the list.','先显示 40 杯，输入更多关键词可缩小范围。')+'</p>':'');
+}
+function shopping(menu){
+ const totals=new Map(),exceptions=[],prep=[];
+ for(const [k,{cups}]of Object.entries(menu)){
+  const card=atKey(k),v=libraryState.saved[k];
+  if(card.kind==='batch'&&(card.d.prep.length||!card.d.div)||!doses(card).length)prep.push(k);
+  doses(card).forEach((base,i)=>{
+   const r=customDose(base,i,v);
+   if(r.raw){exceptions.push([k,r,cups]);return}
+   const name=[r.en.trim().toLowerCase(),r.u,r.star?'*':''].join('|');
+   const row=totals.get(name)||{...r,n:0,to:null};
+   if(row.to!=null||r.to!=null)row.to=(row.to??row.n)+(r.to??r.n)*cups;
+   row.n+=r.n*cups;row.approx=row.approx||r.approx;
+   totals.set(name,row);
+  });
+ }
+ return {rows:[...totals.values()].filter(r=>r.n||r.to),exceptions,prep};
+}
+function shoppingPanel(menu){
+ const {rows,exceptions,prep}=shopping(menu);
+ const extras=exceptions.map(([k,r,n])=>'<li>'+a(k,e(myTitle(atKey(k))),'under')+' × '+n+' · '+e(doseName(r))+' — '+e(amountOf(r))+' '+bi('each','每杯')+'</li>');
+ return `<details class="shopBook" open><summary>${bi('Ingredients for tonight','今晚备料')}</summary><div class="bookNav"><p class="bookHint">${bi('Includes your edits and all planned servings. Names and units must match to combine.','按计划总杯数计算，含个人调整。名称和单位相同的用料会合并。')}</p>${units()}</div>${doseTable(rows)}
+ ${extras.length?'<h3>'+bi('Check per serving','逐杯核对')+'</h3><ul>'+extras.join('')+'</ul>':''}
+ ${prep.length?'<p>'+bi('Separate prep or missing amounts · check the recipes','另备原料或缺少用量，请核对配方')+'　'+prep.map(k=>a(k,e(myTitle(atKey(k))),'under')).join(' · ')+'</p>':''}
+ ${rows.some(r=>r.star)?'<p>* '+bi('Check recipe notes for starred amounts.','星号用量请参照原配方说明。')+'</p>':''}</details>`;
+}
+// Encode only known public paths and guest counts. Never serialize the host’s record here.
+const guestPath=menu=>'menu/'+Object.entries(menu).map(([k,v])=>k.replaceAll('/','~')+'!'+v.cups).join(',');
+function guestMenu(code=''){
+ const menu={};
+ for(const entry of code.split(',')){
+  const [k,n,...rest]=entry.split('!'),key=k.replaceAll('~','/');
+  if(!rest.length&&atKey(key)&&/^\d{1,3}$/.test(n)&&+n>=1&&+n<=200)menu[key]={cups:+n};
+ }
+ return menu;
+}
+const pageLink=hash=>location.origin+location.pathname+(chinese?'?lang=zh':'?lang=en')+'#'+encodeURI(hash);
+function nightPage(guest=false,code=''){
+ const menu=guest?guestMenu(code):libraryState.menu,keys=Object.keys(menu);
+ const total=keys.reduce((sum,k)=>sum+menu[k].cups,0);
+ const line=(k,i)=>{
+  const card=atKey(k),{cups,served}=menu[k],title=myTitle(card);
+  if(guest)return `<article class="guestLine"><b>${two(i+1)}</b>${glassFor(card)}<div><h2>${a(k,e(title))}</h2><p>${e(menuWords(card))}</p><small>${e(myCredit(card))}</small></div><span>× ${cups}</span></article>`;
+  const props=keyAttr(k),own=libraryState.saved[k];
+  return `<article class="ticket nightLine ${served?'served':''}"><div>${ticket(card)}${own&&Object.keys(own.edits).length?myMix(k):''}</div>
+  <div class="bookTools"><div class="stepBook">${btn('stepCup','−','',props+' data-step="-1" aria-label="'+bi('One fewer','减少一杯')+'" '+(cups===1?'disabled':''))}
+  <input type="number" class="nightCups" min="1" max="200" step="1" inputmode="numeric" ${props} aria-label="${e(title)+' · '+bi('Servings','杯数')}" value="${cups}">
+  ${btn('stepCup','＋','',props+' data-step="1" aria-label="'+bi('One more','增加一杯')+'" '+(cups===200?'disabled':''))}</div>
+  ${btn('serveRound',(served?'✓ ':'')+bi(served?'Served':'Mark served',served?'已出杯':'标记出杯'),'inkBtn',props+' aria-pressed="'+served+'"')}
+  ${btn('dropRound',ic('close'),'dropRound',props+' aria-label="'+e(bi('Remove ','移除 ')+title)+'"')}</div></article>`;
+ };
+ const lines=keys.map(line).join('');
+ const title=`<h1>${nightLabel()}</h1>`,count=bi(total+' serving'+(total===1?'':'s'),'共 '+total+' 杯');
+ if(guest)return `<section class="bookPage guestBook" translate="no"><div class="bookNav">${a('',ic('prev')+bi('Home','首页'))}${btn('printMenu',bi('Print','打印'),'under')}</div><div class="guestTitle">${miniBartender()}<div class="kicker">FLAVOR ATLAS　/　${count}</div>${title}</div>
+ ${lines||'<p>'+bi('This menu has no recognized recipes.','此酒单没有可识别的配方。')+'</p>'}<div class="guestEnd">✦　Flavor Atlas　✦</div></section>`;
+ return `<section class="bookPage" translate="no">${bookTop(true)}<div class="bookTitle">${title}${btn('chooseNight','＋ '+chooseLabel(),'solid')}</div>
+ ${!collectionOK?'<p>'+tempNotice()+'</p>':''}${!lines?emptyBook(true):`<div class="bookNav"><span>${count}</span><div class="bookTools">${a(guestPath(menu),bi('Preview & print','预览与打印'),'under')}${btn('shareNight',ic('share')+bi('Copy guest link','复制宾客链接'),'inkBtn')}</div></div>
+ <p class="bookHint">${bi('Guests see public recipes and counts. Notes, ratings and personal measures stay here.','宾客只看到公开配方与杯数。笔记、评分和自订用量留在这里。')}</p>${lines}
+ ${shoppingPanel(menu)}<div class="bookTools">${btn('clearNight',bi('Clear menu','清空今晚酒单'),'under')}</div>`}</section>`;
+}
+function updateBook(message,served=false){
+ const open=$('.shopBook')?.open;
+ persistCollection();render(true);
+ if(open===false&&$('.shopBook'))$('.shopBook').open=false;
+ if(message||!collectionOK)toastPour(message||tempNotice(),served);
+}
+function changeCups(k,n){
+ const m=libraryState.menu[k];if(!m||!Number.isInteger(n)||n<1||n>200||n===m.cups)return;
+ m.cups=n;m.served=false;updateBook();
+}
+const myActions={
+ chooseSave:()=>findBook('saved'),chooseNight:()=>findBook('menu'),
+ saveDrink(b){
+  const k=b.dataset.drink;if(!atKey(k))return;
+  libraryState.saved[k]??=newRecord();listName='';
+  updateBook(bi('Saved to My Collection','已加入我的收藏'));
+ },
+ saveDraft(){
+  const c=creatorCards.find(o=>cPath(o)===route());if(!c||!$$('.cDose').every(el=>el.reportValidity()))return;
+  const k=cPath(c),v=libraryState.saved[k]??=newRecord(),draft=draftFor(c);
+  doses(atKey(k)).forEach((r,i)=>{
+   if(!canEdit(r)||draft[i]==null)return;
+   if(draft[i]!==r.n)v.edits[doseId(r,i)]=draft[i];else delete v.edits[doseId(r,i)];
+  });
+  updateBook(bi('My version saved','已保存我的版本'));
+ },
+ filterList(b){listName=b.dataset.list;render(true)},
+ editSaved:b=>editSaved(b.dataset.drink),
+ applyEdit(b){
+  const k=b.dataset.drink,v=libraryState.saved[k];
+  if(!v||!$$('[data-amt]').every(el=>el.reportValidity()))return;
+  v.notes=$('#myNotes').value.slice(0,1800).trim();v.list=$('#myList').value.slice(0,40).trim();v.rating=+$('#myStars').value;v.edits={};
+  const rows=doses(atKey(k));
+  for(const el of $$('[data-amt]')){
+   const i=+el.dataset.amt,r=rows[i];if(!canEdit(r)||!el.value)continue;
+   if(r.n!==el.valueAsNumber||r.to!=null)v.edits[doseId(r,i)]=el.valueAsNumber;
+  }
+  if(listName)listName=v.list;
+  updateBook(bi('Changes saved','修改已保存'));
+ },
+ removeSaved(b){
+  const k=b.dataset.drink;
+  if(!libraryState.saved[k]||!window.confirm(bi('Remove this favorite, including your notes and edits?','移出收藏并删除这杯酒的笔记和调整用量？')))return;
+  delete libraryState.saved[k];updateBook(bi('Removed','已移出'));
+ },
+ toMenu(b){
+  const k=b.dataset.drink;if(!atKey(k))return;
+  const count=atKey(k).kind==='batch'&&route()===k&&!bOriginal?bSize:1;
+  libraryState.menu[k]??={cups:count,served:false};updateBook(bi('Added to tonight’s menu','已加入今晚酒单'));
+ },
+ stepCup(b){const k=b.dataset.drink;changeCups(k,libraryState.menu[k].cups+Number(b.dataset.step))},
+ dropRound(b){delete libraryState.menu[b.dataset.drink];updateBook()},
+ serveRound(b){
+  const m=libraryState.menu[b.dataset.drink];m.served=!m.served;
+  updateBook(m.served?bi('Cheers!','干杯！'):'',m.served);
+ },
+ clearNight(){if(window.confirm(bi('Clear tonight’s menu? Your collection stays saved.','清空今晚酒单？收藏会保留。'))){libraryState.menu={};updateBook()}},
+ shareNight:()=>copy(pageLink(guestPath(libraryState.menu)),'Link'),printMenu:()=>window.print(),
+ backupFile(){
+  const data={...serializeCollection(),pantry:[...stock]},link=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.href=url;link.download='Flavor-Atlas-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.append(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),5000);
+ },
+ railPause,chooseFood,currentMonth(){plateIndex=calendarMonth;foodIndex=0;paintSeason()}
+};
+function mergeBook(data){
+ const other=readCollection(data);
+ const additions=Array.isArray(data.pantry)?data.pantry.filter(k=>stockNames.has(k)):[];
+ if(!Object.keys(other.saved).length&&!Object.keys(other.menu).length&&!additions.length)throw Error('empty');
+ libraryState={saved:{...other.saved,...libraryState.saved},menu:{...other.menu,...libraryState.menu}};
+ for(const k of additions)stock.add(k);
+ if(additions.length)persistStock();
+}
+document.addEventListener('input',ev=>{if(ev.target.id==='pickQuery')searchBook(ev.target.value)});
+document.addEventListener('change',async ev=>{
+ const el=ev.target;
+ if(el.classList?.contains('nightCups')){
+  if(!el.validity.valid||!el.value){el.value=libraryState.menu[el.dataset.drink].cups;return}
+  changeCups(el.dataset.drink,el.valueAsNumber);
+ }
+ if(el.id!=='bookFile'||!el.files?.length)return;
+ try{
+  const file=el.files[0];if(file.size>12000000)throw Error('size');
+  mergeBook(JSON.parse(await file.text()));listName='';
+  updateBook(durable?bi('Backup merged','已合并备份'):tempNotice());
+ }catch{el.value='';notify(bi('No valid Atlas entries found','未找到可用的 Atlas 备份条目'))}
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'&&ev.target.classList?.contains('nightCups'))ev.target.blur();
+ if(ev.key==='Enter'&&ev.target.id==='pickQuery'&&!ev.isComposing)$('#pickResults button')?.click();
+});
+window.addEventListener('storage',ev=>{
+ if(ev.key!=='flavor-atlas.collection.v1')return;
+ loadCollection();
+ if(!modal.open&&(route()==='collection'||route()==='tonight'||$('.saveBlock')))render(true);
+});
+
+const railOrder=(()=>{
+ const first=['C013','C017','C014','C018','C015','C019','C016',...featured.map(r=>r[0]),'C021'].map(id=>myKey(getVer(byId.get(id))));
+ let seed=1643;
+ const tail=publicKeys.filter(k=>!first.includes(k));
+ for(let i=tail.length-1;i>0;i--){
+  seed=(seed*48271)%2147483647;
+  const j=seed%(i+1);[tail[i],tail[j]]=[tail[j],tail[i]];
+ }
+ return [...first,...tail];
+ })();
+function railPortrait(card){
+ const seed=railOrder.indexOf(card.key);
+ const art=glassFor(card,'rollingArt'),glass=card.d.glass||'';
+ const face=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#211c15" stroke-linecap="round" stroke-width="5" fill="none">
+ ${seed%5===2?'<path d="M-17-4l8 4-8 3"/>':'<path d="M-13-4v6"/>'}<path d="M13-4v6"/>${seed%4===2?'<circle cy="8" r="3" fill="#211c15"/>':'<path d="M-5 6q5 '+(seed%3?8:3)+' 10 0"/>'}
+ <path d="M-23 8h3M20 8h3" stroke="#dc3c26" stroke-opacity=".62"/></g>`;
+ const small=printedMenu.includes(card.d.id);
+ const y=/Highball|Collins|Beer|Shot|Sling|Tiki|Crushed|Rocks|Old-fashioned|Heatproof|Julep|Toddy/.test(glass)?144:/Martini|Coupe|Margarita/.test(glass)?92:104;
+ const glint=`<g transform="translate(${22+seed%6*6} ${18+Math.floor(seed/6)%8*7}) scale(${.57+Math.floor(seed/48)%4*.11})" fill="${['#c24b20','#dd942b','#493b2f','#76964a'][Math.floor(seed/192)%4]}"><path d="M0-17Q2-2 12 0Q2 2 0 17Q-2 2-12 0Q-2-2 0-17Z"/></g>`;
+ const expression=small?face(32,['C013','C015','C017'].includes(card.d.id)?26:35,.35):glint+face(110,y,/Flute|Shot/.test(glass)?.77:1.12);
+ return art.replace('</svg>',expression+'</svg>');
+}
+const railItem=i=>{
+ const key=railOrder[i%railOrder.length],card=atKey(key),name=e(myTitle(card));
+ return a(key,railPortrait(card),'rollItem',`aria-label="${name}" title="${name}" tabindex="${i===0?0:-1}"`);
+};
+let railFrame=0;
+function drinkRail(){
+ return `<aside class="drinkRail" translate="no" aria-label="${bi('Cocktail illustrations','鸡尾酒插画')}">
+ <div class="railMask"><div class="railBelt">${Array.from({length:26},(_,i)=>railItem(i)).join('')}</div></div>
+ ${btn('railPause',motionLabel(railStill),'holdRail',`aria-pressed="${railStill}" aria-label="${railHint()}"`)}
+ <div class="railCaption" hidden></div></aside>`;
+}
+const railHint=()=>railStill?bi('Play cocktail strip','播放鸡尾酒插画带'):bi('Pause cocktail strip','暂停鸡尾酒插画带');
+function railPause(b){
+ railStill=!railStill;b.innerHTML=motionLabel(railStill);b.setAttribute('aria-label',railHint());b.setAttribute('aria-pressed',String(railStill));
+}
+function startRail(){
+ if(railFrame)window.cancelAnimationFrame?.(railFrame);
+ lastFood=Date.now();
+ const strip=$('.drinkRail');
+ if(!strip||!window.requestAnimationFrame||!strip.querySelector('.railBelt'))return;
+ const belt=strip.querySelector('.railBelt'),viewport=strip.querySelector('.railMask'),tip=strip.querySelector('.railCaption');
+ let next=26,moving=0,prev=0,over=false,focus=false,touch=false,manual=0,start=0,dist=0,visible=true;
+ let stepWidth=0;
+ const stride=()=>stepWidth||(stepWidth=belt.firstElementChild.getBoundingClientRect().width);
+ function more(){
+  stepWidth=0;
+  while(belt.children.length<Math.ceil(viewport.clientWidth/(stride()||58))+7)belt.insertAdjacentHTML('beforeend',railItem(next++));
+ }
+ more();
+ const caption=target=>{
+  if(!target){tip.hidden=true;return}
+  tip.textContent=target.getAttribute('aria-label');tip.hidden=false;
+  const x=target.getBoundingClientRect().left-strip.getBoundingClientRect().left+stride()/2;
+  tip.style.left=Math.max(0,Math.min(x-tip.offsetWidth/2,strip.clientWidth-tip.offsetWidth))+'px';
+ };
+ function move(delta){
+  moving+=delta;
+  const width=stride();
+  if(!width)return;
+  while(moving>=width){belt.firstElementChild.remove();belt.insertAdjacentHTML('beforeend',railItem(next++));moving-=width}
+  while(moving<0){next=(next-1+railOrder.length)%railOrder.length;belt.insertAdjacentHTML('afterbegin',railItem((next-belt.children.length+railOrder.length)%railOrder.length));belt.lastElementChild.remove();moving+=width}
+  if(!focus&&belt.firstElementChild.tabIndex!==0){
+   const old=belt.querySelector('[tabindex="0"]');if(old)old.tabIndex=-1;
+   belt.firstElementChild.tabIndex=0;
+  }
+  belt.style.transform='translate3d('+(-moving)+'px,0,0)';
+ }
+ strip.addEventListener('pointerover',ev=>{if(ev.pointerType!=='touch'){over=true;caption(ev.target.closest('.rollItem'))}});
+ strip.addEventListener('pointerleave',()=>{over=false;if(!focus)caption(null)});
+ belt.addEventListener('focusin',ev=>{
+  focus=true;const item=ev.target.closest('.rollItem');if(!item)return;
+  const a=item.getBoundingClientRect(),v=viewport.getBoundingClientRect();
+  if(a.right>v.right)move(a.right-v.right);
+  else if(a.left<v.left)move(a.left-v.left);
+  caption(item);
+ });
+ belt.addEventListener('keydown',ev=>{
+  if(!['ArrowLeft','ArrowRight'].includes(ev.key))return;
+  ev.preventDefault();const right=ev.key==='ArrowRight';
+  if(!right&&!ev.target.previousElementSibling)move(-stride());
+  const target=right?ev.target.nextElementSibling:ev.target.previousElementSibling;
+  if(target){ev.target.tabIndex=-1;target.tabIndex=0;target.focus({preventScroll:true})}
+ });
+ belt.addEventListener('focusout',()=>{focus=false;caption(null)});
+ belt.addEventListener('touchstart',ev=>{start=ev.touches[0].clientX;touch=true;dist=0},{passive:true});
+ belt.addEventListener('touchmove',ev=>{const x=ev.touches[0].clientX;dist+=Math.abs(x-start);move(start-x);start=x},{passive:true});
+ const end=()=>{touch=false;manual=Date.now()+2000};
+ belt.addEventListener('touchcancel',end);belt.addEventListener('touchend',end);
+ belt.addEventListener('click',ev=>{if(dist>9&&ev.detail>0)ev.preventDefault();dist=0},true);
+ belt.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)){ev.preventDefault();move(Math.sign(ev.deltaX)*Math.min(180,Math.abs(ev.deltaX)));caption(null)}},{passive:false});
+ const animate=now=>{
+  if(!strip.isConnected)return;
+  if(!prev||Math.floor(prev/500)!==Math.floor(now/500)){
+   const rect=strip.getBoundingClientRect();visible=rect.bottom>0&&rect.top<window.innerHeight;
+   if(visible)more();
+  }
+  if(visible&&!document.hidden&&!modal.open&&!over&&!focus&&!touch&&!railStill&&manual<Date.now())move(Math.min(50,now-(prev||now))*.029);
+  prev=now;railFrame=window.requestAnimationFrame(animate);
+ };
+ railFrame=window.requestAnimationFrame(animate);
+}
+
 function render(keep=false){
  const hash=route(),[id,key,sub]=hash.split('/'),obj=byId.get(id),match=byId.get(id+'/'+key);
  const page=({set:'atlas',guide:'atlas',catalog:'atlas',index:'atlas',practice:'atlas',idea:'original',serve:'amaro'})[id]||(obj?.versions?(obj.kind==='classic'?'classic':'journal'):obj?'atlas':id);
  const main=$('#main'),isFront=!hash||id==='main',oldY=window.scrollY;
  if(modal.open)modal.close();
- menuOpen=false;document.body.classList.toggle('front',isFront);
+ document.body.classList.toggle('front',isFront);
  $('#top').innerHTML=top(page);catalog=null;drinkNow=null;wheelNow=[];
  if(!keep){listFilter='all';searchText='';frameFilter=''}
  let html;
  if(isFront)html=home();
+ else if(id==='collection')html=savedPage();
+ else if(id==='tonight')html=nightPage();
+ else if(id==='menu')html=nightPage(true,key);
+ else if(hash===winterSour.id)html=winterPage();
  else if(id==='creators')html=creatorsPage(key);
  else if(id==='batch')html=batchPage(key,keep);
  else if(id==='bars')html=barAtlas(key,keep);
@@ -3571,6 +4445,7 @@ function render(keep=false){
  else if(id==='atlas'||id==='set')html=atlasPage(id==='set'&&/^\d+$/.test(key)&&+key>0&&+key<=sets.length?+key-1:0);
  else html=head('Flavor Atlas','Page not found','',a('','Home','solid'));
  main.className=isFront?'':'wrap page';main.innerHTML=html;
+ startRail();
  $('footer').innerHTML=footer();
  if(id==='bars')bindBarAtlas();
  if(id==='finder')refilter();
@@ -3603,7 +4478,7 @@ const acts={
  clearHome(){const input=$('#indexQuery');input.value='';filterHome('');input.focus()},
  clearStars(){starQuery='';starBase='all';render(true)},
  ...discoveryActions,
- ...batchActions,...creatorActions,martini,still:pausePrint,
+ ...batchActions,...creatorActions,...myActions,martini,still:pausePrint,
  language:toggleLanguage,
  flavorNote,
  clearIngredients(){if(route().startsWith('bottles/search/')){location.hash='bottles';return}guideQuery=$('#ingredientSearch').value='';fillIngredients()},
@@ -3611,7 +4486,6 @@ const acts={
  pickOther:()=>pickRecipe(1,drinkNow),
  pickSide(b){const n=Number(b.dataset.slot);pickRecipe(n,readPair()[1-n])},
  clearFinder(){for(const k in finderState){finderState[k]='';$('#'+k).value=''}refilter()},
- nav(){menuOpen=!menuOpen;$('#nav').classList.toggle('show',menuOpen);$('.toggle').setAttribute('aria-expanded',String(menuOpen))},
  find:b=>find(b?.dataset.q||''),unit:b=>setUnit(b.dataset.unit),close:()=>modal.close(),
  copy:()=>copy(recipeText(drinkNow),'Recipe'),share:()=>copy(location.origin+location.pathname+(chinese?'?lang=zh':'?lang=en')+location.hash,'Link'),
  reset(){if($('#frameFilter'))frameFilter=$('#frameFilter').value='';searchText=$('#q').value='';listFilter=$('#listFilter').value='all';shelf()},
@@ -3623,10 +4497,10 @@ const acts={
 document.addEventListener('click',ev=>{
  const el=ev.target.closest('a,button');
  if(el?.dataset.act!=='martini')dismissMartini();
- if(!el){if(ev.target===modal)modal.close();if(menuOpen)acts.nav();return}
- if(el.tagName==='A'){if(modal.open)modal.close();if(menuOpen)acts.nav();if(el.getAttribute('href')==='#'+encodeURI(route())){ev.preventDefault();render()}return}
+ if(!el){if(ev.target===modal)modal.close();return}
+ if(el.tagName==='A'){if(modal.open)modal.close();if(el.getAttribute('href')==='#'+encodeURI(route())){ev.preventDefault();render()}return}
  const act=el.dataset.act;
- if(menuOpen&&act!=='nav')acts.nav();
+
  if(el.dataset.facet!==undefined){
   const s=wheelNow[+el.dataset.facet];$$('.petal').forEach(b=>b.setAttribute('aria-pressed',String(el===b)));
   $('#hints').textContent=s.name+(drinkNow?' · '+s.score+'/5':'')+' — '+(s.cues.join(' · ')||'No clear cue in this recipe.');return;
@@ -3660,8 +4534,8 @@ document.addEventListener('keydown',ev=>{
  if(ev.target.dataset?.act==='turnPour'&&['ArrowLeft','ArrowRight'].includes(ev.key)){
   ev.preventDefault();turnPour({dataset:{step:ev.key==='ArrowRight'?1:-1}});return
  }
- if(ev.key==='Escape'&&menuOpen)acts.nav();
- if((ev.key==='/'&&ev.target.tagName!=='INPUT')||((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k')){ev.preventDefault();find()}
+
+ if((ev.key==='/'&&!['INPUT','TEXTAREA'].includes(ev.target.tagName)&&!ev.target.isContentEditable)||((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k')){ev.preventDefault();find()}
  else if(ev.key==='Enter'&&ev.target.id==='ingredientSearch')$('#ingredientResults a')?.click();
  else if(ev.key==='Enter'&&ev.target.id==='pantrySearch'&&ev.target.value.trim())$('#stockList button')?.click();
  else if(ev.key==='Enter'&&ev.target.id==='q')$('#shelf a')?.click();
