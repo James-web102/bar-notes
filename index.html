@@ -1877,14 +1877,14 @@ html:is([data-face=ink],[data-face=pencil],[data-face=script]):lang(en) #main :i
 html:is([data-face=ink],[data-face=pencil],[data-face=script]):lang(en) #main :is(.serveStyle,.shakerBtn span){font:var(--handweight) clamp(24px,2.16vw,30px)/1.05 var(--signature);text-decoration:none}
 html:lang(en)[data-face=ink] #main :is(.serveStyle,.shakerBtn span){font-size:clamp(18px,1.6vw,22px)}
 html:is([data-face=ink],[data-face=pencil],[data-face=script]):lang(en) .shakerBtn .sketchRule{display:block}
-html:lang(en)[data-face=ink] .counterLetter .byHand{font-size:34px}
+html:lang(en):is([data-face=ink],[data-face=original]) .counterLetter .byHand{font-size:34px}
 html:lang(en)[data-face=pencil] .counterLetter .byHand{font-size:52px}
 html:lang(en)[data-face=pencil] .chapterQuestion{font-size:clamp(28px,3.3vw,40px)}
 html:lang(en)[data-face=pencil] #main .counterBody h3{font-size:clamp(25px,2.42vw,33px)}
-html:lang(en)[data-face=ink] #main .counterLetter h1{font-size:clamp(35px,4.7vw,67px);line-height:1.16}
+html:lang(en):is([data-face=ink],[data-face=original]) #main .counterLetter h1{font-size:clamp(35px,4.7vw,67px);line-height:1.16}
 html:lang(en)[data-face=pencil] #main .counterLetter h1{font-size:clamp(54px,7.2vw,106px);line-height:.94}
 html:lang(en)[data-face=pencil] .twistLabel{font-size:clamp(25px,2.35vw,34px)}
-html:lang(en)[data-face=ink] .twistLabel{font-size:clamp(17px,1.52vw,21px)}
+html:lang(en):is([data-face=ink],[data-face=original]) .twistLabel{font-size:clamp(17px,1.52vw,21px)}
 html[data-face=ink] :is(.castName,.marketHead h2,.indexBar h2,.printedRow strong,.counterLetter h1),[data-case=ink] .proofEn{-webkit-text-stroke:.012em}
 @media(max-width:1040px){
  .caseRow{grid-template-columns:18.5% minmax(0,1fr) 73px;gap:1.5%}
@@ -1909,7 +1909,7 @@ html[data-face=ink] :is(.castName,.marketHead h2,.indexBar h2,.printedRow strong
  .proofZh,.proofLine{font-size:14px}
  .proofZh{font-size:18px}
  .counterPicture>.peelBtn .sketchArrow{right:28.4%;top:1%;width:11%}
- html:lang(en)[data-face=ink] #main .counterLetter h1{font-size:clamp(35px,9.4vw,60px)}
+ html:lang(en):is([data-face=ink],[data-face=original]) #main .counterLetter h1{font-size:clamp(35px,9.4vw,60px)}
  html:lang(en)[data-face=pencil] #main .counterLetter h1{font-size:clamp(54px,13.5vw,82px)}
  html:lang(en)[data-face=pencil] .chapterQuestion{font-size:clamp(25px,6.64vw,30px)}
  html[data-face=ink] .castName{font-size:clamp(20px,5.57vw,27px)!important}
@@ -1931,6 +1931,44 @@ html[data-face=ink] :is(.castName,.marketHead h2,.indexBar h2,.printedRow strong
  .proofWords{gap:.65rem}
  .proofLabel>span:last-child{font-size:.8rem}
 }
+/* Everyday edition. The cut-paper wordmark stays in place. */
+html[data-face=original]{
+ --house-print:AtlasPoster,var(--display);
+ --house-ink:AtlasInk,AtlasKai,"Kaiti SC","KaiTi",sans-serif;
+}
+html[data-face=original]:lang(en) #main :is(.marketHead h2,.indexBar h2){
+ font-family:var(--house-print);font-weight:775;letter-spacing:-.037em;line-height:1.12
+}
+html[data-face=original]:lang(en) #main :is(.recipeTitle h1.name,.winterGrid h1,.bSpecHead h1,.guestLine h2,.printedRow strong,.rowTitle strong,.cardTitle,.starTitle strong),
+html[data-face=original]:lang(en) #modal :is(.surpriseResult h2,.rowTitle strong){
+ font-family:var(--house-print);font-weight:705;letter-spacing:-.026em
+}
+html[data-face=original]:lang(en) #main :is(.recipeTitle h1.name,.winterGrid h1,.bSpecHead h1){
+ font-weight:750;letter-spacing:-.038em;line-height:1.07;text-wrap:balance
+}
+html[data-face=original] :is(#main,#modal) :is(.amountList dt,.amountList .pourButton,.bQty dt){
+ font-family:var(--typewriter);font-size:1.055rem;line-height:1.4
+}
+html[data-face=original] .counterBook{--head:var(--house-ink);--signature:AtlasInk,sans-serif;--handweight:400;--weight:400;--tracking:-.019em}
+html[data-face=original] #main :is(.marketItem span,.shakerBtn span){
+ font-family:var(--house-ink);font-weight:400;letter-spacing:.004em;line-height:1.26;
+ font-synthesis:none;-webkit-text-stroke:.012em;transform:rotate(-2.5deg)
+}
+html[data-face=original] #main .marketItem span{font-size:clamp(20px,1.93vw,26px)}
+html[data-face=original] #main .marketItem:nth-child(even) span{transform:rotate(1.8deg)}
+html[data-face=original] #main .shakerBtn span{font-size:clamp(18px,1.6vw,22px);text-decoration:none}
+html[data-face=original] .shakerBtn .sketchRule{display:block;bottom:-.1em}
+html[data-face=original]:lang(zh) #main :is(.marketItem span,.shakerBtn span){font-size:clamp(19px,1.74vw,24px);letter-spacing:.034em}
+html[data-face=original] #main .counterLetter h1{-webkit-text-stroke:.012em}
+@media(max-width:820px){
+ html[data-face=original] #main .marketItem span{font-size:clamp(17px,5vw,21px)}
+ html[data-face=original]:lang(en) #main .shakerBtn span{font-size:clamp(16px,4.5vw,18px)}
+}
+@media(max-width:410px){
+ html[data-face=original]:lang(en) #main .indexBar h2{font-size:clamp(18px,6.2vw,25px)}
+ html[data-face=original]:lang(zh) #main .shakerBtn span{font-size:17px}
+}
+
 /* Small, local movements, triggered by a gesture or the first sight of a section. */
 .zestFlick{position:fixed;pointer-events:none;z-index:148;display:block;width:0;height:0;overflow:visible}
 dialog .zestFlick{position:absolute}
@@ -3353,7 +3391,7 @@ function typePage(){
  return `<section class="proofBook" translate="no">
   <div class="proofTop"><h1>${bi('Type proofs','字体试样')}</h1><div class="inkStrip" aria-hidden="true"><b></b><b></b><b></b><b></b></div></div>
   <div class="proofSet">${proofs.slice(0,3).join('')}</div>
-  <div class="proofNav">${btn('tryFace',bi('Original type','原版字体')+'<span class="tick"></span>','resetCase',`data-case="original" aria-pressed="${face==='original'}"`)}
+  <div class="proofNav">${btn('tryFace',bi('Site default','网站默认')+'<span class="tick"></span>','resetCase',`data-case="original" aria-pressed="${face==='original'}"`)}
   <div>${a('guide',bi('Field guide','调酒手册')+ic('next'),'under')}${a('',bi('View homepage','看首页')+ic('next'),'solid')}</div></div>
   <details class="moreProofs" ${['press','poster'].includes(face)?'open':''}><summary>${bi('Two print styles','另外两套印刷体')}<span class="chapterPlus" aria-hidden="true"></span></summary><div class="proofSet">${proofs.slice(3).join('')}</div></details>
  </section>`;
