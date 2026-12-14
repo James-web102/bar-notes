@@ -2175,6 +2175,179 @@ html:lang(zh) .plantText b{letter-spacing:0}
 #barWorld .barMapHeading .indexLookup:focus-within{border-color:var(--vermilion)}
 #barWorld .barSheet .houseDrink .units{display:inline-flex;margin-top:6px}
 #barWorld .barSheet .houseDrink .units button{min-height:34px}
+
+/* Two views of the same recipe, fitted to the page rather than a card. */
+.studySidebar{grid-area:visual;min-width:0}
+.studyExtras{min-width:0;margin:1.1rem auto 0;width:min(100%,450px)}
+.studyExtras>.edPanel+.belongs{border:0;margin-top:.25rem;padding-top:.4rem}
+.illustrated .saveBlock{margin-bottom:0}
+.illustrated .edTwin{display:flex;justify-content:space-between}
+.studyNav{display:flex;align-items:center;justify-content:center;gap:1.25rem;margin:0 auto .6rem}
+.studyNav button{display:flex;min-height:42px;font-size:.94rem;font-weight:580;letter-spacing:-.015em;color:var(--muted);position:relative;gap:.42em}
+.studyNav button:after{content:"";position:absolute;bottom:2px;left:0;right:0;height:1.7px;background:var(--red);transform:scaleX(0) rotate(-1deg);transform-origin:left;border-radius:60%}
+.studyNav button[aria-pressed=true]{color:var(--dark)}
+.studyNav button[aria-pressed=true]:after{transform:scaleX(1) rotate(-1deg)}
+.studyNav button:hover{color:var(--red)}
+.studyNav svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#serving{width:100%;max-width:510px}
+.studyPlate{position:relative;width:100%;aspect-ratio:450/350;margin:.3rem auto 0}
+.studyPlate .plateServe{position:absolute;left:16.6667%;top:5.714%;width:66.6667%;height:88.5714%}
+.studyPlate .studyMarks{position:absolute;inset:0;width:100%;height:100%;color:var(--red);pointer-events:none}
+.studyMarks text{font:400 24px AtlasInk,AtlasPencil,sans-serif;fill:currentColor;letter-spacing:.01em}
+:lang(zh) .studyMarks text{font:400 19px AtlasKai,"Kaiti SC",KaiTi,serif}
+#serving figcaption{text-align:center;color:var(--muted);font-size:.8rem}
+#serving figcaption a{display:inline-flex;align-items:center;gap:.3em;padding:.45rem .25rem;text-decoration:underline;text-decoration-color:#76684670;text-underline-offset:.26em}
+.studyAlt{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+.studyCenter{position:absolute;left:34%;top:34%;width:32%;height:32%;border-radius:50%;cursor:zoom-in}
+.studyCenter:hover{outline:1px dashed var(--red)}
+.bIntro .bGlyph[data-study]{aspect-ratio:300/310;height:auto;max-width:180px}
+@media (max-width:760px){
+ .reading.illustrated{grid-template-areas:"title" "visual" "formula" "extras";gap:1rem}
+ .illustrated .studySidebar{display:contents}
+ .studyExtras{grid-area:extras}
+ .illustrated .recipeTitle .saveBlock{margin:1rem 0 0}
+ .illustrated .studyNav button{min-height:44px}
+ .reading .wheelPane:has(.studyNav){border-top:0;padding-top:0}
+ .studyNav{gap:1.2rem;margin-bottom:.2rem}
+ .studyNav button{font-size:.89rem}
+ .studyPlate{max-width:363px;margin-top:.25rem}
+ #serving figcaption{font-size:.76rem}
+}
+@media (prefers-reduced-motion:no-preference){
+ .studyNav button:after{transition:transform .22s ease}
+ #serving:not([hidden]) .plateServe{animation:glassIn .41s cubic-bezier(.15,.8,.3,1) both;transform-origin:50% 91%}
+ #serving:not([hidden]) .studyMarks{animation:noteIn .31s ease-out .23s both}
+ .studyMarks path{stroke-dasharray:190;animation:drawNote .5s ease-out .23s backwards}
+ .studyNav~#diagram:not([hidden]){animation:noteIn .27s ease-out}
+ @keyframes glassIn{from{opacity:0;transform:translateY(-6px) rotate(-2deg)}}
+ @keyframes noteIn{from{opacity:0}}
+ @keyframes drawNote{from{stroke-dashoffset:190}}
+}
+@media print{.studyNav,.studyCenter,.studyExtras{display:none!important}.studyPlate .plateServe,.studyPlate .studyMarks,.studyPlate .studyMarks path{animation:none!important}}
+.printBook .context .kicker a,.studyIndex{display:inline-flex;align-items:center;gap:.36em}
+.printBook .context .icon,.studyIndex .icon{width:1em;height:1em}
+.studyIndex{color:var(--red)}
+.printTitle{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:0 0 1.35rem;border-bottom:1.6px solid var(--dark)}
+.printTitle h1{font-size:clamp(2rem,4.6vw,4rem)}
+.printTitle .inkBtn{min-height:44px;display:inline-flex;align-items:center}
+.contactSheet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;list-style:none}
+.contactSheet li{position:relative;border-bottom:1px solid var(--line);padding:.75rem 0}
+.contactSheet .code{position:absolute;top:1.1rem;left:.55rem;color:var(--muted);font-size:.75rem;pointer-events:none}
+.printGlass{display:block;width:100%;max-width:200px;height:auto;margin:0 auto .35rem}
+.contactSheet li>:is(a,button){display:flex;width:100%;min-height:100%;align-items:center;justify-content:flex-start;flex-direction:column;padding:.4rem .45rem;gap:0;text-align:center;line-height:1.27}
+.contactSheet b{font:670 1.02rem/1.22 var(--display);letter-spacing:-.013em}
+.contactSheet span{font-size:.79rem;color:var(--muted);padding:.3em .1em 0;text-wrap:balance}
+.contactSheet .coverGlass span{font:400 1.2rem/1.2 AtlasInk,AtlasKai,serif;color:var(--red);transform:rotate(-3deg);padding-bottom:.28em}
+.contactSheet a:hover b{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+@media(max-width:1000px){.contactSheet{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){.contactSheet{grid-template-columns:repeat(3,minmax(0,1fr))}.printTitle{gap:.65rem}.contactSheet .code{top:.7rem;left:0}}
+@media(max-width:551px){.contactSheet{grid-template-columns:repeat(2,minmax(0,1fr))}.contactSheet li>:is(a,button){padding:.4rem .25rem}.contactSheet b{font-size:.95rem}.printTitle h1{font-size:1.9rem}.printTitle .inkBtn{font-size:.82rem}.contactSheet span{font-size:.75rem}.printTitle{padding-bottom:1rem}}
+@media(prefers-reduced-motion:no-preference){
+ .contactSheet .printGlass{transition:transform .26s ease-out;transform-origin:50% 90%}
+ .contactSheet :is(a,button):is(:hover,:focus-visible) .printGlass{transform:rotate(-3deg) translateY(-4px)}
+ .contactSheet .openGlass:focus b{animation:noteIn .23s ease-out}
+}
+
+.measureNote{border-bottom:1px solid var(--line);color:var(--dark);font:400 .93rem/1.42 var(--sans)}
+.measureNote summary{display:flex;gap:.65em;align-items:center;min-height:48px;list-style:none;padding:.45rem 0;touch-action:manipulation}
+.measureNote summary::-webkit-details-marker{display:none}
+.measureNote summary b{font:400 clamp(1.07rem,1.52vw,1.28rem)/1.22 AtlasInk,AtlasKai,"Kaiti SC",var(--sans);color:var(--red);text-wrap:balance}
+.measureNote small,.measureNote td b{font:700 .98rem/1.3 var(--typewriter);white-space:nowrap}
+.measureNote summary small{margin-left:auto}
+.measureNote summary svg{width:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.measureNote[open] summary svg{transform:rotate(180deg)}
+.measureFold{padding:.18rem 0 .9rem}
+.measureFold p{margin:.75rem 0 0;max-width:55ch;font-size:.9rem;line-height:1.55;color:var(--green);text-wrap:pretty}
+.measureFold strong{color:var(--red);white-space:nowrap}
+.measureFold p small{display:inline-block;color:var(--dark)}
+.measureFold a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.21em}
+.measureFold a .icon{width:.9em;height:.9em;margin-left:.1em;vertical-align:-.05em}
+.measureFold figcaption,.measureFold th[scope=col]{font:620 .97rem/1.25 var(--display)}
+.measureFold figure+figure{margin-top:.8rem}
+.partRuler{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:.35rem;text-align:center}
+.partRuler span{position:relative;min-width:0;font-size:.86rem;overflow-wrap:anywhere}
+.partRuler span::before{content:"";display:block;height:8px;margin-bottom:5px;background:linear-gradient(to right,var(--tone) 0 var(--split,100%),var(--tail) var(--split,100%) 100%)}
+.partRuler span::after{content:"";position:absolute;inset:-2px 0 auto 0;height:12px;border-left:1px solid var(--dark)}
+.partRuler span:last-child::after{border-right:1px solid var(--dark)}
+.partRuler span:nth-child(1){--tone:#905130;--tail:#d79e46}
+.partRuler span:nth-child(2){--tone:#d87241;--tail:#d87241}
+.partRuler span:nth-child(3){--tone:#82402c;--tail:#c78448}
+.partRuler span:nth-child(4){--tone:#dfb958;--tail:#dfb958}
+.measureFold table{table-layout:fixed;border-collapse:collapse;width:100%;text-align:left}
+.measureFold th,.measureFold td{padding:.18em .1em .18em 0;vertical-align:bottom}
+.measureFold thead td{width:28%}
+.measureFold th[scope=row]{font-weight:500;font-size:.87rem}
+.measureFold th[scope=col]{overflow-wrap:anywhere;text-wrap:balance}
+.measureFold tr>:not(:first-child){padding-left:.5em}
+.measureFold td i{display:block;height:4px;margin-top:.12em}
+.measureFold .grapefruitLine{background:#c9543b}
+.measureFold .limeLine{background:#748342}
+@media(max-width:400px){
+ .measureNote summary{gap:.42rem}
+ .measureNote summary b{font-size:1.04rem}
+ .measureNote small,.measureNote td b{font-size:.9rem}
+ .partRuler span,.measureFold th[scope=row]{font-size:.8rem}
+ .measureFold th[scope=col]{font-size:.86rem}
+}
+@media(forced-colors:active){.partRuler span::before,.measureFold td i{border-top:3px solid CanvasText}}
+
+/* Flavor Atlas Records. The sleeve opens within the page margins. */
+.foot:has(#faDeck){position:relative}
+#faDeck{--fa-label:#bd432c;display:inline-flex;align-items:center;flex:0 0 auto;order:0;width:max-content;gap:0;color:var(--dark)}
+#faDeck[data-side="B"]{--fa-label:#688741}
+#faDeck .faSpin{display:inline-flex;min-width:40px;min-height:44px;align-items:center;justify-content:center;gap:8px}
+#faDeck .faDisc{display:block;width:26px;height:auto;flex:none}
+#faDeck .faCaption{display:none}
+#faDeck[data-live="true"] .faCaption{color:var(--red)}
+#faDeck .faSpin:focus-visible,#faPlayer :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#faPlayer{
+ position:absolute;right:0;bottom:calc(100% - 10px);z-index:12;
+ box-sizing:border-box;width:min(285px,100%);padding:0 14px 8px;border:1px solid var(--dark);
+ box-shadow:3px 4px 0 #26211622,0 6px 18px #25150512;
+ background-color:var(--paper);background-image:var(--grain,none);background-blend-mode:multiply;
+ white-space:normal;text-align:left;line-height:1.2;letter-spacing:normal;transform-origin:bottom right
+}
+#top #faPlayer{top:calc(100% - 1px);bottom:auto;transform-origin:top right}
+#faPlayer[hidden],#faDeck[data-side="B"] .faA,#faDeck[data-side="A"] .faB,
+#faDeck[data-live="false"] .faPause,#faDeck[data-live="true"] .faPlay{display:none}
+#faPlayer :is(.faLiner,.faAlbum,.faControls,.faFader){display:flex;align-items:center}
+#faPlayer .faLiner{justify-content:space-between;border-bottom:1px solid var(--line);color:var(--red);font:400 1.2rem/1 AtlasInk,AtlasScript,var(--typewriter)}
+#faPlayer button{flex:0 0 38px;display:inline-flex;color:var(--dark);min-width:0;min-height:40px;justify-content:center;align-items:center}
+#faPlayer button:hover,#faPlayer button:focus-visible{color:var(--red)}
+#faPlayer button:disabled{cursor:default;opacity:.4;color:var(--muted)}
+#faPlayer .faClose{margin-right:-10px}
+#faPlayer .faAlbum{gap:15px;padding:13px 0 10px}
+#faPlayer .faCover{position:relative;flex:0 0 76px}
+#faPlayer .faDisc{position:absolute;top:2px;right:0;width:53px;height:53px}
+#faPlayer .faSleeve{position:relative;display:block;width:57px;height:57px;transform:rotate(-4deg);box-shadow:1px 2px 1px #15120826}
+#faPlayer .faTitle{display:block;font:640 1.075rem/1.2 var(--display);letter-spacing:-.025em}
+#faPlayer .faInfo{display:block;margin-top:4px;font:400 .75rem/1.25 var(--typewriter);color:var(--muted)}
+#faPlayer .faControls{gap:1px;margin-left:-6px}
+#faPlayer .faToggle{color:var(--red)}
+#faPlayer .faFader{margin-left:5px;flex:1;gap:7px;min-width:0}
+#faPlayer .faFader svg{flex:none;width:16px}
+#faPlayer #faLevel{height:40px;margin:0;padding:0;min-width:0;width:100%;accent-color:var(--red);cursor:pointer;touch-action:pan-y}
+@media(min-width:880px){
+ .foot #faDeck .faCaption{display:inline;font:400 1.15rem/1 AtlasInk,AtlasKai,var(--typewriter);transform:rotate(-4deg)}
+}
+@media(max-width:480px){
+ #top .mast:has(#faDeck) .wordmark{max-width:100%}
+ #top .mast:has(#faDeck) .langTools{gap:0}
+ #top .mast:has(#faDeck) .langTools :is(.lookup,.language){min-width:0;width:36px}
+ #top #faDeck .faSpin{min-width:36px}
+ #faPlayer{padding-inline:11px}
+ #faPlayer .faAlbum{gap:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes faVinylTurn{to{transform:rotate(1turn)}}
+ @keyframes faSleeveOpen{from{opacity:0;transform:scale(.954)}to{opacity:1;transform:scale(1)}}
+ #faPlayer:not([hidden]){animation:faSleeveOpen .19s ease-out}
+ #faDeck .faDisc{animation:faVinylTurn 4.25s linear infinite paused}
+ #faDeck[data-live="true"] .faDisc{animation-play-state:running}
+ #faDeck .faSpin .faDisc{transition:scale .2s ease}
+ #faDeck .faSpin:is(:hover,:focus-visible) .faDisc{scale:1.09}
+}
+@media print{#faDeck{display:none!important}}
 </style>
 </head>
 <body>
@@ -2261,6 +2434,7 @@ function menuGlass(id,cls='menuGlass'){
  return `<svg class="${cls}" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art}</svg>`;
 }
 function glassPrint(d,cls='glass'){
+ if(hasStudy(d))return drawServe(d,cls);
  if(cls==='miniGlass'&&printedMenu.includes(d.id))return menuGlass(d.id,cls);
  let [rim,liquid,stem,x,y]=shapes[d.glass]||shapes.Coupe;
  const c=beverage(d),lemon='#e7a31d';
@@ -2330,6 +2504,234 @@ function wheel(d,scores=profile(d),center=glassPrint(d,'miniGlass')){
  ${scores.map((v,i)=>`<button type="button" class="petal" data-facet="${i}" style="--i:${i}" aria-label="${e(v.name+' '+v.score+' of 5')}" aria-pressed="false"></button>`).join('')}</div>`
 }
 
+
+// Draw each serving from the selected edition. No inferred additions to the recipe.
+const glassStudies={
+ C002:'rosa',R128:'rosa',C003:'lost',R021:'plane',R553:'plane',
+ R037:'dry',R039:'dirty',R063:'ramos',R403:'ramos',R032:'coffee',
+ R043:'negroni',R085:'manhattan',R082:'old',R100:'sour',R127:'daiquiri',R306:'gold',
+ S01:'tomato',RB03:'punch',RB14:'berry'
+};
+const hasStudy=d=>!!d&&!(d.ver>0)&&Object.hasOwn(glassStudies,d.id);
+function drawServe(d,cls){
+ const style=glassStudies[d.id],ink='#30291f',bone='#fffdf4',sun='#ffe390',fine='#5f5949';
+ const small=!['plateServe','printGlass','bGlyph','glass','pairGlass','surprisePortrait'].includes(cls),w=small?3.4:1.8;
+ const is=(...keys)=>keys.includes(style), line=(p,c=ink,n=1)=>path(p,'none',c,n),
+ group=(t,s,o=1)=>`<g transform="${t}" opacity="${o}">${s}</g>`,
+ ghost=(o,s)=>`<g opacity="${o}">${s}</g>`,
+ oval=(x,y,a,b,f='none',c='none',k=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${c}" stroke-width="${k}"/>`;
+ // Light stippling grouped as a single strand per colour, stable across re-renders.
+ let seed=18;
+ const roll=()=>((seed=seed*16807%2147483647)/2147483647);
+ const dots=(x,y,rx,ry,n,c=ink,size=1.05)=>small?'':`<path stroke-linecap="round" stroke-width="${size}" fill="none" stroke="${c}" d="${seq(n,()=>{const a=roll()*6.2832,b=Math.sqrt(roll());return 'M'+(x+Math.cos(a)*b*rx).toFixed(1)+' '+(y+Math.sin(a)*b*ry).toFixed(1)+'h.1'})}"/>`;
+ const beads=(x,y)=>small?'':group(`translate(${x} ${y})`,[[0,3,2.4],[6,1,1],[1,14,.9],[7,24,1.7],[3,33,1],[-3,28,2.1]].map(([a,b,r])=>oval(a,b,r,r*1.33,'#fffefa65','#61544394',.72)+circle(a-.45*r,b-r*.33,r*.39,bone)).join(''));
+ const hatch=(x,y,n,dx,h,c=fine)=>small?'':group(`translate(${x} ${y})`,line(seq(n,i=>`M${i*dx} ${(roll()*1.5).toFixed(1)}l4 -${(h*roll()+2).toFixed(1)}`),c,.73));
+ const rock=is('old','negroni','sour','tomato','berry','punch'),tall=is('ramos');
+ const v=d.glass==='Martini',garnish=String(d.garnish||'').toLowerCase(),olive=/olive/.test(garnish),lemon=/lemon/.test(garnish)&&!garnish.includes(' or '),big=/large/.test((d.ice||'').toLowerCase())||is('tomato','punch','berry');
+ const palette={
+  rosa:['#f2aca1','#fbd1c3','#cf7c67'],lost:['#ecac58','#ffda91','#c96a29'],plane:['#ea6942','#ff9b68','#b63216'],
+  dry:['#f4f2da','#fcfcf2','#a6b5a7'],dirty:['#e8e4ae','#f9f8da','#a6a881'],ramos:['#f7e8c3','#fff7da','#b9a681'],
+  coffee:['#391f16','#c2854e','#211816'],negroni:['#c73516','#fa7b36','#781f12'],manhattan:['#922f16','#cd5d24','#541c14'],
+  old:['#c9781a','#ffb52c','#7e3812'],sour:['#e8af3c','#ffe78e','#b17321'],daiquiri:['#e5e69d','#f4f4c5','#afb577'],gold:['#ecca79','#ffe7a8','#c7934a'],
+  tomato:['#f2c088','#ffdfae','#c9763e'],punch:['#da9239','#ffd87a','#a15626'],berry:['#d98b88','#ffbbaf','#913448']
+ }[style];
+ const [juice,light,shade]=palette;
+ const ground=rock?272:284,wide=rock?83:tall?45:54;
+ let s=group(`translate(150 ${ground})`,oval(22,6,wide+22,6,'#88724f26')+oval(0,3,wide-7,3.3,'#51402b3b')+line('M-83 8q51 1 108 .5m5 0 48 -1m-18 -5 41 1m-9 3h23','#756349',.73)+hatch(51,8,13,3,3,'#897653'));
+ function ribbon(kind){
+  const [skin,pith,edge]={lime:['#82a328','#e2ec9d','#39491a'],lemon:['#ffc525','#fff2aa','#875a15'],orange:['#fa6918','#ffc45f','#97330e'],grapefruit:['#fa8355','#ffe1ac','#ba471e']}[kind];
+  return path('M-46 9Q-19 -16 4 -15C32 -14 31 5 10 11Q2 15 0 21L-13 15Q-12 9 3 3C20 -4 13 -10 2 -9Q-21 -3 -33 15Z',pith,ink,1.35)
+  +path('M-48 8Q-11 -21 11 -15Q19 -13 20 -6C8 -16 -17 10 -34 18Z',skin,ink,1.35)
+  +path('M-13 14C4 29 27 4 40 21C33 19 36 31 36 32C19 20 2 44 -13 14Z',skin,ink,1.4)
+  +line('M-44 9Q-11 -15 7 -14M-8 21q7 9 23 5t18 1',pith,2)+dots(-24,4,7,3,12,edge)+dots(12,25,12,2.5,16,edge)+hatch(-36,13,4,2,4,edge)
+ }
+ const peel=(kind,x,y,r,k=1)=>group(`translate(${x} ${y}) rotate(${r}) scale(${k})`,ribbon(kind));
+ function cherry(x,y,k=1){
+  return group(`translate(${x} ${y}) scale(${k})`,path('M0 -11C-14 -26 -28 2 -15 13Q-1 26 13 14C28 2 18 -22 0 -11Z','#86192a',ink,1.6)+path('M-15 6C-7 16 10 8 11 -12Q24 3 11 15Q-7 25 -15 6','#42141b')+line('M-1 -7Q6 -33 32 -39',ink,2.1)+line('M-12 0Q-10 -7 -6 -7','#ffae8f',3)+circle(0,-3,1.5,bone)+dots(2,12,7,3,10,ink))
+ }
+ function leaf(x,y,r){
+  return group(`translate(${x} ${y}) rotate(${r})`,path('M0 0Q-20 -13 -17 -23L-13 -21L-14 -31L-10 -30L-9 -38L-6 -36L-2 -45L1 -41L5 -47L8 -38L11 -39L11 -28L14 -29L13 -22L16 -23Q16 -6 0 0Z','#768736',ink,1.2)+line('M0 4L3 -40M0 -7L-10 -18M1 -17L-7 -28M1 -12L11 -22M2 -23L9 -31','#d4d982',1.1))
+ }
+ if(!rock&&!tall){
+  const low=v?169:is('manhattan')?158:is('plane','lost')?137:145;
+  const a=v?123:is('manhattan')?91:is('plane','lost')?112:108;
+  const top=v?66:low-(is('plane','lost')?65:79);
+  s+=oval(150,282,52,6,bone,ink,w*.74)+line('M100 283Q155 293 200 282M109 280l21 -1M166 284l22 -2',fine,1)+hatch(161,285,8,2.5,3)
+   +path(`M136 ${low-4}Q148 ${low} 148 ${low+18}L147 269Q147 278 124 281Q149 285 176 281Q153 278 153 269L152 ${low+18}Q152 ${low} 164 ${low-4}Z`,bone,ink,w*.84)
+   +line(`M151 ${low+7}V221m0 27v19q0 8 7 10`,'#b39b71',1)+line(`M145 ${low+7}h10m-10 3h10`,fine,.9);
+  s+=group(`translate(150 ${top})`,(()=>{
+   const h=low-top,f=is('coffee')?12:14,b=v?a-20:a-6;
+   const contour=v?'M-123 0L-5 101Q0 105 5 101L123 0':`M-${a} 0 C-${a-1} ${h*.65} -${a*.61} ${h-3} -12 ${h}Q0 ${h+2} 12 ${h}C${a*.63} ${h-3} ${a-1} ${h*.65} ${a} 0`;
+   const body=v?'M-103 14L-4 96Q0 98 4 96L103 14Z':`M-${b} ${f}Q-${a-16} ${h-6} 0 ${h-4}Q${a-16} ${h-6} ${b} ${f}Z`;
+   let j=path(contour+'Z','#fffcf5ae')+oval(0,0,a,11,'#fffffb7d',ink,w*.72)
+    +path(body,juice)+oval(0,f,b,8,light,shade,.8);
+   j+=v?path('M-98 20L-7 91L40 64L2 96Z',shade)+path('M94 23L5 93L28 72Z',shade):
+    path(`M-${a-14} 33Q-${a-36} ${h-8} 4 ${h-6}Q58 ${h-8} ${a-22} 41Q${a-48} ${h} 0 ${h-4}Q-${a-30} ${h-6} -${a-14} 33Z`,shade);
+   j+=ghost(.55,line(`M-${b-5} ${f}q${b*.62} 10 ${b+32} 5`,bone,2.5))+dots(-40,f,23,3,28,shade,.95);
+   if(is('dry','dirty')){
+    j+=path('M-80 20L-9 87L-57 24ZM14 72L92 19L44 23Z','#fffefa9e')+beads(-43,32)+beads(28,27);
+    if(olive)j+=group('translate(32 33) rotate(-39)',line('M-51 0H112',ink,2.5)+circle(112,0,4,'#c59746',`stroke="${ink}"`)+oval(0,0,24,16,'#828b31',ink,1.7)+path('M-24 2Q-4 19 19 1Q17 12 5 15Q-19 19 -24 2','#424a18')+oval(14,0,6,9,'#bc3c18',ink,1.2)+line('M-16 -6Q-10 -12 0 -11','#f4f0a2',3)+dots(-4,4,12,6,21,'#323914',1.4))
+   }
+   if(is('coffee')){
+    j+=path(`M-${b} ${f}q${b} 13 ${b*2} 0l-6 10Q0 40 -${b-6} 22Z`,'#daa460')+oval(0,f,b,9,'#edc88c','#ad6f39')+dots(0,f+2,b-3,7,95,'#854323',1.3);
+    for(const [x,y,r] of [[-16,13,-20],[3,8,12],[13,18,-9]])j+=group(`translate(${x} ${y}) rotate(${r})`,oval(0,0,8.3,5.4,'#482317','#261a13',1.1)+line('M-7 1C-3 -4 3 3 7 -1','#b67c4e',1.25));
+   }
+   j+=line(contour,ink,w)+line(`M-${a-5} 0q20 7 43 6M31 -8q27 0 49 4`,fine,.95);
+   j+=v?line('M-89 8L-39 55m4 4 8 7M97 11L69 35','#fffef6d9',4)+hatch(-9,89,6,2,10,'#6a4d386b'):
+    line(`M-${a-18} 9q3 23 19 34m6 5 6 4M${a-12} 10l-4 14`,'#fffef1e6',4.8)+line(`M-${a-25} 18q3 14 11 18M${a-20} 14l-3 9`,'#fffefa',1.8)+ghost(.6,hatch(-21,h-8,13,3,9,shade));
+   if(is('rosa'))j+=peel('grapefruit',d.id==='R128'?-62:68,-3,d.id==='R128'?21:-18,d.id==='R128'?.82:1.03)+ghost(.6,dots(19,48,42,14,52,'#fcf4d7',1.45));
+   if(is('manhattan'))j+=cherry(-52,11,.97)+(/orange/.test(garnish)?peel('orange',72,0,-12,.72):'');
+   if(is('daiquiri','gold')){
+    if(garnish==='lime')j+=group('translate(72 -2) rotate(-24)',path('M-30 0Q-28 -31 2 -30Q30 -29 30 0Z','#6f8b28',ink,1.45)+path('M-26 -1Q-23 -26 2 -26Q24 -25 26 -1Z','#d6dd7c','#fcfed5',2.4)+line('M-20 -14L0 -2L-8 -24M0 -2L11 -23M0 -2L21 -13','#fcffe7',1.5)+dots(4,-10,13,6,15,'#919644',1.15));
+    else j+=peel('lime',64,-4,-10,.78);
+   }
+   if(lemon)j+=peel('lemon',olive?-64:70,1,olive?-12:-25,.83);
+   return j;
+  })());
+ }
+if(rock){
+  const ice=(x,y,r,k)=>group(`translate(${x} ${y}) rotate(${r}) scale(${k})`,
+   path('M-55 -40L-31 -58Q-28 -60 -18 -58L50 -51L56 -42L54 35L33 55L-46 48Q-55 47 -55 40Z','#fff9ea55',bone,1.55)
+   +path('M-54 -41L-26 -58L52 -50L30 -32Z','#fffcf2ab')+path('M33 -30L53 -47L52 32L35 52Z','#fff2bd4d')
+   +path('M-53 -37L30 -31L-46 -23L-52 41Z M-48 45L-16 36L28 52Z','#ffffee70')+path('M-30 0L10 -21L5 -7L29 -14L-6 22Z','#fffbe333')
+   +line('M-52 -40L31 -32L53 -49M32 -30L33 49M-30 -55L-28 -41M52 33L36 29',bone,1.3)
+   +line('M-46 -29V9M-43 19V35L-25 39M-18 -51L17 -47',bone,3.3)
+   +ghost(.52,line('M-52 46L32 54L53 35M-51 -37l18 2M37 -27L52 -42',shade,1.6))+dots(14,20,10,11,13,bone,1.9));
+  s+=path('M67 87L74 260Q74 275 150 276Q226 275 226 260L233 87','#fffdf5aa',ink,w)
+   +oval(150,87,83,13,'#fffdf599',ink,w*.8)
+   +path('M73 119L80 244Q144 262 220 244L227 119Z',juice)
+   +oval(150,119,77,14,light,shade,1.2)
+   +path('M75 126L81 243Q134 261 218 244L220 200Q199 242 133 237L90 228Z',shade)
+   +path('M215 130L222 126L217 241L197 245Z',light);
+  if(big)s+=ice(147,is('sour')?172:156,-9,1.02);
+  else for(const row of [[120,201,18,.59],[175,184,-23,.58],[128,142,-19,.69],[189,120,14,.56]])s+=ice(...row);
+  s+=ghost(is('berry','punch','tomato')?.13:.27,path('M73 120Q141 145 227 119L220 239Q152 256 80 238Z',juice))+line('M73 120Q144 148 227 119',light,1.8);
+  if(is('sour')){
+   s+=path('M73 108Q75 91 150 95Q224 92 227 108L226 132Q145 158 74 132Z','#f9eccb','#a77c46',1)
+    +oval(150,107,76,13,bone)+dots(140,130,56,6,110,'#c09a6d',1.2)
+    +(big?[116,148,180].map((x,i)=>oval(x,106+i,5.6,3.2,'#a34421','#833b1e',.8)).join(''):cherry(116,95,.81)+peel('lemon',189,91,-23,.85));
+  }else if(is('negroni'))s+=peel('orange',188,80,-16,1.28);
+  else if(is('old'))s+=group('translate(174 97) rotate(-26)',path('M-48 1Q-10 -11 42 -15L55 6Q15 4 -44 25Z','#ed6d16',ink,1.6)+line('M-45 4Q-5 -8 42 -12','#ffd18a',3)+line('M-42 21Q22 2 52 5','#a73d11',1.2)+dots(0,3,38,5,70,'#a23a15',1.1)+hatch(32,3,5,3,6,'#ffc264'));
+  if(is('berry'))s+=line('M104 102L235 59',ink,2.7)+path('M137 72L153 62L174 66L180 86L161 96L141 93Z','#ffebac',ink,1.5)+line('M138 74L158 78L174 67M158 78L162 95','#b68842',1.35)+circle(196,71,13,'#41415c',`stroke="${ink}" stroke-width="1.6"`)+line('M190 68l6 -3 2 5 4 -2','#aeb5c5',2);
+  s+=line('M68 87Q145 113 232 87M79 249Q153 269 221 249M82 264Q109 271 129 270',fine,1.5)+line('M79 105l2 51m2 15 1 27m138 -95 -2 32m-3 68 -3 37',bone,4.2)+line('M86 107l2 79M214 132l-1 16',bone,1.3)+beads(195,160)+beads(99,202)+hatch(160,269,13,3.4,7)+hatch(90,262,4,2.8,6);
+ }
+ if(tall){
+  const plain=d.id==='R063';
+  s+=path('M106 69L109 279Q150 295 191 279L194 69Z',bone,ink,w)
+   +path('M111 92L114 262Q148 273 186 262L189 92Z',juice)
+   +path('M180 106L189 104L186 262Q150 272 114 262L113 244Q143 264 174 254Z','#dcc490')
+   +path('M114 131L133 194L126 263L115 257Z','#fff4d8');
+  if(plain)s+=ghost(.43,seq(3,i=>group(`translate(150 ${139+45*i}) rotate(${i%2?15:-14})`,path('M-22 -20H24V19H-22Z','#fff7d6',bone,2.6)+line('M-20 -12H14L23 -20M14 -12V19','#c9b687',1.25))));
+  s+=path('M106 67L106 40Q110 28 124 29Q134 24 145 26Q151 22 159 25Q176 22 187 29Q194 29 194 41L194 68L190 109Q154 120 110 108Z','#fffcf2')
+   +path('M107 66V40Q110 27 125 30Q135 24 145 26Q151 22 159 25Q176 22 187 29Q194 29 194 41L193 67','none',ink,w*.74)
+   +line('M112 40Q146 49 186 37M112 103Q154 117 188 105','#e0caa3',1.25)
+   +path('M170 45L191 38L190 103L178 106Z','#f4e8d4')+dots(151,35,32,6,64,'#bfab8d',1.05)+dots(179,75,11,32,61,'#b6a995',1.35)+dots(142,103,27,8,62,'#d4bb8b',1.35)
+   +oval(150,69,44,6,'none',ink,w*.81)+line('M113 79L116 157M117 174L119 241M185 85V136',bone,3.2)+line('M110 266Q147 277 190 266M115 279l28 3',fine,1)
+   +hatch(149,282,10,3,6)+beads(122,148)+beads(168,211)
+   +seq(small?0:19,i=>oval(123+roll()*47,125+roll()*129,1+i%3*.35,1+i%3*.35,'#fff9e4','#c9aa73',.6));
+  if(!plain)s+=leaf(185,46,-15)+leaf(187,48,47)+peel(lemon?'lemon':'orange',188,62,-5,.66);
+ }
+ return `<svg class="${cls}" data-study="${style}" viewBox="0 0 300 310" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
+}
+// Ink annotations are edition-specific. A house glass follows its cited reference.
+let studyWheel=false;
+function servingPlate(d){
+ const st=glassStudies[d.id],tall=st==='ramos',rocks=['negroni','old','sour'].includes(st);
+ const g=(d.garnish||'').toLowerCase(),l=g.includes('lemon'),o=g.includes('olive'),iced=d.ice==='Cubed ice';
+ const note={
+  rosa:[bi('Grapefruit twist','西柚皮'),bi('Pale pink','淡粉色')],
+  dry:[o?bi('Green olive','青橄榄'):bi('Lemon twist','柠檬皮'),bi('Stirred cold','加冰搅冷')],
+  dirty:[bi('Green olive','青橄榄'),bi('Olive brine','橄榄水')],
+  ramos:[bi('Foam cap','绵密泡沫'),iced?bi('Ice & soda','方冰和苏打水'):bi('No ice','不带冰')],
+  coffee:[bi('Coffee beans','咖啡豆'),bi('Crema','咖啡泡沫')],
+  manhattan:[bi('Cocktail cherry','酒渍樱桃'),bi('Stirred cold','加冰搅冷')],
+  plane:[l?bi('Lemon twist','柠檬皮'):bi('Four equal parts','四等份'),bi('Fine strain','双重过滤')],
+  lost:[bi('Apricot liqueur','杏子利口酒'),bi('Two rums','两款朗姆')],
+  old:[bi('Orange twist','橙皮'),iced?bi('Cubed ice','方冰'):bi('One large cube','一块大冰')],
+  negroni:[bi('Orange twist','橙皮'),iced?bi('Cubed ice','方冰'):bi('One large cube','一块大冰')],
+  sour:[l?bi('Lemon & cherry','柠檬和樱桃'):bi('Three drops','三滴苦精'),bi('Egg white','蛋清泡沫')],
+  daiquiri:[g==='lime'?bi('Lime','青柠'):bi('Lime peel','青柠皮'),bi('White rum','白朗姆')],
+  gold:[g==='lime'?bi('Lime','青柠'):bi('Lime peel','青柠皮'),bi('Gold rum','金朗姆')]
+ }[st];
+ const topPoint=tall?[229,51]:rocks?[st==='sour'?268:300,st==='sour'?119:89]:
+  st==='manhattan'?[184,90]:d.id==='R128'?[177,76]:st==='coffee'?[240,94]:st==='lost'||st==='plane'&&!l?[289,96]:o?[264,102]:[310,68];
+ const bottomPoint=tall?[175,199]:rocks?[165,st==='sour'?153:204]:[d.glass==='Martini'?166:141,d.glass==='Martini'?140:st==='coffee'?113:146];
+ function pin(x,y,tx,ty,right){
+  const mid=(x+tx)/2,cy=right?y:y+3,end=right?ty-5:ty+5,angle=Math.atan2(end-cy,tx-mid)*180/Math.PI;
+  return `<path d="M${x} ${y}Q${mid} ${cy} ${tx} ${end}"/><path transform="translate(${tx} ${end}) rotate(${angle})" d="M-9 -3.5L0 0L-8 4"/>`
+ }
+ const ref=d.id==='C002'?a('R128',bi('Serve inspired by the Hemingway Special','杯型与西柚皮参考海明威特调')+ic('up')):d.id==='C003'?a('R021',bi('Serve inspired by the Paper Plane','杯型参考纸飞机')+ic('up')):'';
+ return `<figure id="serving" translate="no" ${studyWheel?'hidden':''}>
+  <div class="studyPlate">${drawServe(d,'plateServe')}
+  <svg class="studyMarks" viewBox="0 0 450 350" aria-hidden="true">
+   <g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${pin(o?318:365,48,...topPoint,true)}${pin(70,231,...bottomPoint,false)}</g>
+   <text x="424" y="32" transform="rotate(-4 424 32)" text-anchor="end">${e(note[0])}</text>
+   <text x="18" y="264" transform="rotate(-5 18 264)">${e(note[1])}</text>
+  </svg></div><figcaption><span class="studyAlt">${e(note.join(' · '))}</span>${ref}</figcaption></figure>`;
+}
+function studyNav(){
+ const items=[bi('In the glass','看这杯'),bi('Flavor wheel','风味轮')];
+ const marks=['<path d="M3 5h18Q19 12 12 12Q5 12 3 5ZM12 12v8m-5 0h10"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>'+seq(8,i=>`<path transform="rotate(${i*45} 12 12)" d="M12 3v6"/>`)];
+ return `<div class="studyNav" role="group" translate="no" aria-label="${bi('Recipe view','配方图示')}">${items.map((name,i)=>btn('studyView','<svg viewBox="0 0 24 24" aria-hidden="true">'+marks[i]+'</svg>'+name,'',`data-diagram="${i}" aria-controls="${i?'diagram':'serving'}" aria-pressed="${studyWheel===!!i}"`)).join('')}</div>`
+}
+function studyView(el){
+ const n=el.dataset.diagram==='1';
+ if(!$('#serving')||!$('#diagram'))return;
+ studyWheel=n;
+ $('#serving').hidden=n;$('#diagram').hidden=!n;
+ for(const b of $$('.studyNav button'))b.setAttribute('aria-pressed',String((b.dataset.diagram==='1')===n));
+ if(el.classList.contains('studyCenter'))$('.studyNav button').focus({preventScroll:true});
+}
+// One print sheet. In the blind view each glass can be uncovered independently.
+const studyList=[
+ ['C002/v1','Hemingway Daiquiri','海明威代基里','Grapefruit · Maraschino','西柚 · 樱桃利口酒'],
+ ['R037/book','Dry Martini','干马天尼','Gin · Dry vermouth','金酒 · 干味美思'],
+ ['R063','Ramos Gin Fizz','拉莫斯金菲士','Orange blossom · Cream','橙花 · 奶油'],
+ ['R043','Negroni','尼格罗尼','Campari · Sweet vermouth','金巴利 · 甜味美思'],
+ ['R032','Espresso Martini','浓缩咖啡马天尼','Espresso · Coffee liqueur','浓缩咖啡 · 咖啡利口酒'],
+ ['R127','Daiquiri','代基里','White rum · Lime','白朗姆 · 青柠'],
+ ['R100','Whiskey Sour','威士忌酸','Bourbon · Egg white','波本 · 蛋清'],
+ ['R085','Manhattan','曼哈顿','Rye · Cocktail cherry','黑麦威士忌 · 酒渍樱桃'],
+ ['R039','Dirty Martini','脏马天尼','Gin · Olive brine','金酒 · 橄榄水'],
+ ['batch/S01','Tomato & Mezcal','番茄奶洗梅斯卡尔','Milk wash · Large cube','奶洗 · 大冰'],
+ ['R021','Paper Plane','纸飞机','Bourbon · Nonino','波本 · 诺尼诺'],
+ ['C003/v1','The Lost Paperplane','迷航纸飞机','Two rums · Apricot','两款朗姆 · 杏子'],
+ ['batch/RB14','Blackberry & Yogurt','黑莓与酸奶','Yogurt wash · Blueberry','酸奶洗 · 蓝莓'],
+ ['R037','Dry Martini','干马天尼','Archive · Lemon twist','存档版 · 柠檬皮'],
+ ['R082','Old Fashioned','古典鸡尾酒','Bourbon · Angostura','波本 · 安氏苦精'],
+ ['R403','Ramos Gin Fizz','拉莫斯金菲士','Vanilla · Mint','香草 · 薄荷'],
+ ['R128','Hemingway Special','海明威特调','White rum · Grapefruit','白朗姆 · 西柚'],
+ ['batch/RB03','Spiced Tropical Punch','香料与热带水果','Spice · Milk wash','香料 · 奶洗'],
+ ['R306','Daiquiri No. 1','一号代基里','Gold rum · Lime','金朗姆 · 青柠'],
+ ['R553','Paper Plane','纸飞机','Aperitivo · Lemon twist','开胃酒 · 柠檬皮']
+];
+const studyIndexLink=()=>a('glasses',bi('By sight','看杯识酒')+' '+ic('up'),'minor studyIndex','translate="no"');
+let orderOfPrints=[];
+const uncovered=new Set();
+function browsePrints(hidden,keep){
+ if(!keep||!orderOfPrints.length){
+  uncovered.clear();orderOfPrints=studyList.slice();
+  if(hidden)for(let i=orderOfPrints.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[orderOfPrints[i],orderOfPrints[j]]=[orderOfPrints[j],orderOfPrints[i]]}
+ }
+ const title=bi('Cocktails by sight','看杯识酒');
+ const link=hidden?a('glasses',bi('Show all names','显示全部酒名'),'inkBtn'):a('glasses/blind',bi('Hide the names','遮住酒名'),'inkBtn');
+ return `<article class="printBook" translate="no"><div class="context"><div class="kicker">${a('catalog',ic('prev')+bi('Recipe index','配方目录'))}</div><span class="code">01 — ${orderOfPrints.length}</span></div>
+ <div class="printTitle"><h1>${title}</h1>${link}</div>
+ <ol class="contactSheet">${orderOfPrints.map(([url,en,cn,x,y],i)=>{
+  const [id,ver]=url.split('/'),r=byId.get(id);
+  const d=id==='batch'?bGet(ver):r.versions?getVer(r,0):chosen(r,ver);
+  const label=e(bi(en,cn)),sub=e(bi(x,y)),art=drawServe(d,'printGlass'),closed=hidden&&!uncovered.has(i);
+  return `<li><small class="code">${two(i+1)}</small>
+  ${closed?btn('uncover',art+'<span>'+bi('Reveal','揭晓')+'</span>','coverGlass',`data-plate="${i}" aria-label="${bi('Reveal glass ','揭晓第 ')+two(i+1)+bi('',' 杯')}"`):''}
+  ${a(url,art+'<b>'+label+'</b><span>'+sub+'</span>','openGlass',closed?'hidden':'')}</li>`
+ }).join('')}</ol></article>`;
+}
+function uncover(b){
+ const target=b.nextElementSibling;
+ uncovered.add(+b.dataset.plate);
+ b.hidden=true;target.hidden=false;
+ target.focus({preventScroll:true});
+}
 
 const fold=s=>String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\d]/gu,'');
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -2553,7 +2955,7 @@ function top(section){
  <div class="langTools">${lookup}${btn('language',chinese?'EN':'中文','language','aria-label="'+(chinese?'Switch to English':'切换到中文')+'" lang="'+(chinese?'en':'zh-CN')+'"')}</div>
 </div>`
 }
-const footer=()=>`<div class="wrap foot">${a('','Flavor Atlas','footmark')}<div>${a('compare','Compare recipes')}${a('practice','Tasting exercises')}${a('guide','Field guide')}${a('type',bi('Aa · Type proofs','Aa · 字体试样'),'proofLink','translate="no"')}${btn('about','About')}</div>${['collection','tonight'].includes(route())?'':btn('share',ic('share')+' Share','')}</div>`;
+const footer=()=>`<div class="wrap foot">${a('','Flavor Atlas','footmark')}<div>${a('compare','Compare recipes')}${a('practice','Tasting exercises')}${a('guide','Field guide')}${a('type',bi('Aa · Type proofs','Aa · 字体试样'),'proofLink','translate="no"')}${btn('about','About')}</div>${['collection','tonight'].includes(route())?'':btn('share',ic('share')+' Share','')}${vinylPlayer()}</div>`;
 const pool=[...logs.map(d=>getVer(d)),...refs,...bottles.map(d=>({...d.recipe,id:d.id+'/recipe'})),...db.extras].filter(d=>d.items.length);
 const finderState={include:'',avoid:'',flavor:'',strength:'',glass:'',source:''};
 const options=(list,k)=>list.map(([v,label])=>`<option value="${e(v)}" ${finderState[k]===v?'selected':''}>${e(label)}</option>`).join('');
@@ -3255,7 +3657,7 @@ function browse(page){
  const select=`<select aria-label="${bs||ref?'Sort':'Filter'} ${title}" id="listFilter">${opts.map(([v,l])=>`<option value="${v}" ${v===listFilter?'selected':''}>${l}</option>`).join('')}</select>`;
  const tools=bs?btn('extras','Other modifiers '+ic('next'),'minor'):full?a('finder','Filters '+ic('filter'),'minor')+a('compare','Compare','minor'):ref?a('atlas',sets.length+' sets','minor')+btn('indexes','Filters '+ic('filter'),'minor'):original?'':a('compare',pairIcon+' Compare','minor')+btn('topics','Themes','minor');
  return head(full||bs?'':a('drinks','Drinks'),title,'',barSearch(bs?'Search bottles or flavors':'Search drinks or flavors'))+
- `${ref?drinkRail():''}${ref?starsBanner():''}${full?collectionLinks():bs?cellarIntro():""}<div class="filterRow">${select}${ref?framePicker():''}${tools}<span class="code" id="count" role="status"></span></div><div id="shelf"></div>`
+ `${ref?drinkRail():''}${ref?starsBanner():''}${full?collectionLinks():bs?cellarIntro():""}<div class="filterRow">${select}${ref?framePicker():''}${tools}${ref?studyIndexLink():''}<span class="code" id="count" role="status"></span></div><div id="shelf"></div>`
 }
 function shelf(){
  let data=catalog.filter(d=>matches(d,$('#q')?.value||''));
@@ -3280,7 +3682,7 @@ const setPath=i=>'set/'+pad((i+sets.length)%sets.length+1);
 function atlasPage(i){
  const group=refs.slice(i*3,i*3+3);
  return head(`Recipes <i>/</i> ${two(group[0].part+1)} &nbsp; ${e(chapters[group[0].part])}`,e(sets[i]),'',pager(setPath(i-1),setPath(i+1),'Set '+pad(i+1)+' / '+sets.length))+
- `${drinkRail()}<div class="atlasControls">${a('catalog','All '+refs.length+' recipes '+ic('next'),'under')}${btn('sets','Jump to set')}${btn('indexes','Ingredients & flavors')}${a('practice','Exercises')}${a('guide','Field guide')}${units()}</div>
+ `${drinkRail()}<div class="atlasControls">${a('catalog','All '+refs.length+' recipes '+ic('next'),'under')}${btn('sets','Jump to set')}${btn('indexes','Ingredients & flavors')}${a('practice','Exercises')}${studyIndexLink()}${a('guide','Field guide')}${units()}</div>
  <div class="cols spread">${group.map(d=>card(d,true)).join('')}</div>`
 }
 const relatedLink=r=>a(r.id,`<span class="code">${e(r.id)}</span> ${e(r.title)} ${ic('next')}`,'related');
@@ -3292,18 +3694,22 @@ function sidecarNote(){
 }
 function basicSpec(d){
  return `<div class="specHead"><h2>${e(d.label||'Single serving')}</h2>${units()}</div>
- ${d.items.length?spec(d.items)+annotation(d):'<p class="pending">Quantities have not been recorded.</p>'}
+ ${d.items.length?spec(d.items)+annotation(d)+measureNotes(d):'<p class="pending">Quantities have not been recorded.</p>'}
  <dl class="method">${fact(d.versions?'Notes':'Method',chinese&&!d.versions&&d.zh?.method||d.method)}${fact('Garnish',chinese&&d.zh?.garnish||d.garnish)}</dl>
  <div class="specActions">${d.items.length?btn('copy',ic('copy')+' Copy recipe'):''}${btn('share',ic('share')+' Share link')}</div>${d.id==='R226'?sidecarNote():''}${sourcePanel(d)}`
 }
 function wheelPane(d,custom,customCenter){
  wheelNow=custom||profile(d);
+ if(!custom&&!customCenter&&hasStudy(d)){
+  const center=glassPrint(d,'miniGlass')+btn('studyView','','studyCenter','aria-label="'+bi('View the glass','看杯中细节')+'" aria-controls="serving" data-diagram="0"');
+  return `<section class="wheelPane">${studyNav()}${servingPlate(d)}<div id="diagram" ${studyWheel?'':'hidden'}>${wheel(d,wheelNow,center)}<div id="hints" aria-live="polite">Tap a flavor for details.</div></div></section>`
+ }
  return `<div class="wheelPane"><h2>Flavor wheel</h2>
  <div id="diagram">${wheel(d,wheelNow,customCenter)}<div id="hints" aria-live="polite">Tap a flavor for details.</div></div></div>`
 }
-function singleHead(d){
+function singleHead(d,focus=false){
  return `<h1 class="name ${d.title.length>19?'long':''}">${e(d.title)}</h1>${originalTitle(d.title)}${tags(d)}
- <div class="meta">${[alcohol(d),d.versions&&!d.givenGlass?'':e(chinese?({Martini:'马天尼杯',Highball:'高球杯',Collins:'柯林斯杯',Shot:'一口杯',Toddy:'热饮杯'}[d.glass]||zh(d.glass)):d.glass),e(d.ice)].filter(Boolean).join('<span>/</span>')}</div>${familyLink(d)}${d.items?compareLink(d):''}${saveBar(myKey(d))}`
+ <div class="meta">${[alcohol(d),d.versions&&!d.givenGlass?'':e(chinese?({Martini:'马天尼杯',Highball:'高球杯',Collins:'柯林斯杯',Shot:'一口杯',Toddy:'热饮杯'}[d.glass]||zh(d.glass)):d.glass),e(d.ice)].filter(Boolean).join('<span>/</span>')}</div>${focus?'':familyLink(d)+(d.items?compareLink(d):'')}${saveBar(myKey(d))}`
 }
 const captionLink=(s,t)=>a(s,t,'minor');
 function previousNext(d,arr){
@@ -3323,14 +3729,15 @@ function methodology(d){
 }
 function single(d){
  drinkNow=d;
+ const study=hasStudy(d);
  const isR=!d.versions,ref=byId.get(d.ref),related=isR?logs.filter(v=>v.ref===d.id):[];
  const sides=isR?refs.filter(v=>v.set===d.set&&v.id!==d.id):[];
  const matchesB=bottles.filter(v=>fold(d.items.map(x=>x[0]).join(' ')).includes(fold(v.name)));
  const indexLink=isR?a('catalog','Recipes')+' <i>/</i> '+a(setPath(d.set),two(d.part+1)+' '+e(chapters[d.part])):a('journal','Journal')+(d.kind==='classic'?' <i>/</i> '+a('classic','Classic Riffs'):'');
  return `<div class="context"><div class="kicker">${indexLink}</div>${printedMenu.includes(d.id)?menuIndex(d):''}<span class="code">${e(d.id)}</span></div>
- <div class="reading">
- <section class="recipeTitle">${singleHead(d)}${editionLinks(d)}</section>
- ${wheelPane(d)}
+ <div class="reading${study?' illustrated':''}">
+ <section class="recipeTitle">${singleHead(d,study)}${study?'':editionLinks(d)}</section>
+ ${study?`<div class="studySidebar">${wheelPane(d)}<div class="studyExtras">${editionLinks(d)}${familyLink(d)}${compareLink(d)}</div></div>`:wheelPane(d)}
  <section class="formula">
  ${d.versions?.length>1?`<div class="filters">${d.versions.map((v,i)=>a(d.id+'/v'+(i+1),'V'+(i+1),'',i===d.ver?'aria-current="page"':'')).join('')}</div>`:''}
  ${basicSpec(d)}</section></div>
@@ -3954,6 +4361,326 @@ function dropRibbon(rect){
  mark.innerHTML='<svg viewBox="0 0 36 72"><path d="M3 3Q15 1 33 3L32 67 18 56 4 68Z" fill="currentColor" stroke="#45271a" stroke-width="1.6"/><path d="M7 6L8 59 18 51 28 58 29 6" fill="none" stroke="#fde5bd" stroke-width="1.4" stroke-dasharray="3 3"/><path d="M18 16L20 23 26 25 20 27 18 35 16 27 10 25 16 23Z" fill="#f8e4b6"/></svg>';
  document.body.appendChild(mark);window.setTimeout(()=>mark.remove(),1350);
 }
+
+// Pinned pairs. A later journal entry must not inherit an earlier comparison.
+function measureNotes(d){
+ const plane=d.id==='R021'||d.id==='C003';
+ if(!plane&&d.id!=='R128'&&d.id!=='C002')return '';
+ if(d.branch||d.ver>0)return '';
+ const ref=byId.get(plane?'R021':'R128'),log=byId.get(plane?'C003':'C002');
+ if(!ref||log?.ref!==ref.id||!log.versions?.length)return '';
+ const draft=getVer(log,0);
+ const name=r=>{
+  const label=e(bi(r.title,zh(r.title)));
+  return r.id===d.id?label:a(recipePath(r),label+ic('up'));
+ };
+ const fold=(title,mark,body)=>`<details class="measureNote" translate="no">
+  <summary><b>${title}</b><small>${mark}</small><svg aria-hidden="true" viewBox="0 0 16 12"><path d="M2 3q4 3.5 6 6l6-6"/></svg></summary>
+  <div class="measureFold">${body}</div></details>`;
+ // Parse only the listed milliliters. Never turn an unrecorded pour into zero.
+ const pour=(r,key,approx=false)=>{
+  const raw=r.items.find(row=>row[0]===key)?.[1];
+  return (approx?/^~\d+(?:\.\d+)? ml$/:/^\d+(?:\.\d+)? ml$/).test(raw)?parseFloat(raw.replace('~','')):NaN;
+ };
+ const amt=n=>e(measure(n+' ml'));
+ const ratio=(x,y)=>{
+  let p=Math.round(1000*x),q=Math.round(1000*y),g=p,t=q;
+  while(t)[g,t]=[t,g%t];
+  return p/g+'∶'+q/g;
+ };
+ if(plane){
+  const part=pour(ref,'Lemon juice');
+  const [black,gold,mont,nonino]=['Bacardí Black','Bacardí Gold','Amaro Montenegro','Amaro Nonino Quintessentia'].map(k=>pour(draft,k,true));
+  if(ref.items.length!==4||draft.items.length!==6||!(part>0&&black>0&&gold>0)||
+    !['Bourbon','Aperol','Amaro Nonino'].every(k=>pour(ref,k)===part)||
+    black+gold!==part||mont!==black||nonino!==gold||
+    pour(draft,'Giffard Abricot du Roussillon')!==part||pour(draft,'Lemon juice')!==part)return '';
+  const ruler=(r,labels)=>`<figure><figcaption>${name(r)}</figcaption>
+   <div class="partRuler">${labels.map((text,i)=>`<span${r===draft&&i%2===0?' style="--split:'+(100*black/part).toFixed(3)+'%"':''}>${text}</span>`).join('')}</div></figure>`;
+  return fold(bi('Six ingredients, four equal parts','六样原料，还是四等份'),'4 × '+amt(part),
+    ruler(ref,[bi('Bourbon','波本'),bi('Aperol','阿佩罗'),bi('Nonino','诺尼诺'),bi('Lemon','柠檬汁')])+
+    ruler(draft,[bi('Rum','朗姆'),bi('Apricot','杏子酒'),bi('Amaro','苦味酒'),bi('Lemon','柠檬汁')])+
+    `<p>${bi('Black rum to gold rum and Montenegro to Nonino both run about','黑朗姆配金朗姆，黑山配诺尼诺，比例都约为')} <strong>${ratio(black,gold)}</strong> <small>(~${amt(black)} + ~${amt(gold)})</small></p>`);
+ }
+ const [g1,l1,g2,l2]=[ref,draft].flatMap(r=>[pour(r,'Grapefruit juice'),pour(r,'Lime juice')]);
+ if(ref.items.length!==4||draft.items.length!==5||![g1,l1,g2,l2].every(n=>n>0)||
+   !['White rum','Maraschino liqueur'].every(k=>pour(ref,k)===pour(draft,k))||
+   !draft.items.some(([k,v])=>k==='Simple syrup'&&v==='1 barspoon'))return '';
+ const cell=(v,cls)=>`<td><b>${amt(v)}</b><i class="${cls}" aria-hidden="true" style="width:${(100*v/Math.max(g1,g2,l1,l2)).toFixed(3)}%"></i></td>`;
+ const juice=(label,x,y,cls)=>`<tr><th scope="row">${label}</th>${cell(x,cls)}${cell(y,cls)}</tr>`;
+ return fold(bi('Grapefruit to lime','西柚汁和青柠汁的比例'),ratio(g1,l1)+' → '+ratio(g2,l2),
+   `<table><thead><tr><td></td><th scope="col">${name(ref)}</th><th scope="col">${name(draft)}</th></tr></thead>
+   <tbody>${juice(bi('Grapefruit','西柚汁'),g1,g2,'grapefruitLine')}${juice(bi('Lime','青柠汁'),l1,l2,'limeLine')}</tbody></table>
+   <p>${bi('Both use the same amounts of rum and maraschino. The Daiquiri adds a barspoon of simple syrup.','白朗姆和樱桃利口酒用量没变。代基里这版多了 1 吧勺糖浆。')}</p>`);
+}
+
+// Flavor Atlas • FA–01. Original scores. Each side is cut locally on its first spin.
+const {vinylPlayer,vinylActions}=(()=>{
+ const sides=[
+  {title:'After the Pour',cn:'收杯以后',style:'Bossa nova',tempo:88,
+   form:'F F6 Gm C Am D Gm C F B Bb Eb Am D Gm C A A7 Dm Db Cm F7 Bb C F F6 Gm C Am D Gm C7',
+   head:[
+    '0:76:2.1 2.5:74', '0:72:1.1 1.5:69:1.7', '1:70 1.5:72:1.2 3:74:.6', '.5:69:1.6 3.5:67',
+    '0:72:1.3 1.5:71 2:69:1.1', '1:66:.6 2:69 2.5:72:.9', '0:70:1.7 2.5:69 3:67', '1:64:1.3 3.5:72',
+    '0:76:1.2 1.5:79 2:81:1.4', '.5:80:1.5 2.5:76', '0:74:1.5 2:72 2.5:69:1.1', '1:67:1.1 3:65',
+    '.5:64 1:67 1.5:71:1.2 3:72', '0:69:2.5', '1:70 1.5:69 2:65:1.35', '',
+    '0:69:1.3 1.5:73:1.25 3:76', '.5:79:1.8 3:76 3.5:73', '0:77:2.3 3:74', '0:73:1.2 2:72:1.1',
+    '.5:70 1:67 1.5:63:1.2', '1:65 1.5:69 2:72:1.6', '0:74:2 2.5:77 3:81', '.5:79:1.7 3:74',
+    '0:76:2.1 2.5:74', '0:72:1.1 1.5:69:1.7', '1:70 1.5:72 2:74:1.5', '1:76 1.5:74 2:69:1.1',
+    '.5:67 1:69 1.5:72:1.4 3:76', '.5:75:1.7 3:72', '0:69:1.3 1.5:67 2:65:1.6', '2.5:67 3:70 3.5:73'
+   ]},
+  {title:'Half Past Lime',cn:'青柠半拍',style:'Swing',tempo:106,
+   form:'Eflat Cm Fm Bb7 G7 Cm Fm Bb7 Ab Abm Eflat C7 Fm Bb7 G7 C7 Eflat Cm Fm Bb7 G7 Cm Fm Bb7',
+   head:[
+    '.5:67 1:70:1 2.5:74 3:77:.8','0:75:1.6 2:72:1.3','1:68:.8 2:67 2.5:65:1.2','2:62 2.5:65 3:68',
+    '0:71:1.7 2:74 2.5:77:.9','0:75:1.5 2:74 2.5:72:1.1','1:68 1.5:67 2:65:1.5','',
+    '0:72:1.1 1.5:75 2:79:1.2','0:78:1.6 2:75:1.1','1:74 1.5:70 2:67:.9 3:65','0:64:1.7 3.5:67',
+    '0:68:.7 1:72:1 2.5:75 3:79:.85','0:77:1.25 2:74:.7 3:70','0:71:1.2 2:74 2.5:77:1.1','0:76:1.6',
+    '.5:67 1:70:1 2.5:74 3:77:.8','0:75:1.6 2:72:1.3','1:68 1.5:72 2:75:1.5','0:74:.9 1.5:70 2:68:.75 3:65',
+    '.5:67 1:71:1.1 2.5:74 3:77:.8','0:79:1.35 1.5:75 2:72:1.3','1:68 1.5:67 2:65:1.5','1:62:1.5'
+   ]}
+ ];
+ // Root, bass colour, and close four-part voicing. The top line moves in small steps.
+ const voicings={
+  F:[41,36,52,55,57,60],F6:[41,45,50,55,57,60],Gm:[43,38,53,57,58,62],C:[36,43,52,57,58,62],
+  Am:[33,40,55,59,60,64],D:[38,33,54,57,60,63],B:[35,42,57,63,66,68],Bb:[34,41,53,57,60,62],
+  Eb:[39,34,55,58,61,65],A:[33,40,55,59,61,64],A7:[33,37,55,58,61,64],Dm:[38,33,53,57,60,64],
+  Db:[37,44,53,56,60,63],Cm:[36,43,51,55,58,62],F7:[41,36,51,55,57,62],C7:[36,40,52,55,58,61],
+  Eflat:[39,46,55,58,62,65],Fm:[41,36,51,55,56,60],Bb7:[34,41,50,55,56,60],G7:[31,38,53,56,59,62],
+  Ab:[32,39,55,58,60,63],Abm:[32,39,54,58,59,63]
+ };
+ const rate=22050,tau=Math.PI*2,{sin,exp}=Math;
+ // Render one sample per pitch. Noise is confined to the brushes and finger attacks.
+ function instrument(kind,n){
+  const len=({bass:2.1,keys:2.9,bell:3.4,brush:.35,hat:.15,ride:.68,rim:.072,kick:.22})[kind];
+  const wave=new Float32Array(Math.floor(len*rate)),pitch=440*2**((n-69)/12)*tau;
+  let seed=7331+n,lp=0,bp=0;
+  for(let i=0;i<wave.length;i++){
+   const t=i/rate,p=pitch*t;
+   if(kind==='keys'||kind==='bell'){
+    // Tine, ringing upper partials and a tiny detuned pickup.
+    const top=kind==='bell',edge=exp(-t*6),a=exp(-t*(top?1.6:2.05));
+    wave[i]=(1-exp(-t*220))*a*(.76*sin(p+(.12+.22*edge)*sin(2.001*p))+.21*sin(p*1.0022)+.14*sin(2.004*p)*a+.14*edge*sin(p*(top?4.013:5.024)));
+    continue
+   }
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   const white=seed/2147483648-1;
+   lp+=(white-lp)*.45;bp+=(lp-bp)*.19;
+   if(kind==='bass'){
+    const x=p+.12*(1-exp(-40*t)),a=exp(-t*2.9);
+    wave[i]=(1-exp(-240*t))*a*(.77*sin(x)+.56*sin(2*x)*exp(-t*2)+.27*sin(3.003*x)*a+.2*sin(4*x)*exp(-15*t)+.12*bp*exp(-30*t))
+   }else if(kind==='brush')wave[i]=(lp-bp)*sin(Math.PI*t/len)**2;
+   else if(kind==='rim')wave[i]=(.54*sin(tau*824*t)+.31*sin(tau*1459*t)+.38*lp)*exp(-96*t)*(1-exp(-1600*t));
+   else if(kind==='kick')wave[i]=(1-exp(-540*t))*sin(tau*58*t+4*(1-exp(-64*t)))*exp(-21*t);
+   else wave[i]=((white-lp)+.09*sin(tau*3345*t)+.07*sin(tau*5173*t))*(1-exp(-660*t))*exp(-(kind==='ride'?8:36)*t)
+  }
+  return wave
+ }
+ // Wrap every tail, including room reflections, into bar one. No live scheduler,
+ // network requests, microphone, or work to do while a record plays.
+ async function cut(context,index){
+  const s=sides[index],form=s.form.split(' ').map(name=>voicings[name]),beat=60/s.tempo;
+  const frames=Math.round(form.length*4*beat*rate),buffer=context.createBuffer(2,frames,rate);
+  const l=buffer.getChannelData(0),r=buffer.getChannelData(1),cache=new Map(),events=[];
+  const hit=(...event)=>events.push(event);
+  function mix(kind,n,time,dur,gain,pan=0){
+   const key=kind+n;
+   if(!cache.has(key))cache.set(key,instrument(kind,n));
+   const w=cache.get(key),start=Math.round(time*rate),release=(kind==='bass' ? .08 : .16)*rate;
+   const hold=Math.round(dur*beat*rate),end=Math.min(w.length,hold+release);
+   let j=(start+frames)%frames;
+   for(let i=0;i<end;i++){
+    const v=w[i]*gain*(i<=hold?1:1-(i-hold)/release);
+    l[j]+=v*(1-pan);r[j]+=v*(1+pan);
+    if(++j===frames)j=0
+   }
+  }
+  for(let bar=0;bar<form.length;bar++){
+   const [root,fifth,...keys]=form[bar],next=form[(bar+1)%form.length][0],turn=bar%8===7;
+   const at=b=>(bar*4+b+(index&&b%1===.5 ? .138 : 0))*beat;
+   const walk=next+(next>fifth?-1:1);
+   const third=keys.some(n=>(n-root)%12===3)?3:4;
+   const bass=index?[[0,root,.93],[1,root+third,.89],[2,fifth,.94],[3,walk,.84]]:
+    [[0,root,1.32],[1.5,root,.35],[2,fifth,1.32],[3.5,turn?walk:fifth,.31]];
+   for(const [b,n,d] of bass)hit('bass',n,at(b)+.006,d,b%2===0?.225:index?.178:.129);
+   const comp=index?[[[0,1.3],[2.5,.62]],[[.5,.92],[2,1.15]],[[0,.8],[1.5,.65],[3,.54]],[[.5,1.45],[3,.59]]]:
+    [[[0,1.15],[1.5,.65],[3,.67]],[[.5,1.13],[2,.64],[3.5,.39]],[[0,1.16],[1.5,1.07],[3,.68]],[[.5,.78],[2,1.28]]];
+   for(const [b,d] of comp[bar%4]){
+    keys.forEach((note,i)=>hit('keys',note,at(b)+.009*i+.005*sin(bar+i),d,(b===0?.083:.065)*(i===3?1.05:.92),-.23+i*.072))
+   }
+   if(s.head[bar])s.head[bar].split(' ').forEach((part,i)=>{
+    const [b,n,d=.4]=part.split(':').map(Number);
+    hit('bell',n,at(b)+.025+.007*sin(bar+i),d,(d>.7?.193:.149)+.008*sin(i*3+bar),.14)
+   });
+   for(let j=0;j<4;j++){
+    if(j%2===0)hit('kick',0,at(j),1,index?.055:.092);
+    else hit('brush',j+bar%2,at(j)-.146,1,.082);
+    hit(index?'ride':'hat',j,at(j)+.009,2,index?.039:.028,j%2?.21:-.18);
+    if(!index||j%2===1)hit('hat',j+4,at(j+.5),1,j%2?.045:.035,.27)
+   }
+   if(!index)for(const b of (bar%2?[1,2.5]:[1,3]))hit('rim',0,at(b)+.009,1,.062,-.27);
+   if(turn)hit('brush',4,at(3.5)-.089,1,.087,-.23)
+  }
+  // Keep the page responsive while preparing the first spin on a phone.
+  const rest=()=>new Promise(done=>setTimeout(done,0));
+  let slice=Date.now();
+  for(const event of events){
+   mix(...event);
+   if(Date.now()-slice>=12){await rest();slice=Date.now()}
+  }
+  cache.clear();
+  // Early reflections from opposite walls and a softer, wider return.
+  for(const [ms,amount] of [[37,.082],[61,.064],[118,.047],[179,.038],[269,.033]]){
+   if(Date.now()-slice>=12){await rest();slice=Date.now()}
+   const lag=Math.round(ms*rate/1000);
+   for(let i=0,j=frames-lag;i<frames;i++){
+    l[i]+=r[j]*amount;r[i]+=l[j]*amount*.93;
+    if(++j===frames)j=0
+   }
+  }
+  return buffer
+ }
+
+ let side=0,volume=20,live=false,waiting=false,failed=false;
+ let ctx,master,source,started=0,offset=0,revision=0,sleepTimer;
+ const pressed=[];
+ const track=()=>bi(sides[side].title,sides[side].cn);
+ const command=()=>live?bi('Pause','暂停'):bi('Play','播放');
+ const face=()=>side?'B':'A';
+ const record=`<svg class="faDisc" viewBox="0 0 40 40" aria-hidden="true">
+  <circle cx="20" cy="20" r="19.5" fill="#211f1b"/>
+  <g fill="none" stroke="#efdeb7" opacity=".23" stroke-width=".55">
+   <circle cx="20" cy="20" r="17.2"/><circle cx="20" cy="20" r="14.6"/><circle cx="20" cy="20" r="11.7"/>
+  </g>
+  <path d="M4 14A17 17 0 0 1 14 4L17 12A9 9 0 0 0 12 17ZM36 26A17 17 0 0 1 26 36L23 28A9 9 0 0 0 28 23Z" fill="#fff8df" opacity=".21"/>
+  <path d="M5 12Q7 8 12 5M35 28Q33 32 28 35" fill="none" stroke="#eee0c6" stroke-width="1"/>
+  <circle cx="20" cy="20" r="8.1" fill="var(--fa-label)"/>
+  <path d="M13 20A7 7 0 0 1 27 20Z" fill="#f9e3a2"/><circle cx="20" cy="20" r="1.9" fill="#211f1b"/>
+ </svg>`;
+ const sleeve=`<svg class="faSleeve" viewBox="0 0 80 80" aria-hidden="true">
+  <path fill="#282830" d="M0 0H80V80H0Z"/>
+  <g class="faA">
+   <path d="M0 0H80V22L0 67Z" fill="#a73727"/><circle cx="53" cy="23" r="15" fill="#eab455"/>
+   <path d="M8 22L41 47 61 14Z" fill="#f4e6c6"/><path d="M14 26L41 47 55 23Z" fill="#d8633c"/>
+   <path d="M41 45L45 64M30 68L60 62M36 38L63 5" stroke="#faedc9" stroke-width="1.7"/>
+   <ellipse cx="39" cy="34" rx="5" ry="4" fill="#343d24" transform="rotate(-48 39 34)"/>
+   <path d="M4 72L33 67 38 80H4Z" fill="#a73727"/>
+  </g>
+  <g class="faB">
+   <path d="M0 0H80V80H0Z" fill="#23463b"/><path d="M0 0H72L0 65Z" fill="#d5bc67"/>
+   <g transform="translate(29 24) rotate(-13)"><circle r="32" fill="#243835"/><circle r="29" fill="#f6e8c7"/><circle r="26" fill="#b2b34c"/>
+    <path d="M0-28V28M-28 0H28M-20-20L20 20M-20 20L20-20" stroke="#f8edcb" stroke-width="2"/>
+   </g>
+   <path d="M15 81Q15 63 32 63H77V80" fill="#c45730"/><path d="M72 15V72H17" fill="none" stroke="#f8e7bf" stroke-width="2"/>
+  </g>
+ </svg>`;
+ const icon=d=>`<svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true">${d}</svg>`;
+ const transport=icon('<path class="faPlay" d="M5 2L18 10L5 18Z"/><path class="faPause" d="M4 3H8V17H4ZM12 3H16V17H12Z"/>');
+ const flip=icon('<path d="M3 3L14 10L3 17ZM14 3H17V17H14Z"/>');
+ const close=icon('<path d="M4 4L16 16M16 4L4 16" stroke="currentColor" stroke-width="1.4"/>');
+ const loud=icon('<path d="M1 7H4L9 3V17L4 13H1Z"/><path d="M12 7Q15 10 12 13M14 4Q20 10 14 16" fill="none" stroke="currentColor" stroke-width="1.5"/>');
+ const halt=icon('<path d="M4 4H16V16H4Z"/>');
+ const label=()=>command()+bi(' jazz · ','爵士乐 · ')+track();
+ const caption=()=>live?bi('On air','播放中'):bi('Play jazz','听爵士');
+ const detail=()=>failed?bi('Playback unavailable','暂时无法播放'):waiting?bi('Cueing…','准备中…'):
+  `${face()} · ${bi(sides[side].style,side?'摇摆爵士':'波萨诺瓦')} · ${sides[side].tempo} BPM`;
+ const switchLabel=()=>bi('Play side ','播放 ')+(side?'A':'B')+bi('',' 面');
+ function vinylPlayer(){
+  const music=bi('Music','背景音乐');
+  return `<div id="faDeck" data-side="${face()}" data-live="${live}" translate="no">
+   ${btn('spinRecord',`<span class="faCaption">${caption()}</span>${record}`,'faSpin',`aria-label="${label()}" title="${label()}" aria-controls="faPlayer" aria-expanded="false"`)}
+   <section id="faPlayer" hidden aria-label="${music}">
+    <div class="faLiner"><span lang="en">Flavor Atlas Records</span>${btn('putAway',close,'faClose',`aria-label="${bi('Close','关闭')}"`)}</div>
+    <div class="faAlbum"><div class="faCover">${record}${sleeve}</div>
+     <div aria-live="polite" aria-atomic="true"><b class="faTitle">${track()}</b><small class="faInfo">${detail()}</small></div>
+    </div>
+    <div class="faControls">
+     ${btn('spinRecord',transport,'faToggle',`aria-label="${command()}"`)}
+     ${btn('stopRecord',halt,'faStop',`aria-label="${bi('Stop','停止')}" title="${bi('Stop','停止')}"${!live&&!offset?' disabled':''}`)}
+     ${btn('flipRecord',flip,'faNext',`aria-label="${switchLabel()}" title="${switchLabel()}"`)}
+     <label class="faFader">${loud}<input type="range" min="0" max="100" value="${volume}" id="faLevel" aria-label="${bi('Volume','音量')}"></label>
+    </div>
+   </section></div>`
+ }
+ function update(){
+  const deck=$('#faDeck');if(!deck)return;
+  deck.dataset.live=String(live);deck.dataset.side=face();
+  const trigger=$('#faDeck .faSpin'),next=$('#faDeck .faNext');
+  trigger.title=label();trigger.setAttribute('aria-label',label());
+  $('#faDeck .faCaption').textContent=caption();
+  $('#faDeck .faTitle').textContent=track();
+  $('#faDeck .faInfo').textContent=detail();
+  $('#faDeck .faToggle').setAttribute('aria-label',command());
+  $('#faDeck .faStop').disabled=!live&&!offset;
+  next.title=switchLabel();next.setAttribute('aria-label',switchLabel())
+ }
+ function reveal(open,focus=false){
+  const panel=$('#faPlayer');if(!panel)return;
+  panel.hidden=!open;
+  const trigger=$('#faDeck .faSpin');
+  trigger.setAttribute('aria-expanded',String(open));
+  if(focus)trigger.focus()
+ }
+ function stop(){
+  revision++;
+  live=waiting=false;
+  if(source){
+   const t=ctx.currentTime;
+   offset=(t-started+offset)%source.buffer.duration;
+   master.gain.setTargetAtTime(0,t,.014);
+   source.stop(t+.09);
+   source=null
+  }
+  clearTimeout(sleepTimer);
+  if(ctx)sleepTimer=setTimeout(()=>{if(!live&&ctx.state==='running')ctx.suspend().catch(()=>{})},150)
+ }
+ async function play(){
+  const ticket=++revision;
+  clearTimeout(sleepTimer);
+  live=waiting=true;failed=false;update();
+  try{
+   if(!ctx||ctx.state==='closed'){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+   }
+   // Resume within the user gesture, including on iOS.
+   await ctx.resume();
+   if(ticket!==revision)return;
+   if(!pressed[side])pressed[side]=cut(ctx,side);
+   const buffer=await pressed[side];
+   if(ticket!==revision)return;
+   source=ctx.createBufferSource();source.buffer=buffer;
+   master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+   source.loop=true;source.connect(master);
+   const channel=master;
+   source.onended=()=>channel.disconnect();
+   started=ctx.currentTime;
+   master.gain.setTargetAtTime(volume/100,started,.055);
+   source.start(started,offset);waiting=false;update()
+  }catch(error){
+   if(ticket!==revision)return;
+   pressed[side]=null;source=null;stop();failed=true;update()
+  }
+ }
+ const vinylActions={
+  spinRecord(){reveal(true);if(live){stop();update()}else play()},
+  stopRecord(){stop();offset=0;update()},
+  flipRecord(){stop();offset=0;side=1-side;play()},
+  putAway(){reveal(false,true)}
+ };
+ document.addEventListener('input',ev=>{
+  if(ev.target.id!=='faLevel')return;
+  volume=Number(ev.target.value);
+  if(source)master.gain.setTargetAtTime(volume/100,ctx.currentTime,.018)
+ });
+ window.addEventListener('pagehide',()=>{if(live){stop();update()}});
+ function outside(ev){if(!ev.target.closest?.('#faDeck')&&$('#faPlayer')?.hidden===false)reveal(false)}
+ document.addEventListener('pointerdown',outside);
+ document.addEventListener('focusin',outside);
+ document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&$('#faPlayer')?.hidden===false)reveal(false,true)
+ });
+ return {vinylPlayer,vinylActions}
+ })();
 
 function practice(){
  return head(a('catalog','Recipes'),'Tasting exercises','30 short comparisons from the Atlas.')+db.questions.map(([ids,prompt,note,z],i)=>`<details class="block" ${!i?'open':''}><summary>${two(i+1)} &nbsp; ${e(byId.get(ids[0]).title)}</summary><p>${e(prompt)}</p><p class="muted">${e(note)} · ${e(z)}</p><div class="chips">${ids.map(id=>a(id,e(byId.get(id).title),'chip')).join('')}</div></details>`).join('');
@@ -5197,7 +5924,7 @@ function bSpec(c){
  const edit=bi('By the glass','按杯算'),orig=bi('Original','看原批');
  const norm=c.id==='RB34'?bi('The author specifies two glasses.','原方注明两杯。'):c.id==='S02'?bi('The author estimates about two glasses.','原方约两杯。'):c.div>1?bi('Single-glass trial at 1/'+c.div+' of the batch.','单杯按原批的 1/'+c.div+' 试做。'):bi('Main mix based on the listed quantities.','主体按原列用量。');
  const intro='<div class="bContext">'+a(base,ic('prev')+bi('Batching','预调酒'),'under')+'<div>'+btn('share',ic('share')+bi('Share','分享'),'under')+'</div></div>'+
- '<section class="bIntro bSpecHead"><div><div class="kicker">'+c.id+'　/　'+e(bTag(c))+'</div><h1>'+e(bName(c))+'</h1><div class="bBy">'+bi('Xiaohongshu','小红书')+' <strong>@'+e(c.by)+'</strong>　'+c.date+'<br><span lang="zh-CN">《'+e(c.source)+'》</span></div></div>'+batchGlyph(idx)+'</section>';
+ '<section class="bIntro bSpecHead"><div><div class="kicker">'+c.id+'　/　'+e(bTag(c))+'</div><h1>'+e(bName(c))+'</h1><div class="bBy">'+bi('Xiaohongshu','小红书')+' <strong>@'+e(c.by)+'</strong>　'+c.date+'<br><span lang="zh-CN">《'+e(c.source)+'》</span></div></div>'+(hasStudy(c)?drawServe(c,'bGlyph'):batchGlyph(idx))+'</section>';
  const control='<div class="bControls"><div class="bSwitch">'+[edit,orig].map((title,i)=>btn('bMode',title,'','data-original="'+i+'" aria-pressed="'+(bOriginal===!!i)+'"')).join('')+'</div>'+
  (!bOriginal?'<div class="bStep">'+btn('bCount','−','','data-change="-1" aria-label="'+bi('One fewer','减少一杯')+'"'+(n<=1?' disabled':''))+'<input id="bCups" type="number" min="1" max="200" inputmode="numeric" value="'+n+'" aria-label="'+bi('Servings','杯数')+'"> '+bi(n===1?'glass':'glasses','杯')+btn('bCount','＋','','data-change="1" aria-label="'+bi('One more','增加一杯')+'"'+(n>=200?' disabled':''))+'</div>':'')+units()+'</div>';
  let tip=bOriginal?bi('Each preparation uses the quantities in the original note. Measure only what goes into the drink.','各组显示笔记里的原始投料，做完备料后按主体用量取用。'):norm;
@@ -6035,7 +6762,7 @@ function surprise(b){
 
 function render(keep=false){
  const hash=route(),[id,key,sub]=hash.split('/'),obj=byId.get(id),match=byId.get(id+'/'+key);
- const page=({set:'atlas',guide:'atlas',catalog:'atlas',index:'atlas',practice:'atlas',idea:'original',serve:'amaro'})[id]||(obj?.versions?(obj.kind==='classic'?'classic':'journal'):obj?'atlas':id);
+ const page=({set:'atlas',glasses:'atlas',guide:'atlas',catalog:'atlas',index:'atlas',practice:'atlas',idea:'original',serve:'amaro'})[id]||(obj?.versions?(obj.kind==='classic'?'classic':'journal'):obj?'atlas':id);
  const main=$('#main'),isFront=!hash||id==='main',oldY=window.scrollY;
  if(modal.open)modal.close();
  document.body.classList.toggle('front',isFront);
@@ -6050,6 +6777,7 @@ function render(keep=false){
  else if(id==='creators')html=creatorsPage(key);
  else if(id==='batch')html=batchPage(key,keep);
  else if(id==='bars')html=barAtlas(key,keep);
+ else if(id==='glasses')html=browsePrints(key==='blind',keep);
  else if(id==='stars')html=starPage(key);
  else if(id==='explore')html=explorePage(key);
  else if(id==='frameworks')html=framePage(key,sub);
@@ -6110,6 +6838,7 @@ function setUnit(u){
 }
 function comparison(){$('#comparison').innerHTML=compareBottles(byId.get(route().split('/').slice(0,2).join('/')),amari[+$('#versus').value])}
 const acts={
+ ...vinylActions,studyView,uncover,
  ...gardenActions,
  turnPour,tryFace,switchPeel,
  clearHome(){const input=$('#indexQuery');input.value='';filterHome('');input.focus()},
