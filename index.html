@@ -3580,7 +3580,7 @@ html body .marketHead h2{position:relative;color:var(--jade)}
 .voyCover+.quickBrowse{border-top:1.4px solid var(--dark)}
 .front .printedRow:focus-visible{outline-offset:0}
 .voyViewport:focus-visible{outline-offset:1px}
-html[data-face=original]:lang(en) #main :is(.voyHead h1,.voyLead h2,.iceBench h1,.ibLabel h2,.techLead h1){font-family:var(--house-print);letter-spacing:-.052em}
+html[data-face=original]:lang(en) #main :is(.voyHead h1,.voyLead h2,.techLead h1){font-family:var(--house-print);letter-spacing:-.052em}
 .voyBook .voyMore a[aria-current]{color:var(--burnt)}
 #main .marketCalendar button{touch-action:manipulation}
 @media(max-width:680px){
@@ -4073,7 +4073,7 @@ a[data-pick-glass]:is(.firstEtch,.dropGlass):before{inset:1% 4% 21% 4%;transform
 
 
 /* A small journal of gestures, printed with the same four inks as the glass index. */
-.reelBook,.reelHome,.reelTicket,.reelFrom{
+.reelBook,.reelHome,.reelTicket,.reelFrom,.barFilm,.bfDrink{
  --r-teal:#105c53;--r-orange:#b03b18;--r-rule:#b9ad94;--r-head:AtlasPress,Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif;
  --r-pen:AtlasInk,AtlasKai,"Kaiti SC",STKaiti,KaiTi,serif;--r-body:var(--sans);
  --r-code:var(--typewriter);--r-dark:#242218;--r-line:1.45px solid var(--r-dark);color:var(--r-dark)
@@ -5052,6 +5052,904 @@ html:lang(zh) #main .sipOpening .sipHead em{margin:.05em 0 0 .5em;font-size:.81e
  #barWorld .postScript b{font-size:18pt}
  #barWorld .postScript .postInk{grid-column:3;grid-row:1}
 }
+
+/* Ice and temperature. Keep the charts in the flow of the writing. */
+#main .iceBench{
+ --ib-head:AtlasPress,Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif;
+ --ib-hand:AtlasInk,AtlasKai,"Kaiti SC",STKaiti,KaiTi,serif;
+ --ib-color:#302e25;--ib-rule:#bfb298;--ib-fade:#655e4b;--ib-blue:#115854;
+ color:var(--ib-color);max-width:1110px;overflow-wrap:break-word
+}
+#main .iceBench :is(h1,h2,h3){font-family:var(--ib-head);font-weight:630;letter-spacing:-.032em;color:#28261e;text-wrap:balance}
+html:lang(zh) #main .iceBench :is(h1,h2,h3){font-family:var(--ib-head);font-weight:660;letter-spacing:.03em;line-height:1.35;word-break:normal}
+.iceBench p{color:#363427;line-height:1.72;font-size:clamp(16px,1.32vw,18px);margin:0;max-width:64ch;text-wrap:pretty}
+.iceBench:lang(zh) p{line-height:1.88;max-width:42em;letter-spacing:.004em}
+.iceBench :is(a,button,summary):hover{color:var(--orange)}
+.iceBench :is(a,button,summary):focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:1px}
+.iceBench :is(.ibAdd,.ibRead [aria-pressed=true]):hover{color:white;background:#9d391d}
+.iceBench p+p{margin-top:.9em}
+.iceBench .ibNav{border-bottom:1px solid var(--ib-rule);padding-bottom:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:.48rem;margin-top:clamp(-22px,-1.4vw,-6px);align-items:center}
+.ibNav :is(a,button){display:inline-flex;gap:.45em;font:600 14px/1.35 var(--sans);min-height:43px;align-items:center}
+.ibNav button{justify-self:end}
+.ibNav strong{font:620 clamp(17px,1.7vw,22px)/1.2 var(--ib-head);letter-spacing:.005em}
+.ibOpen{display:grid;align-items:center;grid-template-columns:43% 55%;gap:2%;padding:clamp(35px,5vw,78px) 0 clamp(34px,4.5vw,57px)}
+.ibOpen>div{padding-inline-start:2%}
+#main .iceBench .ibOpen h1{margin:0 0 .47em;font-size:clamp(43px,5.16vw,66px);letter-spacing:-.055em;line-height:1.04}
+#main .iceBench .ibOpen:lang(zh) h1{font-size:clamp(41px,5.92vw,82px);letter-spacing:.036em;line-height:1.14}
+.ibOpen h1 em{display:block;position:relative;font:400 .71em/1.05 var(--ib-hand);color:var(--ib-blue);letter-spacing:-.05em;transform:rotate(-3deg);transform-origin:left;margin:.38em 0 0 .12em}
+.ibOpen h1:lang(zh) em{font-size:.95em;letter-spacing:.056em;margin:.22em 0 0 .7em}
+.ibOpen>div p{max-width:32ch;font-size:clamp(16px,1.53vw,20px);line-height:1.55}
+.ibOpen>div p:lang(zh){max-width:20.5em;line-height:1.84}
+.ibOpen figure,.ibStudy figure,.ibRounds figure,.ibQuote{margin:0}
+.ibOpen figure{text-align:center}
+.ibOpen .ibStill{display:block;width:100%;height:auto}
+.ibStill .ibMass{font:600 24px var(--typewriter)}
+.ibStill :is(.ibClock,.ibMore){font:400 29px var(--ib-hand);letter-spacing:-.04em}
+.iceBench figcaption,.iceBench .ibSmallNote{margin:.9rem 0 0;color:var(--ib-fade);line-height:1.65;font-size:14px;letter-spacing:.006em}
+.ibOpen figcaption{margin:.3rem 0 0}
+.iceBench .ibChapters{display:grid;grid-template-columns:repeat(8,minmax(0,auto));border-top:1.5px solid #353322;border-bottom:1px solid var(--ib-rule);padding:.4rem 0}
+.ibChapters a{justify-content:center;position:relative;gap:.57em;font:590 clamp(14px,1.36vw,17px)/1.2 var(--ib-head);letter-spacing:.02em;min-height:42px}
+.ibChapters a:lang(zh){font:550 15px/1.2 var(--sans)}
+.ibChapters span,.ibOver i{font:600 1em/1 var(--typewriter);color:var(--orange)}
+.ibChapters a+a:before{content:"";position:absolute;left:0;height:43%;width:1px;background:var(--ib-rule)}
+.ibChapter{margin:clamp(40px,6vw,86px) 0 0;border-top:1.45px solid var(--ib-color);scroll-margin-top:20px;outline:0}
+.ibPart-shake{margin-top:clamp(30px,4vw,50px);border-top:0}
+.ibOver,.ibSources,.ibSymbols,.ibPlate>div,.ibTest,.ibTaste>div:first-child{display:flex;align-items:center;gap:.56rem 1.36rem;flex-wrap:wrap;justify-content:space-between}
+.ibOver{padding:18px 0 12px;color:var(--ib-blue);font:600 16px/1.35 var(--typewriter);letter-spacing:.025em}
+.ibOver:lang(zh){letter-spacing:.08em}
+.ibOver a{font:560 14px/1.35 var(--sans);letter-spacing:0}
+.ibOver i{display:inline-flex;margin-right:.44rem;align-items:center;justify-content:center;border:1px solid;border-radius:52% 42% 52% 49%;height:1.72em;width:2.16em;transform:rotate(-5deg)}
+#main .iceBench .ibChapter>h2{font-size:clamp(32px,3.45vw,48px);line-height:1.16;margin:0 0 .69em}
+#main .iceBench:lang(zh) .ibChapter>h2{font-size:clamp(29px,3.12vw,42px);line-height:1.43;letter-spacing:.023em}
+.ibStudy{display:grid;grid-template-columns:minmax(0,.855fr) minmax(0,1.145fr);gap:6.5%;align-items:start;margin:1.5rem 0}
+.iceBench .ibPencil{font:400 clamp(20px,2vw,26px)/1.47 var(--ib-hand);letter-spacing:-.02em;color:var(--orange);padding:0 .5rem 0 1.14rem;border-left:1.8px solid;max-width:29ch;text-wrap:pretty}
+.iceBench .ibPencil:lang(zh){font-size:clamp(17px,1.55vw,20px);line-height:1.75;letter-spacing:.015em;max-width:24em}
+.ibStudy .ibFoot{margin-top:1.15rem}
+.ibStudy .ibFoot a,.ibSources a:not(.under){font-size:15px;font-weight:600;color:var(--ib-blue)}
+.ibStudy .ibFoot a:hover,.ibSources a:not(.under):hover{color:var(--orange)}
+.ibSymbols{justify-content:flex-start;gap:.55rem 1.26rem;min-height:36px;font-size:15px;font-weight:570;margin-bottom:.85rem}
+.ibSymbols span{display:inline-flex;align-items:center;gap:.56em;color:#105b54}
+.ibSymbols .fineIce,.ibMine .ibSymbols span+span{color:var(--orange)}
+.ibSymbols i{width:12px;height:12px;border:2.1px solid;border-radius:50%}
+.ibSymbols .fineIce i{width:10px;height:10px;border:0;background:currentColor;transform:rotate(45deg);border-radius:0}
+.ibPlate{font:600 15px/1.3 var(--typewriter);color:#3e3a2f;font-variant-numeric:tabular-nums}
+.ibPlate+.ibPlate{margin-top:.9rem}
+.ibPlate>div{margin-bottom:.26rem}
+.ibPlate>div span{color:var(--ib-fade);font-weight:500}
+.ibPlate:lang(zh)>div strong{font:590 15px/1.4 var(--sans)}
+.ibPlate svg{display:block;width:100%;height:auto;overflow:visible}
+.ibPlate text{font:530 17.5px var(--typewriter)}
+.ibPlate .ibCurveMark{font:500 29px var(--ib-hand);letter-spacing:-.02em}
+.ibPlate .ibFine{stroke:#938874;stroke-dasharray:2 5;stroke-width:.8;opacity:.77}
+.ibStops{display:flex;gap:1.2rem;margin:1.15rem 0 .45rem}
+.ibStops>div{width:50%;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.34rem 1.2rem;border-top:1px solid;padding:.6rem 0;color:#105b54;font:600 16px/1.4 var(--typewriter)}
+.ibStops>div:first-child{color:var(--orange)}
+.ibStops>div>span:first-child:lang(zh){font:580 16px/1.4 var(--sans)}
+.ibStops strong{display:block;width:100%;font:590 29px/1.2 var(--typewriter)}
+.ibSources{border-top:1px solid var(--ib-rule);justify-content:flex-start;gap:0 2rem;padding-top:.66rem}
+.ibSources a.under,.ibRounds a.under{margin-top:0;min-height:40px;line-height:1.4;min-width:0}
+.ibExplain{padding:.85rem 0 .88rem}
+.ibExplain summary{padding:.3rem 0;color:var(--ib-blue);font-size:16px;list-style:none;min-height:35px}
+.ibExplain summary::-webkit-details-marker{display:none}
+.ibExplain summary:before{content:"+";font:600 22px/1 var(--typewriter);margin-right:.72rem;vertical-align:-.05em;display:inline-block}
+.ibExplain[open] summary:before{content:"−"}
+.ibExplain[open] summary{margin-bottom:.9rem}
+.ibExplain p,.ibExplain p:lang(zh){max-width:50em;font-size:16px;margin:.7rem 0 1rem}
+.ibExplain table{max-width:760px}
+.ibExplain th,.ibExplain td{font-size:15px;padding:.48rem .24rem}
+.ibScroll{margin:1.5rem 0}
+.ibScroll caption{font:560 15px/1.4 var(--sans);text-align:left;padding-bottom:.6rem}
+.ibExplain tr th[scope=row]{font:600 16px/1.4 var(--typewriter)}
+.ibHeat{margin-top:1.25rem}
+.ibRounds{margin:2rem 0 1.66rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.ibRounds figure{min-width:0;display:flex;flex-direction:column;padding-right:9%}
+.ibRounds figure+figure{border-left:1px solid var(--ib-rule);padding:0 0 0 9%}
+#main .iceBench .ibTest h3,#main .iceBench .ibWhy{font-size:clamp(23px,2.18vw,30px);margin:0;line-height:1.42;letter-spacing:-.01em}
+.ibTest{margin-bottom:1rem;gap:.7rem}
+.ibTest span{font:500 15px var(--typewriter);color:var(--orange)}
+.ibTest b{font-size:22px}
+.ibCylinders{display:flex;gap:1rem;justify-content:space-around;align-items:flex-start;color:var(--ib-color);margin:auto 0 1.3rem}
+.ibCylinders>div{display:grid;gap:.32rem;text-align:center;flex:1;font:500 16px/1.3 var(--typewriter)}
+.ibCylinders svg{width:100%;height:auto;max-width:153px;display:block;margin:auto}
+.ibCylinders svg text{font:550 17px var(--typewriter)}
+.ibCylinders strong{color:var(--orange);margin:.36em auto .2em}
+.ibCylinders>div+div strong{color:var(--ib-blue)}
+.ibCylinders small{display:block;font-size:15px}
+.ibRounds figure p{flex:1;margin:0}
+.ibRounds figure figcaption{margin-top:.3rem}
+.ibPart-martini .ibSources,.ibHeat .ibSources,.ibAside .ibSources{border:0;margin-top:.5rem;padding-top:0}
+.ibKey{margin-bottom:.7rem}
+.iceBench .ibCases{border-top:1px solid var(--ib-rule)}
+#main .iceBench .ibLabel h2{font-size:clamp(29px,2.96vw,39px);color:var(--ib-color);margin:0}
+.ibAside{padding:1.7rem 0 0;margin-top:1.8rem;border-top:1px dashed var(--ib-rule)}
+.ibAside>strong{font:550 clamp(21px,2.3vw,28px)/1.45 var(--ib-head);display:block;margin-bottom:.27em}
+.iceBench .ibSmallNote{max-width:60em}
+.ibExample .ibFoot{align-items:flex-start;flex-direction:column;margin-top:.75rem}
+.ibFoot .under{margin-top:0;line-height:1.55}
+
+.ibThermo{margin:3.4rem 0 1rem}
+.ibTaste,.ibRuler{display:grid;grid-template-columns:19% minmax(0,1fr) 32%;gap:4.2%;align-items:center;margin-bottom:1.18rem}
+.ibRuler{display:block;width:40.6%;margin:0 0 1.24rem 23.2%;position:relative;height:23px}
+.ibRuler span{position:absolute;top:0;transform:translateX(-50%);font:550 15px/1.4 var(--typewriter);color:var(--ib-fade)}
+.ibTaste>div:first-child{flex-direction:column;align-items:flex-start;gap:.18em}
+.ibTaste>div:first-child strong{font:570 clamp(20px,2.08vw,26px)/1.5 var(--ib-head)}
+.ibTaste>div:first-child b{font:620 clamp(16px,1.6vw,20px)/1.3 var(--typewriter);color:var(--orange);white-space:nowrap}
+.ibTaste+.ibTaste>div:first-child b{color:var(--ib-blue)}
+.ibScale{position:relative;height:36px;color:var(--orange);background:repeating-linear-gradient(90deg,#776f61 0 1px,transparent 1px calc(100% / 14)) left center/100% 13px no-repeat;box-shadow:inset -1px 0 var(--ib-rule),inset 1px 0 var(--ib-rule)}
+.ibScale:before{position:absolute;inset:49% 0 auto;height:1px;background:#8e8977;content:""}
+.ibScale:after{height:148%;top:-24%;border-left:1px dashed #5e5d52;left:85.7143%;position:absolute;content:""}
+.ibScale i{position:absolute;top:21%;height:56%;color:inherit;background:currentColor;clip-path:polygon(0 10%,21% 4%,74% 9%,93% 3%,100% 5%,100% 95%,87% 98%,43% 93%,13% 97%,0 94%);opacity:.89}
+.ibTaste+.ibTaste .ibScale{color:#156561}
+.ibTaste p,.ibTaste p:lang(zh){font-size:16px;line-height:1.78}
+.ibTaste p a{font-weight:560;min-height:auto;color:#0f635a;font-size:.91em;white-space:nowrap}
+.ibQuote{margin:clamp(37px,5.4vw,72px) auto;max-width:835px;text-align:center}
+.ibQuote blockquote{font:540 clamp(24px,2.65vw,35px)/1.4 var(--ib-head);color:var(--ib-blue);padding:0;text-wrap:balance;letter-spacing:-.01em;margin:0}
+.ibQuote blockquote:lang(zh){line-height:1.66;letter-spacing:.05em;font-size:clamp(22px,2.24vw,31px)}
+.ibQuote figcaption,.ibQuote a.under{margin-top:.25rem}
+.ibTemps{margin-top:1.2rem;padding:.22rem 0 0}
+.ibTemps .ibTt{width:100%;display:flex;align-items:center;gap:.82rem;margin-bottom:.88rem;font-weight:590}
+.ibTemps .ibTt strong{display:block;color:var(--orange);font:600 clamp(1.36rem,2.15vw,1.74rem)/1.42 var(--typewriter)}
+.ibTemps .ibTt .homeGlass{width:26%;max-width:104px;min-width:76px}
+.ibTemps article p{font-size:16px}
+.ibTemps article .under{margin-top:.67rem;line-height:1.55}
+#main .iceBench .ibPart-log .ibTry{padding:0 0 2rem;border:0}
+.iceBench .ibRecords{padding-top:1.4rem}
+.ibLedger th,.ibLedger td{font-size:14px;text-wrap:balance}
+.ibLedger td:first-child,.ibLedger th:first-child{text-align:left}
+.ibLedger .ibLegend{margin:.48rem auto}
+.ibMine .ibSymbols{margin:0;gap:.5rem 1.5rem;font:600 15px var(--sans)}
+.ibMine .ibSymbols span{display:inline-flex;align-items:center;gap:.45rem}
+.ibMine .ibSymbols span:before{content:"";background:currentColor;width:11px;height:11px;border-radius:50%}
+.ibMine .ibPlot{overflow:visible}
+.ibMine .ibPlot+.ibAxis{margin-top:1.32rem}
+@media(max-width:960px){
+ .ibStudy{gap:3.6%;grid-template-columns:minmax(0,.88fr) minmax(0,1fr)}
+ .ibPlate text{font-size:19.5px}
+ .ibOpen>div{padding-inline-start:0}
+ .ibRounds figure{padding-right:6%}.ibRounds figure+figure{padding-left:6%}
+ .ibTest{flex-direction:column;align-items:flex-start;gap:.15rem}
+ .ibCylinders>div{font-size:15px}
+ .ibCylinders small{font-size:14px}
+ .ibThermo{margin-top:1.85rem;display:grid;grid-template-columns:1fr;gap:.5rem}
+ .ibRuler{width:68%;margin:0 0 .18rem 29%}
+ .ibTaste{display:grid;grid-template-columns:26% minmax(0,68%);gap:.55rem 3%}
+ .ibTaste p{grid-column:1/-1}
+ .ibTemps .ibTt{align-items:flex-start;flex-direction:column;gap:.3rem}
+ .ibTemps .ibTt strong{font-size:21px}
+ .iceBench .ibChapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ibChapters a:nth-child(5):before{display:none}
+ .ibOpen .ibStill{margin:auto}
+ .ibOpen h1 em{line-height:1.23;font-size:.7em}
+ .ibOpen figure figcaption{font-size:13px}
+}
+@media(max-width:775px){
+ #main .iceBench .ibOpen h1{font-size:5.54vw}
+ .ibOpen h1 em{font-size:.68em}
+ .ibOpen>div p{font-size:16px;line-height:1.64}
+ .ibStudy{grid-template-columns:1fr;gap:1.06rem}
+ .ibStudy figure{grid-row:1;width:min(99%,510px);justify-self:center;margin-bottom:1.1rem}
+ .iceBench .ibPencil{max-width:42ch}
+ .ibPlate text{font-size:18px}
+ .ibStudy .ibPencil:lang(zh){max-width:30em}
+ .ibChapter{scroll-margin-top:9px}
+ .ibChapters a:lang(zh),.ibChapters a{font-size:16px}
+ .ibPart-shake{margin-top:22px}
+ .ibOver{padding:13px 0 11px}
+ .ibTemps>div{gap:1.12rem}
+ .ibTemps .ibTt{align-items:center;flex-direction:row;gap:1rem;margin:.2rem 0 .56rem}
+ .ibTemps .ibTt .homeGlass{width:68px;min-width:0}
+ .ibTemps .ibTt strong{font-size:24px}
+ .ibCylinders{gap:.58rem;justify-content:center}
+ .ibCylinders>div{font-size:14px}
+ .ibCylinders svg{max-width:132px}
+ .ibCylinders small{font-size:13px}
+}
+@media(max-width:680px){
+ .ibOpen{grid-template-columns:1fr;text-align:left;padding:1.8rem 0 .6rem;gap:1.6rem}
+ .ibOpen figure{width:min(96%,435px);margin:0 auto 1.05rem}
+ .ibOpen>div p,.ibOpen>div p:lang(zh){max-width:31em}
+ #main .iceBench .ibOpen h1{font-size:clamp(38px,8.45vw,51px);letter-spacing:-.023em;margin-bottom:.4em}
+ #main .iceBench .ibOpen:lang(zh) h1{font-size:clamp(28px,8.75vw,51px);letter-spacing:.01em;line-height:1.34;margin-bottom:.5em}
+ #main .iceBench .ibOpen:lang(zh) h1 em{margin:0 -.32em 0 0;font-size:.99em;display:inline-block;letter-spacing:.01em;transform:rotate(-3deg)}
+ .ibOpen h1 em{margin:.1em 0 0 .3em;font-size:.78em}
+ .ibNav :is(a,button){font-size:13px}
+ .ibNav strong{font-size:16px}
+ .ibOpen figure figcaption{font-size:12.5px;margin:.15rem 0 0;line-height:1.6}
+ .ibThermo{grid-template-columns:1fr;gap:.75rem}
+ .ibRuler{display:block;margin:0 auto;width:93%}
+ .ibScale{margin:.15rem auto;width:93%}
+ .ibScale:after{height:128%;top:-14%}
+ .ibTaste:first-of-type{margin-top:.35rem}
+ .ibTaste>div:first-child{flex-direction:row;align-items:baseline;order:2;justify-content:flex-start;gap:.3rem 1rem}
+ .ibTaste p{order:3}
+ .ibTaste{display:flex;flex-direction:column;align-items:stretch;gap:.43rem}
+ .ibAside>strong{font-size:22px}
+ .ibRounds{grid-template-columns:1fr;gap:1.5rem}
+ .ibRounds figure,.ibRounds figure+figure{padding:0;border:0}
+ .ibRounds figure+figure{border-top:1px dashed var(--ib-rule);padding-top:1.55rem}
+ .ibTest{flex-direction:row;align-items:baseline}
+ .ibCylinders>div{font-size:16px}
+ .ibCylinders small{font-size:15px}
+ #main .iceBench .ibChapter>h2,#main .iceBench:lang(zh) .ibChapter>h2{font-size:clamp(24px,6.3vw,32px)}
+ #main .iceBench:lang(zh) .ibChapter>h2{max-width:18em}
+ .ibChapters a:lang(zh),.ibChapters a{font-size:15px}
+ .ibChapters a{gap:.34em;font-size:14px;min-height:43px;letter-spacing:0}
+ .ibChapters a span{font-size:14px}
+ .iceBench figcaption,.iceBench .ibSmallNote{font-size:14px}
+ .ibExample .ibFoot{flex-direction:row;align-items:center}
+ .ibRecords{padding-top:.65rem}
+}
+@media(max-width:470px){
+ .ibPlate text{font-size:21px}
+ .ibSymbols{font-size:14px;gap:.45rem 1.2rem;margin-bottom:.55rem}
+ .ibStops>div{gap:.24rem .72rem}
+ .ibStops strong{font-size:25px}
+ .ibStops>div,.ibStops>div>span:first-child:lang(zh){font-size:14px}
+ .ibExplain :is(td,th){font-size:14px;padding:.48rem .17rem}
+ .iceBench .ibOver{font-size:14px}
+ .iceBench .ibOver a{font-size:13px}
+ .ibLedger :is(td,th){font-size:13px;padding-inline:.16em}
+ .ibPart-log button{font-size:14px}
+ .ibNav:lang(en) strong{font-size:15px}
+ .ibChapters:lang(en) a span{display:none}
+ .ibPart-curves .ibRead b{font-size:1.2rem}
+ .ibMine svg text{font-size:20px}
+}
+@media(max-width:355px){
+ .ibNav:lang(en) strong{display:none}
+ .iceBench .ibNav:lang(en){grid-template-columns:auto auto}
+ .ibNav:lang(zh) :is(a,button){font-size:13px}
+ .ibChapters a:lang(zh){font-size:14px}
+ .ibPlate text{font-size:23px}
+ .ibCylinders small{font-size:14px}
+ .ibScale{width:90%}
+ .ibRuler{width:90%}
+ .ibSymbols{gap:.45rem .85rem}
+}
+@media print{
+ .iceBench .ibNav,.iceBench .ibChapters,.iceBench .ibOver a,.iceBench .ibFoot,.iceBench .ibLedger button{display:none!important}
+ #main .iceBench{max-width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #main .iceBench figure,.ibChart,.ibPencil,.ibForm,.ibTemps article,.ibAside,.ibTaste,.ibQuote{break-inside:avoid}
+ .ibLedger{max-height:none}
+ .ibChapter h2,.ibOver,.ibWhy,.ibPlate{break-after:avoid}
+ .ibChapter{margin-top:8mm}
+ .ibOver{padding:3mm 0}
+}
+
+
+/* Film footnotes, printed in the margin colours of the glass index. */
+.reelScene>figure,.barFilm{container-name:tape;container-type:inline-size;min-width:0}
+#main :is(.reelScene,.barFilm) figcaption{display:flex;align-items:center;flex-wrap:wrap;min-height:45px;border:0;justify-content:flex-start;gap:0 1.05rem;font:470 14px/1.45 var(--r-body);color:#665e4e;text-align:left;margin:0;padding:0}
+#main :is(.reelScene,.barFilm) figcaption :is(button,a){min-height:44px;display:inline-flex;align-items:center;margin:0;font:590 14px/1.2 var(--r-body);padding:0;gap:.32em;white-space:nowrap;border:0}
+#main :is(.reelScene,.barFilm) figcaption .reelFull{color:var(--r-teal);font-weight:680}
+#main :is(.reelScene,.barFilm) figcaption .reelFull svg{margin-inline-end:.14em}
+#main :is(.reelScene,.barFilm) .reelFull small{font:650 15px/1 var(--r-code);margin-left:.12em}
+#main :is(.reelScene,.barFilm) figcaption span{margin-left:auto;line-height:1.25;max-width:100%}
+#main :is(.reelScene,.barFilm) figcaption :is(button,a):is(:hover,[aria-current]){color:#a43315;text-decoration:underline;text-underline-offset:4px}
+#main :is(.reelScene,.barFilm) figcaption :is(.reelOff,.reelYoutube) svg{width:14px;height:14px}
+#main .barFilm{
+ width:100%;max-width:704px;min-width:0;margin:clamp(21px,2.65vw,37px) 0 1.05rem;
+ border-block:1px solid var(--r-rule);padding:1rem 0 .2rem
+}
+#main .barFilm .bfHeader{display:flex;align-items:flex-start;gap:.63em;color:#1e4a44;font-size:clamp(18px,1.8vw,23px)}
+#main .barFilm .bfHeader .reelGlyph{flex:none;width:1.4em;height:auto;margin-top:.04em}
+#main .barFilm .bfHeader strong{font:630 1em/1.32 var(--r-head);letter-spacing:-.018em;text-wrap:pretty}
+#main .barFilm .bfHeader strong:lang(zh){letter-spacing:.018em;line-height:1.48;font-weight:690}
+#main .barFilm .bfScript{font:440 clamp(15px,1.3vw,17px)/1.68 var(--r-body);color:#38372d;max-width:57ch;letter-spacing:0;margin:.58em 0 .4em;text-align:left;text-wrap:pretty}
+#main .barFilm .bfScript:lang(zh){line-height:1.83;max-width:38em;letter-spacing:.002em}
+#main .barFilm .reelMount{margin:.9rem 0 0}
+#main .barFilm .reelCues{border-color:var(--r-rule);display:flex;align-items:stretch;justify-content:flex-start;gap:0 clamp(14px,2.25vw,32px)}
+#main .barFilm .reelCue{font:570 clamp(14px,1.25vw,16px)/1.35 var(--r-body);min-height:44px;padding-inline:0;color:var(--r-dark);align-items:center;flex-direction:row;gap:.38em}
+#main .barFilm .reelCue small{font:650 1.04em/1.3 var(--r-code);color:var(--r-orange)}
+#main .barFilm .reelCue:is(:hover,[aria-current]){color:var(--r-orange)}
+#main :is(.barFilm,.reelScene) :is(.reelCue,.reelFull,.reelYoutube,.reelOff):focus-visible{outline:2px solid var(--r-orange);outline-offset:2px}
+#main .bfDrink{border-top:1.45px solid var(--r-dark);padding-top:1.8rem;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem clamp(40px,6vw,86px);align-items:start;margin:clamp(27px,4vw,62px) 0}
+#main .bfDrink .barFilm{margin:0;border-top:0;padding-top:0}
+#main .bfDrink>.bfRead{border-left:1px solid var(--r-rule);padding:0 0 0 7%;margin:0;align-self:center;max-width:31ch}
+#main .bfDrink>.bfRead a{font:560 clamp(21px,2vw,26px)/1.45 var(--r-head)}
+#main .bfRead a .icon{flex-shrink:0;vertical-align:middle;margin-left:.4em}
+.bfRead{margin-top:.65rem;display:flex;column-gap:1.4rem;align-items:center;flex-wrap:wrap}
+.bfRead a{font:590 .96rem/1.45 var(--r-body);display:inline-flex;align-items:center;min-height:44px;color:var(--r-teal);margin:0}
+.bfRead a:hover{color:var(--r-orange)}
+#main .bfRecipe h3{font:660 clamp(20px,1.86vw,26px)/1.32 var(--r-head);letter-spacing:-.018em;margin:0 0 .55em}
+#main .bfRecipe h3:lang(zh){line-height:1.55;letter-spacing:.01em}
+.bfRecipe p{font:445 clamp(15px,1.28vw,17px)/1.66 var(--r-body);max-width:52ch;margin:0;text-wrap:pretty}
+.bfRecipe p:lang(zh){line-height:1.84;max-width:35em}
+.bfRecipe table{width:100%;border-collapse:collapse;margin:1.1em 0 1em;font:560 16px/1.32 var(--r-code)}
+.bfRecipe caption{font:510 14px/1.5 var(--r-body);text-align:left;color:var(--muted);margin-bottom:.35em}
+.bfRecipe table :is(th,td){padding:.4em 0 .42em;border-bottom:1px solid var(--r-rule);text-align:right;font-weight:600;color:#29261d}
+.bfRecipe table th{font:540 .9em/1.4 var(--r-body)}
+.bfRecipe table th:first-child{text-align:left}
+.bfRecipe table thead th{border-top:1.3px solid var(--r-dark);color:#0d5851;font-weight:620}
+#main .sipLesson .barFilm{margin:.95rem 0 0;border-top:0}
+#main .sipLesson .barFilm .bfScript{margin-top:.52em}
+@container tape (max-width:490px){
+ #main :is(.barFilm,.reelScene) figcaption{column-gap:.82em}
+ #main :is(.barFilm,.reelScene) figcaption span{flex-basis:100%;margin:0 0 .6rem;font-size:13px}
+ #main .barFilm .reelCues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:.5rem;padding:.26rem 0}
+ #main .barFilm .reelCue{align-items:flex-start;justify-content:flex-start;flex-direction:column;min-height:53px;gap:.22em;padding:.28em 0;line-height:1.25;text-align:left}
+ #main .barFilm .reelCue small{align-self:flex-start}
+}
+@container tape (max-width:354px){
+ #main :is(.barFilm,.reelScene) figcaption{gap:0 .7em}
+ #main :is(.barFilm,.reelScene) figcaption :is(button,a){font-size:13px;gap:.17em}
+ #main :is(.barFilm,.reelScene) figcaption .reelFull small{font-size:14px}
+ #main :is(.barFilm,.reelScene) figcaption .reelFull svg{width:10px}
+ #main .barFilm .reelCue{font-size:13px}
+}
+@media(max-width:830px){
+ #main .bfDrink{grid-template-columns:1fr;gap:1.5rem}
+ #main .bfDrink>.bfRead{padding:0 0 0 1em;max-width:100%}
+ #main .bfDrink>.bfRead a{font-size:18px}
+ #main .barFilm .bfScript:lang(zh){line-height:1.76}
+}
+@media print{
+ #main .bfDrink,#main .barFilm,#main .reelScene .reelFull,#main .reelScene .reelOff{display:none!important}
+}
+
+/* Figures about taste. Labels use the same type as the printed measuring glass. */
+html[data-face=original] #main .iceBench :is(h1,h2,h3){font-family:var(--ib-head)}
+.iceBench :is(.ibFilmPair,.senseSpread){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+ gap:1.65rem clamp(32px,6.3vw,88px);margin-block:clamp(25px,3.6vw,54px)
+}
+#main .iceBench :is(.ibFilmPair,.senseSpread)>*{min-width:0;margin:0}
+#main .iceBench .ibStudy .barFilm{margin:1.45rem 0 0;padding-bottom:0}
+#main .iceBench .ibStudy .barFilm+.ibFoot{margin-top:.34rem}
+#main .iceBench .senseSpread h3{font-size:clamp(22px,2.27vw,29px);margin:0 0 .55em;line-height:1.22;letter-spacing:-.02em;text-wrap:pretty}
+#main .iceBench .senseSpread h3:lang(zh){letter-spacing:.02em;line-height:1.45}
+#main .iceBench .senseSpread figure{margin:0}
+.iceBench .senseSpread .ibSources{border:0;margin:.68rem 0 0;padding:0;gap:0 1.15rem}
+.iceBench .senseSpread .ibSources .under{flex-shrink:1;line-height:1.4}
+#main .iceBench .senseSpread .ibExplain{margin:1.05rem 0 0;border-bottom:1px solid var(--ib-rule)}
+#main .iceBench .senseSpread p+p{margin-top:.7em}
+#main .iceBench .sensePanel .barFilm{margin:1.25em 0 0}
+.iceBench .senseSpread.sensePanel{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);gap:2rem clamp(38px,5vw,72px);margin-top:1.4em}
+.senseFig{display:block;width:100%;height:auto;max-width:560px;margin:.75rem auto .45rem;overflow:visible}
+.senseFig text{font:560 19px/1 var(--typewriter);fill:#363024;font-variant-numeric:tabular-nums}
+.senseFig .senseAxis{font:560 17.5px/1 var(--sans)}
+.senseFig .senseName{font:570 20px/1.3 var(--sans)}
+.senseFig .senseCall{font:600 25px/1 var(--typewriter);transform:rotate(-4deg);transform-origin:400px 161px;fill:var(--orange)}
+.senseFig :is(.senseGreen,.senseRed){font-size:24px;font-weight:630;fill:var(--ib-blue)}
+.senseFig .senseRed{fill:var(--orange)}
+.senseFig .senseLid{font:670 16px/1 var(--ib-head);fill:#185342;letter-spacing:.02em}
+.senseFig.senseCaps{max-width:335px}
+.senseFig.senseFlutes{max-width:495px}
+.iceBench .senseSpread.senseSpoon,.iceBench .senseSpread.senseAfter{margin-top:1.6rem;padding-top:1.8rem;border-top:1px solid var(--ib-rule)}
+#main .iceBench :is(.senseSpoon,.senseFizz)>.barFilm,#main .iceBench .senseFizz>div>.barFilm{margin-top:0;border-top:0;padding-top:0}
+#main .iceBench .senseAfter{align-items:center}
+.iceBench .senseSweet{margin-block:2em}
+.iceBench :is(.senseLime,.senseBitter,.senseFizz){border-top:1px solid var(--ib-rule);padding-top:clamp(24px,3.2vw,46px)}
+.iceBench .senseLime aside{border-left:1.7px solid var(--orange);padding-left:clamp(21px,2.45vw,38px)}
+.iceBench .sensePair{align-self:center}
+.iceBench .sensePair p{max-width:39ch;margin:1.2em auto 0;font-size:16px;color:var(--ib-fade)}
+.iceBench .sensePair .ibSources{justify-content:center}
+.iceBench .senseFizz .ibPencil{margin-top:1.36rem}
+.iceBench .ibRounds{margin-bottom:.3rem}
+.iceBench .ibRounds+.ibFilmPair{margin:1.42rem 0 .52rem}
+#main .ibFilmPair .barFilm{border-bottom:0}
+#main .iceBench .ibWhy+.ibLead{margin-top:.73em}
+@media (min-width:961px) and (max-width:1060px){
+ .ibChapters a:lang(zh){font-size:14px}
+ .ibChapters a{font-size:15px}
+}
+@media(max-width:960px){
+ .iceBench :is(.senseSpread,.ibFilmPair){gap:1.6rem 5%}
+ .senseFig text{font-size:20px}
+ .senseFig .senseAxis,.senseFig .senseName{font-size:20px}
+}
+@media(max-width:775px){
+ .iceBench :is(.senseSpread,.ibFilmPair,.senseSpread.sensePanel){grid-template-columns:1fr;max-width:616px;margin:1.5rem auto 1.8rem}
+ .iceBench .senseSpread.sensePanel>div+div{grid-row:1}
+ #main .iceBench .ibStudy>.barFilm,#main .iceBench .ibStudy>div>.barFilm{width:100%;max-width:695px}
+ .senseFig{max-width:465px}
+ .iceBench :is(.senseLime,.senseBitter,.senseFizz){padding-top:1.65rem}
+ .iceBench .sensePair p{max-width:30em}
+ .iceBench .senseBitter .sensePair .ibSources{justify-content:flex-start}
+ #main .iceBench .ibFilmPair .barFilm{margin-top:0}
+ #main .iceBench .senseSpread.senseSpoon .barFilm{border-top:1px dashed var(--ib-rule);padding-top:1.2rem}
+}
+@media(max-width:580px){
+ .iceBench .ibChapters a span{display:none}
+ .ibChapters a:lang(zh){font-size:15px}
+ .ibChapters a{font:580 15px/1.22 var(--sans);letter-spacing:0}
+ .iceBench .ibChapters a{min-height:44px}
+ .senseFig text{font-size:21px}
+ .senseFig .senseAxis,.senseFig .senseName{font-size:21px}
+ .senseFig .senseLid{font-size:16px}
+ .ibPart-martini .ibFilmPair{gap:1rem}
+}
+@media(max-width:370px){
+ .iceBench .ibChapters a{font-size:13px}
+ .iceBench .ibChapters a:lang(zh){font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ .senseFlutes:hover .sensePearl{animation:briefFiz 2.2s ease-out var(--lag) 2}
+ @keyframes briefFiz{0%{transform:translateY(0);opacity:1}65%,69%{transform:translateY(-3px);opacity:.7}80%{transform:translateY(-4px);opacity:.18}100%{transform:translateY(-4px);opacity:0}}
+}
+@media print{
+ #main .iceBench .ibFilmPair{display:none}
+ .senseFig{max-width:365px}
+ .iceBench .senseSpread{grid-template-columns:1fr 1fr;gap:1.8rem}
+ .senseSpread.senseSpoon{display:block}
+ .iceBench .senseLime aside{break-inside:avoid}
+ .senseSpread p{font-size:10pt}
+}
+
+/* Repertory on the facing page of the screen notes */
+.reelEditions a{gap:.4em;min-height:45px;white-space:nowrap}
+.reelEditions .reelAll b{font:570 .92em/1 var(--r-code);color:var(--r-teal)}
+.reelEditions .reelAll:lang(zh){font:610 .93rem var(--sans)}
+.reelEditions .reelAll[aria-current] b{color:inherit}
+.pfSpread{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(0,1fr);gap:clamp(38px,6.6vw,94px);padding:clamp(30px,3vw,45px) 0 clamp(34px,5vw,72px);align-items:start}
+.pfList,.pfNow{min-width:0;scroll-margin-top:18px;outline:0}
+.pfNow{max-width:720px}
+.pfCount,.pfList h2,.pfBottom>div,.pfPick{display:flex;align-items:center;justify-content:space-between}
+.pfCount,.pfPerson,.pfList small,.pfLine :is(i,b){font:620 clamp(.93rem,1.38vw,1.08rem)/1.4 var(--r-code);letter-spacing:-.02em}
+.pfCount{color:var(--r-orange);margin-bottom:.6em}
+.pfPick{display:none}
+#main .pfNow h1{margin:0;font:650 clamp(39px,4.7vw,67px)/1.09 var(--r-head);letter-spacing:-.054em;overflow-wrap:normal;text-wrap:pretty}
+#main .pfNow h1:lang(zh){font-size:clamp(38px,4.8vw,65px);letter-spacing:.025em;line-height:1.24;font-weight:740}
+.pfPerson{color:var(--r-teal);margin:.62em 0 0}
+#main .barFilm.pfPlayer{margin:1.15rem 0 .85rem;padding:0 0 .14rem;border-top:1.5px solid var(--r-dark);container-type:inline-size}
+#main .pfPlayer .reelMount{margin:0;border-bottom:1px solid var(--r-rule);background:transparent}
+.pfPlayer .reelStart{color:var(--r-dark);background:transparent}
+.pfPlayer .reelStart:focus-visible{outline-color:var(--r-orange)}
+.projPlate{inset:1.5% 1.9% 5.5% 2.5%;display:block;position:absolute;pointer-events:none}
+.projPlate>svg{display:block;width:100%;height:100%;overflow:visible}
+.projDrink{display:flex;align-items:center;justify-content:center;position:absolute;left:56.2%;top:8.5%;width:39%;height:82%}
+.projDrink svg{display:block;width:100%;height:100%;object-fit:contain;overflow:visible}
+.projStart{display:flex;align-items:center;position:absolute;bottom:5.9%;left:44%;transform:translateX(-25%) rotate(-3.2deg);gap:.52em;padding:.6em .82em;background:#ffdf73;border:1.6px solid var(--r-dark);box-shadow:2.5px 3px var(--r-dark);font:690 clamp(14px,2.65cqw,18px)/1 var(--r-body);white-space:nowrap}
+.projStart b{font:680 1.02em/1 var(--r-code)}
+.projStart i{border:solid transparent;border-width:.48em 0 .48em .8em;border-left-color:var(--r-dark)}
+.pfPlayer .reelStart:is(:hover,:focus-visible) .projStart{color:#fffaf0;background:var(--r-orange)}
+.pfPlayer .reelStart:is(:hover,:focus-visible) .projStart i{border-left-color:#fffaf0}
+#main .pfPlayer .reelCues{justify-content:space-between;gap:0 .9rem}
+#main .pfBottom h2{font:615 clamp(23px,2.18vw,30px)/1.35 var(--r-head);letter-spacing:-.02em}
+#main .pfBottom h2:lang(zh){line-height:1.42;letter-spacing:.014em}
+.pfBottom p{font:450 clamp(16px,1.4vw,18px)/1.69 var(--r-body);max-width:59ch;margin-top:.42em}
+.pfBottom p:lang(zh){line-height:1.84;max-width:38em;letter-spacing:.01em}
+.pfBottom>div{justify-content:flex-start;flex-wrap:wrap;gap:.4em 1.6em;margin-top:.4em}
+.pfBottom a{display:inline-flex;align-items:center;min-height:44px;gap:.48em;font:630 .96rem/1.36 var(--r-body);color:var(--r-teal)}
+.pfBottom a:hover{color:var(--r-orange)}
+.pfCaption{margin-top:.53rem;color:#6a6253;font:460 .85rem/1.6 var(--r-body);text-wrap:pretty}
+#main .pfList h2{font:640 clamp(27px,2.23vw,34px)/1.2 var(--r-head);letter-spacing:-.026em;margin:0;padding-bottom:.6em;border-bottom:1.5px solid var(--r-dark)}
+#main .pfList h2:lang(zh){letter-spacing:.065em}
+#main .pfList h2 small{font:570 15px/1.48 var(--r-code);color:var(--r-teal)}
+#main .pfList h3{font:440 clamp(22px,2.2vw,30px)/1.15 AtlasScript,AtlasInk,serif;letter-spacing:.005em;color:var(--r-orange);padding-top:.12em;display:inline-block;transform:rotate(-2deg)}
+#main .pfList h3:lang(zh){font:480 clamp(18px,1.6vw,22px)/1.5 var(--r-pen);letter-spacing:.025em}
+.pfBlock{margin-top:1.15rem}
+.pfLine{position:relative;display:grid;align-items:center;grid-template-columns:1.38rem minmax(0,1fr) auto;gap:.55em .88em;min-height:64px;border-bottom:1px solid var(--r-rule);padding:10px 0}
+.pfLine i,.pfLine b{font-size:15px;line-height:1.22;font-style:normal}
+.pfLine i{position:relative;color:var(--r-teal)}
+.pfLine b{font-size:15px;white-space:nowrap;text-align:right}
+.pfLine strong,.pfLine small{display:block}
+.pfLine strong{font:630 clamp(18px,1.69vw,22px)/1.24 var(--r-head);letter-spacing:-.021em}
+.pfLine strong:lang(zh){font-size:clamp(17px,1.5vw,21px);letter-spacing:.017em}
+.pfLine small{font:470 clamp(13px,1.1vw,15px)/1.35 var(--r-body);color:var(--muted);margin:.18em 0 0;overflow-wrap:anywhere}
+.pfLine:is(:hover,[aria-current]),.pfLine:is(:hover,[aria-current]) i{color:var(--r-orange)}
+.pfLine[aria-current] i::after{content:"";position:absolute;left:-6px;top:50%;height:155%;width:1.97em;border:1.4px solid;border-radius:56% 49% 64% 45%;transform:translateY(-50%) rotate(-9deg)}
+@media (prefers-reduced-motion:no-preference){
+ .reelStart:is(:hover,:focus-visible) .projTurn{animation:whirr 4s linear infinite}
+ .projStart{transition:background .25s,color .25s}
+ @keyframes whirr{to{transform:rotate(360deg)}}
+}
+@media(max-width:960px){
+ .pfSpread{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5.5%}
+ .pfLine{gap:.6rem;grid-template-columns:1.28rem minmax(0,1fr) auto}
+ .pfLine small{font-size:13px}
+ .pfLine b,.pfLine i{font-size:14px}
+}
+@media(max-width:765px){
+ .pfSpread{grid-template-columns:1fr;gap:2.2rem;padding-top:21px}
+ .pfCount{min-height:40px;margin-bottom:.39em}
+ .pfPick{display:flex;gap:.43em;min-height:44px;font:590 15px/1 var(--r-body);color:var(--r-teal)}
+ .pfPick .icon{transform:rotate(90deg)}
+ .pfLine{min-height:65px}
+ .pfLine strong,.pfLine strong:lang(zh){font-size:19px}
+ .pfLine b,.pfLine i{font-size:15px}
+ .pfBlock{margin-top:1rem}
+ #main .pfNow h1,#main .pfNow h1:lang(zh){font-size:clamp(35px,7.5vw,47px);line-height:1.15}
+ #main .pfPlayer .reelCues{gap:0 .4rem}
+ .pfPerson{font-size:1rem}
+}
+@media(max-width:620px){
+ .reelBook .reelEditions{gap:0;justify-content:space-between}
+ .reelBook .reelEditions a{gap:.32em;font-size:clamp(.85rem,3.8vw,1rem)}
+ .reelBook .reelEditions a:lang(zh){font-size:clamp(.875rem,3.7vw,1rem)}
+ .pfCaption{margin-top:.22em}
+}
+@media(max-width:450px){
+ .reelEditions a:lang(en) span{display:none}
+ .projStart{left:41.5%;bottom:6%;padding:.51em .74em;gap:.44em;font-size:14px}
+}
+@media(max-width:358px){
+ .reelEditions a span{display:none}
+ .reelBook .reelEditions a,.reelBook .reelEditions a:lang(zh){font-size:.89rem}
+ .pfPerson{font-size:.92rem}
+}
+@media print{
+ #main .programme .barFilm,#main .programme .pfPick{display:none}
+ .pfSpread{display:block}
+ .pfBlock{break-inside:avoid}
+}
+
+/* Running heads. Reserve the heavier ink for the drawn logo and the bottle labels. */
+:root{
+ --q-serif:AtlasPress,Georgia,"Songti SC",STSong,"Noto Serif CJK SC",serif;
+ --q-fine:1px solid #72593040;--q-mid:1px solid #5b4c3166;
+ --q-text:#302e24;--q-soft:#665e51;--q-tint:#275d53;--q-russet:#983e20;
+}
+@media screen{
+#top .mast{border-bottom:var(--q-mid);padding-block:clamp(13px,1.55vw,22px)}
+#top .mast .language{font-weight:500;letter-spacing:.04em}
+#top .mast .langTools{gap:.75rem}
+#top .mast .reelTicket{color:var(--q-text);gap:.54rem;font:500 .94rem var(--q-serif);letter-spacing:.05em;padding:0 .15rem 0 0}
+#top .mast .reelTicket .reelGlyph{width:1.41rem;height:auto}
+#top .mast .reelTicket:hover{color:var(--q-russet)}
+#top .mast .reelTicket+.lookup:not(:focus-visible){position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(100%);pointer-events:none}
+html[data-face=original] #top .wordmark{width:clamp(165px,17vw,211px)}
+#top .martiniBtn:after{border-color:currentColor;opacity:.75}
+#top .mast .wordmark .martiniBtn{margin-right:7px}
+#top .wordmark .martiniBtn .pressSeal{width:41px}
+#main .movingMarket{margin:clamp(2.15rem,3.1vw,3.5rem) 0 clamp(2.5rem,4vw,4rem)}
+#main .marketHead{margin-bottom:clamp(1rem,1.6vw,1.6rem)}
+#main .marketHead .sketchRule,#main .shakerBtn .sketchRule{display:none}
+html[data-face=original]:is(:lang(zh),:lang(en)) #main :is(.marketHead,.indexBar) h2{
+ font:500 clamp(1.8rem,2.75vw,2.42rem)/1.15 var(--q-serif);letter-spacing:-.02em;color:var(--q-text)
+}
+html[data-face=original]:lang(zh) #main :is(.marketHead,.indexBar) h2{font-size:clamp(1.68rem,2.4vw,2.08rem);letter-spacing:.08em}
+#main .marketCalendar{color:var(--q-soft);gap:.1rem}
+#main .marketCalendar strong{font:500 1.02rem/1.35 var(--q-serif);letter-spacing:.03em;color:var(--q-text)}
+#main .marketCalendar button{border:0;width:42px;height:44px}
+#main .marketCalendar button.under{width:auto}
+#main .marketCalendar .marketStill{margin:0;min-width:38px}
+#main .marketCalendar .marketStill .icon{height:.98rem}
+#main .marketCalendar button:is(:hover,:focus-visible){color:var(--q-russet)}
+#coverPour .marketItem .drinkPlate{width:75%;filter:saturate(.82)}
+#coverPour .marketItem{gap:.7rem}
+html[data-face=original]:lang(zh) #main .marketItem span{font-size:clamp(1.09rem,1.58vw,1.34rem)}
+html[data-face=original] #main .marketItem span{-webkit-text-stroke:0}
+#main .indexBar{border-top:var(--q-fine);border-bottom:0;padding:clamp(1.8rem,2.9vw,2.75rem) 0 1.18rem;gap:1.5rem}
+#main .indexBar .shakerBtn{gap:.48rem;padding:0;color:var(--q-russet)}
+#main .indexBar .handShaker{width:1.85rem;height:auto}
+#main .indexBar .shakerBtn span{-webkit-text-stroke:0}
+html[data-face=original]:lang(zh) #main .shakerBtn span{font-size:1.16rem}
+#main .indexBar .indexLookup{border-bottom:var(--q-mid);width:min(36%,286px);gap:.72rem;color:var(--q-soft)}
+#main .indexBar .indexLookup .icon{width:1.16rem;height:1.16rem}
+#main .indexBar .indexLookup input{font:400 1rem/1.5 var(--display);letter-spacing:.01em;min-height:40px}
+#main .indexBar .indexLookup:focus-within{border-color:var(--q-tint);box-shadow:0 1px var(--q-tint)}
+#main #sixClassics.inGlasses{border:none;padding-block:.9rem 1.45rem;row-gap:1.25rem}
+#main #sixClassics.inGlasses .miniPrint{max-width:179px;margin-bottom:.75rem}
+#main #sixClassics.inGlasses .printedRow{border:0}
+html[data-face=original]:is(:lang(zh),:lang(en)) #main #sixClassics .printedRow strong{font-family:var(--q-serif);font-weight:520;letter-spacing:0}
+html[data-face=original]:lang(zh) #main #sixClassics .printedRow strong{letter-spacing:.05em}
+html[data-face=original] #main #sixClassics.inGlasses .printedRow strong{font-size:clamp(1.16rem,1.74vw,1.46rem)}
+#main #sixClassics.inGlasses .styleNotes{margin-top:.46rem;font-size:clamp(.81rem,1.01vw,.92rem);line-height:1.45;letter-spacing:.01em;color:var(--q-soft)}
+#main .indexChoices{gap:clamp(1rem,3vw,2.4rem);padding:0 0 1.15rem}
+#main #indexDefault .indexChoices :is(.allPrints,.indexView,.clinkEntry){font:400 .96rem/1.27 var(--q-serif);color:var(--q-soft);gap:.45em;min-height:44px;letter-spacing:.035em}
+#main #indexDefault .indexChoices .allPrints{color:var(--q-tint)}
+#main #indexDefault .indexChoices .clinkEntry span{position:static;clip-path:none;width:auto;height:auto;overflow:visible}
+#main #indexDefault .indexChoices .clinkEntry .clinkIcon{width:1.74rem}
+#main #indexDefault .indexChoices :is(.allPrints,.indexView,.clinkEntry):is([aria-pressed=true],:hover,:focus-visible){color:var(--q-russet)}
+#main #indexDefault .indexChoices .indexView{width:auto}
+#main #indexDefault .indexChoices .icon{width:1.05rem;height:1.05rem}
+#main #indexDefault .indexChoices .allPrints b{display:inline}
+#main #indexDefault .indexChoices .allPrints .icon{display:inline-flex;width:1rem}
+#main #indexDefault .indexChoices .allPrints{text-transform:none}
+#main .quickBrowse{padding:1.3rem 0;column-gap:6%}
+#main .quickBrowse a{font:500 clamp(1rem,1.48vw,1.23rem)/1.38 var(--q-serif);letter-spacing:.01em;min-height:54px}
+#main .quickBrowse .icon{width:.86em;height:.86em;color:var(--q-soft);opacity:.72}
+#main .quickBrowse b{display:none}
+#main .quickBrowse a:nth-child(n+4){border-top:var(--q-fine)}
+#main .quickBrowse a:is(:hover,:focus-visible){color:var(--q-russet)}
+#main .quickBrowse a:is(:hover,:focus-visible) .icon{opacity:1}
+@media(max-width:820px){
+ #main .indexBar{gap:1rem}
+ #top .mast .langTools{gap:.42rem}
+ #main .quickBrowse{column-gap:3.9%}
+}
+@media(max-width:680px){
+ #top .mast{padding-block:.62rem}
+ #top .mast .reelTicket{width:42px;padding-right:0}
+ #top .mast .reelTicket .reelGlyph{width:1.54rem}
+ #main .movingMarket{margin:1.45rem 0 1.95rem}
+ #main .marketHead{margin-bottom:.72rem}
+ #main .marketCalendar{margin-right:0;gap:0}
+ #main .marketCalendar strong{font-size:.94rem;min-width:4.6em}
+ #main .marketCalendar:lang(zh) strong{min-width:3em}
+ #main .marketCalendar button,#main .marketCalendar .marketStill{width:35px;min-width:35px;height:44px}
+ html[data-face=original]:is(:lang(zh),:lang(en)) #main :is(.marketHead,.indexBar) h2{font-size:clamp(1.34rem,5.9vw,1.76rem)}
+ html[data-face=original]:lang(en) #main :is(.marketHead,.indexBar) h2{font-size:clamp(1.42rem,6.5vw,1.9rem)}
+ #coverPour .marketItem{gap:.38rem}
+ #coverPour .marketItem .drinkPlate{width:78%}
+ #main .indexBar{flex-wrap:wrap;padding:1.53rem 0 .58rem;gap:.55rem}
+ #main .indexBar .indexLookup{width:100%;gap:.63rem}
+ #main .indexBar .shakerBtn{margin:0}
+ #main .indexBar .handShaker{width:1.54rem}
+ #main #sixClassics.inGlasses{padding:1.25rem 0 .86rem;row-gap:1.35rem}
+ #main #sixClassics.inGlasses .miniPrint{margin-bottom:.55rem}
+ #main .indexChoices{gap:1.3rem}
+ #main #indexDefault .indexChoices .indexView{font-size:0;width:36px;justify-content:center}
+ #main #indexDefault .indexChoices .indexView .icon{width:1.26rem;height:1.26rem}
+ #main .quickBrowse a:nth-child(n+3){border-top:var(--q-fine)}
+}
+@media(max-width:390px){
+ #main .indexChoices{gap:.8rem}
+ #main #indexDefault .indexChoices .allPrints b{display:none}
+ #main #indexDefault .indexChoices .allPrints{text-transform:capitalize}
+ #main .marketCalendar strong{min-width:4em}
+ #main .marketCalendar:lang(zh) strong{min-width:2.8em}
+ #main .marketCalendar .monthKey{min-width:30px;width:30px}
+ #top .mast .langTools{gap:0}
+ html[data-face=original] #top .wordmark{width:155px}
+}
+}
+
+/* Under the first fold an illustration is also a link. It needs only one caption. */
+@media screen{
+ #main .sipSpread,#main .voyCover{border-top:var(--q-fine)}
+ #main .sipSpread{padding-block:clamp(2.2rem,4.5vw,4.6rem) clamp(2.5rem,4.5vw,4.6rem)}
+ #main .sipSpread .reelHome+.reelHome{border-color:#72593033}
+ #main .sipSpread .reelHome :is(.reelTag svg,.reelTag small,.sipHead svg){display:none}
+ #main .sipSpread .reelHome :is(.reelTag,.reelRead){font:400 .94rem/1.4 var(--q-serif);letter-spacing:.05em;color:var(--q-soft);text-transform:none;border:0;text-decoration:none}
+ #main .sipSpread .reelHome .reelRead{color:var(--q-tint);margin:0}
+ #main .sipSpread .reelHome:is(:hover,:focus-visible) .reelRead{color:var(--q-russet)}
+ #main .sipSpread .reelHome :is(.reelLead,.sipLead) p{font-weight:400;color:var(--q-soft);font-size:clamp(.98rem,1.28vw,1.11rem);line-height:1.67}
+ html[data-face=original] #main .sipSpread .reelHome :is(.reelTitle,.sipHead){font-weight:500;letter-spacing:-.015em;font-size:clamp(1.54rem,2.94vw,2.65rem);margin:.33em 0}
+ html[data-face=original]:lang(zh) #main .sipSpread .reelHome :is(.reelTitle,.sipHead,.reelTitle span){font-weight:500;letter-spacing:.04em;font-size:clamp(1.5rem,2.53vw,2.15rem)}
+ #main .sipSpread .reelHome :is(.reelInk,.sipPortrait){width:79%}
+ #main .voyCover .voyFolio,#main .voyCover .sketchRule,.voyCover .voyScene:before{display:none}
+ html[data-face=original] #main .voyCover .voyLead h2{font:500 clamp(1.72rem,2.97vw,2.66rem)/1.26 var(--q-serif);letter-spacing:-.015em;color:var(--q-text);margin:0 0 .36em}
+ html[data-face=original]:lang(zh) #main .voyCover .voyLead h2{letter-spacing:.07em;font-size:clamp(1.5rem,2.53vw,2.15rem)}
+ #main .voyCover .voyLead p{font-weight:400;color:var(--q-soft);font-size:clamp(.98rem,1.28vw,1.11rem);line-height:1.67}
+ #main .voyCover .voyActions {gap:.3rem}
+ #main .voyCover .voyGo,#main .voyCover .voyTurn{padding:0;background:none;border:none;color:var(--q-tint);font:500 1rem var(--q-serif);gap:.5rem;border-radius:0}
+ #main .voyCover .voyTurn{color:var(--q-soft)}
+ #main .voyCover .voyGo{margin-right:1rem}
+ #main .voyCover .voyActions :is(a,button):is(:hover,:focus-visible){color:var(--q-russet)}
+ #main .voyCover .voyDash{stroke-width:1.6}
+ #main .voyCover .voyStop strong{top:1.6cqw}
+ #main .voyCover .voyPoster{margin-inline:auto;width:91%}
+ #main .postHome{border-block:var(--q-fine);padding:clamp(2rem,4.2vw,3.8rem) 0}
+ #main .postHome .postHomeTitle small{display:none}
+ #main .postHome .postHomeTitle span{font-size:clamp(1.66rem,2.97vw,2.66rem);font-weight:510}
+ #main .postHome .postHomeTitle span:lang(zh){font-size:clamp(1.5rem,2.53vw,2.15rem);letter-spacing:.07em}
+ #main .postHome .postHomeTitle em{font-size:clamp(1.28rem,1.98vw,1.55rem);transform:rotate(-3deg)}
+ #main .postHome .postHomeLink,#main .postHome .postHomeLink span{font-weight:400}
+ #main .postHome .postHomeLink{font:500 1rem var(--q-serif)}
+ #main .postHome .postHomeLink span{font:400 1rem var(--display);color:var(--q-soft)}
+ #main .postHome .postFan .postStamp:nth-child(2){display:block}
+ #main .postHome .postFan{max-width:468px;margin:auto;width:100%;gap:7%}
+ #main .postHome .postFan .postStamp{width:25%}
+ #main .postHome .postFan .postSeal{right:0;top:54%;width:20%}
+ .foot.wrap{border-top:var(--q-mid)}
+ footer .foot .proofLink{font:inherit;color:var(--q-soft)}
+ @media (max-width:780px){
+  #main .voyCover .voyLead h2{grid-row:1;margin-bottom:0}
+  #main .voyCover .voyLead p{grid-row:2}
+  #main .voyCover .voyActions{grid-row:1}
+ }
+ @media (max-width:410px){
+  #main .voyCover .voyLead .voyGo{font-size:.92rem}
+  #main .voyCover .voyLead .voyGo .icon{display:none}
+  #main .voyCover .voyLead .voyTurn{width:32px;min-height:44px}
+  html[data-face=original] #main .voyCover .voyLead h2{font-size:clamp(1.25rem,6vw,1.48rem)}
+ }
+ @media (min-width:960px){#coverPour .marketItem{flex-basis:20%}}
+ @media (max-width:680px){
+  #main .sipSpread{padding-block:0}
+  #main .sipSpread .reelHome{padding:2.1rem 0 2.35rem}
+  #main .voyCover{padding-block:2.05rem}
+  #main .voyCover .voyLead{padding:0}
+  #main .postHome .postFan .postStamp:nth-child(2){display:block}
+  #main .voyCover .voyGo{margin-right:.28rem}
+  #main .voyCover .voyPoster{width:100%}
+  #main .voyCover .voyActions{margin-top:0}
+  #main .postHome .postFan{max-width:270px;padding:0}
+  #main .postHome .postFan .postSeal{right:-2%}
+  #coverPour .marketItem{flex-basis:40%}
+  #coverPour .marketItem .drinkPlate{width:85%}
+  #main #indexDefault .indexChoices{justify-content:flex-start}
+  #main #indexDefault .indexChoices .clinkEntry{margin-left:auto}
+ }
+}
+/* A recipe in the manner of a printed entry. Save, scale and the ingredients
+   are still directly actionable, with the alternate editions folded away. */
+.edHere{position:relative}
+.edNow,.edRead,.edShelf summary,.edCompare{display:inline-flex;align-items:center;min-height:44px}
+.edNow{max-width:calc(100% - 9.7em);line-height:1.48}
+.edNow:lang(zh){max-width:calc(100% - 7.2em)}
+.edShelf summary{position:absolute;top:0;right:0;gap:.6em;color:var(--q-tint);font-size:.94rem;list-style:none;user-select:none}
+.edShelf summary::-webkit-details-marker{display:none}
+.edShelf summary span{font:inherit;margin:0;color:inherit}
+.edShelf summary:after{content:"+";font:400 1.2rem var(--display)}
+.edShelf[open] summary:after{content:"−"}
+.edFold{border-top:var(--q-fine);margin-top:.45rem;padding-top:.42rem}
+.edLine{display:flex;justify-content:space-between;align-items:baseline;gap:.75rem}
+.edLine .edRead{font-size:.94rem}
+.edLine .edCompare{flex:none}
+@media screen{
+ #main .context .kicker:before{display:none}
+ #main .context .kicker,#main .context .code{color:var(--q-soft)}
+ html[data-face=original]:is(:lang(en),:lang(zh)) #main .recipeTitle h1.name{font:510 clamp(2.44rem,4.4vw,3.9rem)/1.14 var(--q-serif);letter-spacing:-.025em;text-wrap:pretty}
+ html[data-face=original]:lang(zh) #main .recipeTitle h1.name{font-size:clamp(2.08rem,3.45vw,3.18rem);letter-spacing:.04em;line-height:1.3}
+ html[data-face=original]:lang(en) #main .recipeTitle h1.name.long{font-size:clamp(2.03rem,3.3vw,3rem)}
+ #main .reading .recipeTitle .meta{font-weight:400;color:var(--q-soft)}
+ #main .reading .recipeTitle .pourStory{font-weight:400;font-size:clamp(1.01rem,1.43vw,1.17rem);line-height:1.7;letter-spacing:.01em;color:var(--q-text);margin-bottom:.58rem}
+ #main .reading .recipeTitle .saveBlock{margin:1.3rem 0 1.14rem}
+ #main .reading .saveBar{gap:.15rem 1.74rem}
+ #main .reading .saveBar .inkBtn{padding:0;min-height:44px;background:none;color:var(--q-tint);border:0;border-radius:0;font:500 .95rem/1.35 var(--q-serif);letter-spacing:.025em}
+ #main .reading .saveBar .inkBtn:is(:hover,:focus-visible){color:var(--q-russet);text-decoration:underline;text-underline-offset:.3em}
+ #main .reading .formula .specHead{border-top:var(--q-mid);padding:1.15rem 0 .72rem;gap:.38rem 1.3rem}
+ #main .reading .formula .specHead h2{font:510 1.2rem/1.34 var(--q-serif);letter-spacing:.012em;text-transform:none}
+ #main .reading .formula .specHead h2:lang(zh){font-size:1.1rem;letter-spacing:.045em}
+ #main .reading .pEntry:after{display:none}
+ #main .reading .pEntry{color:var(--q-russet)}
+ #main .reading .pGlyph{width:1.21em}
+ #main .units{border:none;gap:.2em;align-items:center}
+ #main .units button{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:42px;font:400 1rem/1.1 var(--typewriter);background:transparent;color:var(--q-soft)}
+ #main .units button[aria-pressed=true]{background:none;color:var(--q-text);font-weight:650}
+ #main .units button[aria-pressed=true]:after{content:"";position:absolute;height:1px;background:var(--q-russet);left:12%;right:12%;bottom:4px}
+ #main .units button:is(:hover,:focus-visible){color:var(--q-russet)}
+ #main .reading .formula .rows{font:400 clamp(1.07rem,1.38vw,1.19rem)/1.55 var(--q-serif);letter-spacing:.005em}
+ #main .reading .formula .rows>div{padding:.22rem 0;border-bottom:var(--q-fine);min-height:44px}
+ #main .reading .formula .rows dd{font:400 1.07rem/1.54 var(--typewriter);letter-spacing:0}
+ #main .reading .formula .rows .pAmount{min-height:37px}
+ #main .reading .formula .rows .pourButton{padding:.31em 0;min-height:37px;color:var(--q-tint);background:transparent;border:0;border-radius:0;font:inherit;letter-spacing:inherit;text-decoration:underline dotted #2e60544f;text-underline-offset:.34em;text-decoration-thickness:1px}
+ #main .reading .formula .rows .pourButton:is(:hover,:focus-visible){color:var(--q-russet);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.34em}
+ #main .reading .formula .specActions button{font-weight:420;color:var(--q-soft);min-height:42px}
+ #main .reading .formula .specActions button+button{border:none;padding:0}
+ #main .reading .formula .specActions button:hover{color:var(--q-russet)}
+ #main .reading .studyNav{gap:clamp(1rem,1.9vw,2rem)}
+ #main .reading .studyNav button{font:400 .96rem/1.36 var(--q-serif);letter-spacing:.018em}
+ #main .reading .studyNav button:after{height:1px;transform:scaleX(0)}
+ #main .reading .studyNav button[aria-pressed=true]:after{transform:scaleX(1)}
+ #main .reading .studyNav button[aria-pressed=true]{color:var(--q-text)}
+ #main .reading .edPanel{border-block:var(--q-fine);padding:1.3rem 0 .72rem}
+ #main .reading .edPanel .edBar{font-size:.88rem;color:var(--q-soft);row-gap:.4rem}
+ #main .reading .edPanel .edBar .edUp{font:500 1.11rem/1.42 var(--q-serif);color:var(--q-text)}
+ #main .reading .edPanel .edHere{margin-top:.46rem;font-size:.93rem}
+ #main .reading .edPanel .edCompare{color:var(--q-tint)}
+ #main .reading .edPanel :is(.edUp,.edNow,.edCompare,summary,.edRead):is(:hover,:focus-visible){color:var(--q-russet)}
+ @media(max-width:780px){
+  #main .reading .recipeTitle .saveBlock{margin:1.12rem 0 0}
+  #main .reading.illustrated{gap:.82rem}
+  #main .reading .recipeTitle .pourStory{margin-bottom:.33rem}
+  #main .reading .formula .specHead{gap:.28rem .86rem;padding-block:.94rem .44rem}
+  #main .reading .studyNav button svg{width:1.06em;height:1.06em}
+  #main .reading .formula .rows{font-size:1.08rem}
+  #main .reading .formula .rows dd{font-size:1rem}
+ }
+ @media(max-width:389px){
+  #main .reading .formula .specHead{gap:.2rem .69rem}
+  #main .reading .formula .specHead h2{font-size:1.07rem}
+  #main .reading .formula .specHead .pEntry{font-size:1.09rem}
+  #main .reading .formula .specHead .pGlyph{display:none}
+  #main .reading .studyNav{gap:1rem}
+  #main .reading .studyNav button{font-size:.9rem}
+  #main .reading .studyNav button svg{display:none}
+  #main .edShelf summary{font-size:.85rem}
+ }
+}
+@media print{.edShelf{display:none}.edNow{max-width:none}}
+
+/* Watch in place. All time codes and the credit expand as a single unit. */
+#main .bfQuiet:not(.bfExpanded)>:not(.bfFilmLine){display:none!important}
+#main .bfQuiet .bfFilmLine{display:flex;gap:1rem;justify-content:space-between;align-items:center}
+#main .bfQuiet .bfListen{display:grid;max-width:100%;grid-template-columns:26px minmax(0,auto) auto;gap:.15em .66em;text-align:left;align-items:center;justify-content:start;min-height:46px;line-height:1.35}
+#main .bfQuiet .bfListen strong{font:500 clamp(1.09rem,1.67vw,1.35rem)/1.38 var(--q-serif);letter-spacing:0;text-wrap:pretty}
+#main .bfQuiet .bfListen strong:lang(zh){font-size:clamp(1.03rem,1.47vw,1.22rem);letter-spacing:.02em}
+#main .bfQuiet .bfListen small{color:var(--q-soft);font:400 15px/1.25 var(--typewriter);letter-spacing:0;white-space:nowrap;margin:0}
+#main .bfQuiet :is(.bfListen,.bfFold){color:var(--q-tint);padding:.28rem 0;min-height:44px;min-width:0}
+#main .bfQuiet .bfFold{flex:none;font:440 .96rem/1.4 var(--q-serif);letter-spacing:.025em;color:var(--q-soft);gap:.48rem;white-space:nowrap}
+#main .bfQuiet .bfFold i{flex:none;font-style:normal}
+#main .bfQuiet .bfFold i:after{content:"+";font:400 1.26rem/1 var(--display)}
+#main .bfQuiet .bfFold[aria-expanded=true] i:after{content:"−"}
+#main .bfQuiet :is(.bfListen,.bfFold):is([aria-current],[aria-expanded=true],:hover,:focus-visible){color:var(--q-russet)}
+#main .barFilm.bfQuiet{padding-block:.66rem;border-block:var(--q-fine)}
+#main .bfQuiet .bfScript{color:var(--q-soft);margin:.75rem 0;max-width:64ch;font-weight:400}
+#main .bfDrink{border-top:var(--q-fine);padding:1.35rem 0 1rem;gap:1rem 5.25%;align-items:start}
+#main .bfDrink .bfQuiet{border-block:none;padding:0}
+#main .bfDrink>.bfRead{border:0;padding:0;max-width:100%;align-self:start}
+#main .bfDrink>.bfRead a{font:500 clamp(1.03rem,1.43vw,1.22rem)/1.53 var(--q-serif)}
+#main .bfDrink .bfRecipe summary{display:flex;justify-content:space-between;align-items:center;gap:.8rem;list-style:none;min-height:46px;font:500 clamp(1.03rem,1.44vw,1.23rem)/1.54 var(--q-serif);color:var(--q-tint);text-wrap:pretty}
+#main .bfDrink .bfRecipe summary::-webkit-details-marker{display:none}
+#main .bfDrink .bfRecipe summary:hover{color:var(--q-russet)}
+#main .bfDrink .bfRecipe summary:after{content:"+";font:400 1.23rem/1 var(--display);flex:none}
+#main .bfDrink .bfRecipe[open] summary:after{content:"−"}
+#main .bfDrink .bfRecipe[open] summary{margin-bottom:.73rem}
+#main .bfDrink .bfRecipe .bfRead a{font-weight:500}
+#main .bfDrink .bfRecipe table :is(th,td){font-weight:480;border-color:#594e324d}
+@container tape (max-width:535px){
+ #main .barFilm.bfQuiet .bfListen{grid-template-columns:26px minmax(0,auto);gap:.15rem .7rem;padding-block:.38rem}
+ #main .barFilm.bfQuiet .bfListen svg{grid-row:1/3}
+ #main .barFilm.bfQuiet .bfListen strong{font-size:1.09rem}
+ #main .barFilm.bfQuiet .bfListen strong:lang(zh){font-size:1.04rem}
+ #main .barFilm.bfQuiet .bfListen small{grid-column:2;font-size:14px}
+ #main .bfQuiet .bfFilmLine{gap:.72rem}
+ #main .bfQuiet .bfFold{font-size:.9rem}
+}
+@container tape (max-width:330px){
+ #main .barFilm.bfQuiet .bfListen{gap:.12rem .52rem;grid-template-columns:22px minmax(0,auto)}
+ #main .barFilm.bfQuiet .bfListen svg{width:22px;height:22px}
+ #main .barFilm.bfQuiet .bfListen strong{font-size:1.02rem}
+ #main .bfQuiet .bfFold{gap:.22rem;font-size:.88rem}
+}
+@media screen{
+ #main .reelBook .reelNav>strong{font-weight:500}
+ #main .reelBook .reelNav .reelGlyph{width:1.4em;height:auto}
+ #main .reelBook .reelNav :is(a,button){font-weight:440;color:var(--q-soft)}
+ #main .reelBook .reelNav :is(a,button):hover{color:var(--q-russet)}
+ #main .reelBook .reelEditions{border-color:#5f492f42}
+ #main .reelBook .reelEditions a{font-weight:470;font-family:var(--q-serif);letter-spacing:.02em}
+ #main .reelBook .reelEditions a[aria-current]:after{height:1px}
+ #main .reelBook .reelScene .reelPlay{border:0;box-shadow:none;transform:none;background:var(--cream);font-weight:500;padding:.14rem .84rem .14rem .25rem;gap:.13rem}
+ #main .reelBook .reelScene .reelPlay svg{width:30px;height:30px}
+ #main .reelBook .reelScene .reelStart:hover .reelPlay{color:var(--q-russet)}
+ #main :is(.barFilm,.reelScene) .reelCue{font-weight:430}
+ #main :is(.barFilm,.reelScene) .reelCue small{color:var(--q-russet);font-weight:460}
+ #main :is(.barFilm,.reelScene) .reelCues{border-color:#5e50353d}
+ #main :is(.barFilm,.reelScene) figcaption :is(button,a){font-weight:450}
+ #main :is(.barFilm,.reelScene) figcaption .reelFull{font-weight:520}
+ #main .pfPlayer:has(.reelStart:not([hidden])) figcaption .reelFull{display:none}
+ #main .bfQuiet figcaption span,#main .pfPlayer:has(.reelStart:not([hidden])) figcaption span{flex:1 1 6rem;text-align:right;margin:0 0 0 auto}
+ #main .bfDrink .bfRecipe p{font-weight:400}
+ #main .reelMount{overflow-anchor:none}
+ #main .pfPlayer .projPlate{inset:1.5% 1% 13% 1%}
+ #main .pfPlayer .projStart{border:0;box-shadow:none;background:none;transform:translateX(-50%);bottom:1.3%;left:50%;color:var(--q-tint);padding:.5em .63em;white-space:nowrap;font-weight:500}
+ #main .pfPlayer .projStart i{border-left-color:currentColor;border-width:.42em 0 .42em .7em}
+ #main .pfPlayer .projStart b{font-weight:490}
+ #main .pfPlayer .reelStart:is(:hover,:focus-visible) .projStart{color:var(--q-russet);background:none}
+ #main .pfPlayer .reelStart:is(:hover,:focus-visible) .projStart i{border-left-color:currentColor}
+ #main .programme .pfPlayer,#main .programme .pfPlayer .reelMount,#main .programme .pfList h2{border-color:#594c334f}
+ #main .programme .pfCount,#main .programme .pfPerson,#main .programme .pfLine :is(i,b){font-weight:430;color:var(--q-soft)}
+ #main .programme .pfList h2 small{display:none}
+ #main .programme .pfLine{border-color:#785b332b}
+ #main .programme .pfLine strong,#main .programme .pfList h2{font-weight:500}
+ #main .programme .pfLine:is(:hover,[aria-current]) i,#main .programme .pfLine:is(:hover,[aria-current]) b{color:var(--q-russet)}
+ #main .programme .pfBottom h2{font-size:1.35rem;font-weight:500}
+ #main .programme .pfBottom a{font-weight:450}
+ #main .programme .pfCaption{font-size:.85rem}
+ #main .programme .pfBlock+.pfBlock{margin-top:1.8rem}
+ @media(max-width:830px){
+  #main .bfDrink{gap:.6rem;padding-block:1.15rem}
+  #main .bfDrink .bfQuiet{border-bottom:var(--q-fine);padding-bottom:.72rem}
+ }
+ @media(max-width:380px){
+  #main .reelBook .reelNav .reelGlyph{display:none}
+ }
+}
+/* Only the current section and its return link travel with the article. */
+@media screen{
+ #main .iceBench .ibChapters{border-block:var(--q-mid);padding:.46rem 0;scroll-margin-top:1rem}
+ #main .iceBench .ibChapters a{font:500 clamp(.95rem,1.37vw,1.13rem)/1.36 var(--q-serif);color:var(--q-soft);min-height:44px}
+ #main .iceBench .ibChapters a[aria-current]{color:var(--q-tint);text-decoration:underline;text-underline-offset:.46em;text-decoration-thickness:1px}
+ #main .iceBench .ibChapters a:hover{color:var(--q-russet)}
+ #main .iceBench .ibChapters a+a:before,#main .iceBench .ibChapters span{display:none}
+ #main .iceBench .ibChapter{border-color:#594c334b;scroll-margin-top:10px}
+ #main .iceBench .ibChapter .ibOver{color:var(--q-soft);font:400 1rem/1.4 var(--q-serif);padding:.22rem 0;letter-spacing:.065em;margin:0 0 1rem;isolation:isolate;z-index:4}
+ #main .iceBench .ibOver i{border:none;border-radius:0;font-weight:400;font-size:.95em;color:var(--q-russet);transform:none;width:auto;margin-right:.25em}
+ #main .iceBench .ibOver .ibBack{display:inline-flex;align-items:center;gap:.4em;color:var(--q-tint);min-height:42px;font:420 .94rem/1.35 var(--q-serif);letter-spacing:.02em}
+ #main .iceBench .ibOver .ibBack:hover{color:var(--q-russet)}
+ #main .iceBench .ibOver .ibBack .icon{width:1rem;height:1rem;margin-inline:.2rem .3rem;transform:rotate(-45deg)}
+ #main .iceBench .ibNav :is(button,a){font-weight:450}
+ #main .iceBench .ibNav strong{font-weight:500}
+ #main .iceBench .ibChapter h2{font-weight:500;font-size:clamp(1.85rem,3.16vw,2.64rem)}
+ #main .iceBench:lang(zh) .ibChapter h2{font-weight:510;font-size:clamp(1.68rem,2.76vw,2.34rem)}
+ #main .iceBench .ibSources a{font-weight:440}
+ #main .iceBench .ibChapter :is(button,a,input,select,summary,.reelMount,[tabindex]){scroll-margin-top:65px}
+ @media(min-height:580px){
+  #main .iceBench .ibChapter .ibOver{position:sticky;top:0;background:var(--paper) var(--grain);background-blend-mode:multiply;padding-bottom:.25rem}
+  #main .iceBench .ibChapter .reelMount{max-height:calc(100svh - 86px)}
+ }
+ @media(max-width:680px){
+  #main .iceBench .ibChapter .ibOver{margin-bottom:.55rem;font-size:.95rem}
+  #main .iceBench .ibChapters a{font-size:.95rem}
+  #main .iceBench .ibChapter h2,#main .iceBench:lang(zh) .ibChapter h2{font-size:clamp(1.52rem,6.4vw,1.95rem)}
+ }
+}
+@media print{.ibBack{display:none}}
 </style>
 </head>
 <body>
@@ -5885,6 +6783,7 @@ function barOz(raw){
  return (whole?whole+(glyph?'':' '):'')+(glyph||fraction);
 }
 function measure(s,u=unit){
+ if(!chinese&&typeof s==='string')s=s.replace(/^([2-9]\d*|1\d+) (drop|dash|barspoon)(?=\s|$)/,(_,n,a)=>n+' '+a+(a==='dash'?'es':'s'));
  if(u==='ml')return s??'';
  const amounts=/(\d+(?:\.\d+)?(?:[ \t]*(?:[–—至与和、-]|to)[ \t]*\d+(?:\.\d+)?)*)\s*(?:ml\b|毫升)/gi;
  return String(s??'').replace(amounts,(_,values)=>values.replace(/\d+(?:\.\d+)?/g,barOz)+' oz');
@@ -5986,10 +6885,12 @@ function editionLinks(d){
  let out='';
  if(d.stars){
   const stack=['book','web','previous'].filter(k=>main.edition===k||main.variants[k]).map(k=>chosen(main,k));
-  const other=stack.find(j=>j.edition!==d.edition);
+  const alternate=stack.filter(j=>j.edition!==d.edition);
+  const rest=alternate.length?`<details class="edShelf"><summary><span>${bi('Other editions','其他版本')} (${alternate.length})</span></summary><div class="edFold">
+   ${alternate.map(j=>`<div class="edLine">${a(recipePath(j),e(editionName(j)),'edRead')}
+    ${a(pairPath(d,j),pairIcon+'<span>'+bi('Compare','对照')+'</span>','edCompare',`aria-label="${bi('Compare with ','对照 ')}${e(editionName(j))}"`)}</div>`).join('')}</div></details>`:'';
   out=`<div class="edPanel"><div class="edBar">${a('stars','Difford’s · Five stars','edUp')}${d.edition==='book'?'<span>PDF p. '+d.pg+'</span>':d.edition==='web'?ext(d.sourceURL,'View source'):ext(d.sourceURL,'Archive source')}</div>
-   <div class="edTabs">${stack.map(j=>a(recipePath(j),e(editionName(j)),'',j.edition===d.edition?'aria-current="page"':'')).join('')}</div>
-   ${stack.filter(j=>j.edition!==d.edition).map(j=>a(pairPath(d,j),pairIcon+' Compare with '+e(editionName(j)),'edCompare')).join('')}</div>`;
+   <div class="edHere">${a(recipePath(d),e(editionName(d)),'edNow','aria-current="page"')}${rest}</div></div>`;
  }
  if(d.twin){
   const other=byId.get(d.twin);
@@ -6207,7 +7108,7 @@ function homeView(){
 function switchIndex(el){
  platesOpen=!platesOpen;
  $('#sixClassics').classList.toggle('inGlasses',platesOpen);
- el.innerHTML=homeView();el.setAttribute?.('aria-label',homeViewLabel());
+ el.innerHTML=homeView();el.title=homeViewLabel();el.setAttribute?.('aria-label',homeViewLabel());
 }
 function printedRow([id,name]){
  const d=byId.get(id);
@@ -6229,13 +7130,12 @@ function illustratedIndex(){
  <div class="indexBar"><h2>${chinese?'鸡尾酒索引':'Cocktail index'}</h2>
  ${surpriseButton()}<label class="indexLookup">${ic('search')}<input type="search" id="indexQuery" maxlength="100" autocomplete="off" aria-label="${hint}" placeholder="${hint}"></label></div>
  <div id="indexResults" hidden></div>
- <div id="indexDefault"><div class="indexChoices" translate="no">
- ${a('glasses',bi('<b>Cocktails </b>by sight','看杯识酒')+' <span>'+studyList.length+'</span>'+ic('up'),'allPrints')}
- ${a('trails','<svg aria-hidden="true" viewBox="0 0 48 26"><path d="M5 19Q5 1 21 13T42 5" fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="2"/><circle cx="5" cy="19" r="4" fill="#b4411e"/><path d="M43 2l-8 4 9 4z" fill="currentColor"/></svg>'+trailTitle(),'entryTrail')}
- ${a('ice-lab',benchGlyph()+bi('Ice lab','化水曲线'),'entryBench','aria-label="'+labTitle()+'"')}
- ${clinkButton()}
- ${btn('switchIndex',homeView(),'indexView','aria-controls="sixClassics" aria-label="'+homeViewLabel()+'"')}</div>
+ <div id="indexDefault">
  ${clinkHint()}<div id="sixClassics" class="${platesOpen?'inGlasses':''}">${featured.map(printedRow).join('')}</div>
+ <div class="indexChoices" translate="no">
+ ${a('glasses',bi('<b>Cocktails </b>by sight','看杯识酒')+ic('up'),'allPrints')}
+ ${clinkButton()}
+ ${btn('switchIndex',homeView(),'indexView','aria-controls="sixClassics" title="'+homeViewLabel()+'" aria-label="'+homeViewLabel()+'"')}</div>
  <section class="sipSpread" aria-label="${bi('Illustrated essays','插画专栏')}">${reelHome()}${sipHome()}</section>
  <section id="voyCover" class="voyCover" aria-label="${trailTitle()}" translate="no">${trailCover()}</section>
  ${postHome()}
@@ -6246,7 +7146,7 @@ function illustratedIndex(){
  ${a('finder',(chinese?'高级筛选':'Advanced filters')+ic('filter'))}
  ${a('techniques',bi('Techniques','调和手法')+ic('next'))}
  ${a('pairings',bi('Flavor pairings','风味搭配')+ic('next'))}
- ${a('ice-lab',labTitle()+ic('next'))}
+ ${a('ice-lab',labTitle()+ic('next'),'entryBench')}
  ${a('bars/places',bi('Bar map','酒吧地图')+' <span>'+barBook.length+'</span>'+ic('next'))}
  ${a('prep',pnTitle()+ic('next'))}</nav></div>`;
 }
@@ -6300,7 +7200,7 @@ function featuredPour(){
  const name=bi(seasonBook[plateIndex][0],(plateIndex+1)+' 月');
  const links=list.map(i=>{
   const [en,cn,id]=foodInfo(i),label=bi(en,cn);
-  return a(id,marketPrint(i)+'<span>'+e(label)+'</span>','marketItem','draggable="false" aria-label="'+e(label)+'"');
+  return a(id,marketPrint(i,true)+'<span>'+e(label)+'</span>','marketItem','draggable="false" aria-label="'+e(label)+'"');
  }).join('');
  return `<div class="marketHead"><h2>${bi('In season','当季食材')}${sketchRule(plateIndex)}</h2><div class="marketCalendar">
  ${preview?btn('currentMonth',bi('Today','本月'),'under'):''}${btn('turnPour',ic('prev'),'monthKey',`data-step="-1" aria-label="${bi('Previous month','上个月')}"`)}
@@ -6352,10 +7252,17 @@ function startMarket(){
   try{if(!ev.target.matches(':focus-visible'))return}catch{}
   focus=true;
   const a=ev.target.getBoundingClientRect(),m=mask.getBoundingClientRect();
-  if(a.right>m.right)move(a.right-m.right);
-  if(a.left<m.left)move(a.left-m.left);
+  // Keep DOM order stable while tabbing. Rotating anchors here would trap
+  // keyboard focus on the last visible plate.
+  const offset=a.right>m.right?a.right-m.right:a.left<m.left?a.left-m.left:0;
+  dx=Math.max(0,dx+offset);
+  row.style.transform=`translate3d(${-dx}px,0,0)`;
  });
- mask.addEventListener('focusout',()=>{focus=false});
+ mask.addEventListener('focusout',ev=>{
+  if(row.contains(ev.relatedTarget))return;
+  focus=false;
+  if(!drag)move(0);
+ });
  mask.addEventListener('pointerdown',ev=>{
   if(ev.button!==0||ev.isPrimary===false)return;
   drag={id:ev.pointerId,x:ev.clientX,y:ev.clientY,slide:false,threshold:ev.pointerType==='mouse'?7:13};skip=false;
@@ -6376,7 +7283,7 @@ function startMarket(){
  mask.addEventListener('pointerleave',()=>{if(drag&&!drag.slide)release()});
  mask.addEventListener('click',ev=>{if(skip&&ev.detail){ev.preventDefault();ev.stopPropagation()}skip=false},true);
  mask.addEventListener('wheel',ev=>{
-  if(Math.abs(ev.deltaX)>Math.abs(ev.deltaY)){ev.preventDefault();move(Math.max(-240,Math.min(ev.deltaX,240)));hold=Date.now()+1600}
+  if(!focus&&Math.abs(ev.deltaX)>Math.abs(ev.deltaY)){ev.preventDefault();move(Math.max(-240,Math.min(ev.deltaX,240)));hold=Date.now()+1600}
  },{passive:false});
  const step=now=>{
   if(!mask.isConnected)return;
@@ -6384,7 +7291,7 @@ function startMarket(){
    const rect=mask.getBoundingClientRect();visible=rect.bottom>0&&rect.top<window.innerHeight;
    if(visible)measureWidth();
   }
-  if(visible&&!modal.open&&!document.hidden&&!over&&!focus&&!drag&&!artStill&&hold<Date.now())move(Math.min(55,now-(prev||now))*(stride/7200));
+  if(visible&&!modal.open&&!document.hidden&&!over&&!focus&&!drag&&!artStill&&hold<Date.now())move(Math.min(55,now-(prev||now))*(stride/11200));
   prev=now;marketFrame=window.requestAnimationFrame(step);
  };
  marketFrame=window.requestAnimationFrame(step);
@@ -6392,7 +7299,7 @@ function startMarket(){
 function winterHit(s){
  return /柿子|柿肉|persimmon/i.test(s)?a(winterSour.id,e(myTitle(atKey(winterSour.id)))+' · '+myCredit(atKey(winterSour.id))+' '+ic('next'),'related'):'';
 }
-function marketPrint(i){
+function marketPrint(i,sketch=false){
  const [sun,peel,low,high,fruit,core]=[
  ['#96c0b0','#fab22e','#d35429','#ffe595','#f06a61','#ad2930'],
  ['#f2b755','#fb6a1d','#ac2820','#ffb137','#cb2e22','#7e1d2a'],
@@ -6561,12 +7468,23 @@ function persimmons(){
  return `<svg class="drinkPlate" viewBox="0 0 500 397" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
  <defs><pattern id="${base}Dot" width="4.5" height="4.5" patternTransform="rotate(22)" patternUnits="userSpaceOnUse">${oval(2,2,.98,.98,ink)}</pattern>
  <pattern id="${base}Fleck" width="27" height="25" patternTransform="rotate(32)" patternUnits="userSpaceOnUse" opacity=".55">${oval(2,3,1,1,low)+oval(8,4,.7,.7,low)+oval(18,21,.6,.6,ink)+oval(16,16,1,1.4,low)+oval(4,13,1.2,.8,high)}</pattern></defs>
- <g class="plateSun">${oval(249,186,165,165,sun)+oval(249,186,165,165,speck)+path('M85 202A165 165 0 0 0 414 184Q204 326 85 202Z',dot)}</g>
- ${at(245,338,-4,1,oval(0,0,188,20,ink)+path('M-164 15L137 17L-122 32L-78 23L-213 25Z',peel)+path('M-59 20L137 13L187 21L-6 30Z',dot))}
+ ${sketch?seasonShade(i):`<g class="plateSun">${oval(249,186,165,165,sun)+oval(249,186,165,165,speck)+path('M85 202A165 165 0 0 0 414 184Q204 326 85 202Z',dot)}</g>
+ ${at(245,338,-4,1,oval(0,0,188,20,ink)+path('M-164 15L137 17L-122 32L-78 23L-213 25Z',peel)+path('M-59 20L137 13L187 21L-6 30Z',dot))}`}
  <g class="plateGlass">${whole}</g>
  ${[0,1].includes(i)?zest:''}
- <g class="juiceSpark">${shine(i===2?52:73,104,1)+shine(i===2?32:51,131,.46)+shine(i===6?457:432,192,.88)+shine(i===6?474:449,168,.43)}</g>
- <g class="juiceDots">${at(412,147,32,.9,path('M0 16C-23-16 24-25 0 16Z',fruit,2))+oval(431,126,3.5,4,core)+oval(68,183,4,4,leaf)}</g></svg>`;
+ ${sketch?'':` <g class="juiceSpark">${shine(i===2?52:73,104,1)+shine(i===2?32:51,131,.46)+shine(i===6?457:432,192,.88)+shine(i===6?474:449,168,.43)}</g>
+ <g class="juiceDots">${at(412,147,32,.9,path('M0 16C-23-16 24-25 0 16Z',fruit,2))+oval(431,126,3.5,4,core)+oval(68,183,4,4,leaf)}</g>`}</svg>`;
+}
+
+// Small overlapping strokes keep the produce resting on the same paper as the glasses.
+function seasonShade(i){
+ const salt=n=>Math.sin(i*15+n*8.26),turn=salt(3)*1.4;
+ return `<g transform="rotate(${turn} 250 337)" fill="none" stroke="#6a5130">
+ <path opacity=".42" stroke-width="1.45" d="M45 341Q178 334 449 340M82 349L388 350M127 357l158 -1"/>
+ ${Array.from({length:22},(_,n)=>{
+ const x=Math.round(248+salt(n)*96),y=Math.round(336+n*.88),d=Math.round((1-Math.abs(n-9)/16)*(71+salt(n+43)*35));
+ return `<path opacity="${(.11+.08*(1+salt(n+1))).toFixed(2)}" stroke-width="1.8" d="M${x-d} ${y}q${d} ${salt(n+17)>0?-3:3} ${d*2} 0"/>`
+ }).join('')}</g>`
 }
 
 // The olive on the pick is the existing Atlas mascot, animated out of the bowl.
@@ -6722,7 +7640,7 @@ function huntGroups(q){
  const byAuthor=r=>k.length>=2&&fold(r.c.by||r.c.author).startsWith(k);
  const special=[...creators.map(c=>({c,type:'c',view:creatorRow})),...batches.map(c=>({c,type:'b',view:batchRow})),...prep.map(c=>({c,type:'p',view:prepRow}))].sort((a,b)=>Number(exactRow(b))-Number(exactRow(a))||Number(byAuthor(b))-Number(byAuthor(a)));
  add('notes',bi('Creators & prep','博主与预处理'),special.some(exactRow)?1:special.some(byAuthor)?3:11,special,r=>r.view(r.c));
- reelSearch(k,add);sipSearch(k,add);postSearch(k,add);
+ reelSearch(k,add);filmSearch(k,add);sipSearch(k,add);postSearch(k,add);
  const link=trailHit(q)+labHit(q)+winterHit(q)+(/^(clink|碰杯|风味叠图|叠图)$/.test(k)?a('clink',clinkIcon()+clinkText()+ic('next'),'tastingHit') : ''),tech=techHits(q),taste=tastingSearch(q);
  const direct=link||tech.startsWith('<a')||techniqueLookup.some(x=>x.title.includes(k)||x.terms.some(row=>row.includes(k)));
  const guides=[link,tech,taste].filter(Boolean);
@@ -7769,7 +8687,12 @@ function clinkOptions(q){
 }
 const clinkActions={
  startClink(){
-  courting=!courting;chosenGlass='';markClink()
+  courting=!courting;chosenGlass='';markClink();
+  if(courting&&$('#sixClassics')){
+   const first=$('#sixClassics a[data-pick-glass]');
+   if($('#clinkHint')?.getBoundingClientRect().top<0)$('#clinkHint').scrollIntoView({block:'start'});
+   first?.focus?.({preventScroll:true});
+  }
  },
  cancelClink(){clinkReset();markClink();$('.clinkEntry')?.focus({preventScroll:true})},
  clinkMark:b=>markSpoke(+b.dataset.n),
@@ -8154,7 +9077,7 @@ reelIssues.push({
  note:['Chill the soda and let the pour do some of the mixing. A quiet-looking glass can still have bite. The stream of bubbles you see also depends on where bubbles can form.','苏打水提前冰好，倒进去的水流就能帮着混匀。杯里看着没怎么冒泡，先喝一口再说。能看见多少泡，还跟杯壁和冰面上有没有容易起泡的地方有关。'],
  margin:['A watery first sip and a fierce last one? Check how well you mixed the drink from top to bottom.','第一口淡得像水，喝到杯底又全是威士忌，这才值得回去看看最后那一下有没有把上下搅匀。'],
  cuts:[[106,119,'Watch the pour','倒苏打水'],[82,96,'Before the soda','先搅威士忌'],[119,139,'One last stir','最后一下']],
- study:['ice-lab','Dilution curves','化水曲线']}
+ study:['ice-lab/curves','Dilution curves','化水曲线']}
  ],
  plate:{label:['Two ways to count water','化水量怎么算'],title:['Is that 25% or 20%?','一杯酒，怎么有两个数？'],
  body:['You started with 100 g of liquid and poured out 125 g. With no chips or losses, that’s 25 g of water. It’s 25% of the original mass and 20% of the finished drink. Say which you weighed.','加冰前，杯里有 100 g 酒液。滤完称出 125 g。先当作一滴没洒，也没漏进碎冰，那就多了 25 g 水。拿这 25 g 除以原来的 100 g，是 25%。除以最后的 125 g，就是 20%。'],
@@ -8210,12 +9133,12 @@ const reelIllustrations={
 
 const reelLabel=()=>bi('Screen notes','杯中放映室');
 const reelLang=v=>bi(...v);
-const reelTime=n=>Math.floor(n/60)+':'+two(n%60);
+const reelTime=n=>(n>=3600?Math.floor(n/3600)+':'+two(Math.floor(n/60)%60):Math.floor(n/60))+':'+two(n%60);
 const reelTitle=v=>v.title.map(reelLang).join(chinese?'':' ');
 const reelNo=v=>two(reelIssues.indexOf(v)+1);
 const reelPath=(v,f)=>'cinema/'+v.key+(f?'/'+f.slug:'');
 const reelByKey=k=>reelIssues.find(i=>i.key===k)||reelIssues[0];
-const reelUrl=(v,n)=>'https://www.youtube.com/watch?v='+v.id+'&t='+n+'s';
+const reelUrl=(v,n)=>'https://www.youtube.com/watch?v='+v.id+(n?'&t='+n+'s':'');
 const reelOut=(url,txt,cls='')=>`<a href="${e(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${txt}${ic('up')}</a>`;
 function reelGlyph(){
  const holes=[0,72,144,216,288].map(t=>`<circle cx="22" cy="11" r="4.25" transform="rotate(${t} 22 21)" fill="#fff8e5"/>`).join('');
@@ -8232,16 +9155,27 @@ function reelHome(){
  const v=reelIssues[0];
  return a('cinema',`<div class="reelLead"><div class="reelTag">${reelGlyph()}${reelLabel()} <small>№ ${reelNo(v)}</small></div>${reelHeading(v,'h2')}<p>${reelLang(v.prompt)}</p><span class="reelRead">${bi('Watch','看视频')} ${ic('next')}</span></div>${reelInk(v)}`,'reelHome','translate="no"');
 }
+function reelControl(d,f,i,txt,cl){
+ const full=i==='full',[s,t,en,zh]=full?[0,d.length,'Full film','完整视频']:f.cuts[i];
+ const label=bi('Play ','播放')+d.name+' · '+bi(en,zh)+' · '+(full?reelTime(t):reelTime(s)+' – '+reelTime(t));
+ return btn('reelPlay',txt,cl,`data-cut="${i}" aria-label="${e(label)}"`);
+}
+function reelControls(d,f,inset=false){
+ const whole=d.length>=3600?bi('Full interview','完整访谈'):bi('Full film','播放全片');
+ return `<div class="reelCues">${f.cuts.map(([s,t,en,cn],i)=>reelControl(d,f,i,`<small>${reelTime(s)}</small> ${bi(en,cn)}`,'reelCue')).join('')}</div>
+ <figcaption>${inset?'':reelControl(d,f,'full',`<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1Q.8 0 2 1L11 6Q12 7 11 8L2 13Q1 14 1 13Z" fill="currentColor"/></svg>${whole} <small>${reelTime(d.length)}</small>`,'reelFull')}
+ ${reelOut(reelUrl(d,f.cuts[0][0]),'YouTube','reelYoutube')}
+ ${btn('reelOff',ic('close')+bi('Close','收起'),'reelOff','hidden')}
+ <span>${e(d.by)}</span></figcaption>`
+}
 function reelFilm(f,v){
  const d=reelLibrary[f.film],n=two(v.films.indexOf(f)+1),l=reelLang,start=f.cuts[0][0],end=f.cuts[0][1];
- const action=(i,txt,cl)=>btn('reelPlay',txt,cl,`data-cut="${i}" aria-label="${e(bi('Play ','播放')+d.name+' · '+l(f.cuts[i].slice(2))+' '+reelTime(f.cuts[i][0])+' – '+reelTime(f.cuts[i][1]))}"`);
  const poster=`<span class="reelPoster rprint-${f.print}" aria-hidden="true"></span><span class="reelPlay"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M19 13l18 12-18 12Z" fill="currentColor"/></svg><span>${reelTime(start)} – ${reelTime(end)}</span></span>`;
- return `<section class="reelScene" data-scene="${f.slug}" tabindex="-1" aria-labelledby="reelScene${n}">
+ return `<section class="reelScene" data-scene="${f.slug}" data-volume="${v.key}" tabindex="-1" aria-labelledby="reelScene${n}">
   <header><span>${n}</span><div><h2 id="reelScene${n}">${measure(l(f.action))}</h2><div class="reelCredit">${chinese?d.name+' <i>/</i> ':''}${l(d.who)}</div></div></header>
   <figure>
-   <div class="reelMount${d.portrait?' reelVertical':''}">${action(0,poster,'reelStart')}</div>
-   <div class="reelCues">${f.cuts.map(([s,t,en,cn],i)=>action(i,`<small>${reelTime(s)}</small> ${bi(en,cn)}`,'reelCue')).join('')}</div>
-   <figcaption><span>${e(d.by)}</span>${reelOut(reelUrl(d,start),'YouTube','reelYoutube')}${btn('reelOff',ic('close')+bi('Close','收起'),'reelOff','hidden')}</figcaption>
+   <div class="reelMount${d.portrait?' reelVertical':''}">${reelControl(d,f,0,poster,'reelStart')}</div>
+   ${reelControls(d,f)}
   </figure>
   <div class="reelProse"><h3>${l(f.head)}</h3><p>${measure(l(f.intro))}</p><p>${measure(l(f.note))}</p>
    <aside><i aria-hidden="true"></i>${measure(l(f.margin))}</aside>
@@ -8264,14 +9198,14 @@ function reelPage(key){
  const v=reelByKey(key),l=reelLang,i=reelIssues.indexOf(v),end=reelIssues[(i+1)%reelIssues.length];
  return `<article class="reelBook vol-${v.key}" translate="no">
   <nav class="reelNav">${a('',ic('prev')+bi('Index','首页'))}<strong>${reelGlyph()}${reelLabel()}</strong>${btn('share',ic('share')+bi('Share','分享'))}</nav>
-  ${reelIssues.length<2?'':`<nav class="reelEditions" aria-label="${reelLabel()}">${reelIssues.map(w=>a(reelPath(w),reelNo(w)+' '+l(w.short),'',w===v?'aria-current="page"':'')).join('')}</nav>`}
+  ${programNav(v)}
   <header class="reelOpening">
    <div class="reelLead"><div class="reelTag"><small>№ ${reelNo(v)}</small>${l(v.tag)}</div>${reelHeading(v)}<p>${l(v.prompt)}</p></div>
    ${reelInk(v)}
   </header>
   <div class="reelForeword"><div class="reelTag">${bi('In this episode','看片前')}</div><p>${l(v.lead)}</p></div>
   <div class="reelStrip">${v.films.map(f=>a(reelPath(v,f),`<div><span class="reelPoster rprint-${f.print}" aria-hidden="true"></span></div><b>${two(v.films.indexOf(f)+1)}</b> <span>${measure(l(f.action))}</span>`)).join('')}</div>
-  <div class="reelCaption">${bi('Pick a drink. YouTube loads when you press play.','点图跳到对应片段。按下播放，才会连接 YouTube。')}</div>
+  <div class="reelCaption">${bi('Choose a drink to see the notes. Play an excerpt or the full film. YouTube loads on play.','点图翻到想看的酒。可以挑一段，也可以从头看。按播放才会连接 YouTube。')}</div>
   ${v.films.map((f,k)=>reelFilm(f,v)+(k===0?reelQuotation(v):k===1?reelPlate(v):'')).join('')}
   ${reelBench(v)}
   ${sipInvite(({lemon:'apple',sugar:'vanilla',ice:'water'})[v.key])}
@@ -8284,44 +9218,84 @@ function reelPage(key){
 }
 
 function reelContext(b){
- const w=b.closest('.reelScene'),v=reelByKey(route().split('/')[1]),f=v.films.find(f=>f.slug===w?.dataset.scene);
- if(!f)return null;
- return {w,v,f,d:reelLibrary[f.film]};
+ const w=b.closest('.reelScene,.barFilm');
+ if(!w)return null;
+ if(w.dataset.watch){
+  const f=barFilms[w.dataset.watch];
+  if(!f)return null;
+  return {w,f,d:barSources[f.film]||reelLibrary[f.film]};
+ }
+ const v=reelByKey(w.dataset.volume||route().split('/')[1]),f=v.films.find(f=>f.slug===w.dataset.scene);
+ return f?{w,v,f,d:reelLibrary[f.film]}:null;
+}
+function showFilmNotes(w,open){
+ if(!w.classList.contains('bfQuiet'))return;
+ w.classList.toggle('bfExpanded',open);
+ w.querySelector('.bfFold').setAttribute('aria-expanded',String(open));
 }
 function reelUnmount(w){
  const iframe=w.querySelector('iframe');if(!iframe)return;
  iframe.remove();
- w.querySelector('.reelStart').hidden=false;w.querySelector('.reelOff').hidden=true;
- w.querySelectorAll('.reelCue').forEach(c=>c.removeAttribute('aria-current'));
+ showFilmNotes(w,false);
+ const img=w.querySelector('.reelStart');
+ if(img)img.hidden=false;
+ else w.querySelector('.reelMount').hidden=true;
+ w.querySelector('.reelOff').hidden=true;
+ w.querySelectorAll('[data-cut][aria-current]').forEach(c=>c.removeAttribute('aria-current'));
  const {d,f}=reelContext(w);
  w.querySelector('.reelYoutube').href=reelUrl(d,f.cuts[0][0]);
 }
 const reelActions={
+ reelNotes(b){
+  const w=b.closest('.bfQuiet');
+  if(!w)return;
+  const open=b.getAttribute('aria-expanded')!=='true';
+  if(!open)reelUnmount(w);
+  showFilmNotes(w,open);
+ },
  reelPlay(b){
   const ctx=reelContext(b); if(!ctx)return;
-  const {w,f,d}=ctx,idx=Number(b.dataset.cut),cut=f.cuts[idx];if(!cut)return;
+  const {w,f,d}=ctx,full=b.dataset.cut==='full',cut=full?[0,d.length,'Full film','完整视频']:f.cuts[Number(b.dataset.cut)];if(!cut)return;
   const [s,t,en,cn]=cut;
   if(!/^https?:$/.test(location.protocol)){
    window.open(reelUrl(d,s),'_blank','noopener,noreferrer');return;
   }
-  $$('.reelScene iframe').forEach(player=>reelUnmount(player.closest('.reelScene')));
-  const slot=w.querySelector('.reelMount');
+  $$('.reelMount iframe').forEach(player=>reelUnmount(player.closest('.reelScene,.barFilm')));
+  showFilmNotes(w,true);
+  const slot=w.querySelector('.reelMount'),img=w.querySelector('.reelStart');
   const frame=document.createElement('iframe');
   frame.title=d.name+' · '+bi(en,cn)+' · '+d.by;
   frame.referrerPolicy='strict-origin-when-cross-origin';
   frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen=true;
-  frame.src='https://www.youtube-nocookie.com/embed/'+d.id+'?playsinline=1&start='+s+'&end='+t+'&autoplay=1&hl='+(chinese?'zh-CN':'en');
-  w.querySelector('.reelStart').hidden=true;
+  const range=full?'&start=0':'&start='+s+'&end='+t;
+  frame.src='https://www.youtube-nocookie.com/embed/'+d.id+'?playsinline=1'+range+'&autoplay=1&hl='+(chinese?'zh-CN':'en');
+  if(img)img.hidden=true;
+  slot.hidden=false;
   w.querySelector('.reelOff').hidden=false;
   w.querySelector('.reelYoutube').href=reelUrl(d,s);
-  w.querySelectorAll('.reelCue')[idx].setAttribute('aria-current','true');
+  w.querySelector((full?'.reelFull':'.reelCue')+'[data-cut="'+b.dataset.cut+'"]').setAttribute('aria-current','true');
   slot.append(frame);
-  if(b.classList.contains('reelStart'))frame.focus({preventScroll:true});
+  if(b===img||!b.matches('.reelCue,.reelFull')||b.matches(':focus-visible'))frame.focus({preventScroll:true});
   const box=slot.getBoundingClientRect();
-  if(box.top<0||box.bottom>innerHeight)slot.scrollIntoView({block:'center'});
+  const toc=w.closest('.ibChapter')?.querySelector('.ibOver'),limit=toc&&getComputedStyle(toc).position==='sticky'?toc.offsetHeight+8:0;
+  // A vertical film can grow beyond its landscape poster. Keep the cue row
+  // and the close button in view together with the picture whenever they fit.
+  const caption=w.querySelector('figcaption'),available=innerHeight-limit-24;
+  let top=box.top,end=caption.getBoundingClientRect().bottom;
+  if(end-top>available)end=box.bottom;
+  const start=w.querySelector('.bfFilmLine')?.getBoundingClientRect().top;
+  if(start!=null&&end-start<available)top=start;
+  if(top<limit+8||end>innerHeight-8){
+   const pad=Math.max(8,(innerHeight-limit-end+top)/2);
+   window.scrollBy({top:Math.round(top-limit-pad),behavior:'instant'});
+  }
  },
- reelOff(b){const {w}=reelContext(b);reelUnmount(w);w.querySelector('.reelStart').focus({preventScroll:true})},
+ reelOff(b){
+  const {w}=reelContext(b),back=w.querySelector('.reelStart,.bfListen')||w.querySelector('[data-cut][aria-current]')||w.querySelector('.reelCue');
+  reelUnmount(w);back.focus({preventScroll:true});
+  if(back.getBoundingClientRect().top<52||back.getBoundingClientRect().bottom>innerHeight)back.scrollIntoView({block:'center'});
+ },
  reelShare(b){const {v,f}=reelContext(b);copy(publicLink('#'+reelPath(v,f)),'Link')}
 };
 function focusReel(slug){
@@ -8390,6 +9364,437 @@ reelIllustrations.ice=()=>{
  <text class="reelNumber" x="219" y="177">+25 g</text></svg>`
 };
 
+// The first frame of a film is requested only by an explicit play button.
+// Offsets are in the publisher's uncut timeline. Several notes can share it.
+const barSources={
+ first:{id:'mmaUgsKiEjI',by:'Applied Fizzics',name:'The Science of Martinis',length:302},
+ rematch:{id:'qAsIiX5BEs0',by:'Applied Fizzics',name:'Shaken, Not Stirred · The Rematch',length:272},
+ atk:{id:'Dsq6hhllXxM',by:'America’s Test Kitchen',name:'The Cocktail Lab · How to Make the Perfect Martini',length:508},
+ compare:{id:'MAAQkLSetcE',by:'Steve the Bartender',name:'Shaking vs stirring a cocktail',length:408},
+ simon:{id:'UttOo0gPr_E',by:'The Curious Bartender',name:'Simon Difford & Tristan Stephenson',length:4746}
+};
+const barCues=(v,where)=>reelIssues.find(w=>w.key===v).films.find(f=>f.slug===where).cuts;
+const barFilms={
+ first:{film:'first',title:['The mark on the cylinder','量筒里有多少酒？'],
+ note:['Catch the two pours, then see how close the temperatures get by fifty seconds.','前两段看量筒。最后看曲线，留意两条线到了第 50 秒靠得有多近。'],
+ cuts:[[102,125,'Stirred','搅拌后'],[188,202,'Shaken','摇和后'],[241,260,'Curves','降温曲线']]},
+ rematch:{film:'rematch',title:['The glass on the counter','酒倒进杯子以后'],
+ note:['They stop at −1 °C both times. After straining and pouring, the new readings are about 3.5 and 5 °C.','两杯都在 −1 °C 停手。过滤、量完体积、倒进杯里再测，一杯约 3.5 °C，另一杯约 5 °C。'],
+ cuts:[[110,124,'Shaken','摇的那杯'],[173,185,'Stirred','搅的那杯'],[196,212,'To −1 °C','降到零下']]},
+ panel:{film:'atk',title:['Five Martinis in a row','把五杯马天尼排在一起尝'],
+ note:['Pause on the page at 2:03. Joe Gitter then talks through the tasting, from the first hot sip to the last watery one.','到 2 分 03 秒可以按暂停，看书上的点。接着听 Joe Gitter 讲，他从哪杯开始尝得到金酒里的草本味，又从哪杯起觉得水多了。'],
+ cuts:[[113,125,'The plot','书上的图'],[125,153,'Tasting','试饮结果'],[162,189,'Timing','看温度计']]},
+ bourbon:{film:'atk',title:['What would you call that smell?','波本里有黄油味吗？'],
+ note:['Joe Gitter names three aromas in his bourbon. Write down your own impressions before you hear his list.','先写下自己闻到的味道，再听 Joe Gitter 说他那杯波本。酒不同，鼻子也不同，有一两样说不拢很正常。'],
+ cuts:[[220,239,'Bourbon','两杯波本'],[77,98,'Gin','金酒的香气'],[366,389,'Olive','换颗橄榄']]},
+ chill:{film:'atk',title:['Where do you take the temperature?','温度计放在哪只杯？'],
+ note:['Joe Gitter reads his thermometer in the mixing glass. Watch where the Martini goes next. His scale is in Fahrenheit.','Joe Gitter 在搅拌杯里量温度，接着滤进早就冰好的酒杯。留意他手上那支温度计，读数用的是华氏度。'],
+ cuts:[[347,364,'Strain','滤入冷杯'],[113,136,'Sample','对照试饮'],[396,416,'To taste','个人口味']]},
+ steve:{film:'compare',title:['Two Manhattans','一杯清亮，一杯有碎冰'],
+ note:['Steve stirs for about 20 seconds and shakes for 15. He prefers the stirred Manhattan. See if you can spot ice floating on the other one. Neither glass went on a scale.','Steve 一杯搅了约 20 秒，另一杯摇了 15 秒。他嫌后者水味重。先看看杯面上浮着的碎冰，再听他尝酒。这两杯都没称过，光看液面猜不出差几克水。'],
+ cuts:[[185,206,'Stir & shake','两种做法'],[236,258,'The pour','看酒面'],[292,324,'Tasting','两杯都尝']]},
+ simon:{film:'simon',title:['Simon Difford’s Daiquiri','Simon Difford 怎么调得其利？'],
+ note:['When Tristan Stephenson asks about the ratio, listen for the order in which Difford names his ingredients. He comes back to the ice nearly twenty minutes later.','Tristan 问起比例，Difford 随口就报了三样的用量。又聊了快二十分钟，两个人说回得其利，这回才谈到冰和水。'],
+ cuts:[[3312,3333,'Rum & lime','朗姆和青柠'],[2868,2885,'Rich syrup','换浓糖浆'],[4402,4432,'Cold water','为什么加水']]},
+ uyeda:{film:'hard',title:['Kazuo Uyeda at work','看上田和男收壶'],
+ note:['Follow the cap through a change of direction, then watch how the stroke shortens on the last few passes.','先盯着壶帽看它怎么转向。再看一次，只看收尾的几下，和起头那几下比一比。'],cuts:barCues('ice','shake')},
+ mori:{film:'mori',title:['Takao Mori’s bar spoon','看毛利隆雄怎么用吧勺'],
+ note:['Follow the spoon down to the ice. Then watch the fingers above the rim. Try the same motion with a little water in a glass.','第一遍只管看冰块怎么转。再看一次，把目光移到杯口上方，看他的指头怎么送勺。手边有杯子的话，装半杯水跟着试。'],cuts:barCues('ice','stir')},
+ soda:{film:'high',title:['A Highball at Bar High Five','上野这杯高球，哪一步搅得久？'],
+ note:['Compare Ueno’s first stir with the few movements once the soda is in.','把加苏打水之前和之后的两段连着看。上野在前面花的工夫，到这时候就看出用处了。'],cuts:barCues('ice','soda')},
+ twist:{film:'high',title:['A late twist of lemon','高球喝到一半才加柠檬皮'],
+ note:['Ueno and Mr Lyan have already tasted the whisky and soda. Listen for the change Mr Lyan notices after the peel.','两个人都已尝过这杯高球，上野才挤了柠檬皮。留意 Mr Lyan 再喝一口怎么形容口感。'],cuts:barCues('lemon','second')},
+ limes:{film:'daiquiri',title:['Anders Erickson pours two Daiquiris','换了一瓶朗姆，青柠也多挤了些'],
+ note:['Both jiggers hold the same volume of syrup. Watch how much lime goes into the second tin. The two syrups have different sugar concentrations too.','两只壶里的糖浆量一样多，浓度却不同。换到第二瓶朗姆，Anders Erickson 连青柠汁的量也改了。'],cuts:barCues('sugar','syrup')},
+ white:{film:'white',title:['The last few drops','白色佳人出杯'],
+ note:['Watch Ueno’s strainer as the flow slows. The Atlas recipe also calls for egg white. His version here leaves it out.','快倒完的时候，看看上野手里的壶和滤网。这杯没加蛋白，站内那份配方里有。'],cuts:barCues('lemon','juice')},
+ jam:{film:'breakfast',title:['Salvatore Calabrese on marmalade','果酱黏住勺子怎么办？'],
+ note:['Watch Salvatore Calabrese work the marmalade loose in the tin. Take a look at the strainer at the end.','Calabrese 先在壶里把果酱搅散。再往下看，出杯时还有什么留在滤网上？'],cuts:barCues('sugar','peel')},
+ smoke:{film:'penicillin',title:['Smoke at the rim','这点烟熏味从哪儿来？'],
+ note:['Follow the second whisky in Cara Devine’s Penicillin. Smell the finished drink before giving it a stir.','留意 Cara Devine 手里的第二瓶威士忌。下次做盘尼西林，浮好这层酒，搅之前先闻一闻。'],cuts:barCues('sugar','ginger')}
+};
+function barFilm(key,read=''){
+ const f=barFilms[key];if(!f)return '';
+ const d=barSources[f.film]||reelLibrary[f.film],title=reelLang(f.title);
+ const play=`<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M11 8.9l8.4 5.2-8.4 5.1Z" fill="currentColor"/></svg>`;
+ return `<figure class="barFilm bfQuiet" data-watch="${key}" aria-label="${e(title)}" translate="no">
+  <div class="bfFilmLine">
+  ${reelControl(d,f,'full',play+`<strong>${title}</strong><small>${reelTime(d.length)}</small>`,'bfListen reelFull')}
+  ${btn('reelNotes',bi('Clips','看片段')+'<i aria-hidden="true"></i>','bfFold',`aria-label="${bi('Clips and annotations','片段与注解')} · ${e(title)}" aria-expanded="false"`)}
+  </div>
+  <p class="bfScript">${reelLang(f.note)}</p>
+  <div class="reelMount${d.portrait?' reelVertical':''}" hidden></div>
+  ${reelControls(d,f,true)}
+  ${read?'<div class="bfRead">'+read+'</div>':''}
+ </figure>`
+}
+const techniqueFilm=id=>barFilm(({shake:'uyeda',stir:'mori',ice:'chill',build:'soda',strain:'white',aroma:'twist',taste:'panel',muddle:'jam'})[id]);
+const sipFilm=id=>barFilm(({water:'bourbon',acid:'limes',spark:'soda'})[id]);
+function watchDrink(d){
+ const name=({R037:'mori',R039:'chill',R085:'steve',R127:'simon',R071:'jam',R020:'smoke',R051:'white',R118:'twist'})[d.id];
+ if(!name||d.versions)return '';
+ return `<section class="bfDrink" translate="no">${barFilm(name)}${name==='simon'?diffordMeasures():filmOnPaper(name)}</section>`
+}
+function filmOnPaper(key){
+ const read={
+ mori:['ice-lab/martini','A 4∶1 Martini in the lab','换成 4∶1，马天尼的化水量有多少？'],
+ chill:['ice-lab/serve','How cold for a Dirty Martini?','脏马天尼也要凉到零下吗？'],
+ steve:['ice-lab/stir','Cracking the ice','搅拌前要不要敲冰？'],
+ jam:['cinema/sugar/peel','Marmalade in a Breakfast Martini','果酱里的橙皮留在哪儿？'],
+ smoke:['sip/water','Comparing whisky and water','威士忌里加点水试试'],
+ white:['cinema/lemon/juice','Taste for orange','多挤一点汁，还尝得到橙酒吗？'],
+ twist:['ice-lab/fizz','How cold changes the fizz','苏打水冰过，喝起来更有气吗？']
+ }[key];
+ if(!read)return '';
+ const [path,en,zh]=read;
+ return `<div class="bfRead">${a(path,bi(en,zh)+ic('next'))}</div>`
+}
+function diffordMeasures(){
+ const en=bi;
+ const pair=([k,x,y])=>`<tr><th scope="row">${k}</th><td>${x}</td><td>${y}</td></tr>`;
+ return `<details class="bfRecipe">
+ <summary>${en('Difford’s Daiquiri, in print and online','书里那杯得其利，和网站上差在哪儿？')}</summary>
+ <p>${en('Difford gives Tristan the smaller measures. Scale just the rum, lime and syrup up by half and you have the larger serve in the 11th edition. Both work out to 10 ∶ 3 ∶ 2.','访谈里报的是右边那一列。朗姆、青柠和糖浆这三样，各加一半，正好就是第 11 版书里的量。两杯的比例都是 10∶3∶2。')}</p>
+ <table><caption>${en('Difford’s Guide · measures in ml','Difford’s Guide · 用量均为 ml')}</caption>
+ <thead><tr><th scope="col">${en('Ingredient','材料')}</th><th scope="col">${en('11th ed.','第 11 版')}</th><th scope="col">${en('Online','网站')}</th></tr></thead>
+ <tbody>${[[en('White rum','白朗姆'),75,50],[en('Lime','青柠汁'),22.5,15],[en('Rich syrup','浓糖浆'),15,10]].map(pair).join('')}</tbody></table>
+ <p>${en('The water deserves a separate line. The book lists 15 ml. The online recipe calls for 7.5 ml and leaves it out for wet ice. The bitters change too, from three drops to an optional eight.','水要另算。书里另加 15 ml 冰水，网站上用 7.5 ml，冰面湿漉漉的就省去。得其利苦精也从书里的 3 滴，改成了可选的 8 滴。')}</p>
+ <div class="bfRead">${ext('https://www.diffordsguide.com/cocktails/recipe/611/daiquiri-diffords-recipe',en('Difford’s own recipe','Difford 网站原方'))}${a('ice-lab/taste',en('The lime as the drink warms','回温以后，再尝青柠')+ic('next'))}</div>
+ </details>`
+}
+
+// The bar, the tasting panel and the lab each report different quantities.
+// Keep units, source and comparison group local to each drawing.
+const senseRefs={
+ sugar:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4542652/',
+ bitter:'https://pmc.ncbi.nlm.nih.gov/articles/PMC5390503/',
+ wine:'https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1745-459X.2008.00162.x',
+ glasses:'https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0030628',
+ water:'https://academic.oup.com/chemse/article-abstract/16/4/337/293826',
+ spoon:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-stir-a-cocktail'
+};
+// ATK, screen time 2:02–2:04, chart in Cocktails Illustrated. Approximate
+// horizontal readings to the nearest 1%, grouped by time in the printed key.
+// Preserve replicates and show their median. The original y axis was °F.
+const stirPanel=[[15,21,26,26],[30,28,29,30],[45,33,34,37],[60,35,36,38],[90,37,38,40]];
+const sugarDrops=[['Sucrose','蔗糖',62.9],['Glucose','葡萄糖',39.2],['Fructose','果糖',22.4]];
+function tastingStroke(d,stroke='#373022',w=1.45,fill='none',attr=''){
+ return `<path d="${d}" stroke="${stroke}" stroke-width="${w}" fill="${fill}" ${attr}/>`;
+}
+const tint=(d,c,o=1)=>tastingStroke(d,'none',0,c,`opacity="${o}"`);
+const senseLabel=(x,y,s,k='middle',cl='')=>`<text x="${x}" y="${y}" text-anchor="${k}" class="${cl}">${s}</text>`;
+const senseFrame=(wh,alt,art,cls='')=>`<svg viewBox="0 0 ${wh}" role="img" class="senseFig ${cls}" aria-label="${e(alt)}" stroke-linecap="round" stroke-linejoin="round">${art}</svg>`;
+function stirResults(){
+ const x=t=>+(68+(t-15)*411/75).toFixed(1),y=v=>+(248-(v-20)*10.2).toFixed(1),p=tastingStroke,txt=senseLabel;
+ const h=[20,25,30,35,40].map(t=>p(`M43 ${y(t)}H502`,'#c8b99f',1)+txt(34,y(t)+6,t,'end')).join('');
+ const t=stirPanel.map(([n])=>txt(x(n),278,n)+p(`M${x(n)} 248v6`)).join('');
+ const mid=stirPanel.map(([n,lo,m])=>[x(n),y(m)].join(',')).join(' ');
+ const mark=stirPanel.map(([n,...data])=>data.map((v,i)=>{
+  const offset=data[i+1]===v?-6:data[i-1]===v?6:0;
+  return `<circle cx="${x(n)+offset}" cy="${y(v)}" r="5.6" stroke="${i===1?'#154e48':'#21635a'}" stroke-width="2.15" fill="${i===1?'#17655a':'#fff8e8'}"><title>${n} s · ≈ ${v}%</title></circle>`
+ }).join('')).join('');
+ return senseFrame('520 296',bi('Estimated dilution in fifteen Martini trials, from about 21–26% at fifteen seconds to 37–40% at ninety seconds.','15 次独立搅拌。15 秒一组的化水率估读约 21% 到 26%，90 秒一组约 37% 到 40%。'),
+  tint(`M${x(60)-16} 27l32-1 .5 221h-35Z`,'#f8ca59',.38)+h+t+
+  p('M43 33V248H502','#39352d',1.6)+
+  txt(42,20,bi('Dilution · %','化水率 · %'),'start','senseAxis')+txt(493,20,bi('Time · s','时长 · s'),'end','senseAxis')+
+  `<polyline points="${mid}" stroke-linejoin="round" fill="none" stroke="#155a55" stroke-width="2.3" stroke-dasharray="7 6"/>`+mark+
+  txt(393,179,'≈ 36%','middle','senseCall')+p('M393 150Q392 104 322 88l11-2m-11 2 8 9','#a23a19',1.65)+
+  p('M299 263Q333 243 345 269Q347 288 316 288Q283 289 295 269L303 262','#a23a19',1.55),'senseScatter')
+}
+function icePanelStudy(){
+ const title=bi('One time, three pours','同样搅 45 秒，三杯差多少？');
+ return `<div class="senseSpread sensePanel">
+ <div><p>${bi('At America’s Test Kitchen, Joe Gitter lined up Martinis stirred for five different lengths of time. Fifteen seconds left a prickle of alcohol. At ninety, the drink seemed watery. His tasters liked the sixty-second one at 24 °F (about −4.4 °C).','Joe Gitter 把五杯马天尼一字排开。搅 15 秒那杯辣口，金酒里细一点的香气尝不太清。搅到 90 秒，水味又出来了。试饮的人最喜欢搅了 60 秒那杯，酒温约 −4.4 °C。')}</p>
+ <p>${bi('Look at the two middle groups. One of the 45-second pours took on more water, by the book’s measure, than two of the 60-second pours. A timer gets you close. You can taste the rest.','看 45 秒那一列，三个点大约是 33%、34% 和 37%。最高的那个点，已经超过了 60 秒那组里的两杯。照着秒表搅，停下来的时候还是值得尝一口。')}</p>
+ ${barFilm('panel')}</div>
+ <div><figure><h3>${title}</h3>${stirResults()}
+ <figcaption>${bi('Each dot is one Martini. The dashed line joins the middle reading of each group. The shaded strip marks the tasters’ choice.','每个点是一杯，虚线连的是各组的中位数。黄色标出试饮时最受欢迎的一组。')}</figcaption></figure>
+ <details class="ibExplain"><summary>${bi('Fifteen estimates and the original chart','15 个读数和原图出处')}</summary>
+ ${iceGrid(['s','① %','② %','③ %'],stirPanel,bi('Approximate dilution, sorted within each group','各组化水率估读，由低到高排'))}
+ <p>${bi('The book’s graph plots dilution against final temperature. We read the percentages to about the nearest point and regrouped them by stir time. The two 26% dots are offset to show both. The speaker gives 36% for the preferred pour. The exact denominator is not stated on screen.','原图横轴是化水率，纵轴是出杯温度。这里按图例的五个时长重新分组，百分比从画面估读到整数，误差可能在一个百分点左右。两个约 26% 的点稍错开画。片中口述 60 秒那杯为 36%，没有明确交代分母。')}</p>
+ ${ext(reelUrl(barSources.atk,122),'America’s Test Kitchen · 2:02')}</details></div></div>`
+}
+function iceStirNotes(){
+ return `<div class="senseSpread senseSpoon">
+ <div><h3>${bi('How many turns of the spoon?','数几圈，有用吗？')}</h3>
+ <p>${bi('Difford’s Guide suggests fifty turns or more in 30–45 seconds. Try that in a cold mixing glass. The back of the spoon can follow the wall almost to the bottom. The ice should travel around the glass together.','Difford’s Guide 建议用 30 到 45 秒搅至少 50 圈。练习时可以数几回。勺背贴着杯壁，勺头探到快挨着杯底的地方，手指一推一带，看冰能不能一块儿转起来。')}</p>
+ <p>${bi('If you switch to a heavy mixing glass straight off the shelf, chill it first. A warm glass gives the ice another job to do.','换上厚底的搅拌杯，记得先把杯子冰透。常温的厚玻璃也得靠冰来降温，同样搅上 50 圈，杯里的酒未必一样凉。')}</p>
+ <div class="ibSources">${ext(senseRefs.spoon,'Difford’s Guide · Stirring')}${iceLink('ice-lab/curves','Compare five times','比较五种搅拌时长')}</div></div>
+ ${barFilm('mori')}</div>`
+}
+function probePlate(){
+ const p=tastingStroke,txt=senseLabel;
+ const level=(v)=>198-v*23;
+ const base=x=>`<g transform="translate(${x} 0)">
+  ${p('M-10 204V42Q-9 27 1 28Q11 27 10 42L10 204Q30 227 8 241Q-14 249-19 227Q-22 215-10 204Z','#373325',1.7,'#fffbef')}
+  ${p('M-7 200V39M4 33l3 6v89m0 11v62M-13 219q-4 14 11 18','#756a50',.95)}
+  ${Array.from({length:13},(_,i)=>p(`M10 ${198-11.5*i}h${i%2===0?9:4}`,'#3a3027',1.1)).join('')}</g>`;
+ const bulb=(x,t,c)=>base(x)+`<g transform="translate(${x} 0)">${p(`M0 223V${level(t)}`,c,6.8)}<circle cx="0" cy="223" r="13" fill="${c}"/>${p('M-8 220q1-6 6-6','#fff8df',2.7)}</g>`;
+ const result=(shaken)=>{const x=shaken?250:420,val=shaken?3.5:5,c=shaken?'#b24620':'#12655e';
+ return bulb(x,val,c)+p(`M${x+13} ${level(val)}h36`,c,1.4)+txt(x+38,level(val)-9,shaken?'3.5°':'5°','middle',shaken?'senseRed':'senseGreen')+
+  txt(x,278,shaken?bi('Shake','摇和'):bi('Stir','搅拌'),'middle','senseName')
+ };
+ return senseFrame('511 296',bi('Both Martinis read minus 1 degree Celsius before straining. Later readings were 3.5 for shaking and 5 for stirring.','两杯停手时都是 −1 °C，转入酒杯再量，摇的约 3.5 °C，搅的约 5 °C。'),
+  p('M42 198H483','#8c8979',1.2,'none','stroke-dasharray="4 5"')+txt(40,204,'−1','end')+
+  p('M42 175H483','#b0a88e',.9,'none','stroke-dasharray="3 6"')+txt(40,181,'0','end')+
+  bulb(92,-1,'#384e47')+result(true)+result(false)+txt(93,278,bi('At stop','停手时'),'middle','senseName')+
+  txt(24,37,'°C')+txt(327,28,bi('After pouring','倒进酒杯再量'),'middle','senseName')+
+  p('M148 145Q168 110 201 108l-9-4m9 4-6 9M178 135q20-5 40-1M218 41q125-6 237 1','#a63c1d',1.44),'senseProbe')
+}
+function iceGlassStudy(){
+ return `<div class="senseSpread senseAfter">
+ <figure>${probePlate()}<figcaption>${bi('Perlage’s second round · readings taken after straining, measuring and pouring. No ice in the serving glasses.','取自 Perlage 第二轮实验。酒滤到量筒，再从量筒倒进酒杯，杯里没有冰。')}</figcaption></figure>
+ <div><h3>${bi('The trip to the table','从搅拌杯到客人手里')}</h3>
+ <p>${bi('In the rematch both Martinis reached −1 °C. By the time the drinks were measured again, each had picked up several degrees. The glass, the measuring cylinder and the time in between all matter.','回头看第二轮实验。两杯都在 −1 °C 停，等滤好、量完、倒进常温杯里，再一量都已经到了零上。量筒是暖的，杯子也是暖的，这一路还花了些时间。')}</p>
+ <p>${bi('If you like your first sip very cold, chill the serving glass before mixing. Stirring longer to make up for a warm glass changes the water as well.','喜欢马天尼刚入口时那股冰凉劲儿，可以趁调酒前把酒杯冰起来。等酒调好了再靠多搅一会儿去补，化进去的水也多了。')}</p>
+ <div class="ibSources">${iceLink('ice-lab/martini','See the two trials','回看两轮实验')}${ext(reelUrl(barSources.rematch,110),'Applied Fizzics · 1:50')}</div></div></div>`
+}
+function sugarsAtFive(){
+ const p=tastingStroke,txt=senseLabel;
+ const bar=([en,cn,lost],i)=>{
+  const y=69+i*66,w=+(277*(100-lost)/100).toFixed(1),val=(100-lost).toFixed(1);
+  const stripes=Array.from({length:Math.floor(w/7)-1},(_,j)=>`M${7*(j+1)} 25l6-22`).join('');
+  return `<g transform="translate(130 ${y})">
+    ${tint('M0 1H277V28H0Z','#edd5a3',.5)}
+    ${tint(`M0 1L${w} 0V28L0 27Z`,'#58998f')}
+    ${p(stripes,'#fffced',.9,'none','opacity=".51"')}
+    ${p(`M${w} 1v27M0 1Q134 -1 277 0L277 28Q71 27 0 28Z`)}
+    ${txt(-13,22,bi(en,cn),'end','senseName')+txt(293,22,val+(i===2?'*':''),'start','senseGreen')}
+   </g>`;
+ };
+ return senseFrame('510 265',bi('Relative initial sweetness at 5 degrees C. With each sugar’s own score at 30 set to 100, sucrose scored 37.1, glucose 60.8 and fructose 77.6. The fructose difference was not significant.','每种糖水以自身 30 度时的甜感为 100，5 度时蔗糖为 37.1，葡萄糖 60.8，果糖 77.6。果糖这组的差异未达到统计显著。'),
+  txt(130,32,'5 °C','start','senseGreen')+txt(408,32,'30 °C = 100','end')+
+  p('M130 42V52M407 42V230','#6c604d',1.2,'none','stroke-dasharray="4 5"')+
+  sugarDrops.map(bar).join('')+txt(130,257,'0')+txt(268,257,'50')+txt(407,257,'100')+
+  p('M130 233h277m0-5v10M130 228v10m138-10v10','#473f2f',1.15),'senseSugar')
+}
+// Two drawings as a mnemonic, with no quantitative encoding.
+function tonicCap(){
+ const p=tastingStroke,txt=senseLabel,ink='#392f21',dark='#82633b';
+ const edges=Array.from({length:21},(_,i)=>`<g transform="rotate(${360*i/21})">${p('M-7-48Q-6-55-2-56L3-56Q7-56 7-48',ink,1.22,i%3===0?'#95b6a9':'#c4d2b4')+p('M-4-47l1-6 2 4','#476956',1.1)}</g>`).join('');
+ const cap=`<g transform="translate(80 71) rotate(-20) scale(1 .89)">
+ <circle cx="0" cy="0" r="49" fill="#99b5a6" stroke="${ink}" stroke-width="1.3"/>${edges}
+ <circle cx="0" cy="0" r="45" fill="#d9e2c5" stroke="${ink}" stroke-width="1.55"/>
+ <circle cx="0" cy="0" r="37" fill="#fdf9e8" stroke="#386251" stroke-width="1.22"/>
+ ${p('M-31-25Q-2-52 27-29M-38 7Q-37 25-21 33M10 38Q27 34 35 16M-22-13h44M-27 13h54',ink,1.22)}
+ ${txt(0,6,'TONIC','middle','senseLid')}
+ ${[[-5,-24,3],[5,-20,2],[1,23,4],[-10,20,2],[9,21,1.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#486855" stroke-width="1.3"/>`).join('')}</g>`;
+ const bean=(x,y,r,scale)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${scale})">
+ ${p('M-12-29C4-40 19-24 21-7Q24 16 12 28Q-3 40-18 21C-29 2-26-23-12-29Z',ink,1.85,'#af5c34')}
+ ${tint('M-19-20Q-24 13-7 19Q14 27 20-5C27 17 11 42-10 29Q-31 12-19-20','#683522')}
+ ${p('M-5-30C8-26 7-13 1 1Q-4 16-2 30C-13 15-5 3-3-7Q3-17-5-30Z',ink,1.5,'#eeb969')}
+ ${p('M-17-13l1-6m2 3q4-9 8-8M5 5q5-9 5-22M11-8l2-7M-16-6l1 11m4 7 1-11M7 19l3-7','#e49862',1.25)}
+ ${p('M-20-7l3 19m4 4 4 9M8 28q8-8 9-14m-3 3 3-7M7-28q7 6 8 11',ink,.95)}</g>`;
+ return senseFrame('411 142',bi('A tonic-water cap and roasted coffee beans.','一枚汤力水瓶盖和几粒烘过的咖啡豆。'),
+  p('M5 117l83-13m-70 18 105-13-91 17 105-14M243 109l110 8-92-2 132 8m-74 1 56 4M24 131l85-10M272 124l90 4',dark,.89)+cap+
+  bean(280,83,-60,1.13)+bean(345,83,42,1.18)+bean(315,42,-78,.96)+p('M239 102l6-2m16 18 4-1m87-80 2-3m11 77 4 2m-6-3 3-4m-44 16h2M116 115l16-1',ink,1.15),'senseCaps')
+}
+function iceSweetTaste(){
+ return `${iceSec('taste',bi('Does a Daiquiri get sweeter as it warms?','得其利放一会儿，会更甜吗？'))}
+ <p class="ibLead">${bi('The first sip is all lime. You put the glass down to answer the phone. When you pick it up again you can taste the rum, and the sour edge seems to have gone. Would you still reach for the syrup?','第一口下去满嘴都是青柠，正想再补半匙糖浆。接了个电话回来，朗姆的味道倒喝得出来了，青柠也没那么酸了。这半匙糖，还加吗？')}</p>
+ <div class="senseSpread senseSweet">
+  <div><h3>${bi('Three sugars, two temperatures','哪种糖怕冷？')}</h3>
+  <p>${bi('There’s good reason to wait. In a test with 27 adults, a cold sucrose solution tasted considerably less sweet on first contact than the same solution served warmer. The sugar hadn’t gone anywhere.','白砂糖的主要成分是蔗糖。研究者让 27 位受试者用舌尖尝糖水。一样浓的蔗糖水，5 °C 那份一入口，尝到的甜味比 30 °C 那份轻得多。')}</p>
+  <p>${bi('The difference was smaller for glucose. With fructose, the researchers couldn’t establish a reliable difference between those two temperatures. A bottle of honey holds several sugars. You can’t calculate how much honey to add from this chart.','葡萄糖水冷下来，甜味也淡了些。换成果糖，差别就没那么明显了。厨房里常用的蜂蜜混着好几种糖，光凭这张图，还算不出蜂蜜糖浆该加多少。')}</p>
+  <div class="ibSources">${ext(senseRefs.sugar,'Green & Nachtigal · Chemical Senses 2015')}</div></div>
+  <div><figure><h3>${bi('First three seconds','入口头三秒的甜味')}</h3>${sugarsAtFive()}
+  <figcaption>${bi('Each full bar is that sugar’s own sweetness at 30 °C, set to 100. Green shows the score at 5 °C. * The change for fructose was not statistically significant.','三条都把各自在 30 °C 时的甜感记作 100。绿色是降到 5 °C 时的评分。* 果糖这组差异未达统计显著。')}</figcaption></figure>
+  <details class="ibExplain"><summary>${bi('How to read the three bars','能用这张图比较哪种糖更甜吗？')}</summary>
+  <p>${bi('Read along a bar. The team chose concentrations to give broadly similar sweetness in preliminary tests. They used 0.42 mol/L sucrose, 1.4 mol/L glucose and 1.0 mol/L fructose. These were tongue-tip ratings in water with no prior exposure.','要横着看。研究者先把三种糖水调到甜度大致接近，浓度并不一样。蔗糖 0.42 mol/L，葡萄糖 1.4 mol/L，果糖 1.0 mol/L。这里取舌尖初次接触糖水三秒的评分。')}</p>
+  <p>${bi('The authors give a 62.9%, 39.2% and 22.4% drop respectively, based on log-mean ratings. We subtracted each drop from 100. The overall interaction of sugar type and temperature fell just short of significance (p = 0.06). This design says little about a subzero rum drink.','原文从对数平均评分算出的降幅依次是 62.9%、39.2% 和 22.4%。图上用 100 分别减去这三个数。糖的种类和温度的交互作用没有达到统计显著（p = 0.06）。实验没测零下的朗姆酒。')}</p>
+  </details></div>
+ </div>
+ <div class="senseSpread senseLime"><div>
+ <h3>${bi('What happened to the lime?','青柠还在，酸味去哪儿了？')}</h3>
+ <p>${bi('If the sweetness comes through more clearly, the same squeeze of lime can seem gentler beside it. Fruit aroma can change the impression again. Tasting a mixed drink won’t tell you how much of the difference came from the acid alone.','甜味尝得清了，原先显得突出的酸味，也许就刚好。再闻到一点青柠皮或朗姆里的果香，又会影响你对这一口的判断。单凭这一口，很难说舌头对酸的感觉变了多少。')}</p>
+ <p>${bi('A panel tasting a model white wine at 4, 10 and 18 °C gave a useful warning. Temperature mattered for aroma. The pattern of sweetness and acidity varied with the taster.','有一组白葡萄酒试饮很有意思。研究者把调过甜酸度的白葡萄酒和对照酒分别放到 4、10、18 °C。温度确实影响了闻到的香气。至于觉得更甜还是更酸，还得看是谁在喝。')}</p>
+ <div class="ibSources">${ext(senseRefs.wine,'Ross & Weller · J. Sensory Studies 2008')}</div>
+ </div>
+ <aside><h3>${bi('Try it with a lime','用青柠做个对照')}</h3>
+ <p>${bi('Stir together 10 g fresh lime juice, 6 g sugar and 84 g water. Divide between identical glasses and cover both. Chill one in an ice bath to about 5 °C. Keep the other near 20 °C. Leave the ice outside.','挤 10 克青柠汁，加 6 克白糖、84 克水，搅到糖全化开。分装到两个一样的杯子里，都盖好。一杯放在冰水里降到约 5 °C，一杯留在约 20 °C。杯里都不放冰。')}</p>
+ <p>${bi('Taste a little of each. Which is sweeter? Which is sharper? Try a second pair in the opposite order. These are kitchen temperatures for tasting a sour, separate from the sugar study.','各尝一小口。哪杯更甜？哪杯更酸？再分两小杯，把先后次序换一下。这里选了两个家里容易做到的温度，和上面测甜味用的糖水、温度都不一样。')}</p>
+ <div class="ibSources">${iceLink('sip/acid','Hold the juice constant','同样多的汁，换个糖量试试')}${iceLink('R127','Difford on lime and rum','听 Difford 聊青柠和朗姆')}</div></aside>
+ </div>
+ <div class="senseSpread senseBitter">
+ <div><h3>${bi('The bitterness in a G&T','汤力水的苦，和咖啡的苦')}</h3>
+ <p>${bi('At 30 °C a quinine solution tasted more than twice as bitter at first as it did at 10 °C. When the researchers ran the same test with caffeine, the change across four temperatures wasn’t statistically clear.','汤力水里有奎宁。单拿奎宁溶液做试验，30 °C 时入口的苦味评分，是 10 °C 时的两倍多。换成咖啡因做同样的试验，四个温度下的差异就没达到统计显著。')}</p>
+ <p>${bi('Try a sip of tonic before adding gin. As it warms, is it the first prickle you miss, or has the bitterness at the end changed? Write those down separately.','开一瓶冰汤力水，先留一小杯，别加金酒。过一会儿再尝，是刚入口那阵刺感弱了，还是咽下去以后嘴里留的苦味变了？这两件事分开记。')}</p>
+ <div class="ibSources">${ext(senseRefs.bitter,'Green & Andrew · Chemical Senses')}</div></div>
+ <div class="sensePair">${tonicCap()}
+ <p>${bi('Quinine and caffeine were tested separately in water at 10, 21, 30 and 37 °C. Neither tonic nor espresso went into the experiment. Coffee gets its bitterness from more than caffeine.','实验分别用奎宁和咖啡因的水溶液，温度是 10、21、30、37 °C。汤力水还有糖和气，咖啡里的苦也不全来自咖啡因。')}</p>
+ <div class="ibSources">${iceLink('R064','Gin & Tonic','金汤力')}${iceLink('R032','Espresso Martini','浓缩咖啡马天尼')}</div></div>
+ </div></section>`
+}
+function fluteCutaway(){
+ const p=tastingStroke,txt=senseLabel,ink='#322d23',gold='#b08a37',alcohol='#ab441b',teal='#185e52';
+ const fleck=(x,y)=>p(`M${x} ${y}l2-4`,alcohol,2.7);
+ const gas=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="${teal}" stroke-width="1.65" fill="none"/>`;
+ const plume=(i,x)=>{
+  const grain=Array.from({length:26},(_,j)=>{
+    const cy=199-j*3.2,r=1+j%7*.23;
+    const cx=Math.sin(4*j)*19*(.09+j/27)+3;
+    return `<circle class="sensePearl" style="--lag:-${(j%5)*.27}s" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" stroke="#94631d" stroke-width=".75" fill="#ffffea"/>`
+  }).join('');
+  const dash=[[-30,103],[15,82],[28,110],[-6,78],[-22,64],[32,70],[-13,112],[23,60],[3,100],[14,112],[-14,95],[-30,87],[23,97],[-4,64],[18,71],[31,89],[14,98],[-32,61],[-4,111],[-19,81]];
+  const rings=[[-18,71,3],[26,77,4],[-3,88,3],[10,67,3.5],[-31,94,3],[24,105,3],[-21,105,4],[5,108,3],[12,90,2.5],[-9,59,2.5]];
+  return `<g transform="translate(${x} 0)">
+   ${txt(0,28,i?'20 °C':'12 °C','middle',i?'senseRed':'senseGreen')}
+   ${p('M-54 300l99-5-39 5 64-1m-127 4 78-2m-38 6 72-2','#96764c',.92)}
+   ${p('M-42 52Q-46 123-32 176Q-26 195-8 211Q-4 215-3 224L-3 269Q-3 282-15 286Q-44 291-42 295Q-9 301 42 296Q45 291 17 288Q3 284 3 273L3 222Q3 216 8 211Q31 193 36 161Q44 122 42 52',ink,1.8,'#fffbf0')}
+   ${p('M-39 52Q-40 162-25 183Q-14 205-2 208M-33 185Q-23 203-11 209M-4 219V267M6 215Q4 236 5 267M-20 289Q-7 290 0 278Q4 288 24 292M-34 295Q-2 298 27 295',ink,.9)}
+   <ellipse cx="0" cy="52" rx="42" ry="4.1" fill="none" stroke="${ink}" stroke-width="1.35"/>
+   ${tint('M-37 119Q-31 183-8 204Q-3 209 4 206Q29 197 37 119Z','#f6d472')}
+   ${tint('M-36 122Q-31 191 1 206Q-25 183-22 121Z','#e9ae3e')}
+   ${p('M-36 118Q-5 115 37 119Q19 125-36 118M-34 136Q-32 168-21 184M30 133l-2 21M-4 207l7 2',gold,1.24)}
+   ${p('M-26 126Q-24 152-21 161M24 128Q21 162 16 173','#fff9df',3)}
+   ${grain}${rings.map(a=>gas(...a)).join('')}${dash.slice(0,i?20:8).map(a=>fleck(...a)).join('')}
+   </g>`;
+ };
+ return senseFrame('504 318',bi('Diagram. At 12 °C there was less ethanol vapour above the same Champagne than at 20 °C. Gaseous CO₂ levels above the flute were similar.','同款香槟，12 °C 比 20 °C 时杯口的乙醇蒸气少，杯口上方二氧化碳浓度相近。符号只表示变化方向。'),
+  plume(0,98)+plume(1,404)+
+  p('M151 76Q259 71 352 76M151 103Q253 106 352 102','#806748',1,'none','stroke-dasharray="3 5"')+
+  txt(252,57,bi('In the air','杯口上方'),'middle','senseName')+
+  fleck(182,152)+txt(203,157,bi('Ethanol','乙醇蒸气'),'start','senseName')+
+  gas(183,188,4)+txt(203,195,'CO₂','start','senseName')+
+  txt(252,239,'100 ml','middle','senseGreen')+
+  p('M196 224Q155 208 134 176l1 8m-1-8 8 4M308 224Q354 200 367 176l-1 8m1-8-8 4',ink,1.18),'senseFlutes')
+}
+function iceBubbly(){
+ return `${iceSec('fizz',bi('Why does cold soda bite?','苏打水冰过，为什么喝起来更冲？'))}
+ <p class="ibLead">${bi('Pour a cold Highball. Hold your nose just above the rim, then have a sip. A prickle in the nose and a sting at the tip of your tongue are two different observations. You can even measure them in different ways.','刚倒好的高球，凑到杯口，鼻子先被呛了一下。喝进嘴里，舌尖又是一阵刺。平常说这杯酒「气足」，这两种感觉都算在里头。拆开来尝，倒能看出温度做了些什么。')}</p>
+ <div class="senseSpread senseAir">
+ <figure>${fluteCutaway()}<figcaption>${bi('The marks in the air indicate the direction of the change. Their number is illustrative. The researchers sampled the gas above the wine.','短线和小圈只示意变化方向，数量不代表浓度。研究人员采集的是酒面上方的气体。')}</figcaption></figure>
+ <div><h3>${bi('A nose over a flute','先闻杯口')}</h3>
+ <p>${bi('Gérard Liger-Belair and colleagues poured 100 ml of Champagne into a flute and sampled the air over it. At 12 °C they found less ethanol vapour than at 20 °C. The CO₂ level in that same space showed little change.','Gérard Liger-Belair 和同事把香槟倒进笛形杯，一杯 100 ml。同一款酒，12 °C 那杯酒面上方的乙醇蒸气比 20 °C 的少，二氧化碳浓度却没看出明显差别。')}</p>
+ <p>${bi('Then they changed the glass. At 20 °C there was more CO₂ above the flute than above a shallow coupe. How much is still dissolved in the wine, how much reaches your nose and how much the sip stings are three different questions.','再换个杯子。同样是 20 °C，笛形杯口的二氧化碳浓度高过浅碟杯。至于酒里还溶着多少气，或者喝一口会有多扎舌头，光靠杯口这个读数可说不准。')}</p>
+ <div class="ibSources">${ext(senseRefs.glasses,'Liger-Belair et al. · PLOS ONE 2012')}${iceLink('R237','Champagne Cocktail','香槟鸡尾酒')}</div>
+ </div></div>
+ <div class="senseSpread senseFizz">
+ <div><h3>${bi('The prickle of cold soda','再尝舌尖')}</h3>
+ <p>${bi('In a study of carbonated spring water, two panels tasted samples at 3, 10, 16 and 22 °C. Both picked up stronger carbonation in the colder samples, even after the researchers accounted for gas lost from the warmer water.','另一组人喝的是充了气的泉水，分别放到 3、10、16、22 °C。受过训练和没受过训练的两组人，都觉得凉的气更足。把温水里散掉的那部分二氧化碳算进去，差别还在。')}</p>
+ <p>${bi('A tongue-tip study also found a stronger bite from cool carbonated solutions. Those ratings describe the sting. They don’t count the bubbles you can see.','还有人专门让受试者用舌尖尝，偏凉的碳酸水刺感更强。下次喝高球，先别忙着看杯壁上有几串气泡，含一小口，等一等，看那阵刺感什么时候才来。')}</p>
+ <div class="ibSources">${ext(senseRefs.water,'Yau & McDaniel · 1991')}${ext('https://pubmed.ncbi.nlm.nih.gov/24935863/','Wise & Bryant · 2014')}</div></div>
+ <div>${barFilm('soda')}<p class="ibPencil">${bi('Try two small bottles of the same soda. Chill one. Open both together, pour the same amount and taste straight away.','找两瓶一样的苏打水，只冰一瓶。两瓶一起开，各倒一点，马上尝。')}</p>
+ <div class="ibSources">${iceLink('sip/spark','Comparing fizz and bite','气泡跳的那一下，和扎舌头的一下')}${iceLink('R118','Highball','威士忌高球')}</div>
+ </div></div></section>`
+}
+
+// Film index. Each entry points back to the particular drink, study or hand movement.
+const filmShelf=[
+ ['simon','R127','Daiquiri','得其利','Simon Difford × Tristan Stephenson','R127','Compare the two recipes','对读两版酒谱'],
+ ['limes','R127','Two rums','两种朗姆','Anders Erickson','cinema/sugar/syrup','Measuring the syrup','量糖浆的时候'],
+ ['jam','R071','Breakfast Martini','早餐马天尼','Salvatore Calabrese','cinema/sugar/peel','The marmalade','果酱和橙皮'],
+ ['smoke','R020','Penicillin','盘尼西林','Cara Devine','cinema/sugar/ginger','The ginger in the honey','蜂蜜里的姜味'],
+ ['white','R051','White Lady','白色佳人','Hidetsugu Ueno','cinema/lemon/juice','A little more lemon?','再加一点柠檬汁？'],
+ ['uyeda',null,'The hard shake','硬摇','Kazuo Uyeda','techniques/shake/drill-three','Three levels','三段摇图解'],
+ ['mori','R037','Mori Martini','毛利的马天尼','Takao Mori','cinema/lemon/oil','The lemon oil','最后那点柠檬油'],
+ ['soda','R118','Whisky Highball','威士忌高球','Hidetsugu Ueno × Mr Lyan','cinema/ice/soda','Ice before soda','倒苏打之前'],
+ ['steve','R085','Manhattan','曼哈顿','Steve the Bartender','R085','Stir a Manhattan','看曼哈顿配方'],
+ ['first','R037','Ice & a thermometer','摇与搅','Applied Fizzics','ice-lab/martini','Two Martinis measured','看两轮试验'],
+ ['rematch','R037','A second round','重做一次马天尼','Applied Fizzics','ice-lab/serve','The glass matters','杯温和酒温'],
+ ['panel','R037','Five stir times','马天尼试饮','Joe Gitter · America’s Test Kitchen','ice-lab/curves','See the plotted readings','对照搅拌曲线']
+];
+const filmGroups=[['On the recipe','聊酒谱'],['At the bar','看手法'],['Side by side','做比较']];
+function pickFilm(slug){
+ const row=filmShelf.find(x=>x[0]===slug)||filmShelf[0],f=barFilms[row[0]],d=barSources[f.film]||reelLibrary[f.film];
+ return {row,f,d,i:filmShelf.indexOf(row)}
+}
+function filmHeading(slug){const {row}=pickFilm(slug);return bi(row[2],row[3])+' · '+row[4]}
+const shelfPath=slug=>'cinema/films'+(slug?'/'+slug:'');
+function programNav(vol){
+ return `<nav class="reelEditions" aria-label="${reelLabel()}">${reelIssues.map(v=>a(reelPath(v),`<span>${reelNo(v)} </span>${reelLang(v.short)}`,'',v===vol?'aria-current="page"':'')).join('')}
+ ${a(shelfPath(),bi('All films','片单')+`<b>${filmShelf.length}</b>`,'reelAll',!vol?'aria-current="page"':'')}</nav>`
+}
+function filmSearch(q,add){
+ const all=/^(?:片单|全部影片|全片|看原片|原片|影片目录|完整视频|filmlist|allfilms|fullfilms|filmindex|访谈|采访|interview|simon|difford|diffordsguide)$/.test(q);
+ if(!all&&q.length<3)return;
+ const hits=filmShelf.filter(([key,id,en,zh,who])=>{
+  const {f,d}=pickFilm(key);
+  if(all&&!/^(访谈|采访|interview|simon|difford|diffordsguide)$/.test(q))return true;
+  const extras=key==='simon'?['西蒙迪福德','西蒙迪福特','访谈','Interview','DiffordsGuide','采访']:key==='panel'?['美国试验厨房','ATK']:key==='steve'?['史蒂夫']:[];
+  return [who,d.name,d.by,...extras,...f.title,...(barSources[f.film]?[en,zh]:[])].some(a=>fold(a).includes(q))
+ });
+ if(!hits.length)return;
+ add('program',bi('Film index','原片目录'),all?0:5,hits,r=>{
+  const {d}=pickFilm(r[0]);
+  return huntRow(shelfPath(r[0]),reelGlyph(),bi(r[2],r[3]),r[4],reelTime(d.length),q)
+ })
+}
+// A small portable film projector. Its reels turn on focus or hover.
+// The selected drink is drawn by the same bar illustrator as on the recipe page.
+function pictureHouse(k){
+ const p=tastingStroke,ink='#2d2b22',gun='#415855',gold='#ffbf3d',light='#fff9df';
+ const washer=(x,y,r,fill=light,c=ink,w=1.55)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="${w}"/>`;
+ const wheel=(x,y,scale,spokes)=>{
+  const holes=Array.from({length:spokes},(_,i)=>`<g transform="rotate(${i*360/spokes})">
+  ${washer(0,-33,12.4,gun,ink,1.4)+p('M-11-32Q-6-46 7-42m-14 17 6 3m6-1q8-5 5-14',ink,1.5)+p('M-7-41q8-3 14 3','#96b0a6',1.38)+p('M-4-15h6m3-1h4M-3-50H1','#85775c',1)}
+  </g>`).join('');
+  return `<g transform="translate(${x} ${y}) scale(${scale})">
+   ${washer(-3,1,54,gun,ink,2)+washer(0,0,53.4,'#e8d9af',ink,1.8)+washer(0,0,48.6,'none','#987b52',1)}
+   <g class="projTurn">${holes+washer(0,0,10.2,gun)+washer(0,0,5.5,'#dfab38')+p('M-3 2L2-2m1 1-4 4M-47 9q3 19 21 31M4-49q15-1 28 12',ink,1.25)}</g>
+   ${p('M-38-35Q-27-47-4-51M39 33l3-6','#fffcef',1.9)}</g>`
+ };
+ const dark=['steve','smoke','jam','first'].includes(k),top=dark?'#be5233':'#5f8b81',hue=dark?'#834632':'#2c554f';
+ const legs=`${p('M55 157l-19 55 9 1 25-56m70 6 20 47 9-1-12-55',ink,2,gun)}
+ ${p('M56 171l-11 31m111-19 7 18',light,.95)}${p('M35 210l12 1-1 5-14-1zm124-1 15-2v5l-15 1Z',ink,1.8,hue)}`;
+ const shutter=Array.from({length:8},(_,i)=>p(`M55 ${118+i*4}l42-1`,ink,1.5)+p(`M55 ${119.4+i*4}l42-1`,'#dbd2ac',.7)).join('');
+ return `<svg viewBox="0 0 462 238" preserveAspectRatio="xMidYMid meet" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+ ${tint('M202 125L407 19Q441 108 417 204L205 154Z','#f7d970',.47)}
+ ${p('M212 124L376 35M250 164l70 16m12 3 71 16M224 143l64-7m-29-18 11-5','#d0a74c',1)}
+ ${p('M9 218q79-2 144-3L37 221l173-4m-118 6 92-2 41 1M326 216l76-2m-49 6 95-5-20 2m-141-3 60-2','#8d7752',.95)}
+ ${legs}
+ ${p('M54 115L58 62 67 62 80 114M126 111l30-57 10 4-21 51',ink,2,'#8b9a92')}
+ ${p('M42 102L149 98Q162 98 161 106L166 170Q165 181 154 181L41 184Q28 183 28 175L27 113Q27 102 42 102Z',ink,2.3,top)}
+ ${tint('M28 166l122-4 12 8-2 9-122 4-9-6Z',hue)}
+ ${p('M31 155l1-43q1-7 14-7l67-3m9 0 18-1',light,1.6)}
+ ${p('M171 122l31-3 4 40-38-2Z',ink,1.9,'#97977f')}
+ ${p('M167 131l35-4M171 151l30 2m-23 2-1-27m6-1v25m8-26 2 26',ink,1.3)}
+ ${p('M196 119l15-2 5 43-19 1Z',ink,2.1,gun)+p('M199 122v16m5-18 1 16',light,1.3)}
+ <ellipse cx="213" cy="139" rx="5.1" ry="21.6" fill="${gold}" stroke="${ink}" stroke-width="2.1"/>
+ ${p('M212 123q4 5 3 16','#fffdeb',1.5)}
+ ${p('M143 105h23l3 63-20 3Z',ink,2,gun)+p('M147 106l3 28m5 28 9-1',light,1)}
+ ${p('M40 110l67-1 1 46-67 2Z',ink,1.6,hue)}${shutter}
+ ${washer(124,128,12,'#f3c062')+washer(124,128,7,'#694e34')+p('M121 131l6-6',light,2)}
+ ${p('M117 148l18-1 1 10-18 1Z',ink,1.5,light)+p('M121 151h11m-6 3h7',ink,1)}
+ ${p('M64 37Q12 44 16 108C19 151-5 183 34 177M122 156l12 35Q162 196 181 170L172 90Q175 69 183 65',ink,2.65)}
+ ${wheel(67,56,.92,6)+wheel(164,50,.78,5)}
+ ${p('M25 178q-4 4-4 11l7 4m90-13 22 2M52 170l40-2M168 108l3 5m-10 86 4 6M27 214l11-4',ink,1.5)}
+ </svg>`
+}
+function filmProgramme(slug){
+ const {row,d,f,i}=pickFilm(slug),[k,id,en,zh,who,path,extra,extraCN]=row;
+ const cover=`<span class="projPlate" aria-hidden="true">${pictureHouse(k)}
+ <span class="projDrink">${id?glassPrint(byId.get(id),'projectGlass'):`<svg viewBox='-110 -5 220 228' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><g transform='rotate(17 0 100)'>${barSteel().cobbler}</g></svg>`}</span></span>`;
+ const contents=filmGroups.map((pair,n)=>`<section class="pfBlock"><h3>${reelLang(pair)}</h3>
+ ${filmShelf.slice(n*4,n*4+4).map(r=>{
+  const {i:index,d:vid}=pickFilm(r[0]);
+  return a(shelfPath(r[0]),`<i>${two(index+1)}</i><span><strong>${bi(r[2],r[3])}</strong><small>${r[4]}</small></span><b>${reelTime(vid.length)}</b>`,'pfLine',k===r[0]?'aria-current="page"':'')
+ }).join('')}</section>`).join('');
+ return `<article class="reelBook programme" translate="no">
+ <nav class="reelNav">${a('',ic('prev')+bi('Index','首页'))}<strong>${reelGlyph()}${reelLabel()}</strong>${btn('share',ic('share')+bi('Share','分享'))}</nav>
+ ${programNav(null)}
+ <div class="pfSpread">
+ <section class="pfNow" tabindex="-1">
+ <div class="pfCount"><span>${bi('Film','原片')} &nbsp;${two(i+1)} / ${two(filmShelf.length)}</span>${btn('filmPick',bi('Film index','换一部')+ic('next'),'pfPick')}</div>
+ <h1>${bi(en,zh)}</h1>
+ <p class="pfPerson">${who}</p>
+ <figure class="barFilm pfPlayer" data-watch="${k}" aria-label="${e(d.name)}">
+ <div class="reelMount${d.portrait?' reelVertical':''}">${reelControl(d,f,'full',cover+`<span class="projStart"><i></i>${bi('Watch','从头看')} <b>${reelTime(d.length)}</b></span>`,'reelStart')}</div>
+ ${reelControls(d,f)}
+ </figure>
+ <div class="pfBottom"><h2>${reelLang(f.title)}</h2><p>${reelLang(f.note)}</p>
+ <div>${a(path,bi(extra,extraCN)+ic('next'))}${id&&path!==id?a(id,bi('Recipe','配方')+' '+id+ic('next')):''}</div></div>
+ <p class="pfCaption">${bi('The illustration plays the full film. Choose a time to watch an excerpt. YouTube loads on play.','点插图从头看，也可以按时间挑一段。按播放才会连接 YouTube。')}</p>
+ </section>
+ <nav class="pfList" tabindex="-1" aria-label="${bi('Film index','原片目录')}">
+ <h2>${bi('Film index','片单')} <small>${filmShelf.length} ${bi('films','部原片')}</small></h2>${contents}</nav>
+ </div></article>`
+}
+function filmPick(){
+ const toc=$('.pfList');if(!toc)return;
+ toc.focus({preventScroll:true});toc.scrollIntoView({block:'start'});
+}
+
 // Static QR matrices for the two canonical #sip URLs. ReportLab, M, 33 × 33.
 const sipStampRows={"zh":["1fdcf4b7f","1041d7c41","17487bc5d","175a1b25d","175914a5d","10502a441","1fd55557f","001e4ca00","117969cf9","13a67d68c","1e78f438a","183582b82","02dfb395b","07044c624","0dd9a92fe","09853ebd8","18524af52","020ce1a8e","09dcf8b2a","1d829cbe1","1e5ac6ffb","1580906aa","014a5db42","01bf4a942","1a7b6aff1","001b7d916","1fdae555a","104960d13","175893df8","17498d378","17482867c","104fb8dc0","1fd8d8901"],"en":["1fd4f4b7f","1049d7c41","174c7bc5d","175a1b25d","175c14a5d","10522a441","1fd55557f","001e4ca00","117b69cf9","03a67d68c","16fcf438a","10bd82b82","015fb395b","09954c624","0fcaa92fe","0da63ebd8","18704af52","130c61a8e","0954b8b2a","1d8adcbe1","064ac6ffb","1592d02aa","05785db42","01bd4a942","1e796aff1","00137d116","1fd6e595a","1049a0913","175413df8","1749cd378","17482867c","104cbbdc0","1fd8d8901"]};
 
@@ -8410,7 +9815,7 @@ const sipChapters=[
    '做杰克玫瑰之前，先闻一闻苹果白兰地。酒调好，咽下那口青柠的酸，再用鼻子呼气。要是苹果香很难找，下次少放点红石榴糖浆试试。'],
   beside:['The Highball before and after the twist','看加柠檬皮前后的高球'],
   refs:[['Ni et al. · 2015','https://pmc.ncbi.nlm.nih.gov/articles/PMC4664350/']]},
- {key:'water',ref:'R020',pair:'ice-lab',
+ {key:'water',ref:'R020',pair:'ice-lab/curves',
   title:['Can a splash of water make whisky fruitier?','加了水，威士忌反而更香？'],
   short:['Water & whisky','威士忌加水'],
   lex:['dilution','whiskey aroma','whisky aroma','headspace','gas phase','气液分配','顶空','加水','威士忌闻香','稀释','杯中香气'],
@@ -8577,6 +9982,7 @@ function sipLesson(c,i){
  <p><b class="sipMark">${bi('Why','为什么')}</b>${w(c.why)}</p>
  <div class="sipCites">${c.refs.map(([label,href])=>ext(href,e(label))).join('')}</div>
  <div class="sipApply">${a(c.ref,`<span>${c.ref}</span> ${e(receipt)} ${ic('up')}`)}<p>${w(c.bar)}</p>${a(c.pair,w(c.beside)+ic('next'))}</div>
+ ${sipFilm(c.key)}
  <div class="sipSpace"><span>${bi('What changed?','哪一处变了？')}</span><i></i><i></i></div>
  </article>`;
 }
@@ -8845,7 +10251,7 @@ window.addEventListener('afterprint',()=>{
  for(const el of $$('.postIssue [data-print-post]')){el.setAttribute('href',el.dataset.printPost);delete el.dataset.printPost}
 });
 function postHome(){
- const chosen=[1,8,13,21,17].map(k=>menuBars[k-1]);
+ const chosen=[1,8,13].map(k=>menuBars[k-1]);
  return a(postURL(),`<div class="postHomeTitle"><small>01 — 24</small><span>${postName()}</span><em>${bi("From the bar","The Bar Post")}</em></div>
  <div class="postFan">${chosen.map(postStamp).join('')}${postSeal('24','BAR POST')}</div>
  <div class="postHomeLink"><span>${bi('Three drinks from each bar','每间酒吧，读三杯')}</span>${bi('Open the album','打开邮册')}${ic('next')}</div>`,'postHome','translate="no"')
@@ -8962,6 +10368,7 @@ function single(d){
  <section class="formula">
  ${d.versions?.length>1?`<div class="filters">${d.versions.map((v,i)=>a(d.id+'/v'+(i+1),'V'+(i+1),'',i===d.ver?'aria-current="page"':'')).join('')}</div>`:''}
  ${basicSpec(d)}</section></div>
+ ${watchDrink(d)}
  <div class="further"><div>
  <div class="onlyEnglish">${bookNotes(d)}</div>${methodology(d)}</div>
  <div class="also">
@@ -12806,7 +14213,7 @@ function techniqueRelated(t){
  const notes=db.prepNotes.filter(c=>pnHas(c,t.id)).length;
  const label=t.id==='clarify'?bi('Other clarification methods','其他澄清方法'):bi('Prep notes','预处理笔记');
  if(notes)links.push(techniqueArrow('prep/'+t.id,label+' · '+notes));
- if(['shake','stir','ice'].includes(t.id))links.push(techniqueArrow('ice-lab',bi('Dilution & temperature','化水与温度')));
+ if(['shake','stir','ice'].includes(t.id))links.push(techniqueArrow(t.id==='ice'?'ice-lab/log':'ice-lab/'+t.id,bi('Dilution & temperature','化水与温度')));
  if(['aroma','polarity','taste','ferment'].includes(t.id))links.push(techniqueArrow('pairings',bi('Flavor pairings','风味搭配')));
  const sensory={aroma:'apple',polarity:'water',taste:'acid',carbonate:'spark',tincture:'vanilla',cold:'tea'}[t.id];
  if(sensory)links.push(techniqueArrow('sip/'+sensory,sipLang(sipChapters.find(c=>c.key===sensory).title)));
@@ -12864,7 +14271,7 @@ function techniqueNote(t,sub){
    <div><h1>${techniqueText(t.name)}</h1>
     ${chinese?'<div class="techLatin" lang="en">'+e(t.name[0])+'</div>':''}
    </div>
-   <p>${techniqueText(t.summary)}${['ice','shake','stir'].includes(t.id)?a('ice-lab',benchGlyph()+labTitle()+ic('up'),'ibMargin'):''}</p>
+   <p>${techniqueText(t.summary)}${['ice','shake','stir'].includes(t.id)?a(t.id==='ice'?'ice-lab':'ice-lab/'+t.id,benchGlyph()+labTitle()+ic('up'),'ibMargin'):''}</p>
    ${techniqueArt(t.id)}
   </div>
   ${figure?'<div class="techFigure">'+figure+'</div>':''}
@@ -12873,6 +14280,7 @@ function techniqueNote(t,sub){
    ${techniqueSteps(t,text)}
    ${techniqueExamples(t)}
    ${t.id==='ice'?iceScale():''}
+   ${techniqueFilm(t.id)}
    <section class="techQuestions" aria-label="${bi('Principles and questions','原理与问答')}">
    <details class="techWhy"${sub==='why'?' open':''}><summary>${bi('Why it works','原理')}</summary><p>${text(t.why)}</p>${share('why')}</details>
    ${t.qa.map(([q,answer],i)=>`<details${sub==='q'+(i+1)?' open':''}><summary>${text(q)}</summary><p>${text(answer)}</p>${noteExtra(t.id,i)}${share('q'+(i+1))}</details>`).join('')}
@@ -14582,7 +15990,7 @@ function trailCover(){
    <div class="voyFolio"><i></i>${bi('Field notes','风味手记')}　${two(trailPrint+1)} / ${two(trailEditions.length)}</div>
    <h2>${trailTitle()}${sketchRule(trailPrint)}</h2>
    <p>${bi(`Which drink links ${trailCardName(drinks[0])} to ${trailCardName(drinks[2])}?`,`从${trailCardName(drinks[0])}到${trailCardName(drinks[2])}，中间隔着哪一杯？`)}</p>
-   <div class="voyActions">${a(link,go+ic('next'),'voyGo')}
+   <div class="voyActions">${a(link,go+ic('next'),'voyGo entryTrail')}
    ${[-1,1].map(s=>btn('changeTrail',ic(s<0?'prev':'next'),'voyTurn',`aria-label="${s<0?bi('Previous trail','上一条路线'):bi('Next trail','下一条路线')}" data-turn="${s}"`)).join('')}</div>
   </div>${a(link,trailChart(drinks,true),'voyPoster','aria-label="'+go+' · '+e(bi(...title))+'"')}`;
 }
@@ -14624,7 +16032,8 @@ function trailChart(drinks,cover=false,leg=0){
   const path=`M${x+67} ${y-34}C${mid-33} ${y-41} ${mid-78} ${t} ${mid} ${t}S${u-132} ${v-44} ${u-71} ${v-38}`;
   return line(path,cover||leg===i?red:sea,2.9,'stroke-dasharray="5 7" class="voyDash"')+group(u-71,v-38,paper('M-12 -6L2 0L-12 6L-8 0Z',cover||leg===i?red:sea,.6),'rotate(14)');
  }).join('');
- const map=`<svg class="voySea" viewBox="0 0 ${W} ${H}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+ const map=cover?`<svg class="voySea" viewBox="0 0 ${W} ${H}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+ ${tracks}<g class="voyBoat">${sail}</g></svg>`:`<svg class="voySea" viewBox="0 0 ${W} ${H}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
  <g opacity=".61">${currents}</g>${sun}${wind}
  ${group(317,39,line('M-14 0Q-5 -2 0 7Q6 -1 14 2M14 -10q5 -2 9 4q5 -5 10 -3M24 11q4 -2 7 3q3 -4 9 -3',ink,1.45))}
  ${drinks.map((_,i)=>island(...loc(i),i)).join('')}${tracks}
@@ -14718,8 +16127,22 @@ document.addEventListener('input',ev=>{if(ev.target.id==='voyQuery')trailResults
 
 
 const labTitle=()=>bi('Dilution & temperature','化水与温度');
-const labHit=q=>/^(?:冰|冰块|用冰|化水|化水量|时间曲线|化水时间|稀释|饮用温度|出杯温度|温度|dilution|temperature|ice|icelab)$/.test(fold(q))?a('ice-lab',labTitle()+ic('next'),'tastingHit','translate="no"'):'';
-
+function labHit(q){
+ const t=fold(q);
+ const sections=[
+  ['serve',/^(?:温度|饮用温度|出杯温度|温度计|最佳饮用温度|多少度喝|酒温|马天尼温度|temperature|servingtemperature|howcold|drinktemperature)$/],
+  ['shake',/^(?:摇和化水|摇酒时间|摇和时间|摇多久|摇和曲线|shaketime|shakingtime|shakedilution)$/],
+  ['stir',/^(?:搅拌化水|搅拌多久|搅多久|搅拌曲线|搅拌时间|stirtime|stirringtime|stirdilution)$/],
+  ['taste',/^(?:温度和味道|温度与味道|温度和风味|温度与风味|温度与甜度|回温|入口温度|低温|甜酸苦|甜度和温度|甜味和温度|糖与温度|咖啡因|奎宁|蔗糖|果糖|葡萄糖|sucrose|fructose|quinine|caffeine|warmingup|sweetness|tasteandtemperature|temperatureandtaste|tasteandcold|sugarandtemperature)$/],
+  ['fizz',/^(?:冰苏打|气泡感|气泡温度|香槟温度|苏打水温度|气泡与温度|气泡和温度|champagnetemperature|bubblesandtemperature|carbonationandtemperature)$/],
+  ['log',/^(?:称重曲线|记录化水|测化水|称重记录|measurewater)$/],
+  ['curves',/^(?:稀释率|化水率|化水量|化水曲线|化水比例|化水时间|时间曲线|wateradded|dilutioncurve)$/],
+  ['martini',/^(?:马天尼化水|martinidilution)$/]
+ ];
+ const jump=sections.find(v=>v[1].test(t));
+ const section=jump&&iceSections.find(v=>v[0]===jump[0]);
+ return jump||/^(?:冰|冰块|用冰|化水|稀释|化水与温度|dilution|dilutiontemperature|ice|icelab)$/.test(t)?a('ice-lab'+(jump?'/'+jump[0]:''),labTitle()+(section?' · '+bi(...section.slice(1)):'')+ic('next'),'tastingHit','translate="no"'):'';
+}
 // Keep each publication's denominator and time scale. No extrapolation, no
 // guessed thermometer values. Visitors' points are a separate mass-based series.
 const benchCases={
@@ -14751,30 +16174,32 @@ function benchStatus(s,t){
  const label=s.points.some(([x])=>x===t)?bi('Reported','报道值'):t?bi('Illustrative','示意值'):bi('Baseline','起点');
  return `<span>${t} s</span><b>≈ ${benchRound(s.fit(t))}%</b><small>${label}</small>`;
 }
-function benchGraph(s){
+function benchGraph(s,thermo=false){
  const personal=!s;
  const W=500,H=272,L=48,R=465,B=230,T=25;
- const records=benchState.records;
- const end=personal?Math.max(30,...records.map(r=>Math.ceil(r.time/15)*15)):s.end;
- const high=personal?Math.max(40,...records.map(r=>Math.ceil(r.gain/20)*20)):40;
- const x=t=>L+t/end*(R-L),y=v=>B-v/high*(B-T);
- const label=personal?bi('Net gain · % of starting mass','净增 / 起始质量 · %'):benchLegend(s.axis);
+ const records=thermo?benchState.records.filter(r=>r.temp!==null):benchState.records;
+ const end=personal?Math.max(30,...benchState.records.map(r=>Math.ceil(r.time/15)*15)):s.end;
+ const low=thermo?Math.min(0,...records.map(r=>Math.floor(r.temp/4)*4)):0;
+ const high=thermo?Math.max(low+4,...records.map(r=>Math.ceil(r.temp/4)*4)):personal?Math.max(40,...records.map(r=>Math.ceil(r.gain/20)*20)):40;
+ const x=t=>L+t/end*(R-L),y=v=>B-(v-low)/(high-low)*(B-T);
+ const label=thermo?bi('After straining · °C','滤出温度 · °C'):personal?bi('Net gain · % of starting mass','净增 / 起始质量 · %'):benchLegend(s.axis);
  const tick=(a,b,str,anchor='middle')=>`<text x="${a}" y="${b}" text-anchor="${anchor}">${str}</text>`;
  const rule=(a,b,c,d,k='')=>`<path class="${k}" d="M${a} ${b}L${c} ${d}"/>`;
- const dots=(t,v,c,tag)=>`<circle cx="${x(t)}" cy="${y(v)}" r="6.4" fill="${c}" stroke="#fffbec" stroke-width="2"><title>${tag} · ${t} s · ${benchRound(v)}%</title></circle>`;
+ const dots=(t,v,c,tag)=>`<circle cx="${x(t)}" cy="${y(v)}" r="6.4" fill="${c}" stroke="#fffbec" stroke-width="2"><title>${tag} · ${t} s · ${iceReadout(benchRound(v))}${thermo?' °C':'%'}</title></circle>`;
  const xticks=personal?[0,end/3,2*end/3,end]:s.key==='shake'?[0,5,10,15,19]:[0,15,30,45,60,75,90];
- const grid=Array.from({length:5},(_,i)=>{const val=i*high/4;return rule(L,y(val),R,y(val),'ibGrid')+tick(L-12,y(val)+6,val,'end')}).join('')+xticks.map(v=>rule(x(v),B,x(v),B+6)+tick(x(v),B+28,v)).join('')+tick(491,B+28,'s');
+ const grid=Array.from({length:5},(_,i)=>{const val=low+i*(high-low)/4;return rule(L,y(val),R,y(val),'ibGrid')+tick(L-10,y(val)+6,iceReadout(val),'end')}).join('')+xticks.map(v=>rule(x(v),B,x(v),B+6)+tick(x(v),B+28,v)).join('')+tick(491,B+28,'s');
  let data='';
  if(personal){
   for(const method of Object.values(benchCases)){
    const rows=records.filter(r=>r.kind===method.key).sort((a,b)=>a.time-b.time);
-   const points=rows.map(r=>dots(r.time,r.gain,method.color,benchLegend(method.label))).join('');
+   const val=r=>thermo?r.temp:r.gain;
+   const points=rows.map(r=>dots(r.time,val(r),method.color,benchLegend(method.label))).join('');
    const times=[...new Set(rows.map(r=>r.time))];
    const path=times.map(t=>{
     const same=rows.filter(r=>r.time===t);
-    return x(t)+','+y(same.reduce((n,r)=>n+r.gain,0)/same.length);
+    return x(t)+','+y(same.reduce((n,r)=>n+val(r),0)/same.length);
    }).join(' ');
-   data+=rows.length?`<polyline fill="none" stroke="${method.color}" stroke-width="3" points="${path}"/>`+points:'';
+   data+=rows.length?(times.length>1?`<polyline fill="none" stroke="${method.color}" stroke-width="3" points="${path}"/>`:"")+points:'';
   }
  }else{
   const t=benchState[s.key],pos=x(t),height=y(s.fit(t));
@@ -14806,8 +16231,10 @@ function benchChange(input){
 }
 function benchReport(){
  const rows=benchState.records;
- if(!rows.length)return `<p class="ibBlank">${bi('Add your first result to draw your own graph. Measurements stay in this page until you reload it.','记下第一组数据，就能画出自己的曲线。数据只留在本页，刷新即清空。')}</p>`;
- return `<div class="ibRecords"><div>${benchGraph(null)}<p class="ibLegend">${bi('Dots are trials. Lines connect averages at each recorded time.','圆点是每次测量，折线连接相同手法在各时点的平均值。')}</p></div>
+ if(!rows.length)return `<p class="ibBlank">${bi('Each trial adds a point. Enter a temperature for a second plot. Export the CSV before you reload this page.','加一组读数就有一个点。填了温度，会多一张降温图。数据只留在这一页，刷新前记得导出 CSV。')}</p>`;
+ return `<div class="ibRecords"><div class="ibMine"><div class="ibSymbols"><span>${bi('Stir','搅拌')}</span><span>${bi('Shake','摇和')}</span></div>
+ ${benchGraph(null)}${rows.some(r=>r.temp!==null)?benchGraph(null,true):''}
+ <p class="ibLegend">${bi('A dot is one trial. Lines join means for the same method. Only measured temperatures are plotted.','一个点代表一次测量。同一种手法、同一秒数做了几次，线就连平均值。没量温度的杯子只画增重。')}</p></div>
  <div class="ibLedger"><table><thead><tr>${[bi('Method','手法'),'s','g → g','%','°C',''].map(v=>`<th>${v}</th>`).join('')}</tr></thead>
  <tbody>${rows.map(({kind,time,start,end,temp,gain},i)=>`<tr><th scope="row" style="color:${benchCases[kind].color}">${benchLegend(benchCases[kind].label)}</th><td>${time}</td><td>${start} → ${end}</td><td>${benchRound(gain)}</td><td>${temp??'—'}</td><td>${btn('benchRemove',ic('close'),'',`data-n="${i}" aria-label="${bi('Remove trial ','删除记录 ')+String(i+1)}"`)}</td></tr>`).join('')}</tbody></table>
  ${btn('benchExport',bi('Save measurements · CSV','保存称重数据 · CSV')+ic('next'),'ibExport')}
@@ -14825,39 +16252,13 @@ function benchEntry(raw){
 function benchNote(){
  const d=benchState.draft;
  const field=(n,title,ph)=>`<label>${title}<input type="number" data-log="${n}" value="${e(d[n])}" step="any" inputmode="${n==='temp'?'text':'decimal'}" placeholder="${ph}"></label>`;
- return `<section class="ibTry"><h2>${bi('Plot your own pour','画一条自己的曲线')}</h2>
- <p>${bi('Weigh only the liquid. Use a fresh, identical batch for each time point. Keep the glass, starting temperature, ice mass and strain time constant.','只称酒液。每个时长单独做一份相同的小样，把器具、起始温度、冰重和滤冰时间固定下来。')}</p>
+ return `${iceSec('log',bi('Weigh a drink of your own','自己量一杯'))}<div class="ibTry">
+ <p>${bi('Use a fresh portion for each time. Weigh the liquid alone before adding ice and again after straining. Use the same vessel, ice weight, starting temperatures and drain time. If you use a thermometer, measure in the liquid away from the glass.','试 8 秒、12 秒和 16 秒，就分三份一样的酒。加冰前称一次，滤完再称一次，两次都只称酒液。用同一套器具，起始温度、冰重和滤冰时间尽量一致。量温度时，探针别碰杯底和杯壁。')}</p>
  <div class="ibForm"><label>${bi('Method','手法')}<select data-log="kind">${Object.values(benchCases).map(s=>`<option value="${s.key}" ${d.kind===s.key?'selected':''}>${benchLegend(s.label)}</option>`).join('')}</select></label>
  ${field('time',bi('Time · s','时长 · 秒'),'12')}${field('start',bi('Before · g','加冰前 · g'),'100')}${field('end',bi('Strained · g','滤出后 · g'),'120')}${field('temp',bi('Final °C (optional)','滤后 °C（选填）'),'−3')}
  ${btn('benchAdd',bi('Plot point','加入图表')+ic('next'),'ibAdd')}</div>
  <p role="status" id="ibStatus"></p><div id="ibResults">${benchReport()}</div>
- <small>${bi('Net gain = (strained mass − starting mass) ÷ starting mass. Liquid clinging to ice can lower the reading. Surface water can raise it.','净增率 =（滤后质量 − 初始质量）÷ 初始质量。挂在冰上的酒会让读数偏低，冰面带水则可能让读数偏高。')}</small></section>`;
-}
-function benchTemps(){
- const cases=[
-  ['R127','−8 ~ −5 °C',['Vigorous shake','充分摇和'],['In the trials summarized by Difford’s Guide, many drinks reached this range after about 12 seconds of hard shaking. Check the strained liquid and revisit it as it warms.','Difford’s Guide 总结的实验中，许多酒在充分摇和约 12 秒后落在这一区间。先量刚滤出的酒，再比较稍稍回温后的香气。'],'Difford’s Guide','https://www.diffordsguide.com/g/1150/how-to-make-cocktails/shaking-tips-and-myths'],
-  ['R037','−4.4 °C',['Stirred Martini','搅拌马天尼'],['Most ATK tasters liked the colder, more diluted sample. Taste for a rounded finish as the juniper comes through. Both temperature and dilution changed.','ATK 的试饮者多数偏爱这一杯。可以留意酒精的刺激是否圆润，杜松香是否还清楚。温度和稀释同时变了，无法单独归功于更冷。'],'America’s Test Kitchen',benchCases.stir.src],
-  ['R039','≥ 0 °C',['Dirty or wet Martini','脏马天尼与湿马天尼'],['For these styles, Gento Torigata of Waltz prefers to stay at or above freezing. Check the savory edge of olive brine or the aroma of vermouth.','Waltz 的 Gento Torigata 建议这两类马天尼别低于 0 °C。前者可以留意橄榄盐水的咸鲜，后者多闻一闻味美思。'],'BCB London · Waltz','https://www.barconvent.com/london/en-gb/blog/spirits-and-cocktails/elevate-your-martini-game.html']
- ];
- return `<section class="ibTemps"><h2>${bi('How cold should the first sip be?','第一口，几度合适？')}</h2>
- <p>${bi('Measure the liquid just after straining. These examples come from different drinks and different bars. Use the same glass and recipe when you compare them at home.','用温度计量刚滤出的酒液。下列数字来自不同实验和酒吧，各有适用场景。自己对照时，用同款杯子和同一份配方。')}</p>
- <div>${cases.map(([id,n,title,desc,by,url])=>`<article>${a(id,glassPrint(byId.get(id),'homeGlass')+'<span>'+benchLegend(title)+ic('up')+'<strong>'+n+'</strong></span>')}<p>${benchLegend(desc)}</p>${ext(url,by)}</article>`).join('')}</div></section>`;
-}
-function iceLab(){
- return `<article class="iceBench" translate="no">
-  <nav class="ibNav">${a('techniques',ic('prev')+techniqueName())}${btn('share',ic('share')+bi('Share','分享'))}</nav>
-  <h1>${labTitle()}</h1>
-  <p class="ibIntro">${bi('Move the time sliders to follow the water in two drinks. The recipes, axes and definitions differ. Read each chart on its own.','拖动秒数，看一杯酒里多了多少水。两张图的配方、时间轴和百分比口径不同，请分别读图。')}</p>
-  <div class="ibKey"><span><i></i>${bi('Published observation','来源实测点')}</span><span><i></i>${bi('Illustrative curve','示意插值')}</span></div>
-  <div class="ibCases">${Object.values(benchCases).map(benchExample).join('')}</div>
-  <details class="ibExplain"><summary>${bi('Where do the curves come from?','两条虚线是怎么画的？')}</summary><p>${bi('Each curve starts at zero and passes through the two rounded observations. We draw a smooth guide using y = A(1 − exp(−kt)), fitting A and k separately. Intermediate values illustrate one possible shape. Neither source measured every second.','以加冰前为零，分别用 y = A(1 − exp(−kt)) 拟合两组取整后的数据点，得到各自的 A 和 k。虚线只是可能的走势之一，两篇原文都没有给出逐秒实测值。')}</p>
-  <p>${bi('Ice temperature, surface water and motion all matter. PUNCH tested a different Daiquiri from the Atlas entry. A starting-mass gain of 25 g per 100 g means 25% by starting mass, or 20% of the 125 g final mass if nothing was lost.','冰温、表面融水和动作都会改变结果。PUNCH 使用的得其利配方与站内参考方不同。举个例子，100 g 酒液加 25 g 水，按初始质量是 25%，若没有损耗，按成品 125 g 来算则是 20%。')}</p></details>
-  <section class="ibTwin"><div><h2>${bi('One Martini, two ways','同一杯马天尼，换个手法')}</h2><p>${bi('In a separate Perlage test, each glass started with 80 ml gin, 20 ml dry vermouth and 100 g ice. Shaking crossed zero sooner. The lowest temperatures were only 0.25 °C apart. Volume gain is measured against the original 100 ml.','Perlage 的另一组试验固定金酒 80 ml、干味美思 20 ml 和冰 100 g。摇和更快降到零度，两种手法的最低温度却只差 0.25 °C。增量按起始 100 ml 计算。')}</p>
-  ${ext('https://appliedfizzics.com/blogs/field-notes/fn-14-shaken-not-stirred-physics-of-perfect-martini','Perlage · Field Notes 14')}</div>
-  <table><thead><tr><th>${bi('Method','手法')}</th><th>${bi('To 0 °C','降到 0 °C')}</th><th>${bi('Low','最低温')}</th><th>${bi('Volume gain','体积增量')}</th></tr></thead><tbody><tr><th>${bi('Shake','摇和')}</th><td>≈ 15 s</td><td>−3.50 °C</td><td>+45%</td></tr><tr><th>${bi('Stir','搅拌')}</th><td>≈ 26 s</td><td>−3.25 °C</td><td>+35%</td></tr></tbody></table></section>
-  ${benchTemps()}${benchNote()}
-  <nav class="ibFoot">${a('techniques/ice',bi('Weighing & ice','称重与用冰')+ic('up'))}${a('techniques/shake/drill-twist',bi('Two-level twist','二段 Twist')+ic('up'))}${a('techniques/stir',bi('Bar spoon technique','吧勺手法')+ic('up'))}</nav>
- </article>`;
+ <small>${bi('Net gain = (strained mass − starting mass) ÷ starting mass. Liquid clinging to ice can lower the reading. Surface water can raise it.','净增率 =（滤后质量 − 初始质量）÷ 初始质量。挂在冰上的酒会让读数偏低，冰面带水则可能让读数偏高。')}</small></div></section>`;
 }
 const benchActions={
  benchExport(){
@@ -14900,6 +16301,296 @@ function benchGlyph(){
  return '<svg aria-hidden="true" viewBox="0 0 42 29" class="ibGlyph" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M3 2v24h36M6 22C14 6 22 4 37 4" stroke-width="1.8"/><path d="M7 23C13 21 30 13 39 6" stroke="#b03a1c" stroke-width="2.2" stroke-dasharray="3 4"/><circle cx="14" cy="11" r="2.7" fill="#efba5d" stroke-width="1.5"/></svg>';
 }
 
+// Time, dilution and temperature. Redrawn from primary sources. The plotted
+// coordinates are approximate readings from published graphics, not raw data.
+const iceRefs={
+ shake:'https://www.cookingissues.com/index.html%3Fp%3D1527.html',
+ stir:'https://www.cookingissues.com/index.html%3Fp%3D4585.html',
+ arnold:'https://www.cookingissues.com/index.html%3Fp%3D4601.html',
+ heat:'https://openstax.org/books/college-physics-2e/pages/14-3-phase-change-and-latent-heat',
+ perlage:'https://appliedfizzics.com/blogs/field-notes/fn-14-shaken-not-stirred-physics-of-perfect-martini',
+ second:'https://appliedfizzics.com/blogs/field-notes/fn-extra-5-shaken-not-stirred-the-rematch',
+ bcb:'https://www.barconvent.com/london/en-gb/blog/spirits-and-cocktails/elevate-your-martini-game.html',
+ difford:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/shaking-tips-and-myths',
+ champ:'https://www.champagne.fr/system/files/2022-10/Serving%20Champagne.pdf'
+};
+const iceSections=[
+ ['shake','Shake','摇和'],['stir','Stir','搅拌'],['martini','Martini','马天尼'],
+ ['curves','Dilution','化水量'],['serve','Serving','酒温'],['taste','Taste','甜酸苦'],['fizz','Fizz','气泡感'],['log','Trials','自己测']
+];
+const iceStudy={
+ // seconds, ice melted in g on each of two runs, then °C for both runs.
+ shake:[
+  [3,43,49,-.5,-1.5],[5,52,41,-3,-2.5],[8,52,55,-4.5,-4.5],[9.5,57,62,-5.5,-5.5],
+  [12,63,72,-6,-6],[13.5,63,67,-6,-6],[20,70,70,-6.5,-7],[40,83,88,-7,-7]
+ ],
+ // Matched-temperature stir experiment. No melt series was published.
+ stir:[
+  [[10,11.5],[15,7],[20,3.5],[25,2.5],[30,1],[40,0],[47,-.6]],
+  [[10,15.5],[15,10.5],[20,6],[25,4],[30,3],[40,2],[50,1],[60,.5],[70,0],[80,-.6]]
+ ],
+ martinis:[[[145,'−3.50 °C','≈ 15 s'],[135,'−3.25 °C','≈ 26 s']],[[135,'−1 °C','≈ 30 s'],[130,'−1 °C','≈ 40 s']]]
+};
+function iceIndex(button){
+ const toc=$('.ibChapters'),from=button.closest('.ibChapter').id.slice(7);
+ if(!toc)return;
+ const back=toc.querySelector('[data-part="'+from+'"]');
+ toc.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ if(back){back.setAttribute('aria-current','location');back.focus({preventScroll:true})}
+ toc.scrollIntoView({block:'start'});
+}
+function iceFocus(key,keep){
+ if(!document.documentElement)return;
+ const hit=iceSections.find(([id])=>id===key);
+ document.title=(hit?bi(...hit.slice(1))+' · ':'')+labTitle()+' — Flavor Atlas';
+ if(hit)$('.ibChapters [data-part="'+key+'"]')?.setAttribute('aria-current','location');
+ if(!hit||keep)return;
+ const item=$('#ibPart-'+key);
+ if(item){item.scrollIntoView({block:'start'});item.focus({preventScroll:true})}
+}
+function iceSec(id,title){
+ const i=iceSections.findIndex(t=>t[0]===id);
+ return `<section id="ibPart-${id}" tabindex="-1" class="ibChapter ibPart-${id}" aria-labelledby="ibQ-${id}">
+ <div class="ibOver"><span><i>${two(i+1)}</i> ${bi(...iceSections[i].slice(1))}</span>${btn('iceIndex',bi('Contents','目录')+ic('up'),'ibBack','aria-controls="iceContents"')}</div>
+ <h2 id="ibQ-${id}">${title}</h2>`;
+}
+const iceLink=(route,en,cn)=>a(route,bi(en,cn)+ic('next'));
+const iceReadout=v=>String(v).replace('-','−');
+function iceStill(){
+ // A balance readout under each beaker labels the mass of water shown.
+ const ink='#342e26',navy='#1e605a',chalk='#fffaee';
+ const at=(x,y,inside,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${inside}</g>`;
+ const trace=(d,c=ink,w=1.3,f='none')=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+ const shade=(x,y,s=1)=>at(x,y,trace('M-86 0q58-4 123-1l-93 4 82-2M-72 5l96-1-43 2 82-2M-95 7l31-.3m-25-6 19-1m18 8h33m20-2 41 1 18-2m-109 5 112-3','#8a7659',.88)+trace('M-54 2L11 1l-42 3 63-2-64 1M39 1l19 3-64 1m60 0 14-2',ink,1),s);
+ const beaker=(sec,g)=>{
+  const base=170,surface=base-g*1.24;
+  let ticks='';for(let i=1;i<=10;i++)ticks+=trace(`M-37 ${base-i*12.4}q8 1 ${i%2?12:20} ${i%2?1:1.6}`,ink,1.13);
+  return trace('M-47 22Q-65 9-53 11Q-32 4-14 6C24 4 50 9 50 15L48 164Q44 188-37 177Q-46 176-47 168Z',ink,1.55,'#fffdf0')
+   +trace('M-46 24L-43 162Q-39 172 30 171Q45 169 46 164L48 23L39 27L37 161L26 166L-35 164L-40 27Z','none',0,'#dae5d9')
+   +trace(`M-43 ${surface}h88L43 164Q42 178-34 171L-42 168Z`,navy,1,'#9ed2cd')
+   +`<ellipse cx="1" cy="${surface}" rx="44" ry="6.2" fill="#d6ece0" stroke="${navy}" stroke-width="1.3"/>`
+   +trace(`M-38 ${surface+5}L-37 164Q-16 172 15 170L38 164L41 ${surface+2}L34 ${surface+6}L32 158L20 162L24 ${surface+11}Z`,'none',0,'#b8dfd3')
+   +trace('M-56 13Q-40 16-38 20Q-6 27 36 21Q54 18 48 13M-33 22L-34 36m-11 128 4 6m78-8 4-7M42 26L39 64m-84-41 .5 23M-31 176Q15 182 31 176',ink,1)
+   +trace('M-12 32L-12 101M-13 111L-14 154M19 53L18 154M25 99L24 138',chalk,3.6)
+   +trace('M-40 83L-39 119M-45 56L-42 151M-51 15L-30 9M-30 11q42-5 73 2M-20 174h22l25-3m10-6 3-6','#606d60',.78)
+   +ticks+trace('M-38 131A68 12 0 0 0-20 133M-41 59l13 2M26 8h5m6 9h2',ink,.68)
+   +`<text class="ibMass" x="7" y="146" text-anchor="middle" fill="#143f3a">${g} g</text><text class="ibClock" x="0" y="218" text-anchor="middle" fill="#a8381e">${sec} s</text>`;
+ };
+ const steel=barSteel();
+ const cube=trace('M-26-13L-9-26L23-20L31 13L15 26L-19 19Z',ink,1.25,'#c3e0da')
+  +trace('M-25-13L13-7L23-20L-8-26Z',ink,.8,'#fffcf2')
+  +trace('M13-7L23-20L31 13L15 26Z',ink,.85,'#84aba9')
+  +trace('M-20-9l5 18m-4-19 18 4m19 1 4 19m-32 1 13 1',chalk,2.6)+trace('M-9-15L4-17M0 3l4 4-4 2m-13 8 10 1m28-4-3 4','#57736c',1);
+ return `<svg class="ibStill" viewBox="0 -9 568 304" role="img" aria-label="${bi('Illustration of estimated water from large cubes, 63 grams at twelve seconds and 83 grams at forty seconds','大冰实验融水量示意，摇 12 秒约 63 克，40 秒约 83 克')}" stroke-linecap="round" stroke-linejoin="round">
+ ${shade(111,222,.86)}${shade(296,241)}${shade(461,240)}
+ ${at(101,15,steel.cobbler,1.11)}${at(194,198,cube,.97)}${at(153,226,`<g transform="rotate(24)">${cube}</g>`,.65)}
+ ${at(299,62,beaker(12,63))}${at(461,62,beaker(40,83))}
+ ${trace('M293 53Q364 15 471 35l-12-5m12 5-13 5','#a2391c',1.35)}
+ <text x="377" y="16" text-anchor="middle" class="ibMore" transform="rotate(-5 377 16)" fill="#a2391c">+20 g</text>
+ ${trace('M16 242q135 6 220 4m276-1h30m-370 10 49-2m-140-5H50','#9a805a',.92)}
+ </svg>`;
+}
+
+
+function icePlot(which){
+ const stir=which==='stir',water=which==='melt',title=water?bi('Ice melted','融水量'):bi('Liquid temperature','酒液温度'),unit=water?'g':'°C';
+ const axes=stir?[-2,16,80,[0,4,8,12,16],[0,10,20,30,40,50,60,70,80]]
+   :water?[0,100,40,[0,25,50,75,100],[0,5,12,20,30,40]]:[-8,0,40,[-8,-6,-4,-2,0],[0,5,12,20,30,40]];
+ const [min,max,end,ticks,seconds]=axes;
+ const width=530,L=52,R=500,T=17,B=stir?247:170;
+ const clean=x=>+x.toFixed(2),x=t=>clean(L+t*(R-L)/end),y=v=>clean(T+(max-v)*(B-T)/(max-min));
+ const series=stir?iceStudy.stir:[0,1].map(i=>iceStudy.shake.map(r=>[r[0],r[(water?1:3)+i]]));
+ const labels=iceLegends(stir);
+ const text=(x,y,v,anchor='middle',fill='currentColor',cls='')=>`<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}" class="${cls}">${v}</text>`;
+ const grid=ticks.map(v=>`<path class="ibFine" d="M${L} ${y(v)}H${R}"/>`+text(L-10,y(v)+6,iceReadout(v),'end')).join('');
+ const clock=seconds.map(t=>`<path d="M${x(t)} ${B}v5" stroke="currentColor"/>`+text(x(t),B+26,t,'middle',t===12?'#a84522':'currentColor')).join('');
+ const trace=(p,i)=>{
+  const warm=stir?!i:!!i,color=warm?'#a9391b':'#105f59',coords=p.map(([t,v])=>[x(t),y(v)].join(','));
+  const mark=([t,v])=>{
+   const tip=`<title>${labels[i]} · ${t} s · ≈ ${iceReadout(v)} ${unit}</title>`;
+   return warm?`<path fill="${color}" stroke="#fff8e9" stroke-width=".94" d="M${x(t)} ${y(v)-5.4}l5.4 5.4-5.4 5.4-5.4-5.4Z">${tip}</path>`:
+    `<circle cx="${x(t)}" cy="${y(v)}" r="6.2" fill="#fff8e9" stroke="${color}" stroke-width="2.3">${tip}</circle>`;
+  };
+  return [`<polyline stroke="${color}" stroke-dasharray="${stir?(i?'5 4':'none'):(i?'4 5':'8 4')}" fill="none" stroke-width="2.15" points="${coords.join(' ')}"/>`,p.map(mark).join('')];
+ };
+ const [a,b]=series.map(trace);
+ const guide=stir?
+ `<path stroke="#786951" stroke-dasharray="3 5" d="M${x(10)} ${y(-.6)}H${R}"/>`+text(x(55),y(8.2),'−0.6 °C','middle','#165e55','ibCurveMark')+
+ `<path d="M${x(54)} ${y(7.3)}Q${x(48)} ${y(5)} ${x(47)} ${y(-.6)-14}m-4-7 4 7 6-5M${x(63)} ${y(8)}Q${x(76)} ${y(6)} ${x(80)-4} ${y(-.6)-11}l-7-5m7 5v-9" fill="none" stroke="#746842" stroke-width="1.35"/>`:
+ `<path d="M${x(12)} ${T}V${B}" stroke="#b84423" stroke-width="1.4" stroke-dasharray="3 4"/><path d="M${x(12)} ${T}h${R-x(12)}V${B}H${x(12)}Z" fill="#54867e" opacity=".055"/>`+
+ text(x(29),water?y(48):y(-3),water?'≈ +20 g':'≈ −1 °C','middle','#105f59','ibCurveMark');
+ const desc=stir?bi('Cracked ice reaches minus 0.6 Celsius before 50 seconds. The large cubes take about 80.','裂冰不到 50 秒降到零下 0.6 度，大冰约 80 秒。'):
+  water?bi('Large ice, roughly 63 to 83 grams between twelve and forty seconds.','大冰从 12 秒约 63 克，到 40 秒约 83 克。'):bi('Both series near minus six at twelve seconds and minus seven at forty seconds.','两组都从 12 秒约零下 6 度，到 40 秒约零下 7 度。');
+ return `<div class="ibPlate"><div><strong>${title} <span> / ${unit}</span></strong><span>${bi('Time','时长')} / s</span></div>
+ <svg viewBox="0 0 ${width} ${B+36}" role="img" aria-label="${desc}" stroke-linecap="round" stroke-linejoin="round">
+ ${grid}${guide}<path d="M${L} ${T}V${B}H${R}" stroke="currentColor" fill="none" stroke-width="1.4"/>${clock}
+ ${a[0]}${b[0]}${a[1]}${b[1]}</svg></div>`;
+}
+function iceLegends(stir){
+ return stir?[bi('Cracked ice','敲开的冰'),bi('Large cubes','整块大冰')]:[bi('Large · Kold-Draft','大冰 · Kold-Draft'),bi('Small machine cubes','制冰机小冰块')];
+}
+const iceSymbols=stir=>`<div class="ibSymbols">${iceLegends(stir).map((name,i)=>`<span class="${(stir?!i:i)?'fineIce':'bigIce'}"><i></i>${name}</span>`).join('')}</div>`;
+function iceGrid(head,rows,caption){
+ return `<div class="ibScroll"><table><caption>${caption}</caption><thead><tr>${head.map(s=>`<th scope="col">${s}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,...v])=>`<tr><th scope="row">${k}</th>${v.map(x=>`<td>${typeof x==='number'?iceReadout(x):x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function iceMethod(stir){
+ const [a,b]=stir?[bi('Cracked','裂冰'),bi('Whole','大冰')]:[bi('Large','大冰'),bi('Small','小冰')];
+ const rows=stir?Array.from(new Set(iceStudy.stir.flatMap(s=>s.map(t=>t[0])))).sort((a,b)=>a-b).map(t=>[t===47?'≈ 47':t,...iceStudy.stir.map(s=>s.find(r=>r[0]===t)?.[1]??'—')]):iceStudy.shake;
+ return `<details class="ibExplain"><summary>${bi('Readings & method','查看读数和实验条件')}</summary>
+ <p>${stir?bi('The graph starts at 10 s to leave out early probe fluctuations. We read selected points to about half a degree. Both runs stopped at the reported −0.6 °C. The first appears to end at about 47 s. A dash means there’s no point plotted here.','图从第 10 秒读起，避开探针刚碰冰时的波动。中间选点按原图估到约半度。两杯的终点 −0.6 °C 沿用原文。裂冰在图上约第 47 秒停下。横线表示这里没取读数。'):bi('Alex Day shook a fresh 100 ml of Montezuma tequila for each point. The spirit started near 24 °C and the ice was held at 0 °C. The large cubes measured about 3.2 cm per side. Each sample was strained and measured. The ice loads varied a little, and the team noted losses during transfer.','Alex Day 每次重新取 100 ml Montezuma 龙舌兰酒，起始接近 24 °C。两种冰都放到约 0 °C，大冰边长约 3.2 cm。每次摇完滤出测温，另称重。各次用冰量略有差异，原文也记录了转移酒液时的损耗。')}</p>
+ ${iceGrid(stir?['s',a+' °C',b+' °C']:['s',a+' g',b+' g',a+' °C',b+' °C'],rows,stir?bi('Approximate temperature · two stirs','两次搅拌的温度读数，约值'):bi('Approximate melt and temperature · sixteen separate shakes','16 次分别摇和的融水量和温度，约值'))}
+ <p>${stir?bi('Only the final amount of ice melted was reported for each glass. A line for water against time would need more weighings.','两杯都只给了最后的融水量。要画出搅拌过程中每个时点的化水量，还得另做几次称重。'):bi('We read the published plot to roughly a gram and half a degree. The dashed lines help locate the points. The small dip from 12 to 13.5 s belongs to two different pours.','本站按作者的图估读，融水取到整克，温度约半度。虚线方便找点。小冰这条线从 12 秒到 13.5 秒往下走，前后是两份酒。')}</p></details>`;
+}
+
+function iceShakePaper(){
+ return `${iceSec('shake',bi('How much colder can it get?','多摇一会儿，还能凉多少？'))}
+ <div class="ibStudy"><div>
+ <p>${bi('Start with the green circles. Alex Day shook room-temperature tequila with large cubes. At twelve seconds the strained spirit was already close to −6 °C. At forty seconds it was near −7 °C.','先看绿圈。Alex Day 用整块大冰摇常温龙舌兰酒。摇 12 秒，滤出来约 −6 °C。换一份摇到 40 秒，约 −7 °C。')}</p>
+ <p>${bi('The thermometer barely moved between those two pours. The ice did. About 63 g had melted in the first shake, 83 g in the second. That’s quite a change to a drink that started at just 100 ml.','温度计上只差一度，两杯里化进去的水却相差约 20 g。想想一开始壶里才 100 ml 酒，这点水，光看温度可猜不出来。')}</p>
+ <p>${bi('The little orange diamonds are a second set of shakes with smaller ice. Both sets cool quickly at first. By twelve seconds they’re almost at the same temperature.','橙色的点是换小冰重新摇的结果。前几秒两组都降温很快，到第 12 秒，温度已经差不多了。')}</p>
+ <p class="ibPencil">${bi('Try a shorter shake and a longer one. Then put the thermometer away and look at the foam.','试一杯短摇，一杯长摇。量完温度，等半分钟，再看两杯酒面上还剩多少泡。')}</p>
+ ${barFilm('uyeda',iceLink('cinema/ice/shake','Reading Uyeda’s stroke','读上田的摇法'))}
+ </div>
+ <figure>${iceSymbols(false)}${icePlot('melt')}${icePlot('temp')}
+ <figcaption>${bi('Each point is a separate shake. The lines join approximate readings from the original chart. The shaded region starts at 12 s.','每个点单独摇一杯。读数从原图估得，虚线连接相邻的点。底色从第 12 秒开始。')}</figcaption></figure>
+ </div>
+ <details class="ibExplain"><summary>${bi('Does every twelve-second shake end at −6 °C?','那以后就摇 12 秒？')}</summary>
+ <p>${bi('Difford’s Guide gives roughly −8 to −5 °C after 12 seconds of vigorous shaking in the trials it discusses. The alcohol content, starting temperatures and the tin all matter. Try the timing, measure the drink and decide whether you like it.','Difford’s Guide 总结的几次试验里，用力摇约 12 秒，许多酒在 −8 到 −5 °C 之间。酒精度、起始温度和壶身都会影响结果。换了酒，最好亲自量一次，再尝尝喜不喜欢。')}</p>
+ ${ext(iceRefs.difford,'Difford’s Guide · Shaking cocktails')}</details>
+ ${iceMethod(false)}
+ <div class="ibSources">${ext(iceRefs.shake,'Dave Arnold · Cooking Issues 2009')}${iceLink('techniques/shake/choose','Choosing a shaker','怎么选摇壶')}</div>
+ </section>`;
+}
+function iceStirPaper(){
+ return `${iceSec('stir',bi('Crack the ice or leave it whole?','搅马天尼之前，要不要把大冰敲开？'))}
+ <div class="ibStudy"><div>
+ <p>${bi('Try this comparison on paper first. Two mixing glasses, 80 g vodka in each. Stop stirring as soon as the liquid hits −0.6 °C. Which glass gets there first?','有些调酒师会先把一两块大冰敲开，再放进搅拌杯。敲开以后，酒能接触到的冰面多了。降温快，那化水会不会也特别多？')}</p>
+ <p>${bi('In Dave Arnold’s test, the cracked ice gets there in under 50 seconds. The intact cubes take about 80. Breaking a cube gives the vodka more cold surface to move past.','Dave Arnold 用伏特加做了个对照。两杯各 80 g，谁先降到 −0.6 °C，谁先停。用裂冰那杯不到 50 秒就好了，另一杯搅了约 80 秒。')}</p>
+ <p>${bi('Now compare the water. Just 3 g separates the two pours, a gap the author treats as measurement error. A fixed thirty-second stir would have answered a different question.','最后两杯化的水只差 3 g，作者认为这点差别在测量误差之内。要是都搅 30 秒就停，两杯温度还差着一截，拿来比就是另一回事了。')}</p>
+ <p class="ibPencil">${bi('If your Martini takes an age to get cold, try cracking one cube before changing the vermouth.','搅到手都酸了，酒还不够凉？下一杯先敲开一块大冰。')}</p>
+ <nav class="ibFoot">${iceLink('cinema/ice/stir','Mori’s Martini with chilled gin','换成冰过的金酒呢？')}</nav>
+ </div>
+ <figure>${iceSymbols(true)}${icePlot('stir')}
+ <div class="ibStops">
+ <div><span>${bi('Cracked','裂冰')}</span><span>&lt; 50 s</span><strong>50 g</strong></div>
+ <div><span>${bi('Whole','整块')}</span><span>≈ 80 s</span><strong>53 g</strong></div>
+ </div>
+ <figcaption>${bi('Time to −0.6 °C and ice melted by the end. The curves above track temperature only.','两行分别是搅到 −0.6 °C 用了多久、最后化了多少克冰。上图画的是温度。')}</figcaption>
+ </figure></div>${iceMethod(true)}
+ <div class="ibSources">${ext(iceRefs.stir,'Dave Arnold · Cooking Issues 2010')}${iceLink('techniques/stir','Using a bar spoon','吧勺的握法')}</div>
+ ${iceStirNotes()}
+ <details class="ibExplain ibHeat"><summary>${bi('How much work does a gram of ice do?','一克冰能带走多少热量？')}</summary>
+ <p>${bi('It takes about 334 joules to melt a gram of pure ice at 0 °C into water at 0 °C. Melt ten grams and you’ve taken up roughly 3.34 kJ. Some of that heat can come from a warm mixing glass or the room.','1 g 的纯冰从 0 °C 化成 0 °C 的水，需要吸收约 334 焦耳的热量。化掉 10 g，就吸收了约 3.34 千焦。有一部分热量可能来自室温下的搅拌杯和周围的空气。')}</p>
+ <p>${bi('Freezer ice takes up heat as it warms, even before it melts. Wet ice adds water the instant you drop it in. You can’t turn a thermometer reading alone into a universal dilution percentage.','刚从冷冻室取出的冰，没化之前，光是回温就能吸收一部分热。表面湿的冰，刚入杯就多带进来一些水。只量酒温，没法反推出一杯酒究竟化了多少水。')}</p>
+ <div class="ibSources">${ext(iceRefs.heat,'OpenStax · College Physics 14.3')}${iceLink('cinema/ice/soda','A test with tea','用茶试试预冷的杯子')}</div></details></section>`;
+}
+function iceMeasureDrawing(volume,method){
+ // A narrow glass cylinder keeps the difference in volume directly legible.
+ const fluid=volume-100,top=166-fluid*2.42,accent=method?'#1a7168':'#c14b20',fill=method?'#97cec1':'#ffbd78';
+ let ticks='';for(let i=0;i<=11;i++)ticks+=`<path d="M35 ${166-12.1*i}h${i%2?8:16}" stroke="#605444" stroke-width="${i%2?.95:1.3}"/>`;
+ return `<svg viewBox="0 0 153 223" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M14 213l108 1-66 2h75l-98 3 36-1m22-6 39-.2" stroke="#958361"/>
+ <path d="M27 12Q58 6 102 11L115 9L105 23L104 185Q103 198 95 198L117 207Q116 215 17 211L39 198Q31 198 30 182Z" fill="#fcf8e7" stroke="#3a3026" stroke-width="1.65"/>
+ <path d="M34 167H100V188Q72 199 36 189Z" fill="#ded6ab"/>
+ <path d="M34 166L34 ${top}H100V166Z" fill="${fill}"/>
+ <ellipse cx="67" cy="${top}" rx="33" ry="4" stroke="${accent}" fill="${fill}" stroke-width="1.7"/>
+ <path d="M35 ${top+1}Q69 ${top+6} 97 ${top+1}M53 27L55 177M59 31L60 100M91 19L92 154" stroke="#fffff6" stroke-width="2.25"/>
+ <path d="M34 167l67-1" stroke="#544832" stroke-dasharray="2 3" stroke-width="1.2"/>
+ <path d="M26 13q12 8 75 5l12-8M35 194q40 7 62-.5m-55 6 43 2m-6 7 19-1M99 32l-2 103 3 47M74 12l18 1" stroke="#473c31"/>
+ ${ticks}<path d="M95 ${top}l23-.5" stroke="${accent}" stroke-width="1.35"/>
+ <text x="141" y="${top-7}" fill="${accent}" text-anchor="end">${volume}</text>
+ <text x="141" y="171" fill="#4c4538" text-anchor="end">100</text>
+ <text x="141" y="192" fill="#645f4f" text-anchor="end">ml</text>
+ <path d="M25 176l7 4-6 4m5-8 7 4-7 5m67-9 7 4-7 4m7-8 7 4-7 5" stroke="#f9f3e6" stroke-width="3.6"/>
+ <path d="M24 175l7 5-7 5m7-10 6 5-7 5m68-10 8 5-8 5m7-10 7 5-7 5" stroke="#51493c" stroke-width="1.1"/>
+ </svg>`;
+}
+
+function iceMartiniPaper(){
+ const set=(rows,i)=>{
+  const difference=bi('Difference','相差'),delta=rows[0][0]-rows[1][0],label=i?bi('Stop at −1 °C','降到 −1 °C 停'):bi('About a minute','两边都做约一分钟');
+  return `<figure>
+   <div class="ibTest"><h3>${label}</h3><span>${difference} <b>${delta} ml</b></span></div>
+   <div class="ibCylinders">${rows.map(([vol,temp,sec],k)=>`<div>${iceMeasureDrawing(vol,k)}<strong>${benchLegend(benchCases[k?'stir':'shake'].label)} &nbsp;${vol} ml</strong>
+    <small>${i?bi('To −1 °C','到 −1 °C'):bi('To 0 °C','到 0 °C')} ${sec}</small>
+    <small>${i?bi('At stop ','停手时 '):bi('Low ','最低温 ')}${temp}</small></div>`).join('')}</div>
+   <p>${i?bi('Another pair, this time with the thermometer in charge. The stir took ten seconds longer to reach the mark. The pours came out 35% and 30% larger than they went in.','第二次各看各的温度计。搅拌多花了约 10 秒才到 −1 °C。摇的那杯多了 35%，搅的多了 30%，现在两杯只差 5 ml。'):bi('The shaken Martini crossed zero first. Both trials ran for roughly a minute. The final volume was up 45% for the shake and 35% for the stir.','第一回让两边做两边都做约一分钟。摇的那杯先降到零度，接着继续摇。等两边都停下，摇的那杯比起初多了 45%，搅的多了 35%。')}</p>
+   <figcaption>${ext(i?iceRefs.second:iceRefs.perlage,i?'Perlage · The Rematch':'Perlage · Field Notes 14')}</figcaption></figure>`;
+ };
+ return `${iceSec('martini',bi('A Martini, shaken and stirred','马天尼用摇的，会多出多少水？'))}
+ <p class="ibLead">${bi('Start each Martini with 80 ml gin, 20 ml dry vermouth and 100 g ice. The Applied Fizzics team at Perlage measured the strained drinks in a graduated cylinder. They ran the comparison twice, with one important change.','Perlage 做马天尼用金酒 80 ml、干味美思 20 ml，每杯配 100 g 冰。一杯摇，一杯搅，滤出来用量筒看多了多少。他们试了两回，第二回改了停手的条件。')}</p>
+ <div class="ibRounds">${iceStudy.martinis.map(set).join('')}</div>
+ <p class="ibSmallNote">${bi('Scale enlarged above 100 ml. Colour shows the extra volume measured, not a separate layer of water. Times run from the start of each recording. The results describe these particular pours.','图上从 100 ml 往上看，颜色标出滤完以后多出的体积。实际酒液里，水和酒混在一起。秒数从各次温度记录开始算，这两轮的差值只适用于这里的条件。')}</p>
+ <div class="ibFilmPair">${barFilm('first')}${barFilm('rematch')}</div>
+ <div class="ibSources">${iceLink('R037','Try the Atlas Dry Martini · 6∶1','站内干马天尼用的是 6∶1')}${iceLink('cinema/ice','How long does Mori stir?','毛利的马天尼搅多久？')}</div>
+ </section>`;
+}
+function iceTrials(){
+ return `${iceSec('curves',bi('How much water went in?','搅久一点，多化多少水？'))}
+ ${icePanelStudy()}
+ <h3 class="ibWhy">${bi('Which percentage?','同一杯酒，怎么会算出两个化水率？')}</h3>
+ <p class="ibLead">${bi('Two bars might call the same pour 20% or 25%. Start with 100 g of liquid and add 25 g water. That water makes up 20% of the finished drink. It’s also 25% of what you started with.','100 g 酒液，加进 25 g 水。你说化水 25%，朋友说是 20%，两个人都算对了。你拿 25 除以起初的 100，朋友除以调完的 125。')}</p>
+ <p>${bi('Two more tests below, including an earlier Martini trial from America’s Test Kitchen. These are separate batches with their own reported percentages. Tap the times for the published results or slide between them for an illustration.','再看另外两次试验。其中马天尼也出自美国试验厨房，跟上面五组酒分属两次测试。按秒数看报道里的结果，拖动滑块看两点之间可能的走势。各图保留原文的百分比，时间刻度也各不相同。')}</p>
+ <div class="ibKey"><span><i></i>${bi('Published result','报道值')}</span><span><i></i>${bi('Illustration','示意曲线')}</span></div>
+ <div class="ibCases">${Object.values(benchCases).map(benchExample).join('')}</div>
+ <details class="ibExplain"><summary>${bi('How we drew the dotted lines','虚线是怎么画的？')}</summary>
+ <p>${bi('We used zero at the beginning, then fitted a curve y = A(1 − exp(−kt)) to each pair of rounded results. This is one possible shape through three points. In between we have no measurements. Ice temperature, wet surfaces, the recipe and the motion can change the shape.','把加冰之前算作零。两张图各用自己的两个读数，代入 y = A(1 − exp(−kt))，分别求出 A 和 k。这只是经过三个点的一种画法。两篇报道都没给逐秒测量值。冰温、表面带的水、配方和手法都可能改变这条线。')}</p></details>
+ <aside class="ibAside">
+ <strong>${bi('Check the recipe before you shake','先看酒谱里有没有水')}</strong>
+ <p>${bi('Our Daiquiri No. 1 already includes 15 ml of chilled water. If you weigh it, that water goes on the scale with the rum, lime and syrup, before the ice. You’re measuring what the shake adds next.','翻到站内的得其利一号，会看见配方里已经有 15 ml 冰水。加冰块之前就得把它跟朗姆、青柠汁、糖浆一块儿称进去。滤完再称，两次相减，才知道这次摇和净多了多少。')}</p>
+ <div class="ibSources">${iceLink('R127','Daiquiri No. 1 · R127','查看得其利一号 · R127')}${iceLink('sip/water','Smelling a bourbon','拿波本作对照')}</div>
+ </aside>
+ </section>`;
+}
+function iceServing(){
+ const bands=[
+  [-10,-5,bi('Shaken','摇和'),bi('A cold sour may feel brisk at first. Come back as it warms. Can you still pick out the rum?','一杯刚摇好的得其利，先尝尝青柠。过一会儿回温些，朗姆的香气有没有更容易认出来？'),'R127','Daiquiri','得其利'],
+  [-7,-.5,bi('Stirred','搅拌'),bi('On the second sip of a Martini, does the vermouth come through before the alcohol starts to feel hot?','喝马天尼，等味美思的草本香出来时，金酒喝着已经辣了吗？记下你更喜欢的那一口。'),'R037','Martini','马天尼']
+ ];
+ const at=v=>(v+12)*100/14;
+ const temp=v=>iceReadout(v);
+ const q=bi('“Classic drinks are those that maintain deliciousness over a wide range of temperatures and dilutions.”','「经典酒的好处，是冷一点、暖一点，水多点、少点，都还有它好喝的地方。」');
+ const row=([lo,hi,label,more,ref,en,zh])=>`<div class="ibTaste">
+ <div><strong>${label}</strong><b>${temp(lo)} ${bi('to','至')} ${temp(hi)} °C</b></div>
+ <div class="ibScale" aria-hidden="true"><i style="left:${at(lo)}%;width:${at(hi)-at(lo)}%"></i></div>
+ <p>${more} ${iceLink(ref,en,zh)}</p></div>`;
+ const facts=[
+  ['R039',bi('Dirty Martini','脏马天尼'),bi('At least 0 °C','不低于 0 °C'),bi('Gento Torigata at Waltz wants you to taste the olive brine. He makes a similar case for a wet Martini, where he wants the vermouth to show.','Waltz 的 Gento Torigata 做脏马天尼，想让人喝到橄榄盐水那股鲜味，所以不主张冻得太狠。味美思放得多的湿马天尼，他也建议别低于零度。'),'BCB London · Gento Torigata',iceRefs.bcb],
+  ['R037',bi('Freezer Martini','冷冻马天尼'),'−18 °C',bi('At Without Papers, Marco Piroli serves a 7∶1 Martini straight from the freezer. He adds the water in advance. Reaching for the bottle skips the part where stirring normally adds water.','Without Papers 的 Marco Piroli 却能把马天尼做到 −18 °C。他用 7∶1，事先把水兑好，直接从冷冻室取出来倒。少了临出杯搅冰这一步，水得提前算。'),'BCB London · Marco Piroli',iceRefs.bcb],
+  ['R237',bi('Champagne','香槟'),'8–10 °C',bi('The Comité Champagne gives this range for pouring the wine. Measure a finished Champagne Cocktail separately. The sugar, bitters, cognac and glass change the conditions.','香槟委员会给的是香槟本身的侍酒温度。拿它调酒，杯温、干邑和其他材料都会影响最后的温度。想知道成品有多凉，要再量一次。'),'Comité Champagne · PDF',iceRefs.champ]
+ ];
+ return `${iceSec('serve',bi('How cold should the first sip be?','第一口，几度最好喝？'))}
+ <p class="ibLead">${bi('Dave Arnold spent years tasting drinks side by side. These are the temperatures he tends to like. Use them to choose a place to start tasting.','Dave Arnold 做过多年的对比试饮。这是他自己喜欢的温度范围。可以从这里开始试，记下你觉得最好喝的那一口是几度。')}</p>
+ <div class="ibThermo">
+ <div class="ibRuler" aria-hidden="true">${Array.from({length:8},(_,i)=>`<span style="left:${i/7*100}%">${temp(2*i-12)}</span>`).join('')}</div>
+ ${bands.map(row).join('')}</div>
+ <div class="ibSources">${ext(iceRefs.arnold,'Dave Arnold · Cooking Issues 2010')}${iceLink('sip/water','Whisky and water','威士忌加水后，香气怎么变？')}</div>
+ <figure class="ibQuote"><blockquote>${q}</blockquote><figcaption>${ext(iceRefs.arnold,'Dave Arnold · Cooking Issues')}${chinese?' · 本站译':''}</figcaption></figure>
+ <h3 class="ibWhy">${bi('What’s in the glass matters','同样叫马天尼，也能差十几度')}</h3>
+ <div class="ibTemps"><div>${facts.map(([id,title,n,desc,by,url])=>`<article><div class="ibTt">${glassPrint(byId.get(id),'homeGlass')}<span>${title}<strong>${n}</strong></span></div><p>${desc}</p>${ext(url,by)}</article>`).join('')}</div></div>
+ ${iceGlassStudy()}
+ <aside class="ibAside"><strong>${bi('Taste one drink at three temperatures','一杯酒，尝三次')}</strong>
+ <p>${bi('Strain into a chilled glass without ice. Take the liquid temperature, smell and sip. Try again after a minute and after three, measuring each time. Jot down the sip you liked and what you noticed. Without ice the glass warms without taking on extra water. Some aromas still escape as it sits.','酒滤进预冷的空杯，不留冰。马上量酒温，闻一闻，尝一口。隔 1 分钟、3 分钟各量一次，再尝。最喜欢哪一口？那时几度？杯里不留冰，回温时就不会继续化水，不过放着的这几分钟里，香气也会散。')}</p>
+ <div class="ibSources">${iceLink('sip/sheet','Print a tasting sheet','打印试饮单')}${iceLink('ice-lab/taste','As a Daiquiri warms','得其利回温以后，甜不甜？')}</div></aside>
+ </section>`;
+}
+
+function iceLab(){
+ const head=bi('Time, ice & a thermometer','化水与温度');
+ return `<article class="iceBench" translate="no">
+ <nav class="ibNav">${a('techniques',ic('prev')+techniqueName())}<strong>${labTitle()}</strong>${btn('share',ic('share')+bi('Share','分享'))}</nav>
+ <div class="ibOpen"><div>
+ <h1>${bi('Is it cold enough?','酒够凉了，')}<em>${bi('When to stop shaking','还要摇吗？')}</em></h1>
+ <p>${bi('Shake for 12 seconds or keep going to 40? In one test the extra 28 seconds bought just one degree of cooling and about 20 grams of water.','两杯龙舌兰酒，一杯摇 12 秒，一杯摇 40 秒。多摇了 28 秒，酒只凉了约一度，冰却多化了约 20 克。')}</p>
+ </div>
+ <figure>${iceStill()}<figcaption>${bi('Water from large ice · estimates, Cooking Issues 2009','大冰组的融水量示意 · 据 Cooking Issues 2009 年实验估读')}</figcaption></figure></div>
+ <nav class="ibChapters" id="iceContents" aria-label="${head}">${iceSections.map(([slug,en,cn],i)=>a('ice-lab/'+slug,`<span>${two(i+1)}</span>${bi(en,cn)}`,'',`data-part="${slug}"`)).join('')}</nav>
+ ${iceShakePaper()}${iceStirPaper()}${iceMartiniPaper()}${iceTrials()}${iceServing()}${iceSweetTaste()}${iceBubbly()}${benchNote()}
+ <nav class="ibFoot">${iceLink('techniques/ice','Ice and weighing','用冰与称量')}${iceLink('techniques/shake/drill-twist','Two levels with a twist','二段转腕')}${iceLink('techniques/stir','Stirring technique','搅拌手法')}${iceLink('cinema/ice','Watch the three bartenders','看三位调酒师怎么做')}</nav>
+ </article>`;
+}
+
+
 function render(keep=false){
  const hash=route(),[id,key,sub]=hash.split('/'),obj=byId.get(id),match=byId.get(id+'/'+key);
  const page=({set:'atlas',glasses:'glasses',guide:'atlas',catalog:'atlas',index:'atlas',practice:'atlas',idea:'original',serve:'amaro'})[id]||(obj?.versions?(obj.kind==='classic'?'classic':'journal'):obj?'atlas':id);
@@ -14913,7 +16604,7 @@ function render(keep=false){
  if(!keep&&!(id==='bars'&&key?.startsWith('menus')))postBookmark=null;
  if(isFront)html=home();
  else if(id==='clink')html=clinkPage();
- else if(id==='cinema')html=reelPage(key);
+ else if(id==='cinema')html=key==='films'?filmProgramme(sub):reelPage(key);
  else if(id==='sip')html=sipPage(key);
  else if(id==='collection')html=savedPage();
  else if(id==='tonight')html=nightPage();
@@ -14979,10 +16670,12 @@ function render(keep=false){
   if(ctx)document.title=ctx.drinks.map(clinkShort).join(' × ')+' — Flavor Atlas';
  }
  if(id==='sip')sipFocus(key,keep);
+ if(id==='ice-lab')iceFocus(key,keep);
  if(id==='bars'&&barScope==='menus')postFocus(key,keep);
  if(id==='cinema'){
-  document.title=reelTitle(reelByKey(key))+' · '+reelLabel()+' — Flavor Atlas';
-  if(!keep)focusReel(sub);
+  document.title=(key==='films'?filmHeading(sub):reelTitle(reelByKey(key)))+' · '+reelLabel()+' — Flavor Atlas';
+  if(key==='films'&&sub&&!keep)main.querySelector('.pfNow')?.focus({preventScroll:true});
+  else if(!keep)focusReel(sub);
  }
  if(id==='trails'&&document.documentElement){
   const view=$('.voyViewport'),leg=$('.voyLeg[aria-current]');
@@ -15006,7 +16699,7 @@ function setUnit(u){
 }
 function comparison(){$('#comparison').innerHTML=compareBottles(byId.get(route().split('/').slice(0,2).join('/')),amari[+$('#versus').value])}
 const acts={
- ...huntActions,...pourActions,...clinkActions,...reelActions,...sipActions,postPrint:()=>window.print(),...benchActions,...vinylActions,studyView,uncover,switchIndex,
+ ...huntActions,...pourActions,...clinkActions,...reelActions,filmPick,...sipActions,postPrint:()=>window.print(),...benchActions,iceIndex,...vinylActions,studyView,uncover,switchIndex,
  ...gardenActions,
  turnPour,tryFace,switchPeel,changeTrail,trailEdit:b=>trailPick(b.dataset.side,b.dataset.other),
  clearHome(){const input=$('#indexQuery');input.value='';filterHome('');input.focus()},
