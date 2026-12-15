@@ -1165,6 +1165,11 @@ html:lang(zh) .nameNote{max-width:50em;margin-top:.6rem}
 
 .menuEnd{flex-wrap:wrap;gap:.5rem 1rem}
 @media(max-width:640px){.menuEnd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.menuEnd a{justify-content:flex-start;line-height:1.4}}
+#main details.starEvidence{font:500 .93rem/1.62 var(--q-serif);max-width:50rem;color:var(--q-muted,var(--green))}
+#main .starEvidence summary{display:list-item;cursor:pointer;color:var(--q-tint);padding:.66rem 0;list-style:revert}
+#main details.starEvidence p{font-size:.98rem;line-height:1.86;margin:0 0 .45rem}
+#main .starEvidence .under{margin:.45rem 0 1rem;display:inline-flex;align-items:center;gap:.35rem}
+#main .starEvidence svg{width:1em;height:1em}
 
 /* Aperitivo. Paper, charcoal and tomato ink for both languages. */
 :root{
@@ -2334,6 +2339,22 @@ html:lang(zh) .plantText b{letter-spacing:0}
 }
 @media(prefers-reduced-motion:reduce){#newBookmark,.paperCurl{display:none}.martiniBtn .oliveGaze{transform:none!important}}
 @media print{.plantEntry,.plantRow{break-inside:avoid}#newBookmark,.paperCurl,.herbTools,.herbTabs{display:none!important}}
+
+/* Three olfactory landmarks, on the same line as their illustrations. */
+.plantRow.plantCompare{align-items:center}
+.plantRow.plantCompare>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4em}
+.plantRow.plantCompare .plantLink{display:flex;flex-direction:column;align-items:flex-start;gap:.28rem;padding:.36rem 0 .58rem;text-decoration:none;line-height:1.36;overflow-wrap:anywhere;min-width:0}
+.plantCompare .plantPrint{width:clamp(46px,4.6vw,67px);margin-bottom:.14rem}
+.plantCompare b{font-weight:560;font-size:.95rem;text-wrap:balance}
+.plantCompare small{font-size:.82rem;line-height:1.45;font-weight:400;color:var(--muted);text-wrap:balance}
+.plantCompare a:hover b,.plantCompare a:focus-visible b{color:var(--red)}
+@media(max-width:700px){
+ .plantRow.plantCompare{padding:1.14rem 0 .89rem}
+ .plantRow.plantCompare .plantLink{min-width:0;gap:.29rem}
+ .plantCompare .plantPrint{width:60px}
+}
+@media print{.plantRow.plantCompare .plantPrint{width:44px}}
+
 
 /* The regional sheet keeps the world map’s projection and its city coordinates. */
 #barWorld .barScopes{gap:6px 8px;align-items:center}
@@ -8488,6 +8509,99 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
  #main .glassStudy a.grFeature{line-height:1.5;font-size:.93rem}
 }
 @media print{#main .glassStudy .grHead,#main .glassStudy .grElse,#main .glassStudy details:not([open]){display:none}#main .glassStudy .grText{break-inside:avoid}}
+
+
+/* Measured readings sit on their own spread. Keep the public curves untouched. */
+#main .iqBook{--hair:1px solid #806a4745;--deep:var(--q-tint);color:var(--q-text);font:400 1.04rem/1.65 var(--q-serif);font-variant-numeric:tabular-nums}
+#main .iqBook :is(p,div,details,label,input,button){min-width:0}
+#main .iqBook .ibLead{max-width:50rem;margin:0 0 1.45rem;text-wrap:pretty}
+#main .iqBook :is(.iqSetup,.iqMethods,.iqInputs,.iqOutput){display:grid}
+#main .iqBook :is(.iqToolbar,.iqReport,.iqEnd,.iqLegend,.iqTimes,.iqViews,.iqMeans>div){display:flex;align-items:center;flex-wrap:wrap;gap:.15rem 1.3rem}
+#main .iqBook :is(.iqToolbar,.iqReport,.iqEnd){justify-content:space-between}
+#main .iqBook .iqToolbar{border-top:1.2px solid #564834;min-height:56px;font-size:1.17rem;padding-block:.32rem 0}
+#main .iqBook #iqCurrent{flex:1;max-width:73%;overflow-wrap:anywhere}
+#main .iqBook #iqCurrent .inkSlot{width:100%}
+#main .iqBook #iqCurrent .inkTrigger{width:fit-content;max-width:100%;color:var(--deep);gap:.62rem}
+#main .iqBook .iqSettings{border-bottom:var(--hair);padding-bottom:.54rem}
+#main .iqBook details>summary{color:var(--deep);cursor:pointer;display:list-item;list-style:revert;font-size:.99rem;line-height:1.55;padding:.72rem 0}
+#main .iqBook :is(.iqFine,.iqStart){font:400 .91rem/1.66 var(--q-serif);color:var(--q-soft);margin:.3rem 0 .76rem;max-width:64ch}
+#main .iqBook .iqSetup{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.22rem;margin:.88rem 0}
+#main .iqBook :is(.iqSetup,.iqInputs) label{display:grid;gap:.13rem;font:500 .95rem/1.6 var(--q-serif);color:var(--q-soft)}
+#main .iqBook :is(.iqSetup,.iqInputs) input{background:transparent;border:0;border-bottom:1px solid #75694885;border-radius:0;padding:0;height:46px;width:100%;color:var(--q-text);font:500 1.12rem/1.45 var(--q-serif)}
+#main .iqBook input:not([readonly]):focus{outline:0;border-bottom:2px solid var(--deep)}
+#main .iqBook input[readonly]{color:var(--q-soft);border-bottom-style:dotted;cursor:default}
+#main .iqBook .iqMethods{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:1.03rem;margin:1.18rem 0 1.45rem}
+#main .iqBook .iqPick{min-height:42px;align-items:center;display:inline-flex;justify-content:center;text-align:center;gap:.4rem;background:none;border:none;border-radius:0;font:500 .98rem/1.4 var(--q-serif);color:var(--q-soft);padding:.4rem .06rem}
+#main .iqBook .iqMethods .iqPick{flex-direction:column;padding:.72rem .24rem .8rem;color:var(--q-soft);font-size:1.07rem;border-bottom:2px solid transparent}
+#main .iqMethods .iqPick svg{width:4.3rem;max-width:90%;height:34px}
+#main .iqBook .iqMethods .iqPick:is(:hover,[aria-pressed=true]){color:var(--tr-ink);border-bottom-color:var(--tr-ink);background:linear-gradient(transparent,#c7b08322)}
+#main .iqBook .iqInputs{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(136px,1fr);gap:1.22rem;align-items:end}
+#main .iqBook .iqInputs .ibAdd{width:100%;display:flex;align-items:center;justify-content:center;gap:.5rem;background:var(--deep);color:#fffbea;border:1px solid var(--deep);min-height:46px;padding:.45rem .42rem;font:500 1rem/1.3 var(--q-serif);border-radius:2px}
+#main .iqBook .iqInputs .ibAdd:hover{background:#224b40}
+#main .iqBook .iqReport{min-height:60px}
+#main .iqBook #ibStatus{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font:500 .96rem/1.5 var(--q-serif);color:var(--q-russet);padding:0;margin:0}
+#main .iqBook #ibStatus:empty{display:none}
+#main .iqBook #iqPractice{margin-left:auto}
+#main .iqBook .iqOutput{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);gap:clamp(1rem,5vw,4rem);border-top:var(--hair);padding:1.04rem 0}
+#main .iqBook .iqViews{border-bottom:var(--hair);justify-content:space-between;margin:0 0 1.1rem;gap:.5rem}
+#main .iqBook :is(.iqTimes,.iqViews) .iqPick[aria-pressed=true]{color:var(--q-russet);box-shadow:0 1.5px var(--q-russet)}
+#main .iqBook .iqFigure{width:100%;height:auto;overflow:visible;margin:1.48rem auto 0;max-width:none;display:block}
+#main .iqFigure .iqGuide path{stroke:#978260;stroke-width:1;stroke-dasharray:3 5;opacity:.65;fill:none}
+#main .iqFigure .iqGuide text{fill:var(--q-soft);font:500 16px/1 var(--q-serif);font-variant-numeric:tabular-nums}
+#main .iqBook .iqEmpty{display:grid;place-items:center;min-height:11rem;text-align:center}
+#main .iqBook .iqTimes{justify-content:center;border-bottom:var(--hair);margin:0 0 .6rem;gap:.18rem 1.2rem}
+#main .iqBook .iqTimes .iqPick{min-width:36px}
+#main .iqBook .iqMeans>div{gap:.38rem .82rem;min-height:38px}
+#main .iqBook .iqMeans b{font-weight:500;min-width:6.5em}
+#main .iqBook .iqMeans span{font-weight:600}
+#main .iqBook .iqMeans small{margin-left:auto;color:var(--q-soft)}
+#main .iqBook .iqLegend{gap:.1rem 1.05rem;border-top:var(--hair);padding-top:.34rem;margin-top:.55rem}
+#main .iqBook .iqLegend .iqPick{color:var(--tr-ink);font-size:.95rem;gap:.23rem}
+#main .iqBook .iqLegend svg{width:1.3rem;height:1.3rem}
+#main .iqBook .iqLegend .iqPick[aria-pressed=false]{text-decoration:line-through;color:var(--q-soft)}
+#main .iqBook .iqLegend .iqPick[aria-pressed=false] svg{opacity:.36}
+#main .iqBook .iqStart{display:block;color:var(--q-text);margin:.6rem 0;font-weight:500}
+#main .iqBook .iqRows{overflow:auto;max-height:26.6rem}
+#main .iqRows table{border:0;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#main .iqRows table caption{text-align:left;color:var(--deep);padding:0 0 .5rem;font-size:1.06rem}
+#main .iqRows table :is(th,td){font:500 .93rem/1.3 var(--q-serif);padding:.35rem .2rem;text-align:right;border-bottom:var(--hair);white-space:nowrap}
+#main .iqRows table th:first-child{text-align:left;padding-left:0}
+#main .iqRows th:last-child,#main .iqRows td:last-child{width:37px;padding:0}
+#main .iqBook .iqErase{color:var(--q-soft);min-width:36px;min-height:43px;border:0;display:inline-grid;place-items:center}
+#main .iqBook .iqErase svg{width:.94rem;height:.94rem}
+#main .iqArrow{display:inline-flex;align-items:center;gap:.42rem;min-height:42px;color:var(--q-tint);font:500 .96rem/1.48 var(--q-serif);border:none}
+#main .iqArrow:hover,#main .iqErase:hover{color:var(--q-russet)}
+#main .iqArrow:disabled{color:#776e59;opacity:.65;cursor:default}
+#main .iqArrow svg,#main .iqInputs button svg{width:1.04em;height:1.04em}
+#main .iqBook .iqEnd{border-top:var(--hair);padding:.84rem 0}
+#main .iqBook .iqEnd .iqFine{margin:0}
+#main .iqExplain{border-top:var(--hair)}
+#main .iqExplain p{max-width:46rem;margin:.5rem 0 .81rem}
+@media(max-width:980px){
+ #main .iqBook .iqOutput{grid-template-columns:1fr;gap:.7rem}
+ #main .iqBook .iqFigure{max-width:563px}
+ #main .iqBook .iqInputs{gap:.9rem}
+}
+@media(max-width:690px){
+ #main .iqBook .iqSetup{grid-template-columns:1fr;gap:.85rem}
+ #main .iqBook .iqInputs{grid-template-columns:repeat(2,minmax(0,1fr));gap:.98rem}
+ #main .iqBook .iqInputs .ibAdd{grid-column:1/-1}
+ #main .iqBook .iqMethods{gap:.26rem;margin:.62rem 0 1.18rem}
+ #main .iqBook .iqMethods .iqPick{font-size:clamp(.8rem,3.5vw,.93rem);justify-content:flex-start;gap:.32rem}
+ #main .iqBook .iqMethods .iqPick span{text-wrap:balance}
+ #main .iqMethods .iqPick svg{height:32px}
+ #main .iqBook .iqViews .iqPick{font-size:.93rem}
+ #main .iqBook .iqReport{padding-top:.35rem}
+ #main .iqBook .iqToolbar{gap:.14rem .4rem}
+ #main .iqBook #iqCurrent{max-width:68%}
+ #main .iqFigure .iqGuide text{font-size:20px}
+ #main .iqRows table :is(th,td){font-size:.88rem}
+ #main .iqBook .iqMeans b{min-width:5.15em}
+}
+@media print{
+ #main .iqInputs,#main .iqBook button[aria-pressed=false],#main .iqMethods,#main .iqErase,#main .iqArrow{display:none!important}
+ #main .iqBook .iqRows{max-height:none;overflow:visible}
+}
 </style>
 <a class="skip" href="#main">Skip to recipes</a>
 <header id="top"></header>
@@ -10967,11 +11081,18 @@ const starViews=[['all','All'],['plus','5+'],['print','11th edition'],['web','On
 const starOK=(r,k)=>k==='plus'?r.stars.web==='5+':k==='print'?!!r.stars.book:k==='web'?!!r.stars.web:k==='both'?!!(r.stars.book&&r.stars.web):true;
 let starQuery='',starScope='all',starBase='all';
 const starAreas=[['all','All bases',/.*/],['gin','Gin',/\bgin\b|genever/i],['rum','Rum & cachaça',/\brum\b|rhum|cachaça/i],['whisky','Whisky',/scotch|whisk|bourbon|talisker|lagavulin/i],['agave','Agave',/tequila|mezcal/i],['vodka','Vodka',/vodka/i],['brandy','Brandy & pisco',/cognac|brandy|pisco|grappa|calvados|applejack/i],['wine','Wine & vermouth',/wine|vermouth|sherry|port\b|marsala|champagne|lillet|quinquina/i]];
+function starProvenance(){
+ const source='https://www.diffordsguide.com/cocktails/search?s=1&g%5Bdg%5D=1&r=5.0&gid=all&na=1';
+ return `<details class="starEvidence" translate="no"><summary>${bi('Which rating?','星级从哪里来？')}</summary>
+  <p>${bi('On 15 December 2026, all 293 recipe IDs in the Guide’s five-star web selection matched this index. The editor’s score applies to the linked recipe only. Reader votes are a separate measure.','2026 年 12 月 15 日核对过一次，官网编辑评为 5 星和 5+ 的 293 个配方编号，本站都能查到。分数跟着具体版本走。读者投票另算。')}</p>
+  <p>${bi('The 2013 book contributes 112 five-star recipes. Fifty-one also have an online selection, leaving 354 distinct entries. Choose an edition to read its own measures.','第 11 版书里还选了 112 款五星酒，其中 51 款也在官网入选。两份目录合起来是 354 款。同名酒的用量有时不同，切换书版和官网就能比。')}</p>
+  ${ext(source,bi('Check the current selection','看官网现在的入选名单'))}</details>`
+}
 function starPage(scope){
  starScope=starViews.some(v=>v[0]===scope)?scope:'all';
  const title=`<div class="starsTop"><div><div class="kicker">${a('catalog','Recipe index')} <i>/</i> Difford’s Guide</div>
  <h1 translate="no">${bi('Five stars &amp; up','五星及以上')}</h1>
- <p translate="no">${bi('Drinks open on the original Atlas recipe. Choose Print or Online for that specific version.','默认打开最初收录的配方。想看 Difford 的用量，选「第 11 版」或「官网」。')}</p><div class="versionShelf">${versionLink()}${a('variations',bi('Nine variations · 4½ ★','另读九款改编方 · 4½ ★')+ic('up'),'minor','translate="no"')}</div></div></div>`;
+ <p translate="no">${bi('Drinks open on the original Atlas recipe. Choose Print or Online for that specific version.','默认打开最初收录的配方。想看 Difford 的用量，选「第 11 版」或「官网」。')}</p>${starProvenance()}<div class="versionShelf">${versionLink()}${a('variations',bi('Nine variations · 4½ ★','另读九款改编方 · 4½ ★')+ic('up'),'minor','translate="no"')}</div></div></div>`;
  const tabs=[['All','全部'],['5+','5+'],['Print','第 11 版'],['Online','官网'],['Both','两版都有']];
  return title+`<div class="starFilters"><nav class="edTabs" translate="no" aria-label="${bi('Which edition','选择版本')}">${starViews.map(([k,l],i)=>a('stars'+(k==='all'?'':'/'+k),bi(...tabs[i])+' <small>'+starRefs.filter(v=>starOK(v,k)).length+'</small>','',k===starScope?'aria-current="page"':'')).join('')}</nav>
  <div class="starTools"><label class="inSearch">${ic('search')}<input type="search" id="starQuery" placeholder="Name or ingredient" aria-label="Search five-star drinks" value="${e(starQuery)}"></label>
@@ -11603,6 +11724,7 @@ function restoreSearchPosition(){
 // The back button should return to the printed row you just left. Only a number
 // is attached to browser history. Queries live here until this tab is reloaded.
 const readingPlaces=new Map();
+let herbOrigin=null,herbReturn=null;
 let placeId=Date.now(),returningTo=0;
 window.addEventListener('popstate',ev=>{returningTo=ev.state?.atlasLeaf||0});
 const placeRoutes=new Set(['','main','room','season','set','atlas','index','trails','versions','variations','catalog','drinks','classic','journal','original','amaro','glasses','bottles','stars','finder','bars','techniques','prep','pairings','ice-lab','sip','cinema','frameworks','guide','botanicals','explore','pantry','batch','creators','collection','tonight','compare']);
@@ -11620,7 +11742,11 @@ function leavePlace(el,event){
  if(id==='room')value.roomTest=roomTest;
  if(id==='pantry')value.stockQuery=$('#pantrySearch')?.value||'';
  if(id==='batch'&&!bGet(key))value.batchFilter=batchQuery;
- if(id==='botanicals'&&!plantMap.has(key))value.botany={...herbState};
+ if(id==='botanicals'&&!plantMap.has(key)){
+  value.botany={...herbState};
+  if(el.classList.contains('plantEntry'))herbOrigin=value
+ }
+ if(id==='botanicals'&&el.classList.contains('botBack')&&herbOrigin&&href==='#'+encodeURI(herbOrigin.page))herbReturn=herbOrigin;
  if(catalog)value.shelf={listFilter,frameFilter,searchText};
  if(id==='prep'&&key!=='n')value.prepSearch=pnQuery;
  if(id==='finder')value.finder={...finderState};
@@ -11635,8 +11761,9 @@ function leavePlace(el,event){
  try{history.replaceState(state,'')}catch{}
 }
 function returningPlace(page){
- const p=walkReturn?.path===page&&walkReturn.place||readingPlaces.get(returningTo);
- returningTo=0;
+ const p=walkReturn?.path===page&&walkReturn.place||herbReturn?.page===page&&herbReturn||readingPlaces.get(returningTo);
+ returningTo=0;herbReturn=null;
+ if(!page.startsWith('botanicals/'))herbOrigin=null;
  if(!p||p.page!==page)return null;
  if(p.batchFilter!==undefined){batchQuery=p.batchFilter;bPrev=page.split('/')[1]||'index'}
  if(p.botany)Object.assign(herbState,p.botany);
@@ -15248,7 +15375,7 @@ function plantPrint(h){
  const glint=(d,w=1.6)=>line(d,w,pale);
  const oval=(x,y,r,t,f,w=1.3)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${t}" fill="${f}" stroke-width="${w}"/>`;
  const group=(x,y,a,z,art)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${z})">${art}</g>`;
- const place=(points,build)=>points.map(([x,y,a,z=1],i)=>group(x,y,a,z,typeof build==='function'?build(i):build)).join('');
+ const place=(points,build)=>points.map(([x,y,a=0,z=1],i)=>group(x,y,a,z,typeof build==='function'?build(i):build)).join('');
  const stem=(d,tint=green,w=3.3)=>line(d,w)+line(d,w-1.9,tint);
  const sprout=(fill=green,type='smooth')=>{
   const shapes={
@@ -15345,8 +15472,28 @@ function plantPrint(h){
    path(k==='fingerroot'?'M-8-28Q0-43 6-26Q11 27 1 51Q-9 42-8-28Z':'M-7-31L7-31L9 34L-6 34Z',i%2?c:'#ae753c')+
    line('M-3-29L-2-8M3-11L4 20M-3 2L-1 26',1.1)+glint('M1-25L0-11')+(k==='licorice'?oval(1,34,7.5,4,'#e7cb7a'):''))
  }else if(k==='rhubarb'){
-  art=place([[34,52,-16,.94],[57,45,2,.98],[79,47,19,1]],i=>group(0,-7,1,.96,sprout(green,'lobe'))+
-   path('M-4-8L4-8L7 48L-6 51Z',i%2?'#ac4852':'#c26058')+glint('M0-4L2 40',1.5)+line('M-5 44L7 43'))
+  // The aperitivo entry concerns the root. The pink kitchen stalk belongs on the market page.
+  const cut=(x,y,a,z)=>group(x,y,a,z,path('M-22-10Q-7-25 16-11L23-7L23 5Q12 18-14 16L-23 8Z','#9c5635')+
+   oval(0,-5,22.5,14.5,'#d79c5b')+oval(0,-5,13.9,9,'#eab875',1)+
+   group(0,-5,0,1,seq(12,i=>group(0,0,i*30,1,line('M0-2L1-8',1.22,'#a15a38'))))+glint('M-14-11L-10-14M-16 4L-10 6'));
+  art=group(49,53,40,1,path('M-21-29Q-10-41 20-30L24-8L18 7L18 28L10 33L-9 30L-23 14L-18-2Z','#b76b40')+
+   line('M-15-15L-8-3L-10 9M-1-19L3-4L-3 8L2 21M11-17L13-1L9 5M-17 13L-11 19M13 11L12 23')+
+   cut(0,-25,2,.95)+glint('M-15-14L-12-7M6 11L9 19'))+
+   cut(82,67,-20,1.05)+cut(62,91,12,1.11)
+ }else if(k==='horseradish'||k==='chicory'||k==='dandelion'||k==='elecampane'){
+  const hot=k==='horseradish',blue=k==='chicory',yellow=k==='dandelion';
+  const bulb=hot?
+   path('M-16 0Q-11-8 14-1L13 25L6 41L5 64L-5 78Q-3 58-10 41L-8 31L-14 19Z',c):
+   yellow?path('M-7 0L11 0Q5 40-4 52L-6 76L-9 66L-7 50L-8 32Z',c):
+   path('M-12 0L13 1Q17 24 4 41L-3 68L-5 52L-15 64L-7 36L-14 20Z',c);
+  art=group(hot?54:55,hot?27:43,hot?21:13,1,
+   hot?place([[0,3,-58,.44],[0,3,8,.5],[2,1,49,.47]],()=>sprout(green,'lobe')):
+    place([[0,0,-70,.72],[0,0,65,.88],[0,0,26,.73],[0,-3,-30,.71]],()=>sprout(green,yellow||blue?'tooth':'smooth')))+
+   group(hot?54:55,hot?27:43,hot?21:13,1,bulb+line('M-7 6L4 7M-4 16L7 16M-6 25L1 26M-4 37L1 36M-5 48L-2 47')+
+    glint('M-5 10L-5 13M-3 20L-3 23')+(hot?'':line('M-8 25L-19 36L-21 46M4 33L14 42L10 56M-7 39L-20 52')))+
+   (hot?group(83,84,-18,1,oval(0,0,18,13,'#ceb886')+oval(0,-4,18,13,'#fff3d8')+oval(0,-4,12,7.5,'#f4e6c1',1.05)):
+    yellow||blue?stem('M61 47Q70 29 84 30')+rosette(88,28,.91,12,'',blue?'#8b94be':'#efba2d'):
+     line('M62 44Q78 42 81 62L79 88L74 92M64 51Q75 55 71 84M42 53L27 72L28 90L20 96',2.3,'#8e6239'))
  }else if(k==='wasabi'){
   art=group(61,60,23,1,place([[0,-23,-50,.69],[0,-28,0,.63],[0,-20,48,.68]],()=>sprout('#719041','heart'))+
    path('M-18-21Q1-27 15-20L16-4L12 1L15 10L11 14L8 33L3 49L-4 48L-11 28L-13 5L-19-5Z','#8ca44b')+
@@ -15366,11 +15513,86 @@ function plantPrint(h){
   art=stem('M47 107L61 34')+sideLeaves('slim')+seq(5,j=>seq(j+1,i=>group(62+(i-j/2)*11,19+j*10,12,1,berry(i%2?c:'#a34843',6))))
  }else if(k==='paprika'){
   art=path('M11 79Q29 71 41 54Q48 40 67 41Q87 49 106 78C82 94 44 94 11 79Z',c)+line('M31 78Q41 70 46 59M56 48L61 45M80 74L88 77M62 72L68 68M41 81L52 79M22 94H96')+glint('M35 71L44 58M51 52L56 48',2.2)
- }else if(k==='iris'||k==='hibiscus'||k==='ylang'||k==='honeysuckle'||k==='kewra'){
-  const iris=k==='iris',long=k==='ylang'||k==='honeysuckle'||k==='kewra';
-  art=branch+sideLeaves(iris||long?'slim':'smooth')+
-   rosette(61,43,1.33,iris?3:long?6:5,iris?'M0-1Q-19-14-8-24L-4-22L0-26Q15-26 11-9L7-2Z':long?'M0-2Q-3-12-6-12Q-12-20 2-26Q0-19 5-16Q9-7 0-2Z':'M0-2Q-17-8-13-20L-8-19Q-5-28 6-23Q19-19 7-6Z')+
-   (iris?group(61,43,60,.95,rosette(0,0,1,3,'M0 0Q-23-19 0-30Q21-12 0 0Z','#aa9bc7')):k==='hibiscus'?stem('M62 43L95 21','#e8b858',2.8)+oval(97,20,4,4,'#edb23d'):'')
+ }else if(k==='jambu'||k==='thistle'||k==='safflower'){
+  const bulb=k==='jambu',pink=k==='thistle';
+  art=branch+sideLeaves(bulb?'smooth':'tooth')+group(61,46,11,1,
+   bulb?path('M-5 16Q-24 9-11-18C-4-33 6-27 11-15Q24 15 4 17Z',c)+oval(0,-19,9.5,8,'#9a4834')+
+    line('M-7-6L-5-7M3-10L5-9M-2-1L1-2M7 2L9 3M-7 10L-5 11M3 9L6 8')+glint('M-11 3L-10-2M-5-19L-3-21'):
+   path('M-1 24Q-21 21-19-10L-8 0L-4-13L5-2L16-10Q22 14-1 24Z','#889447')+
+    seq(10,i=>group(0,6,(i-4.5)*8,.89+(i*5%9)*.025,path('M0 0Q-4-16-3-30L0-42L3-29Q4-12 0 0Z',i%3?c:pink?'#c6769a':'#c95c24',1.13)))+
+    path('M-18-4L-8 7L-4-6L3 7L15-3Q19 19-1 24Q-18 21-18-4Z','#879744')+glint('M-12 11L-9 15'))
+ }else if(k==='red-clover'||k==='white-clover'){
+  const red=k==='red-clover';
+  const trefoil=stem('M0 0V-9','#788a4b')+place([[0,-7,-67,.85],[0,-7,68,.85],[0,-8,0,.92]],(i)=>sprout(i?'#86a04f':'#788939','round')+glint('M-10-17L-1-25L8-17',2.8));
+  art=stem('M44 106Q55 77 62 32')+group(52,93,-16,.81,trefoil)+group(55,78,64,.91,trefoil)+
+   group(62,37,10,1,oval(0,0,20,red?24:20,red?'#ae617a':'#cbbb89')+
+    seq(4,i=>seq(i%2?4:3,j=>group((j-(i%2?1.5:1))*9,-14+9*i,(j-1.5)*28+i*7,.86,path('M0 10Q-12-3-3-13Q4-17 7-8Q9 0 0 10Z',c,1.22)+glint('M-3-8L-4-4')))))
+ }else if(k==='elder'||k==='meadowsweet'||k==='bedstraw'||k==='heliotrope'){
+  const flat=k==='elder',curl=k==='heliotrope',star=k==='bedstraw';
+  const heads=flat?[[25,38],[45,29],[66,27],[88,34],[54,45],[75,44]]:
+   curl?[[33,48],[29,33],[44,22],[66,25],[81,39],[72,54]]:
+   star?[[35,55],[67,49],[40,36],[81,34],[58,21]]:
+    [[33,56],[63,58],[86,43],[47,35],[67,35],[57,24]];
+  art=stem('M44 107Q55 78 59 55')+sideLeaves(flat?'tooth':star?'slim':'broad')+
+   (curl?stem('M56 68Q108 22 50 23Q16 22 32 47'):place(heads,(i)=>line(`M0 0L${56-heads[i][0]} ${67-heads[i][1]}`,1.62)))+
+   place(heads,i=>oval(-10,-6,5.2,5,c)+oval(9,6,5,5,c)+rosette(0,0,.46+i%2*.055,star?4:5,'',i%3?c:star?'#e2ab39':curl?'#9f91bf':'#efe6c9'))
+ }else if(k==='osmanthus'||k==='mimosa'||k==='immortelle'||k==='tansy'){
+  const tree=k==='osmanthus',airy=k==='mimosa',paper=k==='immortelle';
+  const pts=tree?[[26,56],[36,41],[36,64],[48,53],[65,33],[83,24],[83,46],[74,56],[94,36]]:
+   airy?[[23,47],[41,37],[61,50],[65,27],[81,40],[92,59],[73,64]]:
+   paper?[[35,46],[66,24],[84,49],[57,55]]:[[28,42],[62,21],[47,40],[88,34],[76,53]];
+  art=stem('M48 106Q61 69 55 38M56 72L34 54M55 61L85 40')+
+   (tree?place([[51,93,64,1.32],[56,76,-59,1.19],[51,90,-28,.9],[56,58,-15,1.09]],i=>sprout(i%2?'#688042':green,'smooth')):airy?
+    place([[51,92,68,1.15],[50,93,-58,.81]],i=>line('M0 0L0-46',1.8)+seq(6,j=>group(0,-6*j,0,1,group(0,0,48,1,needle(16))+group(0,0,-53,1,needle(16))))):
+    sideLeaves(paper?'slim':'lobe')+place(pts,i=>line(`M0 0L${55-pts[i][0]} ${67-pts[i][1]}`,1.6)))+
+   place(pts,i=>tree?rosette(0,0,.52,4,'M0-3Q-16-11-9-21Q0-28 9-21Q16-12 0-3Z'):paper?
+    rosette(0,0,.64,12,'','#e4a347')+rosette(0,0,.46,9):
+    oval(0,0,airy?10:11,airy?10:7.7,c)+glint('M-7-2Q-4-6 0-5')+line('M-2 2L-1 3M5-2L6-1M3 4L4 3'))
+ }else if(k==='hibiscus'){
+  art=group(44,59,-23,.92,
+   path('M-4 32L-1 53L7 51L4 30Z','#708336')+path('M0 35C-29 20-24-8-29-26L-10-11L-6-42L7-18L25-36L21-7Q29 27 0 35Z',c)+
+   path('M0 35Q-27 21-31 0L-15 8L0-28L12 6L32-13Q28 18 0 35Z','#ac4140')+
+   line('M-15 10Q-5 15 0 32M15 5Q14 17 0 32M1-15L0 28')+glint('M-21-12L-18 1M3-8L6 7M9 18L6 23'))+
+   group(87,72,26,.73,path('M0 35Q-19 26-30-18L-12-4L0-36L12-5L29-22Q20 27 0 35Z',c)+
+    path('M0 35L-12-5L1-14L12-4Z','#b14742')+glint('M-22-5L-15 8M3-6L4 8'))
+ }else if(k==='lavender'||k==='heather'||k==='hyssop'||k==='anise-hyssop'){
+  const lav=k==='lavender',heath=k==='heather',tall=k==='anise-hyssop';
+  const points=lav?[[34,107,-9,.81],[40,109,10,1.01],[44,106,33,.83]]:heath?[[38,108,-3,.84],[41,107,29,.98]]:[[45,111,12,.94]];
+  art=(lav||heath?'':sideLeaves(tall?'tooth':'slim'))+
+   place(points,i=>stem('M0 0L0-93','#80844f',2.85)+
+    (lav||heath?place([[0,-7,-38],[0,-18,36]],j=>needle(25+j*5,'#818e5f')):'')+
+    seq(lav?7:tall?11:8,j=>group(j%2?-5:4,-52-(lav?7:tall?4.4:6)*j,j%2?-30:29,1,
+     heath?path('M-4 4Q-13-3-5-7L-4-11L0-9L4-11L4-7Q10 2 2 5Z',c)+glint('M-4-2L-3-5'):
+     lav?path('M1 6Q-7 1-5-7L-1-11Q10-7 4 5Z',j%3?c:'#766599',1.2)+glint('M-2-3L-1-6'):
+     rosette(0,0,tall?.43:.4,5,'',j%2?c:'#ae93c8'))))
+ }else if(k==='honeysuckle'||k==='tuberose'||k==='kewra'){
+  const honey=k==='honeysuckle',palm=k==='kewra';
+  const points=honey?[[55,63,-53,.83],[55,60,42,.91],[55,61,7,1.07]]:
+   [[56,74,-62,.85],[58,68,46,.89],[58,54,-43,.74],[61,46,53,.77],[62,41,3,.67]];
+  art=branch+sideLeaves(honey?'broad':'slim')+(palm?
+   place([[54,90,-46,.82],[53,91,52,.87],[54,85,33,1],[56,82,-15,1],[55,85,13,1.14]],
+    i=>path('M0 0Q-13-28-3-67Q13-26 0 0Z',i<2?'#a6af56':c)+line('M0-4L-2-47')):
+   place(points,i=>path('M-2 0Q0-24-10-30Q-21-39-9-38L-3-33Q-11-44 0-45L4-36Q16-44 13-31Q3-21 2 0Z',i&&honey?'#ecc66b':c)+
+    line('M0-4L1-28M1-28L-4-33M1-28L7-35')+(honey?line('M0-29L-10-49M0-31L3-51M1-31L11-48',1)+oval(3,-50,2,1.5,'#d9a63d'):'')+glint('M-6-30L-10-34')))
+ }else if(k==='narcissus'||k==='chamomile'||k==='jasmine'||k==='rose'||k==='neroli'||k==='orange-blossom'||k==='mallow'){
+  const trumpet=k==='narcissus',tea=k==='chamomile',star=k==='jasmine',rose=k==='rose',oil=k==='orange-blossom',pink=k==='mallow';
+  const petal=star?'M0-5Q-12-7-9-16Q-8-25 3-28Q0-22 5-16Q10-5 0-5Z':
+   trumpet?'M0-4Q-17-12-1-28Q18-15 0-4Z':
+   pink||rose?'M0 0Q-23-20-9-27Q-5-29 0-26Q10-32 13-22Q18-10 0 0Z':'';
+  art=branch+sideLeaves(trumpet?'slim':tea?'lobe':rose||pink?'tooth':'smooth')+
+   (tea?stem('M51 85L30 56M53 76L89 60')+rosette(33,56,.79,13)+rosette(90,58,.78,13)+rosette(62,30,1.04,13)+oval(62,30,10.4,10,'#dc9e2e')+glint('M55 27L58 24'):
+    rosette(61,43,star?1.14:oil?1.37:pink?1.12:1.27,trumpet?6:rose?7:5,petal,oil?'#f9e9c4':c)+
+    (trumpet?rosette(60,45,.8,6,'','#eeca48')+oval(61,45,10,9,'#bc7028')+glint('M54 44L55 40'):
+     rose?rosette(60,43,.87,5,petal,'#d77e81')+rosette(60,42,.52,4,petal,c)+line('M55 40Q69 31 67 46Q60 53 57 46L62 42'):
+     pink?seq(5,i=>group(61,43,72*i,.95,line('M0-3L0-26M1-9L7-20M-1-10L-7-19',1.6,'#aa5660'))):
+     star?stem('M48 85L88 49M47 85L23 51')+rosette(89,53,.7,5,petal)+rosette(23,49,.6,5,petal):
+     oil?seq(9,i=>group(61,43,40*i,1,line('M0-4L0-13',1.36,'#b7843b')+oval(0,-13,1.15,1.7,'#d79a43',.64))):
+     stem('M51 70L32 41M54 56L85 34')+group(23,35,-46,.6,oval(0,0,13,21,c)+line('M0 17L9 1'))+rosette(90,30,.71,5)))
+ }else if(k==='iris'||k==='ylang'){
+  const iris=k==='iris';
+  art=branch+sideLeaves('slim')+
+   rosette(61,43,1.33,iris?3:6,iris?'M0-1Q-19-14-8-24L-4-22L0-26Q15-26 11-9L7-2Z':'M0-2Q-3-12-6-12Q-12-20 2-26Q0-19 5-16Q9-7 0-2Z')+
+   (iris?group(61,43,60,.95,rosette(0,0,1,3,'M0 0Q-23-19 0-30Q21-12 0 0Z','#aa9bc7')):'')
  }else if(k==='aloe'){
   art=place([[55,93,-62,.8],[53,90,-34,1],[62,94,41,1.1],[65,92,72,.72],[59,97,3,1.15]],i=>path('M-5 0L-10-23L-8-22L-8-43L-6-40L-2-65L5-44L7-47L9-26L12-30L10-9L5 0Z',i%2?c:'#8d9d58')+glint('M-3-10L-5-22M-4-28L-3-36',2))
  }else if(k==='thyme'||k==='wild-thyme'||k==='marjoram'||k==='oregano'){
@@ -15379,6 +15601,90 @@ function plantPrint(h){
    place([[63,30,-22],[65,31,60],[58,45,-48],[59,47,60],[54,62,55],[55,61,-29],[49,76,-88],[46,87,91],[34,40,-33],[35,41,14],[42,59,-51],[68,73,17],[80,65,59],[63,77,94]],
     i=>group(0,0,0,(plump?.48:.36)+.018*(i%3),sprout(c,k==='thyme'?'slim':'round')))+
    (wild?rosette(69,18,.49,5,'','#d7a3b3')+rosette(86,58,.41,5,'','#d7a3b3'):k==='marjoram'?oval(66,17,5,8,'#a8a66c'):'')
+ }else if(k==='makrut'){
+  // Petiole and blade read together even in the little ingredient index.
+  const double=(tint)=>path('M0 0C-17-14-11-27-1-31C-17-39-15-55 0-70C17-56 16-40 2-31C15-26 13-9 0 0Z',tint)+line('M0 1Q-3-13 1-31Q-3-45 0-62M0-15L-7-22M0-38L8-48M0-45L-8-54')+glint('M4-12L7-19M-8-43Q-10-51-7-53');
+  art=stem('M44 108L61 55M53 85L34 67')+group(50,87,-25,1,double('#819447'))+group(55,73,36,1.12,double(c))
+ }else if(k==='basil'||k==='sakura-leaf'||k==='sage'){
+  const herb=k==='basil',wide=k!=='sage';
+  const herbLeaf=fill=>wide?sprout(fill,k==='sakura-leaf'?'tooth':'broad')+line('M-2-22Q5-22 10-33M-2-17Q-10-17-13-26',.84):
+   path('M0 0C-14-9-16-52-3-54C13-58 13-14 0 0Z',fill)+line('M0-2Q-6-22-2-48M-3-17L-9-26M-3-24L4-34M-3-33L-8-40')+glint('M-9-31L-9-37M2-11L5-21');
+  const set=herb?[[54,90,-53,1.22],[54,91,65,1.14],[59,58,-62,.95],[61,58,49,1.04],[60,49,1,.84]]:
+   wide?[[51,91,-24,1.65],[57,85,44,1.47]]:[[48,99,-33,1],[52,90,59,1.14],[55,74,4,1.23]];
+  art=stem('M46 108Q60 80 61 49')+place(set,i=>herbLeaf(i===1?herb?'#659043':wide?'#a49b43':'#a7b294':c))
+ }else if(k==='spearmint'||k==='peppermint'||k==='apple-mint'||k==='balm'||k==='water-mint'){
+  const apple=k==='apple-mint',lemon=k==='balm',water=k==='water-mint',pep=k==='peppermint';
+  const tint=water?'#587641':c;
+  const mintLeaf=fill=>apple||lemon?
+   path('M0 0Q-10 2-11-5Q-20-6-17-13Q-23-18-17-24Q-20-31-12-33Q-10-40-4-38Q-1-44 4-39Q12-40 13-33Q21-30 18-24Q24-17 18-13Q19-6 13-6Q9 2 0 0Z',fill)+
+    line('M0 0Q-3-18 0-34M0-8L-10-15M-1-12L11-20M-1-20L-11-28M-1-24L8-31')+glint('M-5-8L-12-12M5-10L12-14'):
+   sprout(fill,'tooth');
+  const points=pep?[[53,87,-47,1.19],[55,86,55,1.14],[59,54,-57,.9],[61,52,32,.98]]:
+   water?[[53,93,51,1.07],[53,92,-55,1.03],[58,68,-49,.71],[59,68,61,.68]]:
+   apple?[[56,91,-46,1.18],[55,91,49,1.14],[56,57,0,1]]:
+   lemon?[[56,85,-50,1.17],[54,82,54,1.07],[51,53,-39,.78],[54,53,31,.78]]:
+   [[47,98,-51,.88],[49,96,56,1.34],[53,72,-45,1.17],[55,70,43,.96],[58,52,13,.96]];
+  art=stem(lemon?'M62 109L51 43':apple?'M56 108L55 40':'M41 109Q55 95 62 39',pep?'#8d4256':tint,3.9)+
+   place(points,i=>mintLeaf(i%3===1?(apple?'#9dac87':pep||water?'#648548':lemon?'#a2ad50':'#88a94b'):tint))+
+   (water?place([[44,34,-8],[76,32,0],[60,20,15],[62,40,11],[48,21,11]],i=>rosette(0,0,.48,5,'',i%2?c:'#b49bba')):'')
+ }else if(['fish-mint','hoja-santa','violet-leaf','sassafras','sorrel'].includes(k)){
+  const fish=k==='fish-mint',big=k==='hoja-santa',violet=k==='violet-leaf';
+  const blade=fill=>k==='sassafras'?
+   path('M0 0Q-12-6-13-15Q-20-18-18-33Q-10-34-9-27Q-7-49 0-50Q10-50 8-25Q15-36 20-30Q22-19 12-14Q12-7 0 0Z',fill)+line('M0 0L0-45M0-12L-14-28M0-11L16-26'):
+   k==='sorrel'?path('M0 0L-11 6Q-9-13-14-21Q-17-35 0-48Q17-35 14-21Q9-13 11 6Z',fill)+line('M0 3L0-44M0-17L-10-26M0-10L9-21'):
+   sprout(fill,'heart')+line('M0 0Q-13-5-13-17M0 0Q13-5 13-17',1,fish?'#9f4c4d':dark);
+  art=stem('M50 108L58 85M54 98L37 71M55 94L72 73',fish?'#954455':'#628447')+
+   place(big?[[56,96,8,1.99]]:violet?[[51,87,-55,.94],[61,87,51,1.06],[55,60,5,1.05]]:
+    [[41,81,-23,1.25],[64,87,27,1.39]],i=>blade(i?fish?'#759044':c:fish?'#825043':big?c:'#80a152'))+
+   (fish?group(57,38,0,1,stem('M0 35L0 1','#98574e')+rosette(0,0,.68,4,'','#fcf1d9')+oval(0,-7,3.6,10,'#e4ad42')):'')
+ }else if(k==='cilantro'){
+  art=stem('M47 109Q63 65 62 21M51 97L34 68L18 55M35 73L35 39M56 80L88 57M59 63L40 41M61 51L80 39',c,3.55)+
+   place([[39,76,-59,.82],[37,69,-18,.95],[61,51,-43,.72],[61,45,8,1.01],[63,47,63,.9],[70,72,19,.72],[73,71,69,.97]],(i)=>
+    path('M0 0L-9-5Q-23-5-16-13Q-20-22-9-17L-4-14L-9-23Q-12-31-4-28Q0-37 5-29Q15-31 9-21L5-12Q17-22 18-16Q25-8 11-7Z',i%3?c:'#8fa94c')+line('M0 0L-1-24M-1-3L-12-12M2-4L13-12')+glint('M-6-22L-6-25'))
+ }else if(k==='culantro'||k==='ramsons'||k==='indian-bay'||k==='bamboo'||k==='verbena'||k==='rau-ram'||k==='tarragon'){
+  const garlic=k==='ramsons',bay=k==='indian-bay',rough=k==='culantro',lemon=k==='verbena',tarr=k==='tarragon';
+  const lance=(i)=>{
+   const tint=i%3===1?'#869949':c;
+   const blade=rough?'M0 0Q-8-6-7-21L-11-26L-8-27L-11-39L-8-37L-10-51L-7-48L-7-58L-5-56L0-67L6-55L7-57L8-45L11-48L8-33L11-35L8-21L10-23Q9-9 0 0Z':
+    garlic?'M0 0C-17-12-15-40-1-64C15-46 17-20 0 0Z':
+    bay?'M0 0C-23-20-10-46-1-65C15-42 18-14 0 0Z':
+    lemon||tarr?'M0 0Q-11-17 1-67Q10-22 0 0Z':'M0 0C-17-17-7-49 3-68Q18-15 0 0Z';
+   return path(blade,tint,1.4)+line('M0-3L0-57')+(bay?line('M0-5Q-15-29-2-56M1-4Q14-23 1-55',1.35):
+    k==='rau-ram'?path('M-8-37L0-31L8-35L7-30L0-23L-8-30Z','#814238',0):
+    garlic?line('M-2-7Q-15-25-4-48M2-6Q15-21 4-42'):'')+glint('M-3-16L-4-28',1.27)
+  };
+  const pts=bay?[[47,98,-19,1.24],[57,95,38,1.16]]:garlic?[[50,98,-28,1.13],[58,102,29,1.28],[59,103,-4,1.34]]:
+   rough?[[58,101,-43,1.04],[63,102,39,1.11],[57,102,-15,1.32],[59,104,9,1.26]]:
+   lemon?[[47,92,-41,.95],[48,86,78,.94],[55,63,-41,.83],[56,61,60,.96],[57,60,7,.85]]:
+   tarr?[[48,89,-51,.75],[51,85,62,.89],[55,70,-37,.82],[56,67,61,.84],[59,54,-9,.74],[60,48,30,.75]]:
+   k==='bamboo'?[[52,60,-52,.79],[52,58,6,.74],[55,60,80,.83],[55,62,126,.98],[49,61,215,.86]]:
+   [[49,89,-38,.91],[50,82,58,1.03],[58,64,-21,.94],[60,50,52,.76]];
+  art=stem(bay||garlic||rough?'M50 107L55 89':k==='bamboo'?'M24 101L53 58L74 27M28 90L37 96':'M41 108L63 36',k==='rau-ram'?'#a9554b':c,3.3)+place(pts,lance)
+ }else if(k==='chives'||k==='pandan'||k==='hay'){
+  const hay=k==='hay',chive=k==='chives';
+  const blades=chive?6:hay?8:5;
+  art=seq(blades,i=>group(47+5.8*i,101-(i%3)*4,hay?(i-3)*4+4:chive?9+5*(i%4):(-2+i)*10,1-i%3*.089,
+   chive?path('M-3 0L-4-91L2-93L3 0Z',i%2?'#577a3a':c)+oval(-1,-91,3,1.75,'#b8c568',1.14)+glint('M-1-8L-2-23'):
+   hay?line('M-2 1L-5-73L-10-88',3.5,'#956537')+line('M-2 1L-5-73L-10-88',1.6,'#e7ca82')+line('M-5-64L1-90'):
+   path('M-5 0Q-8-72-3-94Q5-90 6-1Z',i%2?'#819448':c)+line('M0-6L-3-82')+glint('M-3-11L-4-45')))+
+   (chive?'':path('M38 78Q58 72 83 79L82 86Q61 81 37 85Z',hay?'#9d7147':'#acbd68')+line('M58 81L76 94M59 81L45 91',1.4))
+ }else if(k==='gyokuro'||k==='sencha'||k==='rooibos'){
+  const red=k==='rooibos',shade=k==='gyokuro';
+  const leaves=red?[[45,102,-30,.95],[44,101,24,.68]]:shade?[[45,86,-32,.98],[48,84,41,1.06],[47,81,4,1.23]]:[[39,95,-35,.81],[48,76,56,1.06],[53,57,-38,.79],[54,54,17,.83]];
+  art=stem(red?'M23 71L44 41M35 59L25 38':'M34 101Q50 87 57 53',red?'#a55c34':c,3.2)+
+   (red?place([[27,73,-39],[30,68,61],[34,60,-16],[35,55,47],[40,52,15],[39,49,-32],[43,45,76],[43,46,-18],[42,45,6]],i=>needle(27+i%3*5,i%2?'#a8482d':c)):
+    place(leaves,i=>group(0,0,0,1,sprout(i===1?shade?'#728444':'#97ad42':c,'slim')+line('M-2-12L2-16M-2-23L-6-28M-2-30L1-35',.85))))+
+   seq(red?21:14,i=>group(53+(i*11%45),101-(i*9%23)-(i%5<2?9:0),i*49%180,.78+i%3*.14,
+    line('M0-12L1 10',3.4,dark)+line('M0-12L1 10',1.5,i%4?c:red?'#d37c43':shade?'#54805a':'#9fba56')))
+ }else if(k==='rosemary'||k==='pine'||k==='mugo'){
+  const herb=k==='rosemary',short=k==='mugo';
+  art=stem('M34 108L70 25M42 90L34 50M59 52L79 44','#876747',4.6)+
+   (herb?seq(10,i=>group(41+3*i,91-7*i,22,1,
+    group(0,0,-31,1,needle(29-i*.8,i%3?c:'#9ba57f'))+group(0,-1,33,1,needle(27-i*.7,i%3===1?c:'#66834d'))))+
+    place([[36,60,-45],[36,60,16],[34,54,-19],[34,51,-38],[40,84,-47],[39,72,-56],[72,45,67],[74,44,44]],i=>needle(20+i%4,c)):
+    place([[40,89,-50,.89],[43,87,76,.79],[33,56,-18,.85],[52,66,-37],[59,51,22],[72,45,58,.72],[67,33,7,.68]],
+     i=>seq(short?6:4,j=>group(0,0,-33+j*(short?14:17),1,needle((short?22:31)+i%3*4+j*.6,j%3?c:'#899754'))))+
+     (short?group(77,67,63,.75,oval(0,0,14,22,'#a1633c')+seq(3,i=>line(`M-11 ${-9+7*i}l7 5l7-5l8 5`))):''))
  }else if(k==='dill'||k==='rocket'||k==='parsley'||k==='celery'||k==='rue'){
   const dill=k==='dill',rocket=k==='rocket';
   art=place([[50,103,-31,.89],[56,106,4,1],[57,103,34,.84]],i=>
@@ -15386,16 +15692,46 @@ function plantPrint(h){
    (dill?seq(7,j=>group(0,-27-j*6,j%2?40:-45,1,needle(22+j*1.8,c)))+group(0,-57,4,1,needle(38,c)):
     place([[0,-31,-50,.65],[0,-34,46,.64],[0,-48,-50,.5],[0,-49,45,.45],[0,-51,0,rocket?1.01:.86]],(j)=>sprout(c,k==='rue'?'round':k==='celery'?'tooth':rocket&&j===4?'slim':'lobe'))))
  }else if(s==='citrus'){
-  const ovalFruit=['lemon','bergamot'].includes(k),flesh=k==='blood-orange'?'#b44735':k==='yuzu'?'#f0c761':k==='bergamot'?'#e8d35e':c;
-  const slice=oval(0,0,29,28,c)+oval(0,0,25,24,'#fff0c7',.96)+seq(8,i=>group(0,0,i*45,1,path('M0-3L-8-20Q0-24 8-20Z',flesh,.66)))+glint('M-5-18L-4-13M13 10L16 10');
-  art=stem('M54 32L58 15')+group(56,20,88,1,sprout())+group(46,56,ovalFruit?34:-8,1,
-   (ovalFruit?path('M-6-34Q-3-42 5-36C38-29 37 23 6 33Q0 44-6 34C-39 21-36-23-6-34Z',c):oval(0,0,34,30,c))+
-   glint('M-23-9Q-21-16-14-19M-23-3L-24 1',2.3)+line('M-19 12l1 1M-9 19l2 1M-6-22l5 2M-12-10h1',1.25,'#916830'))+
-   group(78,77,n%21-12,k==='shikuwasa'?.8:1,slice)
+  const ovalFruit=k==='lemon'||k==='bergamot',rough=k==='yuzu'||k==='bitter-orange';
+  const flesh={'blood-orange':'#b44735',yuzu:'#eed471',bergamot:'#e8d35e',kabosu:'#dbd980',shikuwasa:'#edb750',lime:'#bed476',amanatsu:'#edb353'}[k]||c;
+  const slice=oval(0,0,29,28,c)+oval(0,0,25,24,'#fff0c7',.96)+seq(8,i=>group(0,0,i*45,1,path('M0-3L-8-20Q0-24 8-20Z',flesh,.8)))+
+   glint('M-5-18L-4-13M13 10L16 10')+(k==='kabosu'||rough?place([[1,-11,0],[-7,-8,-40],[-7,10,48]],()=>oval(0,0,1.6,3.7,'#f8e8af',.86)):'');
+  const fruit=(x,y,a,z)=>group(x,y,a,z,
+   (ovalFruit?path('M-6-34Q-3-42 5-36C38-29 37 23 6 33Q0 44-6 34C-39 21-36-23-6-34Z',c):
+    rough?path('M-29-12Q-27-25-15-26Q-13-32-4-29Q0-34 9-30Q21-32 27-21Q36-17 33-6Q39 6 31 15Q33 20 21 23Q16 31 6 28Q0 34-11 29Q-23 30-25 22Q-36 18-32 9Q-37-3-29-12Z',c):
+    oval(0,0,34,30,c))+
+    glint('M-23-9Q-21-16-14-19M-23-3L-24 1',2.3)+line('M-19 12l1 1M-9 19l2 1M-6-22l5 2M-12-10h1',1.25,'#916830')+
+    (rough?line('M-13 5l1 1M-6-4l3-1M-2 11l1-1M17-17l2 1M12-5l2-1M-20 16l3 2M-1-14l3-1',2,'#9b661e'):''));
+  const twist=path('M11-23Q-23-23-19 0Q-15 13 15 15L12 28C-31 28-35 15-31-11Q-27-37 13-36Z',c)+
+   path('M11-23Q-14-19-9-4Q-6 4 14 6L15 15Q-20 10-19-4Q-20-23 11-23Z','#fae1a0')+path('M15 15Q32 11 22-4Q19-6 26-11Q49 6 26 21L12 28Z',c)+glint('M-25 0Q-25-12-18-17M-12 16L2 19');
+  if(k==='shikuwasa')art=group(45,34,43,.85,sprout())+fruit(34,47,-9,.78)+fruit(78,44,12,.84)+group(57,81,-20,1.02,slice);
+  else if(k==='bergamot')art=group(56,23,84,.95,sprout())+fruit(51,60,9,1.14)+group(78,77,28,.84,slice);
+  else if(k==='bitter-orange')art=fruit(48,46,-6,1.07)+group(61,75,-12,1.18,twist);
+  else if(k==='lemon')art=group(51,22,82,.94,sprout())+fruit(46,58,34,1.13)+group(79,82,25,.79,twist);
+  else if(k==='kabosu')art=group(57,38,49,.9,sprout())+fruit(76,52,13,.87)+group(45,71,33,1.27,slice);
+  else if(k==='amanatsu')art=fruit(57,48,12,1.23)+group(79,81,17,.91,slice)+group(37,82,-31,.87,slice);
+  else art=stem('M54 32L58 15')+group(56,21,90,1,sprout())+fruit(46,56,-8,rough?1.12:1)+group(78,77,n%21-12,k==='lime'?.95:1,slice)
  }else if(s==='bark'||s==='wood'){
-  const roll=s==='bark'&&k!=='cinchona';
-  art=place([[31,87,30,.95],[39,97,50,.95],[58,102,33,1.05]],i=>path('M-11 0L-10-76Q1-82 10-77L11 0Z',c)+line('M-5-7L-6-67M-2-18L-2-29M6-6L6-71M1-66L0-74')+glint('M-3-60L-3-39M1-19L1-12')+
-   (roll?oval(0,0,11,6.8,'#db9c5e')+line('M-8 1Q-2-7 7-2Q11 2 3 4Q-6 6-4 0Q0-3 4 0L1 1',1.35):path('M-11 0L-4-7L11-3L11 2L-3 4Z','#d1a066')+line('M-7-2L7 0',.81)))
+  const thin=k==='ceylon',thick=k==='cassia',roll=s==='bark'&&k!=='cinchona';
+  const sticks=({
+   cassia:[[35,92,16,1.02],[63,97,27,1.12]],
+   saigon:[[28,84,14,.88],[50,95,7,.97],[65,89,40,.84],[83,100,13,.93]],
+   korintje:[[46,99,31,1.11],[29,80,32,.95],[71,92,-19,.96]],
+   cinchona:[[58,96,-26,.92],[30,88,32,.96],[47,98,40,.7],[73,94,21,.83]],
+   palo:[[46,89,29,.94],[61,101,27,1.16]],
+   quassia:[[37,87,-21,.84],[27,94,23,.77],[62,95,16,.91],[39,92,58,.86]],
+   cedar:[[38,95,45,1.14],[48,102,52,.88],[20,85,47,.94]],
+   oud:[[51,89,-10,.89],[29,80,42,.73],[62,88,32,.85],[84,84,8,.7]],
+   guaiac:[[33,75,27,.86],[40,87,40,.74],[56,99,28,1.04]],
+   sandalwood:[[31,82,34,.96],[48,98,36,1.09],[47,88,47,.88]]
+  })[k]||[[31,87,30,.95],[39,97,50,.95],[58,102,33,1.05]];
+  const rough=k==='cinchona'||k==='oud'||k==='quassia';
+  const face=thin?oval(0,0,12,8,'#eac085')+oval(0,0,9.9,6.1,'#e2b274',1)+place([[-5,-1,33],[4,-1,-9],[0,3,90]],i=>oval(0,0,i===2?2:3.64,i===2?4:3.17,'#ac6b3a',.83)+line('M-2 0L1-1',.95)):
+   thick?path('M-12 0Q-13-11 0-10Q12-10 12 0L8 2Q7-6 0-6Q-8-6-7 2Q-5 5 0 2L3 7Q-9 13-12 0Z','#d68f4f'):
+   roll?oval(0,0,11,6.8,'#db9c5e')+line('M-8 1Q-2-7 7-2Q11 2 3 4Q-6 6-4 0Q0-3 4 0L1 1',1.35):
+   path('M-11 0L-4-7L11-3L11 2L-3 4Z','#d1a066')+line('M-7-2L7 0',.81);
+  art=place(sticks,i=>path(rough?'M-11 0L-9-31L-13-32L-9-64L-5-61L-4-78L7-75L10-66L8-35L12-27L11 0Z':'M-11 0L-10-76Q1-82 10-77L11 0Z',c)+
+   line(rough?'M-2-13L-5-29L0-36L-1-47M5-20L3-37M4-54L2-62':'M-5-7L-6-67M-2-18L-2-29M6-6L6-71M1-66L0-74')+glint('M-3-60L-3-39M1-19L1-12')+face)
  }else if(s==='frond'){
   const feathery=['dill','southernwood','davana','mugwort','wormwood'].includes(k);
   art=branch+seq(7,i=>{
@@ -15429,6 +15765,23 @@ function plantPrint(h){
   else if(s==='button')art+=rosette(63,39,1.21,13)+rosette(63,39,.72,9);
   else if(k==='borage')art+=rosette(63,40,1.33,5,'M0-2Q-11-9-2-25Q11-11 0-2Z')+oval(63,40,8,8,'#4e4650');
   else art+=rosette(62,38,1.23+(n%8)*.025,s==='daisy'?13:5+n%4)+(s==='rose'?rosette(62,38,.78,7):line('M53 63L25 39')+rosette(25,38,.68,s==='daisy'?12:5));
+ }else if(k==='caper'||k==='allspice'||k==='sansho'){
+  const bud=k==='caper',twig=k==='sansho';
+  const seeds=[[28,39,8],[61,26,-33],[89,47,58],[32,75,-20],[66,63,26],[82,93,-42],[55,93,14]];
+  art=bud?place(seeds.slice(0,6),i=>group(0,0,0,1-i%3*.07,stem('M0 11L2 22')+
+   path('M-1 15Q-21 8-8-13Q5-26 14-4Q21 13-1 15Z',c)+path('M-1 15Q-11 1 9-12Q25 9-1 15Z','#8d9146')+
+   line('M-12-5Q-7-5-2 1M4 12Q1 0 12-3')+glint('M-7-9L-4-13'))):
+   twig?stem('M23 99L64 51M50 67L79 76M32 88L29 53')+place([[33,65,-33],[32,73,-54],[46,74,53],[47,78,-6],[64,72,49],[80,77,25],[77,94,-9],[96,85,51]],i=>berry(i%3?c:'#a1a748',9))+
+    group(54,60,48,1,stem('M0 0L0-56')+seq(7,i=>group(0,-9-i*6,i%2?59:-54,.45,sprout('#78933e','tooth')))):
+   place(seeds,i=>berry(i%2?c:'#98603f',11+i%3)+line('M-4-3L-1-2L0-6L2-3L5-3L3 0L4 4L0 2L-4 3L-3 0Z',1.51))
+ }else if(k==='apple'||k==='amchur'){
+  const apple=k==='apple';
+  art=apple?stem('M50 48Q52 21 40 12','#88643d',5)+group(51,31,65,.93,sprout())+
+   path('M49 38C7 12-3 82 35 99Q45 102 54 99Q70 109 82 87C112 31 75 17 49 38Z',c)+glint('M19 64Q17 43 32 42',3)+line('M35 35Q48 44 65 36M31 86L41 94')+
+   group(81,78,24,1,path('M0-32Q50 0 1 32L-4 9Q4 1-4-13Z','#fff1ce')+line('M2-32Q53-1 2 32',3,c)+oval(6,0,2.79,5.6,'#60321d')):
+   place([[38,53,-36,1.09],[78,45,26,.96],[70,84,77,1.04],[43,71,49,.98]],i=>
+    path('M-6-34Q24-14 4 35L-9 30Q4 7-3-8L-9-25Z',i%2?'#ded687':'#d7ba6e')+
+    line('M-2-27Q17-2 1 31',2.8,'#819242')+glint('M-2-20L1-12M0 20L2 9'))
  }else if(s==='berry'||s==='fruit'){
   art=stem('M36 86Q37 38 70 15M55 30L78 58M44 57L21 61')+group(61,22,91,.96,sprout())+group(52,35,-89,.73,sprout());
   if(s==='berry')art+=line('M43 52L32 58M49 47L54 77M56 49L80 85M42 63L28 82M43 74L43 97',1.76)+place([[32,58,15],[77,61,34],[51,50,-32],[54,76,-17],[29,82,15],[80,85,2],[43,98,-6]],i=>berry(c,10+(n+i)%3,i%4===0));
@@ -15444,6 +15797,20 @@ function plantPrint(h){
    path('M101 45Q91 49 97 61Q102 70 107 59Q109 50 101 45Z','#fae499',1.2)+
    glint('M13 66L17 62M33 34L37 32M56 54L63 50M68 26Q70 21 76 22M89 42L94 44',1.85))+
    group(86,82,-9,.96,coin)+group(74,94,12,1,coin)
+ }else if(k==='greater-galangal'||k==='lesser-galangal'||k==='turmeric'||k==='zedoary'){
+  const fresh=k==='greater-galangal',dry=k==='lesser-galangal',gold=k==='turmeric';
+  const flesh=gold?'#ffb331':dry?'#df9a56':fresh?'#fff1ce':'#e4d6ab';
+  const finger=(i)=>{
+   const tint=fresh?(i%2?'#f2d8a7':'#d7ab77'):gold?'#b97739':c;
+   return path('M-9-30Q-3-42 9-31L10-17L14-9L11 1L13 15L10 25Q2 32-10 26L-14 4L-11-4L-13-19Z',tint)+
+    line('M-12-18Q-1-12 10-17M-11-14Q-2-8 9-13M-11-2Q0 2 11-4M-12 5Q1 12 11 6M-10 16Q0 21 12 14',fresh?2:1.16,fresh?'#a9504f':dark)+
+    glint('M-6-26L-4-30M-8-10L-6-7M-6 10L-6 14')+(i?oval(0,24,11,6,flesh):fresh?path('M-9-28L-4-49L5-37L9-29Z','#d58177'):'')
+  };
+  const here=gold?[[36,56,34,.98],[73,46,56,.99],[76,68,80,.86]]:
+   fresh?[[56,54,13,1.06],[76,57,48,1.04],[43,66,-14,1.25]]:
+   dry?[[35,49,21,.9],[68,54,46,1.18],[67,85,97,.99]]:[[45,57,-19,1.23],[74,44,34,.96]];
+  art=place(here,finger)+(dry?'':place(fresh?[[82,80,-25,1.1],[67,94,6,.96]]:gold?[[37,87,28,.98],[56,95,0,.8]]:[[74,78,29,1.39],[66,95,8,1.1]],
+   i=>oval(0,0,16,10,'#b57341')+oval(0,-4,16,10,flesh)+glint('M-10-7L-6-10M0 1L6-2')))
  }else if(s==='root'||s==='rhizome'){
   if(s==='root')art=place([[47,46,50,.98],[47,42,-24,.82],[47,45,80,.82]],()=>sprout())+
    path('M30 40Q50 33 66 45C54 72 40 70 31 102L29 77L18 93Q25 69 30 40Z',c)+line('M30 52L52 55M27 61L35 62M40 69L48 68M36 45L26 77M29 72L15 75M33 85L44 94');
@@ -15464,12 +15831,27 @@ function plantPrint(h){
  }else if(s==='star'||s==='frill'){
   art=seq(8,i=>group(60,60,i*45+n%12,1,s==='frill'?path('M0-7C-20-15-4-31-8-45Q1-49 3-38L10-43Q17-26 0-7Z',c)+line('M-1-17L-3-34'):path('M0 0Q-19-26 0-49Q20-29 0 0Z',c)+oval(0,-24,6.4,13,'#7f3c21')+glint('M-3-23L-2-31')))+oval(60,60,6,6,c)
  }else if(s==='seed'||s==='resin'){
-  const seeds=s==='seed',small=/mustard|poppy/.test(k),curved=/caraway|kala-jeera|cumin|fennel/.test(k);
+  const seeds=s==='seed',small=/mustard|poppy/.test(k),curved=/caraway|kala-jeera/.test(k);
   const spots=[[23,51,50],[42,34,-37],[68,26,25],[94,37,42],[59,54,53],[80,61,-23],[35,72,-40],[56,88,70],[88,91,-64],[51,106,14],[13,80,8],[104,62,22],[46,56,69]];
-  art=place(spots.slice(0,seeds?small?13:9:8),i=>group(0,0,n*19%87+i*17,.91+i%3*.07,
-   !seeds?path('M-11-4L-5-12L9-9L13 1L7 11L-9 10Z',c)+glint('M-7-5L3-8L8 0M-6 6L0 9'):
-   small?berry(c,5+i%3):curved?
-   path('M-3-13C11-5 5 13-4 13Q3 0-3-13Z',c,1.27)+glint('M2-5L3 2',1.1):
+  const raw=[
+   'M-11-4L-5-12L9-9L13 1L7 11L-9 10Z',
+   'M-8-7L3-12L11-3L8 8L3 10L-10 6Q-14 1-8-7Z',
+   'M-12-2L-3-12L7-8L12-1L8 9L-2 13L-8 8Z',
+   'M-10-4Q-11-8-3-9L10-11Q15-6 10 1L12 7L5 11L-6 11Z'
+  ];
+  const pieces=k==='ambergris'?[[37,49,16,1.69],[76,49,30,1.55],[67,84,48,1.32],[26,82,-57,.91]]:
+   [[22,42,32],[48,32,-29],[80,29,21],[59,57,67],[91,62,-24],[31,70,37],[57,91,29],[89,90,-53]];
+  if(!seeds)art=place(pieces.slice(0,k==='ambergris'?4:5+n%4),i=>group(0,0,12*i+n*5,.83+(n*i+1)%4*.13,
+   path(raw[(i+n)%4],c)+line('M-8 2L-1 6L7 0M-1 6L-1 10',.88)+glint('M-7-5L-1-8L4-7')));
+  else art=place(spots.slice(0,small?13:8+n%2),i=>group(0,0,n*19%87+i*17,.91+i%3*.07,
+   k==='poppy'?path('M1-3Q-2-8-6-5Q-11 3-4 6Q6 9 7 0Q6-5 1-3Z',c)+glint('M-4-3L-5-1'):
+   small?berry(c,5+i%3):
+   curved?path('M-3-13C11-5 5 13-4 13Q3 0-3-13Z',c,1.27)+glint('M2-5L3 2',1.1):
+   k==='cumin'||k==='fennel'?path('M0-14Q13 0 0 14Q-10 0 0-14Z',c)+line('M0-11Q4-3 0 11M-1-8Q-4 1-1 8',.88)+glint('M-2-9L-3-3'):
+   k==='annatto'||k==='nigella'?path('M2-12L8 0L6 8L-4 9L-8 3L-5-4Z',c)+line('M0-7L-1 3L6 6')+glint('M-3-4L-5 1'):
+   k==='fenugreek'?path('M-7-9L5-7L9 5L1 9L-8 5L-9-4Z',c)+line('M5-7L-7 2',1.7)+glint('M-4-6L1-5'):
+   k==='angelica-seed'?oval(0,0,8,12,'#e0c685')+oval(0,0,5,9,'#af8148')+glint('M-1-7L0 5'):
+   k==='sesame'||k==='anise'?path('M0-12Q15 9 0 10Q-14 8 0-12Z',c)+glint('M-3 1L-2-4')+(k==='anise'?line('M0-12L-2-15M0-9Q5 1 1 7M0-1L-1 8'):''):
    oval(0,0,6.2,10.3,c)+glint('M-3-4Q-4 0-2 7',1.2)+line('M1-8Q5 0 1 7',.92)))
  }else if(s==='bulb'){
   art=path('M52 18Q60 30 56 34C10 42 13 91 40 99Q59 104 76 98C104 86 106 45 68 34L70 17Z',c)+
@@ -15478,7 +15860,7 @@ function plantPrint(h){
   art=place([[36,46,-28,.89],[77,44,22,.94],[57,78,56,1]],i=>path(s==='pod'?'M0-33Q33-5 4 33Q-26 18-11-10Z':s==='cone'?'M0-31Q24-19 17 14Q0 37-17 14Q-21-15 0-31Z':'M0-29Q28-1 12 22Q0 29-14 20Q-25 0 0-29Z',c)+line('M-2-21Q-14 0-7 17M1-16Q8 3 1 19M8-10Q12 1 8 9',1.2)+glint('M-6-14L-11-1M-12 4L-10 11'))
  }
  const left=s==='frond'?4:0;
- const space=['celery','dill','rocket'].includes(k)?.792:k==='wasabi'||k==='rhubarb'?.862:s==='grass'||s==='flower'||s==='daisy'||s==='rose'||s==='chilli'||s==='citrus'||s==='leaf'||s==='frond'||s==='button'||s==='bulb'||s==='blade'?.90:.96;
+ const space=k==='rue'?.845:k==='lemon'?.83:['celery','dill','rocket'].includes(k)?.792:k==='wasabi'||k==='dandelion'?.862:s==='grass'||s==='flower'||s==='daisy'||s==='rose'||s==='chilli'||s==='citrus'||s==='leaf'||s==='frond'||s==='button'||s==='bulb'||s==='blade'?.90:.96;
  const drawing=`<svg class="plantPrint" viewBox="-3 -3 126 126" aria-hidden="true" fill="none" stroke="${dark}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${group(60+left,60,n*11%13-6,space,'<g transform="translate(-60 -60)">'+art+'</g>')}</svg>`;
  penPlants.set(h,drawing);return drawing
 }
@@ -15496,6 +15878,235 @@ function kitchenPrint(name){
  return plantPrint(subject)
 }
 
+// Each reading names the three illustrations chosen for comparison, in order.
+const plantReadings={
+ "juniper":[["coriander","pine","angelica"],"Crack a berry and compare the resin with the lighter, sweeter scent of coriander seed.","把杜松子轻轻压开，闻完松脂香，再对比芫荽籽更轻、更甜的柑橘味。"],
+ "coriander":[["cilantro","culantro","orange"],"St. George wok-roasts its coriander for Terroir. Look under the citrus for a warm, earthy note. How much of that smell carries over to a fresh coriander leaf?","圣乔治做 Terroir 金酒时，会用炒锅焙芫荽籽。闻过像橙皮的清香，试着再找一点焙过的土香。换成香菜叶，最先闻到的又是什么？"],
+ "orris":[["iris","violet-leaf","heliotrope"],"The iris flower and the dried rhizome smell quite different. The powdery violet note belongs to the rhizome.","鸢尾的花和干根茎闻起来差很多。像紫罗兰、带粉感的那一部分来自根茎。"],
+ "angelica":[["angelica-seed","celery","vetiver"],"Beefeater lists the seeds and the root separately. Compare the dry spice of the seed with the earthier root.","必富达把籽和根分开列了。籽偏干辛，根里的泥土气息更明显。"],
+ "cardamom":[["black-cardamom","eucalyptus","lemon"],"Green and black cardamom give very different results. The green one is brighter. Black cardamom often carries smoke.","绿豆蔻清亮，黑豆蔻常有烟熏味。换一个，整杯的香气都会变。"],
+ "cinnamon":[["ceylon","cassia","korintje"],"Ceylon cinnamon has many fine layers. Cassia is usually a thicker, stronger-tasting curl of bark.","锡兰肉桂的薄片一层层卷起来，桂皮通常更厚，味道也更冲。"],
+ "cubeb":[["pepper","paradise","long-pepper"],"The little stalk gives it the nickname tailed pepper. Look for the cooling note after the first peppery hit.","看果实后面那条小尾巴，尾椒这个名字就是这么来的。辛味过后有一点凉。"],
+ "paradise":[["cubeb","ginger","pepper"],"Set black pepper on one side and a slice of ginger on the other. Once you can pick out both kinds of heat, try to name the citrus that comes through.","先把它和黑胡椒并排闻，再闻一片切开的姜。两边都有的那股辛香里，如果还透出一点果皮味，就记下它先让你想到哪种柑橘。"],
+ "yuzu":[["shikuwasa","kabosu","orange"],"Does the scent suggest a mandarin until the first sip makes you think of grapefruit? Check the rim again and see how much of that impression came from bitterness.","有时闻着像蜜橘，喝进嘴里却想起了西柚。拿杯子的时候，先闻杯沿，再尝一口，想想那点苦味有没有改变你对果香的判断。"],
+ "sansho":[["kinome","sichuan","lime"],"KI NO BI uses the pepper and its young leaves. Smell for lime in the fruit and green citrus in the leaf.","季之美把山椒和木之芽都列出来了。果实像青柠，嫩叶里的柑橘香更青。"],
+ "sakura":[["sakura-leaf","almond","peach-blossom"],"Roku names the flower and leaf separately. The leaf has a sweeter, hay-like scent.","六的配料里樱花和樱叶分开列。樱叶带一点干草甜香。"],
+ "shiso":[["basil","peppermint","sakura-leaf"],"KI NO BI uses red shiso. Think of a pickled plum, then set aside the salt and the sourness. The cool, spiced leaf is what to look for in the gin.","季之美用的是赤紫苏。若你熟悉紫苏梅，试着从记忆里拿走梅子的酸和盐味，再回去找叶子本身那股带凉意的辛香。"],
+ "wormwood":[["gentian","cinchona","tansy"],"Alta Verde puts wormwood up front. In Cocchi Extra Dry it sits alongside lemon peel and mint.","Alta Verde 里苦艾很突出。到柯奇特干里，旁边多了柠檬皮和薄荷。"],
+ "gentian":[["wormwood","chicory","rhubarb"],"In a gentian aperitif, wait for the orange peel to fade. Time the bitterness on the tongue separately from the dry, earthy smell that returns on the exhale.","喝一口以龙胆为主的开胃酒，等橙皮一类的香气散去。舌上留了多久的苦？呼气时还能不能闻到干草和根茎的土味？这两件事值得分开记。"],
+ "bergamot":[["petitgrain","lemon","yuzu"],"The distinctive citrus in Earl Grey. Compare the peel with petitgrain for the difference between citrus oil and crushed leaf.","伯爵茶里很容易认出的那股柑橘香。和苦橙叶对照闻，果皮油和青叶的区别就很清楚。"],
+ "vetiver":[["patchouli","oakmoss","angelica"],"The roots supply the scent. It can read as dry and smoky or as damp earth, depending on the material.","香气来自根部。有些闻起来干燥带烟，有些更像湿土。"],
+ "ajwain":[["thyme","cumin","savory"],"Start with thyme beside the seeds. Its penetrating herbal smell is a useful clue. Finish with cumin and notice how much earthier it smells.","听名字很容易先想到孜然。把百里香放在旁边闻，常会发现那股又凉又冲的草药气更接近百里香。再回头闻孜然，土味就清楚了。"],
+ "almond":[["bitter-almond","coconut","tonka"],"Divide a little orgeat between equal measures of water. Twist an orange peel over just one. Which smells more like marzipan at the same sugar level?","杏仁糖浆里有好几种让人觉得甜的东西。在两杯清水里加等量糖浆，只给一杯挤一点橙皮油。糖一样多，闻起来更像杏仁糖的是哪一杯？"],
+ "allspice":[["clove","pepper","cinnamon"],"Allspice comes from one fruit. Smell it on its own in warm water before assembling the spices for a punch. Which part of the clove, cinnamon and pepper trio is still missing?","多香果是一种果实。调一壶冬天的热饮前，可以先单独泡一小杯。想想若还要加丁香、肉桂和胡椒，其中哪一样的香气已经够了？"],
+ "anise":[["fennel","hoja-santa","licorice"],"That sweet breath after a bite of anise bread is a good starting point. Fennel seed often brings a greener, stalk-like note alongside it.","吃完带茴芹籽的面包，呼气时那阵甜香最容易认。把它和小茴香对照，留意后者有没有多一点青菜梗的气息。"],
+ "annatto":[["paprika","nigella","turmeric"],"The orange-red colour can make you expect heat. Smell it in an opaque cup and look for a little earth, nut or pepper before you check the colour.","颜色会抢先告诉你这东西很辣。把它装进不透明的小杯里，再闻一点胭脂树籽，像泥土、坚果还是胡椒？留意预期和实际闻到的差别。"],
+ "asafoetida":[["onion","garlic","nigella"],"Think of the distance between the smell of a spice tin and that of a warm bowl of dal. At which point do you start reading the sulphurous edge as cooked onion?","闻过放阿魏的香料盒，再想想一锅刚盛出来的豆子。那股容易被认作葱蒜的气息，在两处有多大分别？尝菜的时候也可以拿这个问题问自己。"],
+ "basil":[["shiso","clove","tarragon"],"Keep a whole leaf aside when making a Gin Basil Smash. Smell it against the finished drink. Can you still find the clove note once the cut-grass smell comes up?","做罗勒金酒酸时，先留一片完整的叶子。酒摇好后交替闻叶子和杯口，看看丁香似的暖香还在不在，还是只剩下切过的青草味。"],
+ "ramsons":[["chives","garlic","onion"],"Place the scent of wild garlic somewhere between chives and a cut clove of garlic. Wait to see which lasts longer, the garlic itself or a softer leafy sweetness.","用细香葱和蒜瓣作两头的参照，试着给熊葱定位。第一下闻到的蒜味和后来浮出来的青草甜香，哪一个更久？"],
+ "black-cardamom":[["cardamom","eucalyptus","grains-of-selim"],"Look for a dry warmth like the inside of an empty black-tea cup. Under the smoke there can be a cool streak of eucalyptus, a glimpse of the green cardamom family.","泡过红茶的空杯和刚打开的黑豆蔻都有一股干暖气。凑近豆蔻再闻，烟味底下有一丝像桉叶的清凉，和绿豆蔻有了联系。"],
+ "kala-jeera":[["cumin","caraway","black-mustard"],"Line up kala jeera, cumin and caraway. Which suggests rye bread and which brings a grill to mind? Those two landmarks make the smoky sweetness easier to find.","用三只小碟分装黑孜然、孜然和葛缕子。哪一种最像黑麦面包，哪一种叫人想到烤肉？等你能分清这两头，再找黑孜然带的一点烟甜。"],
+ "black-mustard":[["white-mustard","horseradish","wasabi"],"Compare a dish made with mustard paste with one finished with toasted whole seeds. A sharp lift through the nose and a warm nutty smell lead to quite different pairings.","把芥末酱和刚烘过的芥籽分开放。前者那一下往鼻子里钻，后者可能更像坚果。记下这道菜用了酱还是整籽，比只写「芥末味」有用。"],
+ "blue-fenugreek":[["fenugreek","hay","almond"],"Ground walnuts give you a way into blue fenugreek. Look for hay around that dry nutty smell, then compare ordinary fenugreek for a much more obvious sweetness.","若你熟悉核桃酱，试着回想磨碎核桃的气味。蓝胡芦巴里有一层相近的干香，旁边多一点干草味。再闻普通胡芦巴，甜香就很显眼。"],
+ "boldo":[["eucalyptus","peppermint","bay"],"In a herbal bitter, start with any familiar trace of mint. A cooler camphor smell with a resinous edge is a reason to add boldo to your list of comparisons.","在一杯草本苦味酒里，先找你熟悉的薄荷感。若那股凉意还带着樟脑和松脂的气味，可以把波尔多叶列进闻香时的对照。"],
+ "borage":[["violet-leaf","basil","sorrel"],"Think of the first ribbon of cucumber peel with a little pale flesh attached. It is a better clue to this delicate green note in gin than the colour of the flower.","想想削黄瓜时第一条皮的味道，尤其是还连着一点白瓤的地方。琉璃苣的青气很淡，用这个印象在成品酒里找，比从花的颜色去猜容易。"],
+ "caper":[["olive","black-mustard","celery"],"Rinse one of two brined capers. The faint mustard note in the rinsed bud helps separate its own flavour from the salt and acidity of the brine.","酸和咸有多少来自浸泡液？把两颗腌刺山柑里的其中一颗冲一下水，再并排尝。洗过的那颗若还有芥菜似的辛香，就能想象它和橄榄的区别。"],
+ "caraway":[["anise","fennel","fenugreek"],"Pick a seed off a slice of rye bread. Smell it apart from the crumb. Next time you taste a caraway-led aquavit, see which part of that familiar smell travelled with the seed.","一片撒过葛缕子的黑麦面包就够了。先挑下一粒籽，再闻面包心，把两种香气分开记。下次喝到带葛缕子的阿夸维特，会更容易认出是哪一部分。"],
+ "cassia":[["ceylon","cinnamon","saigon"],"The thick curl is a handy clue. Steep cassia and Ceylon cinnamon separately under the same conditions and compare the lingering heat once both cups are warm.","看断面就能认出常见的厚桂皮。用同样的热水和时间分别泡桂皮、锡兰肉桂，放到温热再闻，比较一口咽下后谁的辛辣留得更久。"],
+ "celery":[["lovage","angelica","parsley"],"Hold a cut piece of celery near the rim of a tomato drink, then take it away. Does the tomato seem more savoury? Check that before you reach for celery salt.","做番茄酒时，切一小段芹菜梗放在杯沿旁，先闻一口再拿开。番茄的鲜味是不是更容易察觉了？这个办法也能帮你判断还需不需要芹菜盐。"],
+ "ceylon":[["cassia","cinnamon","korintje"],"Look at the fine layers in a quill. Try it in apple tea and smell the cup again as it cools. Can you still pick out the scent of the apple skin?","薄薄的树皮一层一层卷起。试着在苹果茶里单独用它，凉下来再闻。还能闻见苹果皮的清香，通常就是这杯需要的分量。"],
+ "fish-mint":[["cilantro","shiso","rau-ram"],"Ask two people for their first word before sharing yours. Fish and citrus are both useful answers. Try the crushed leaf again after a moment and see if your own word changes.","有些人一闻就说腥，有些人先闻到柑橘。两种说法都先留着。隔一会儿再闻揉开的叶子，看自己会不会也换一个词。"],
+ "vitex":[["pepper","cubeb","rue"],"A herbal spirit can smell of dry pepper and taste bitter on the first sip. Recording those impressions separately tells you more than a single note of heat.","在辛香的草本酒里找一找干胡椒味。鼻子闻见胡椒，入口却先感觉到苦，这两条线索可以并排写，不必把它们都记成辣。"],
+ "chervil":[["parsley","cicely","tarragon"],"Parsley makes a good foil for the little thread of anise in chervil. Think about a spoonful of egg salad. Which leaf would make the yolk seem lighter?","和欧芹一道闻时，细叶芹里那点茴香似的甜味尤其好找。试着回想一盘刚拌好的鸡蛋沙拉，哪种叶子会让蛋黄吃起来轻一点？"],
+ "chilli":[["paprika","pepper","sichuan"],"Compare the flesh of a bell pepper and a chilli from a little distance. Give the green and fruity notes names of their own before you rate the heat.","切开一只甜椒和一只辣椒，先隔一点距离闻果肉。把青味和果香记下来，过后再说有多辣。这样找替代材料时就多了一种选择。"],
+ "chives":[["ramsons","onion","garlic"],"Snip a few chives onto a spoonful of plain yoghurt. How little of that fresh onion smell does it take to turn the same dairy aroma into something savoury?","试试在一勺冷酸奶上剪一点细香葱。刚剪开时的葱味很轻，跟甜的乳香搅在一起，能让人想到一份咸食。"],
+ "cicely":[["chervil","anise","fennel"],"Separate young grass from sweet anise in your mind. In a fruit dessert that already has anise, would a greener note draw your attention to the flesh or to the skin?","找甜香芹的味道时，把嫩草和茴香分开想。若一份水果甜点里已经有茴香调，想想多一点嫩叶气，会让你更容易闻到果肉还是果皮。"],
+ "clove":[["allspice","cinnamon","nutmeg"],"Set a single clove beside a strip of orange peel. If it buries the orange even at that distance, you know which spice to cut back in your next mulled wine.","把一粒丁香放在一条橙皮旁，先别把它们泡在一起。隔着几厘米都闻不见橙皮，就知道下一锅热红酒该从哪味香料减量。"],
+ "cilantro":[["coriander","culantro","lime"],"Snap a clean stem and smell it apart from the leaves. Someone who finds the leaf soapy may still like the green citrus in the stem. Try them separately with tomato or pineapple.","留一根洗净的香菜梗，掰断后和叶子分开闻。有人觉得叶子有皂味，梗里那点青柑橘却很讨喜。做番茄或菠萝饮料时，可以分别试。"],
+ "coconut":[["pandan","gorse","almond"],"Put a little lime in coconut water and in coconut milk. In which cup is the acid more immediate? In which does coconut hang on after a sip? Texture changes the balance you need.","把椰子水和椰奶倒进两个小杯，各加一点青柠。先看酸味从哪一杯冒出来，再看哪一杯咽下去还留着椰香。换了质地，酸甜也得跟着调。"],
+ "cress":[["black-mustard","rocket","horseradish"],"Try a leaf of cress beside rocket and breathe out through your nose. Notice how quickly the mustard-like lift clears. That timing matters when you choose a leaf for a cold dish.","拿一片独行菜嫩叶和一片芝麻菜并排尝。吞下后慢慢从鼻子呼气，有没有一阵像芥末的辛香？下次要给冷菜提味，可以先想想这股劲要留多久。"],
+ "cumin":[["caraway","kala-jeera","coriander"],"Toast one of two pinches of cumin and let it cool. If a tomato drink smells too much like dinner, try replacing part of the toasted spice with the brighter unheated seeds.","取两小撮孜然，只把一份干焙一下，放凉后再闻。若一杯番茄汁闻起来太像菜，下一次可以先试试少放一点焙过的籽，留一部分生香。"],
+ "curry-leaf":[["makrut","pandan","cumin"],"Smell a fresh curry leaf before it goes into a tempering. Compare the citrus edge with the nuttier aroma in the finished dish. A tin of curry powder makes a revealing third sample.","咖喱叶和咖喱粉闻起来很不一样。把鲜叶的柑橘气记住，再闻一道用它炝过油的菜。坚果似的香味从哪里开始变得明显？"],
+ "epazote":[["rosemary","lime","sage"],"In a bowl of black beans seasoned with epazote, pick out the resinous part against rosemary and the sharper part against lime peel. Each comparison catches a different side.","回想黑豆汤里那股带点松脂味的青气。拿迷迭香和青柠皮作参照，分别去找偏木质的部分和偏柑橘的部分，往往比笼统说「草本」容易。"],
+ "dill":[["fennel","lemon","chervil"],"Try cucumber with dill on one slice and fennel seed on another. One scent may feel like an extension of the cucumber. Does the other stand apart?","一条黄瓜切成两片，一片配莳萝，另一片配茴香籽。前者的清香像不像黄瓜本身的一部分？后者的甜香又是在哪一口显出来的？"],
+ "fennel":[["anise","dill","licorice"],"Chew a fennel seed and notice the green sweetness it leaves. Test a trace each in apple and orange juice. Which fruit makes that sweetness seem like its own?","一粒茴香籽嚼完，嘴里会留一点清甜。想想这股甜若落在苹果汁和橙汁里，哪一杯更容易把它认成果香。下次用相同分量各试一口。"],
+ "fenugreek":[["blue-fenugreek","hay","immortelle"],"A maple-like smell can sit beside a bitter taste. Compare that scent with a nutty Madeira. Does the overlap remind you of syrup, toasted nuts or the spice cupboard?","闻着像枫糖，入口却可能苦。把这两件事分开记，再闻一闻带坚果甜香的马德拉酒。两边让你想起的，究竟是糖浆、炒坚果，还是咖喱？"],
+ "fingerroot":[["ginger","greater-galangal","pepper"],"Start with fresh ginger, then give the drier, medicinal edge of fingerroot a name. Compare it with a peppercorn before you decide how much of that impression is heat.","把生姜当作起点。指姜里若有一股更干、近似药材的香气，先别急着把它归为姜辣。用黑胡椒作第三个参照，再闻一次。"],
+ "gale":[["myrtle","juniper","rosemary"],"In gin, begin with the familiar pine of juniper. Look for something warmer, closer to pepper and balsam. Sweet gale is one reference for that leafy, resinous smell.","在金酒里找香杨梅，先想一片带树脂香的叶子。再从杜松那股熟悉的松针味里，找一点更暖、更接近胡椒和香脂的气息。"],
+ "garlic":[["ramsons","onion","asafoetida"],"Cut one clove from a bulb and roast another. Taste each with plain yoghurt. Does the roasted one bring nuts to mind? Make that comparison before choosing lemon or vinegar.","同一头蒜，切开一瓣，烤熟一瓣。蘸一点原味酸奶试试，后者的甜香能不能让你想起坚果？这个区别会影响你给它配柠檬还是配醋。"],
+ "ginger":[["greater-galangal","galangal","turmeric"],"Slices give you time to catch the lemony top of ginger. Juice brings heat to the front. Hold back a little honey in a Penicillin until you know how long that heat lasts.","同一块姜，薄切了浸，先闻到的是清香。捣出汁来，辣味会更快冒头。做盘尼西林时把蜂蜜留一点，等姜的后劲出来再调。"],
+ "greater-galangal":[["ginger","lesser-galangal","makrut"],"Before the lemongrass and makrut leaf go in, smell a fresh cut of galangal. How much of the lime and pine in the finished broth is already in that pale slice?","切一片南姜，先别和香茅、青柠叶一起下锅。闻一闻浅色的切面，留意有多少青柠和松针的气息本来就长在这片姜里。"],
+ "horseradish":[["wasabi","white-mustard","chilli"],"Try a sauce with horseradish. Where do you notice it first, and where does it disappear first? Compare with chilli. Those are useful directions for seasoning a Bloody Mary.","辣根和辣椒的辣来得不一样。吃一口带辣根的调味酱，记下最先是哪里有感觉，又在哪里最先消退。调血腥玛丽时，这个先后比「辣一点」说得准。"],
+ "hyssop":[["peppermint","boldo","anise-hyssop"],"Let mint stand for coolness and sage for a dry herbal smell. Which comes closest to the note in your liqueur? Bring hyssop into the comparison for what is left.","把薄荷、鼠尾草和牛膝草分开闻。薄荷的凉、鼠尾草的干香，哪一样更接近你刚才在草本酒里闻到的味道？剩下的差别再用牛膝草去比。"],
+ "indian-bay":[["bay","salam","cinnamon"],"Follow the long veins from the base of an Indian bay leaf. Its cinnamon and clove notes can alter a dish quite differently from the bay leaf in a soup pot.","先看叶面从叶柄处伸出去的几条长脉。再闻，若第一反应是肉桂或丁香，换成平常炖汤的月桂叶，就知道为什么这两种叶子不能一比一地换。"],
+ "korintje":[["cinnamon","cassia","ceylon"],"Smell Korintje beside a milky coffee before dusting a little on top. How much sweetness did your nose supply before the spice reached the drink?","做一杯牛奶咖啡，先把肉桂放在杯旁，喝一口再撒少许。闻起来的甜和喝到的甜若不一样，先别忙着加糖。"],
+ "salam":[["indian-bay","bay","makrut"],"For a broth that needs just a whisper of dried leaf and peel, compare salam with makrut lime leaf. The distance between the two is much clearer by scent than by name.","在一碗清汤里想象柑橘叶的味道。若你只要一点像干叶和果皮的气息，就把印尼月桂叶和泰国青柠叶分开闻，差别会比看名字明显。"],
+ "makrut":[["lime","lemongrass","curry-leaf"],"The broad wing on the stalk looks like a second leaf. Smell a torn leaf against a twist of lime over coconut milk. Both can change the aroma without adding juice.","叶柄宽得像第二片小叶。把叶子沿中脉撕开，和一条青柠皮放在两个杯口上。若想给椰奶添香又不加酸，先闻闻这两杯再选。"],
+ "bay":[["indian-bay","salam","california-bay"],"Break a culinary bay leaf into warm water. Check back a few times for the cool edge of eucalyptus and the warmth of clove. Keep the species on your label.","把一片厨房常用的月桂叶掰开，放进温水。隔一会儿闻一次，看看桉叶似的清凉和丁香似的暖味哪一种先出来。记下用的品种。"],
+ "lavender":[["rosemary","violet-leaf","thyme"],"Smell culinary lavender alongside honey water. If the scent reaches you as you lift the glass, try one sip before committing the whole jug to a long infusion.","把食用薰衣草先放在蜂蜜水旁边闻。只要抬起杯子就能闻到，未必还要把花泡进整壶。尝过一口，再决定要让它在嘴里停多久。"],
+ "lemon":[["lime","bergamot","verbena"],"Express a peel over an empty glass and fill it with water. Put juice alone in a second glass. Does the one that smells most of lemon also make your mouth water first?","把柠檬皮挤在空杯上方，再往里倒白水。用另一杯只加几滴汁。两杯都让人想到柠檬，能让嘴里马上生津的却未必是闻着最香的那杯。"],
+ "balm":[["peppermint","verbena","lemongrass"],"Crushed lemon balm can start out like lemon and finish like mint. Compare a leaf on the rim of cold tea with one pressed into it. Which leaves less of a grassy aftertaste?","香蜂草刚揉开像柠檬，过一会儿更像薄荷叶。拿一杯冷泡茶试试，一片叶子夹在杯沿和捣进茶里，哪种做法留下的青草味更少？"],
+ "lemongrass":[["ginger","lemon","makrut"],"Bruise the pale base and smell for lemon peel and ginger. Save a sip of plain coconut water alongside the infusion. Can the aroma alone make you expect a squeeze of lemon?","靠近根部的嫩白茎拍裂后，能闻到柠檬皮和一点姜味。加进椰子水时，先留一口原味作对照，看看香茅会不会让你以为杯里已经挤了柠檬。"],
+ "lemon-myrtle":[["lemon","balm","verbena"],"With a strongly lemon-scented tea, check the sweeter part of the leaf against fresh zest. Which reminds you of the fruit just peeled and which of candied lemon?","如果一杯茶已经有浓浓的柠檬香，先从香桃木叶里找那股甜气。再闻一条鲜柠檬皮，比较谁更像刚剥开的果皮，谁更像糖渍柠檬。"],
+ "verbena":[["balm","lemon-myrtle","lemon"],"Smell a ripe peach beside a verbena leaf, then take the leaf away. If the floral side of the peach goes with it, a single leaf as garnish may be enough.","在桃子旁放一片柠檬马鞭草，先闻一闻，再把叶子拿走。若桃子的花香跟着淡了，用一片叶子作装饰，可能已经够了。"],
+ "lesser-galangal":[["greater-galangal","ginger","long-pepper"],"Against greater galangal, look for a drier resinous note. Keep the smell of pepper apart from warmth on the tongue, and note whether the sample was fresh or dried.","和南姜并排闻，高良姜的辛热里往往多出一点干树脂味。试着把「闻到胡椒」和「舌头发热」分开记，尤其要注明用的是鲜料还是干料。"],
+ "licorice":[["anise","fennel","star-anise"],"Anise can smell sweet before you taste it. With a liquorice tea, notice the sweetness after you swallow. Pause, take a sip of water and see what remains.","茴香闻起来甜，甘草根的甜有时要咽下去才显得长。喝一口带甘草的成品茶，等一会儿再喝清水，留意味道停在哪里。"],
+ "lime":[["lemon","makrut","kabosu"],"Before a Daiquiri, smell an empty glass with a little oil from a twist. Does your fresh juice already have that lift? The acidity and the aroma at the rim can be set separately.","做得其利前，先在空杯上挤一下青柠皮，再把杯子拿远。若刚挤的果汁已经很香，这一道可以省。汁管酸度，杯沿上的皮油还可以单独调。"],
+ "culantro":[["cilantro","coriander","rau-ram"],"Look for the long blades with saw-toothed edges. Set culantro and coriander leaf beside bowls of hot broth. From a little distance, which reaches you first?","叶子狭长，边缘像小锯齿。把刺芫荽和香菜叶分开放在热汤旁，隔开一段距离闻。两边都像香菜，但你可能会先闻到其中一边。"],
+ "long-pepper":[["pepper","vitex","paradise"],"Give long pepper a moment in pear juice. Look for sweet wood on the first sip, then wait before tasting again. Is the heat still building?","胡椒味要等一会儿才上来。用它调梨汁时，第一口先记甜木香，等十几秒再尝第二口。若辣味还在叠加，就别急着补香料。"],
+ "lovage":[["celery","angelica","parsley"],"Compare lovage and celery against a cup of tomato soup. Which leaf makes you think more strongly of stock? The same comparison can guide a savoury drink.","闻着像芹菜，后面多一层暖香。把它和芹菜分别放在番茄汤旁边，比较哪一种更让你想起高汤。做咸味酒时也可以照这个办法选。"],
+ "mahlab":[["almond","bitter-almond","rose"],"In bread scented with mahlab, look for the hint of rose next to marzipan. Compare that memory with the sweet acidity of a fresh cherry. The kernel tells a different story.","在用马哈利樱桃仁烘焙的面包里，找一找杏仁糖旁边那点像玫瑰的气息。再想想樱桃果肉带来的酸甜，和果仁的香气其实离得很远。"],
+ "amchur":[["lime","tamarind","sumac"],"A dusting of dried green mango brings acidity with very little liquid. Try it on cucumber against a squeeze of lime and compare the green fruit left after a bite.","青芒果干磨的粉能带来酸味，又不用多添一勺液体。先在一小块黄瓜上试，和挤青柠汁的那片相比，哪一种吃完还留着青果味？"],
+ "marjoram":[["oregano","thyme","sage"],"Put marjoram and oregano at opposite ends of a roasted tomato. Smell it hot, then taste it warm. Which suits the acidity better, the sweeter herb or the peppery one?","把马郁兰和牛至放到同一片烤番茄的两端。趁热闻，再放到温热时各尝一口，比较甜草香和胡椒味哪一种更合番茄的酸。"],
+ "hoja-santa":[["anise","pepper","sassafras"],"When a hoja santa parcel opens, smell the anise, pepper and root beer notes on the leaf. Taste the fish inside, then check the leaf again. Which aromas made the crossing?","先闻刚打开的叶包料理。叶子上那点像茴香、胡椒和沙士的香气，会有多少留在包着的鱼肉里？尝鱼之前和之后，分别闻一次。"],
+ "mexican-tarragon":[["tarragon","anise","marigold"],"Look for a floral edge to the anise sweetness. A small infusion of each in the same water is a useful first step before swapping Mexican tarragon for French tarragon.","从茴香似的甜味里找一点花香，是把墨西哥龙蒿和常见龙蒿分开的好办法。两者若要互换，先用同样的水各泡一小杯。"],
+ "mugwort":[["wormwood","southernwood","hay"],"Recall the dry, tea-like smell around the rice in a mugwort cake. In a finished bitter, try to separate the herbal smell from the bitterness on your tongue.","吃过艾草点心，可以从米香里回想一下那股像干茶的青苦气。在成品苦味酒里再找它，先把鼻子闻见的草木味和口里的苦分开。"],
+ "myrtle":[["juniper","eucalyptus","gale"],"Compare myrtle with juniper and eucalyptus. A resinous, leafy smell often comes through more clearly than anything you might describe as fruit.","香桃木的名字容易让人想到桃子。先用杜松和桉叶作参照，再回去闻它，带松脂气的绿叶味常常比果香明显。"],
+ "grains-of-selim":[["black-cardamom","pepper","cubeb"],"Which comes first, smoke, a cool edge or pepper? Imagine the spice with grilled pineapple and decide which of those notes the grill has already supplied.","把三种味道按先后排一排。闻到的是烟，接着有一点像薄荷的凉，还是一开始就像胡椒？若要配烤菠萝，先想想还缺其中哪一味。"],
+ "nigella":[["sesame","poppy","onion"],"Pick a few seeds off a flatbread and compare them with sesame. Both may recall toasted nuts. Which also has a hint of onion?","找一块撒了黑种草籽的面包，取几粒和芝麻并排闻。都能让人想到烤坚果，若有一边还带葱香，单写「坚果味」就漏掉了最有意思的部分。"],
+ "nutmeg":[["mace","cinnamon","pepper"],"Grate a little nutmeg over warm milk and try mace in a second cup. Compare the sweet wood and pepper at the rim, then taste again two minutes later.","在两杯温牛奶上，一杯现磨少量肉豆蔻，一杯放肉豆蔻衣。先闻杯口，过两分钟再尝，留意甜木香和辛香在两杯里的次序。"],
+ "mace":[["nutmeg","cardamom","orange"],"Mace wraps the seed that gives us nutmeg. Smell them apart and look for a fresher, almost orange-like spice in mace. Milk makes the distinction easy to check.","同一颗果实，包在种子外面的那层是肉豆蔻衣。和里面的肉豆蔻分开闻，找一找那点接近橙皮的鲜辛感。做奶饮时，这一点差别很有用。"],
+ "olive":[["almond","olive-leaf","caper"],"Try a drop of Arbequina oil beside a brined olive. Sort the almond and green fruit from the texture. In a Martini, account for the brine as a separate ingredient.","尝一滴阿尔贝基纳橄榄油，再尝一颗盐渍橄榄。把青果、杏仁和油脂感分开写，哪一样只在嘴里感觉得到？调马天尼时还得把盐水单独算进去。"],
+ "onion":[["chives","garlic","nigella"],"Taste a Gibson before biting the onion. Take a small bite and taste again. What did the pickle change most, the acidity, the sweetness or the aroma?","一杯吉普森里那颗腌洋葱，带来的也有浸泡液的味道。先尝酒，再咬一小口洋葱，最后回头尝酒。第二口里最明显的是酸、甜，还是葱香？"],
+ "orange":[["bitter-orange","blood-orange","aldehydes"],"Express orange over one side of a Negroni. Sip there, then turn the glass halfway. A big difference is a reason to adjust the garnish before changing the ratios.","挤一条橙皮在内格罗尼上。第一口从有皮油的那侧喝，第二口把杯子转半圈。若两口差别很大，下一次就可以只调杯口，先别动酒的比例。"],
+ "oregano":[["marjoram","savory","thyme"],"Try fresh and dried oregano on warm tomato. If pepper leads in one and fresh grass in the other, they give you two different reasons to choose a drink.","新鲜的叶子和干牛至都放一点在温热的番茄上。干叶若让你想到胡椒，鲜叶却更像青草，两者配同一杯酒时侧重的味道也会不同。"],
+ "kewra":[["pandan","neroli","jasmine"],"In a milk pudding or rice dish scented with kewra, pick out the green flower note. Compare it with pandan leaf. Which one smells more like rice itself?","吃过带露兜树花水的米饭或奶甜点，试着从食物本身的甜香里挑出一点青绿的花香。再闻斑斓叶，看看哪一边更让你想到米饭。"],
+ "pandan":[["coconut","kewra","rice-paddy"],"Smell pandan coconut milk alongside warm rice. Name what they have in common first. The remaining nutty and creamy notes are easier to sort between leaf and coconut.","一碗温米饭旁放一杯斑斓叶泡过的椰奶。先闻杯口，再闻米饭，把两者都有的香气记下来，剩下的才比较容易分给椰子和叶子。"],
+ "paprika":[["chilli","annatto","pepper"],"Sweet and smoked paprika can colour a soup alike. Smell a pinch of each before dressing a glass. Is it a smell you want with every sip or only on half the rim?","甜椒粉和烟熏甜椒粉都能把一碗汤染红，闻起来却差很多。若打算拿来做杯沿，先让客人闻一小撮，再决定要沾满一圈还是只沾半边。"],
+ "jambu":[["sansho","sichuan","chilli"],"In a finished drink with jambú, keep three observations apart. When does your mouth water, when do you feel a tingle, and when do you taste acidity?","金钮扣花最容易记住的是舌上的感觉。若在成品酒里遇到它，把口水增多、舌面发麻和尝到酸味分别记下来。三件事可能几乎同时发生。"],
+ "parsley":[["chervil","cilantro","celery"],"Separate the leaves from the tender stems and smell both beside a cut lemon. Which part is grassier, and which suggests celery? Start a sauce with the part you prefer.","把一小把欧芹里的叶和嫩梗分开。放在切开的柠檬旁闻，有的部分像青草，有的更像芹菜。做酱时想留下哪一种，就先从那部分试。"],
+ "pepper":[["pink-pepper","cubeb","long-pepper"],"Grind black pepper just before serving. At the rim you may catch wood and citrus peel a few seconds before the heat registers on your tongue.","黑胡椒临上桌再磨。离杯口近一些，先闻到的可能是木头和柑橘皮，辣味要到喝进去才明显。"],
+ "peppermint":[["spearmint","apple-mint","water-mint"],"Brew peppermint and spearmint separately and bring both to the same temperature. Which feels cooler in your mouth? Which smells sweeter? Those answers need not match.","胡椒薄荷有个很容易记的地方。嘴里凉了，水的温度却没变。拿两杯同温的薄荷茶，一杯用它，一杯用留兰香，分别记下哪杯更凉、哪杯更甜。"],
+ "pink-pepper":[["rose","pepper","tasmanian"],"Crush a berry and smell the papery skin. Rose and resin give you one route into strawberry. Black pepper, with its drier bite, suggests another.","用指腹压破一颗，先闻外皮。若想到的是玫瑰和松脂，试着把它放在草莓旁闻。和黑胡椒一样叫胡椒，两者配草莓的理由却各有意思。"],
+ "pomegranate":[["sumac","hibiscus","blood-orange"],"Taste the juice before you make grenadine. Acidity can make your mouth water while astringency leaves it feeling tight. If the syrup still tastes dry, which sensation remains?","做红石榴糖浆前，先尝鲜榨汁。酸会让嘴里生津，涩却让口腔发紧。若糖加过以后仍觉得干，先分清还剩哪一种感觉。"],
+ "poppy":[["sesame","pumpkin","nigella"],"Recall a slice of lemon poppy seed cake. Set the tiny crunches aside for a moment. Is the smell that remains closer to sesame or to pumpkin seed?","回想柠檬罂粟籽蛋糕。把蛋糕里细碎的脆感搁在一边，剩下的香味更接近芝麻还是南瓜籽？咀嚼时的声音也会影响你选的词。"],
+ "pumpkin":[["sesame","almond","nigella"],"Take half a batch of pumpkin seeds off the heat when they first smell fragrant. Toast the rest a little longer, cool both, then compare with the same black coffee.","同一把南瓜籽，焙到刚出香就拨出一半，另一半多等片刻。放凉后配同一口黑咖啡，比较哪一种能把咖啡里的坚果味衬得更清楚。"],
+ "rice-paddy":[["cumin","cilantro","lemongrass"],"In a Vietnamese sour soup, smell the surface first and then a single leaf of rice paddy herb. When do you catch the warmer cumin note behind the lemon?","喝越南酸汤，遇到这味香草，可以先闻一口汤面，再捞起一小片单闻。柠檬气息容易认，孜然似的暖香要到哪一步才清楚？"],
+ "rocket":[["cress","black-mustard","pumpkin"],"Split some rocket between two plates. Add toasted seeds to one and pear to the other. Does the leaf seem nuttier on one plate and more mustard-like on the other?","芝麻菜有两处很有意思，一处像坚果，另一处像芥末。拿同样的叶子，一份配烤籽，一份配梨。看看两种搭配分别让哪一处更明显。"],
+ "rose":[["pink-pepper","jasmine","mallow"],"Dilute a drop of culinary rosewater in a little water. Add that solution a few drops at a time to lychee juice. Find the point where the flower gets a name of its own.","荔枝汁本来就有花香。把一滴食用玫瑰水调进一小杯清水，再把这杯水一点点加进荔枝汁。在哪一口，你开始清清楚楚地喝到玫瑰？"],
+ "rosemary":[["pine","juniper","epazote"],"Taste the gin and tonic before clipping rosemary to the rim. The two share a pine note. Can you still make out the juniper once the herb is in place?","迷迭香碰上金酒，最容易盖掉的恰好是两者都有的松针味。先喝一口原酒调的金汤力，再把一小枝夹在杯沿，看看还分不分得清杜松。"],
+ "rue":[["bitter-orange","wormwood","sage"],"In a finished rue liqueur, look for a suggestion of orange peel. Once you taste the sharp bitterness, does the peel seem closer to fresh orange or marmalade?","闻一杯带芸香的成品利口酒，先留心橙皮似的气息。入口以后再找那点辛和苦，想想刚才闻到的果皮究竟像新鲜的橙，还是像果酱里的橙。"],
+ "safflower":[["saffron","hay","chamomile"],"Compare the colours of safflower and saffron infusions in white cups, then smell them in opaque ones. Can you still find the honey note the colour led you to expect?","同样一抹金黄，红花和藏红花的香味差得很远。用白瓷杯看颜色，再换不透明的杯子闻。先前凭颜色猜到的蜂蜜香还在吗？"],
+ "saffron":[["safflower","hay","vanilla"],"Over warm milk, look first for hay and honey. If you notice a metallic edge as the milk cools, did it arrive at the rim or after you swallowed?","温牛奶很适合闻藏红花。端起来先找干草和蜂蜜，放温再尝。若有一点像金属的气息，记下是在闻的时候出现，还是咽下去才察觉。"],
+ "sage":[["rosemary","lavender","hyssop"],"Think of sage fried in butter, then smell a fresh leaf. For a drink inspired by that dish, which smell do you want most, cool sage or nutty browned butter?","记住黄油里煎过的鼠尾草，再闻一片鲜叶。若想把这股香气挪到酒里，先弄清楚自己惦记的是叶子那阵清凉，还是黄油受热后的坚果香。"],
+ "sassafras":[["vanilla","star-anise","hoja-santa"],"Vanilla, anise and warm wood can blur together in root beer. Use sassafras as a scent reference and see how many of those parts you can name in a commercial soda.","沙士的味道里，香草的甜、八角的辛和木香很容易连成一片。这里借檫木作闻香参照，尝一口市售沙士，看看你能把其中几样分开。"],
+ "savory":[["thyme","oregano","pepper"],"Use plain white beans to compare savory with thyme. Season one side of the plate with each herb. Where do the beans themselves taste sweeter?","一小碟白豆很适合比较香薄荷和百里香。各撒在一边，少放调味料，看看豆子本身的甜味在哪一边更清楚。"],
+ "sesame":[["pumpkin","coconut","cacao"],"Chew a few toasted seeds before a sip of coffee. If the roast is what brings the two together, you may want far less body than a spoonful of sesame paste would give you.","咖啡配芝麻，容易一上来就试厚重的芝麻酱。先拿几粒烤芝麻嚼过，喝一口咖啡。值得留下的若是那点焙香，就不一定需要整勺酱的稠度。"],
+ "sichuan":[["sansho","jambu","pink-pepper"],"The citrus smell of the husk arrives before the familiar tingle. For a drink built around orange peel, decide how much you want of each effect.","花椒壳里的柑橘香，往往在舌头感觉到麻之前就能闻到。把这两件事分开想，做一杯以橙皮为主的酒时，你希望花椒帮哪一边？"],
+ "southernwood":[["wormwood","mugwort","lemon"],"Imagine a strip of lemon peel beside wormwood and mugwort. Southernwood can open with the brightness of that peel before you notice the bitter herbal smell.","在苦艾和艾蒿旁边想一条新鲜柠檬皮。南木蒿给人的印象有时就落在这里，先是清亮的柠檬气，后面才认出一股带苦味的草木香。"],
+ "star-anise":[["anise","fennel","licorice"],"If star anise usually means a braise to you, try a single point in warm pear juice. Remove it as soon as you can pick it out and notice the liquorice sweetness.","平常炖肉闻惯了八角，换到温梨汁里再闻，那股像甘草的甜气就很突出。先把八角掰成一瓣，泡到刚能认出来就取出。"],
+ "sumac":[["pomegranate","amchur","lemon"],"Season one side of a spoonful of yoghurt with culinary sumac and the other with lemon. Which leaves a little red-fruit dryness? Look for the same distinction on a glass rim.","拿一勺原味酸奶，半边撒食用漆树果粉，另一半挤柠檬。都能提酸，哪一半咽下以后还留着一点红果的涩？这个差别放在杯沿上也尝得出来。"],
+ "tamarind":[["amchur","pomegranate","lime"],"Dilute tamarind pulp before sweetening it. Dates and dark sugar on the nose can give way to a sharp sip. Taste the mixture with dark rum before setting the syrup measure.","一小勺罗望子浆兑水，先别加糖。闻起来像黑糖或椰枣，喝下去可能酸得很。若改配深色朗姆，先尝过两者合在一起的甜感，再决定糖浆用量。"],
+ "tarragon":[["anise","chervil","mexican-tarragon"],"Remember the anise note in a rich tarragon mayonnaise. Try a single leaf with pear juice. Does the same aroma feel much more assertive without the fat?","做过龙蒿蛋黄酱，就会记得奶油般的厚度里那一点茴香味。想把它移到梨汁里，可以先只用一片鲜叶，看看少了油脂以后，香气会不会太抢。"],
+ "tasmanian":[["pink-pepper","pepper","juniper"],"Name the dark fruit first, then wait before scoring the pepper heat. If it catches up only on a second sip, that interval is part of the pairing.","先记下让你想到哪一种深色浆果，过一会儿再给辣度打分。若第一口只有果香，第二口却越来越热，那段间隔本身就是搭配时要留意的地方。"],
+ "thyme":[["wild-thyme","savory","ajwain"],"Compare the sharpness of thyme with a few ajwain seeds. Move a sprig of thyme away from roasted lemon a little at a time. How far back before you smell the warm peel again?","闻一闻百里香，再闻印度藏茴香。两者都带着一点胡椒似的锐气。一小枝百里香放在烤柠檬旁边，挪远一些，什么时候又能闻清柠檬皮了？"],
+ "tonka":[["almond","hay","vanilla"],"A fragrance reference for the overlap of almond, hay and vanilla. Keep it out of drinks.","只做闻香参照，注意杏仁、干草与香草香气重合的部分。请勿入杯。"],
+ "turmeric":[["ginger","zedoary","pepper"],"Fresh turmeric looks bright and can smell remarkably earthy. Compare a slice with ginger before deciding whether a drink needs more heat or more of that root flavour.","切开鲜姜黄闻一闻，颜色很亮，香气却容易让人想起土壤。拿一片生姜作对照，就能判断一杯姜汁饮料里少的是辛辣还是这股根茎味。"],
+ "vanilla":[["tonka","benzoin","cinnamon"],"Split a glass of plain milk. Scent one half with culinary vanilla, add no sugar to either and let someone shuffle them. Which has vanilla? Is it also the one you rate sweeter?","拿一杯牛奶分成两份，只给其中一份添一点食用香草精。两杯都不加糖，请人换一下位置再尝。你能认出有香草的那杯吗？你觉得更甜的也是它吗？"],
+ "saigon":[["ceylon","cassia","clove"],"Hold back a plain cup of milk tea before adding Saigon cinnamon. Does the woody spice accentuate the dry finish of the tea? Try a shorter steep next time if it does.","泡一壶奶茶，先留出一杯原味。加越南肉桂的那杯里，浓厚的木香有没有把茶叶的涩衬得更明显？若有，下次先缩短香料的浸泡时间。"],
+ "rau-ram":[["cilantro","fish-mint","pepper"],"Smell Vietnamese coriander next to ripe pineapple. Look for pepper after the citrus and coriander. What would you miss if you switched to ordinary coriander leaf?","把越南香菜放到一片熟菠萝旁，先闻见柑橘和香菜，最后留意有没有一点胡椒气。若换成普通香菜，最想补回去的会是哪一味？"],
+ "wasabi":[["horseradish","white-mustard","water-pepper"],"Notice how quickly wasabi reaches the nose. A sip of plain water afterwards makes it easier to tell if the green aroma outlasts that rush.","尝山葵时，记下那股辛味往鼻子里走得有多快。再用一小口清水收尾，看看青绿的气味能不能比那阵冲劲留得久。"],
+ "water-pepper":[["chilli","wasabi","cress"],"In a sauce seasoned with water pepper, follow the heat. Does it rise like wasabi, or stay on the tongue like chilli? The delicate green smell gives little warning.","水蓼让人想到一片很嫩的青叶，入口却可能很辛。若在酱汁里尝到它，留意这股辣更像山葵冲进鼻子，还是像辣椒留在舌头上。"],
+ "white-mustard":[["black-mustard","horseradish","sesame"],"Try the liquid in a wholegrain mustard before biting through a seed. The vinegar, the mustard heat and the little nutty finish need not arrive together.","尝一小勺带整粒芥籽的调味酱。先尝液体，再咬破一粒籽。醋的锐酸、芥籽的辛和后面的一点坚果味，就比较容易分开了。"],
+ "zedoary":[["turmeric","ginger","fingerroot"],"Use earthy turmeric and spicy ginger as two landmarks. Come back to zedoary for a third impression, a cool edge reminiscent of camphor.","从香气辨认莪术，可以先把姜黄的土味和生姜的辛香记清。再回头闻，找多出来的那一点樟脑似的清凉。"],
+ "angelica-seed":[["angelica","celery","coriander"],"Beefeater names both the seeds and the root. Start with dry, celery-like spice for the seeds and save the earthier comparison for the root.","必富达的配料表把欧白芷籽和根都写了进去。找籽时从芹菜似的干辛香入手，别把所有土香都算在它头上。"],
+ "bitter-almond":[["almond","mahlab","tonka"],"Recall almond cordial or a cherry sweet. Look for that kernel aroma in finished drinks. Keep raw bitter almonds and fruit kernels out of home infusions.","想起杏仁露和樱桃糖里的那股核仁香，就有了很好的参照。这里可以从成品酒里找味道，不要拿生苦杏仁或果核自行浸酒。"],
+ "bitter-orange":[["neroli","orange-blossom","petitgrain"],"Follow the same tree from peel to flower to leaf. Neroli comes from the flowers, petitgrain from leaves and twigs.","同一棵苦橙树，果皮、花、叶闻起来都不同。Neroli 来自花，Petitgrain 来自枝叶。"],
+ "blood-orange":[["orange","bitter-orange","pomegranate"],"Smell the zest in an opaque cup before you see the flesh. Would you still use a red-berry word if you had never seen the colour?","血橙的颜色很容易让人先想到红色浆果。隔着不透明的杯子闻果皮，再看看果肉，试试自己会不会改掉刚才写下的第一个词。"],
+ "kinome":[["sansho","shiso","makrut"],"Kinome is the young leaf of the sansho tree. KI NO BI lists both leaf and fruit. Find the green citrus first. What remains if you set aside the peppery impression?","木之芽是山椒的嫩叶。季之美把两样都列在配料里。闻的时候先认那点青柑橘气，再想想，若拿掉果实带来的椒麻，还剩多少叶香？"],
+ "pine":[["juniper","douglas","spruce"],"The Kyoto Distillery groups red pine with juniper and orris. In KI NO BI, start with the fresh needle scent. Do the resin and the drier wood emerge together?","京都蒸馏所把赤松、杜松和鸢尾根放在同一组。下次闻季之美，可以先找松针里的清气，再比较一下，松脂和干木的味道是不是同时出来的。"],
+ "bamboo":[["sencha","shiso","birch"],"Bamboo leaf shares a group with red shiso in KI NO BI. Think of rice wrapped in bamboo leaf. Set the sweetness of the rice aside and look for a green, tea-like smell.","笹叶和赤紫苏在季之美里分在同一组。若想到竹叶包的米饭，先把米饭的甜香搁在一边，留意叶子和竹梗那点接近茶叶的青气。"],
+ "gyokuro":[["sencha","bamboo","sakura-leaf"],"Roku uses both sencha and gyokuro. The savoury, seaweed-like side is easier to pick out in gyokuro.","六把煎茶和玉露都用上了。玉露里的海苔鲜味会更好认。"],
+ "sencha":[["gyokuro","bamboo","hay"],"Roku names both sencha and gyokuro. Smell the teas side by side for the steamed-leaf note. Look for that aroma in the gin without expecting the full grip of a brewed tea.","煎茶和玉露都在六金酒的配料里。先把两种茶分开闻一遍，记住蒸过的青叶气。喝金酒时找那股香就好，茶汤的涩感未必跟得过来。"],
+ "sakura-leaf":[["sakura","hay","almond"],"Remember the moment you unwrap a sakura mochi. Roku lists both blossom and leaf. That sweet hay scent from the wrapper is a useful clue to the leaf.","吃过樱饼的人，不妨想想刚打开外面那张叶子时的气味。六金酒里樱花和樱叶都有，叶子带来的甜草香，是从记忆里辨认它的一条线索。"],
+ "kabosu":[["shikuwasa","lime","yuzu"],"Nikka puts several Japanese citrus fruits in the same gin. Use lime as a reference for the green edge of kabosu and compare it with the more floral suggestion of yuzu.","Nikka Coffey Gin 把几种日本柑橘用在同一瓶里。先拿青柠皮作参照，闻一闻卡波苏那种偏青的酸香。再想想它和柚子皮的花香差在哪儿。"],
+ "amanatsu":[["orange","bitter-orange","blood-orange"],"Use orange zest, pith and a wedge of grapefruit as separate references. Does sweet peel or the hint of bitter pith make amanatsu easier to place in Nikka Coffey Gin?","用甜橙的表皮、白瓤和一小块西柚做三份参照。甘夏橙里的甜橙气和白瓤似的微苦，哪一种更能帮你认出 Nikka Coffey Gin 里的柑橘调？"],
+ "shikuwasa":[["kabosu","lime","amanatsu"],"Nikka spells the name Shequasar. Start with the sharp lime impression, swirl once and look for a second, more mandarin-like smell in the peel.","冲绳香檬的名字有几种写法，Nikka 的英文介绍用 Shequasar。可以从青柠似的酸香开始找，等酒液在杯里转过一圈，再闻闻有没有橘皮油的味道。"],
+ "apple":[["chamomile","hay","blood-orange"],"Nikka includes apple among all that citrus. Leave the lemon garnish off, smell a fresh ribbon of apple peel and return to the glass. Is that softer fruit easier to find?","Nikka Coffey Gin 的配料里有苹果。柑橘味很足的时候，先别往杯里放柠檬片。闻一闻刚削下来的苹果皮，再回到酒杯，看看能不能认出那点果香。"],
+ "douglas":[["pine","spruce","juniper"],"St. George distills the fir separately. Its bay laurel and juniper are vapor-infused.","圣乔治把花旗松单独蒸馏，加州月桂和杜松子则用蒸汽萃取。"],
+ "california-bay":[["bay","indian-bay","eucalyptus"],"A different species from culinary bay laurel. St. George uses its fresh leaves in the vapor path.","和厨房里常见的月桂叶是不同植物。圣乔治用新鲜叶片做蒸汽萃取。"],
+ "gorse":[["coconut","almond","heather"],"Gorse is one of the Islay flowers in The Botanist. A trace of coconut is worth comparing with marzipan and nectar. A familiar smell need not mean the fruit went into the still.","在植物学家金酒的花草名单里，荆豆花值得单独看一眼。若闻见淡淡的椰香，先和杏仁糖、花蜜这两种印象比一比。闻到椰子不代表配方里加了椰奶。"],
+ "chamomile":[["apple","saffron","mountain-tea"],"Smell chamomile tea hot and again after it cools. Which fades first, apple skin, honey or hay? That small test can tell you whether to build a cold drink or a warm one.","拿一杯洋甘菊茶，热的时候闻一次，凉了再闻一次。苹果皮、蜂蜜和干草，谁先退下去？这能帮你决定把茶用在热饮还是冷饮里。"],
+ "apple-mint":[["spearmint","peppermint","balm"],"Treat the apple in apple mint as a scent clue. Smell fresh apple skin, then try to separate the soft fruit note of the mint from its cooling effect.","苹果薄荷里的「苹果」更像一种气味提示。闻一片新鲜苹果皮，再回想薄荷叶的柔甜，试试自己能不能把果香和单纯的凉意分开。"],
+ "spearmint":[["peppermint","apple-mint","water-mint"],"Leave one whole sprig on a Mojito. Sip beside it, then turn the glass. The syrup has stayed put. Did the drink seem sweeter when your nose was nearer the mint?","做莫吉托时留一枝完整的留兰香。第一口贴近叶子，第二口把杯子转过去。哪一口更甜？糖浆用量一滴都没动，变的只有鼻子离薄荷的距离。"],
+ "water-mint":[["peppermint","spearmint","apple-mint"],"The Botanist lists three mints. Start with the leafy sweetness of spearmint, then check for a peppery coolness. Water mint gives you another point of comparison.","植物学家金酒用了三种薄荷。留兰香会给人清甜的印象，苹果薄荷多一点果香。若再闻见一丝近似胡椒的气息，可以和水薄荷对照。"],
+ "wild-thyme":[["thyme","savory","heather"],"If thyme immediately brings a roast to mind, break that memory into pepper, dried grass and tiny flowers. Wild thyme is a good reference for the last two notes in a gin.","若一闻百里香就想起烤肉，试着把胡椒气、干草和小花的气味拆开。野百里香尤其适合拿来比较后两项，想想它们放进一杯金酒里会怎样。"],
+ "birch":[["pine","bamboo","hay"],"Think of a freshly snapped twig beside pencil shavings. Downy birch sits nearer the green, slightly damp wood, with just a trace of resin.","把一截新折木枝的气味和干铅笔屑分开想。毛桦这条线索偏向前者，树皮下有一股潮润的青木味，松脂感只占一点。"],
+ "thistle":[["hay","wood-sage","artichoke"],"In the Islay list, try thistle as a reference for hay and earth. If there is a leafy vegetable note, compare it with artichoke and see where the resemblance ends.","在艾雷岛花草的名单里，这一种可以从干草和泥土气去找。要是杯里有一股像青菜叶的味道，试着拿洋蓟作对照，看看相似之处到哪里为止。"],
+ "elder":[["jasmine","raspberry-flower","rose"],"Taste elderflower liqueur before and after a splash of soda. Does it seem more like blossom or more like lychee and green grape? Use that answer before adding fruit juice.","一口接骨木花利口酒常让人想到荔枝和青葡萄。兑少量苏打水后再闻，这时更像花还是更像果？做气泡酒时用这个办法判断果汁该不该再加。"],
+ "hawthorn":[["meadowsweet","almond","apple"],"The tang of hawthorn fruit is one memory. The faint almond smell of the flowers is another. Label the part you mean before borrowing the flavour for a drink.","想到山楂，很多人先想到冰糖葫芦。这里也留个位置给花的气味。淡杏仁似的花气和山楂果的酸，适合分成两条笔记。"],
+ "bedstraw":[["hay","heather","red-clover"],"Remember the faint sweetness that surfaces after a moment near dry meadow grass. It is a useful starting point for lady’s bedstraw. Save the much stronger honey for last.","干草堆里有一阵淡淡的蜜香，过一会儿才闻出来。若你记得这种味道，就可以拿它和蓬子菜作对照。先闻蜂蜜再找，反而容易漏掉。"],
+ "meadowsweet":[["almond","hay","hawthorn"],"Hold the smells of marzipan and fresh-cut grass in mind separately. Now bring them together. That gives you a starting point for the nectar-like sweetness of meadowsweet.","把杏仁糖和刚割下的青草分开想，再把两种印象合起来。旋果蚊子草那股带花蜜味的甜香，可能就落在这个范围里。"],
+ "red-clover":[["white-clover","heather","hay"],"The Botanist names both clovers. For red clover, keep nectar and sun-dried grass in mind. If all you can pick out in the gin is sweet hay, that is a useful note in itself.","红白三叶草在植物学家的清单里都有。给红三叶草留两个参照，花蜜和晒过的干草。若杯里只能分清一阵甜草香，写到这里就够了。"],
+ "white-clover":[["red-clover","apple-mint","bedstraw"],"Against red clover, try to pick out a younger leaf smell. If both suggest honey, look for the green edge of a newly broken stem.","和红三叶草放在一起时，试着先找白三叶草的嫩叶气。若两者都让你想起蜂蜜，再想想那一口里有没有刚掐断草梗的青味。"],
+ "tansy":[["wormwood","sage","mugwort"],"Use tansy as a reference when a finished gin suggests camphor and bitter herbs. Keep this comparison to the bottled drink.","在成品酒里有时会遇到一股很冲的凉香，闻着像樟脑，尝起来又苦。艾菊是理解这组气味的一个参照，留在成品里认识它就好。"],
+ "heather":[["gorse","hay","chamomile"],"Think past the sweetness of heather honey to the dried flowers and grass that linger after a mouthful. Look for those scents in the gin.","石南花蜜的甜味很容易记住。若想找花本身的气息，先回想吞下蜂蜜后那点干花和草香，再闻杯里的酒。"],
+ "wood-sage":[["sage","thyme","hay"],"Begin with dry wood, earth and leaves. The more obvious camphor note of kitchen sage makes a useful comparison for this differently scented namesake.","名字里也有鼠尾草，可先试着从干木、土壤和草叶去想。厨房鼠尾草里那股明显的樟脑气，在这一项里值得留作对照。"],
+ "spruce":[["pine","douglas","mugo"],"A young spruce tip can suggest citrus zest. Express grapefruit peel into a second glass, then return to the herbal liqueur. Where do the peel and the resin overlap?","云杉芽的青香有时很像柑橘皮。把一条西柚皮挤在另一只杯子里，回头闻原来的草本酒，果皮和松脂重合的地方就容易找了。"],
+ "mugo":[["pine","spruce","myrtle"],"Think of the scent left on fingers after brushing pine needles. A fresh top note fades into balsam. Check which one survives in an empty glass of mountain pine liqueur.","想象揉开松针时手指上留下的气味。有一股很快散去的清气，也有较久的香脂气。闻山松利口酒时，留意空杯里更接近哪一种。"],
+ "eucalyptus":[["peppermint","cardamom","bay"],"In a finished drink, compare the spice of cardamom with the coolness of peppermint. Where would you place the medicinal edge of eucalyptus between them?","在成品酒里找桉叶调，可以先借绿豆蔻和胡椒薄荷比一比。一种有辛香，一种有凉意，桉叶那股近似药香的感觉夹在哪里？"],
+ "rhubarb":[["chicory","gentian","dandelion"],"The root is bitter and earthy. The tart pink stalk used in a syrup tastes very different.","这里说的是大黄根，苦味里带土香。做糖浆用的粉红叶柄则以酸味为主。"],
+ "chicory":[["dandelion","cacao","elecampane"],"SCARLET lists chicory in Radice and Fernet. The other botanicals take one towards citrus and the other towards mint.","绯红的根和费奈特都用了菊苣。一瓶还有柑橘，另一瓶有薄荷。"],
+ "elecampane":[["angelica","chicory","eucalyptus"],"Faccia Brutto’s Alpino includes elecampane, chicory and eucalyptus. Earth and cool camphor can sit close together here. Exhale after a sip and see which stays longer.","Faccia Brutto 的 Alpino 同时用了土木香根、菊苣和桉叶。一口酒里，土味和清凉的药香可能挨得很近。咽下去之后再呼气，看看哪一股留得久。"],
+ "artichoke":[["dandelion","olive-leaf","thistle"],"When tasting Carciofo, give the vegetable and nutty notes a chance before writing down the bitterness. Smell the full glass, then the empty one. Which words change?","喝 Carciofo 时，若只记一个「苦」字，很容易漏掉洋蓟里那点青菜和坚果味。可以先闻酒，喝完再闻一次空杯，看看两次记下的词差在哪儿。"],
+ "dandelion":[["chicory","rhubarb","artichoke"],"Faccia Brutto lists cinnamon and allspice alongside dandelion root in Carciofo. Once you recognise those two warm spices, look underneath them for a drier, earthy note.","在 Faccia Brutto 的 Carciofo 里，蒲公英根旁边还有肉桂和多香果。抓住这两种熟悉的暖香，再把它们放到一边，剩下的干根味就好找了。"],
+ "olive-leaf":[["olive","sencha","bay"],"Think of green tea left to steep a little long. The dry finish makes a closer reference for olive leaf than a salty table olive does.","橄榄叶和盐渍橄榄给人的印象差得很远。想想一杯泡得稍久的绿茶，咽下以后嘴里那点干涩，比橄榄的咸味更适合作参照。"],
+ "iris":[["orris","violet-leaf","mallow"],"Keep flower and rhizome apart in your notes. Start here with fresh petals and a little green air. If you picture a powder compact, turn to orris root.","同是鸢尾，花瓣和根茎在闻香笔记里要分开写。这里先找轻柔的花香和青气。若想到香粉盒，可以翻到鸢尾根那一页看看。"],
+ "peach-blossom":[["sakura","hawthorn","almond"],"Peach blossom on a label can send you looking for ripe fruit. Try the delicate almond edge of cherry blossom as a different way in.","酒标上写着桃花，很容易让人先去找熟桃汁。换个参照，想象樱花里那种极轻的杏仁气，再闻一闻杯口，也许更接近。"],
+ "rockrose":[["labdanum","thyme","sage"],"For rock rose in SCARLET Fiori, start with dry herbs around a softer flower note. Warm leather and amber belong on the comparison page for labdanum, the resin.","把岩蔷薇和它的树脂分开看。花香里那层干草本气息，可以在绯红的 Fiori 里找。要是想到温暖的皮革和琥珀，去闻香料那一栏接着比。"],
+ "mountain-tea":[["chamomile","hay","verbena"],"The last cool sip of Greek mountain tea is a good reference. A little lemon can sit alongside hay and dry herbs. Look for that combination in a floral amaro.","喝过希腊山茶的话，可以把杯底凉下来的茶香记住。它一头接着干草和药草，另一头有一点柠檬气，是在花香苦味酒里找茶味的好参照。"],
+ "marigold":[["mallow","orange","carnation"],"Some flowers have a spicy edge. In Fiori, put the green smell of a crushed flower stem beside the fuller sweetness of jasmine and consider where marigold fits.","花香里有时也带着辛味。闻 Fiori 的时候，试着把万寿菊那种像揉碎了花梗的气息，和茉莉的浓甜放在一起比。"],
+ "mallow":[["chamomile","cornflower","peach-blossom"],"For a faint petal note, start a little farther from the glass and move closer. Do you notice the green smell before the flower? Record the order as well as the names.","花香很轻时，杯口的酒精味容易把它盖住。把杯子放远一点，慢慢靠近。若先闻到青草，后闻到花瓣，把这个顺序也记下来。"],
+ "anise-hyssop":[["hyssop","anise","spearmint"],"SCARLET Menta pairs anise hyssop with several mints. Let the cooling sensation pass, then look for an anise-sweet finish. Fennel in the same bottle gives another possible clue.","绯红的 Menta 里，茴藿香和几种薄荷在一起。咽下以后先让凉意过去，留意有没有像茴香糖的回味。茴香籽也可能让你想到同一种味道。"],
+ "honeysuckle":[["jasmine","elder","heather"],"Separate the impression of nectar from the green smell of a flower stem. That distinction can help you explain why a white flower in a drink reminds you of honeysuckle or jasmine.","忍冬花也叫金银花。把花蜜的甜和花梗的青味分开记，下一次喝带白花香的酒，就能说清它为什么更像忍冬，或为什么更像茉莉。"],
+ "cornflower":[["mallow","chamomile","hay"],"The blue of cornflower is easier to remember than the scent. Think of tea barely steeped. A light dry smell can be a more useful description here than a long list of flowers.","矢车菊最醒目的是蓝色，气味却很轻。想想一杯只泡了片刻的茶。碰到这么淡的花气，能说到这里已经很具体。"],
+ "palo":[["guaiac","incense","cedar"],"For a wood note in SCARLET Fernet, check where lemon peel meets faint smoke. If balsam is all you can name, keep that observation without assigning it to a particular wood.","在绯红的 Fernet 里，找木香可以从柠檬皮和淡烟味交会的地方开始。若只认出一股像香脂的气息，也先照实写下，不用急着判定来自哪一种木头。"],
+ "raspberry-flower":[["apple-mint","elder","peach-blossom"],"The word raspberry can send you looking for tart red fruit in a bitter. Come back to the flower and try a softer memory of sweet green leaves.","树莓花这条线索，先从带甜味的青叶去想。在成品苦味酒里，一闻到树莓两个字就去找红果酸，很容易忽略了配料写的是花。"],
+ "aloe":[["sorrel","gentian","olive-leaf"],"Aloe often brings a watery texture to mind. Set that memory beside the bitter leaf note in the finished amaro. Did any part of the smell make the drink seem lighter?","芦荟常让人想到清凉水润的口感。在成品苦味酒里，试着把这段记忆和实际喝到的苦叶味分开。有没有香气让你觉得酒液变轻了？"],
+ "galangal":[["greater-galangal","lesser-galangal","ginger"],"If a label says only galangal, keep that wording. Pepper, ginger and camphor are useful comparisons. A sip alone is a poor way to identify the exact species.","看到配料表只写 Galangal，先保留这个名字。闻起来像胡椒、生姜还是樟脑，可以分头去比。单凭一口酒，很难判断用的是哪一种良姜。"],
+ "sorrel":[["lemon","aloe","balm"],"Sorrel ties lemony sharpness to a green leaf smell. Name the leaf you think of at the rim before judging acidity on the tongue. The two answers can point in different directions.","酸模那点像柠檬的酸很容易和青叶的香气连在一起。闻杯子时先写下像哪一种叶子，入口才判断酸度。两个答案未必要指向同一种材料。"],
+ "rooibos":[["hay","cinnamon","cacao"],"Cool some rooibos and compare it with black tea. Check honey and wood first, then how dry each leaves your mouth. That is a useful way to choose a base for a long drink.","把一杯南非国宝茶放凉，和一口红茶并排尝。先比蜂蜜和木香，再比喝完以后口腔有多干。调长饮时，这比只看茶汤的颜色有用。"],
+ "hibiscus":[["pomegranate","sumac","rose"],"The deep red pieces in hibiscus tea are calyces. Smell the infusion hot and taste it cool. Pomegranate can come to mind from the fruit smell, the sharpness or both.","泡洛神茶时，那些深红色的部分是花萼。先趁热闻，凉了再尝，留意像红果的香有多少、像果汁的酸有多少。两样都可能让你想到石榴。"],
+ "cinchona":[["quassia","gentian","chiretta"],"Try a sip of commercial tonic water and return once it has gone flat. Separate the remaining bitterness from the original sting of bubbles. Keep this comparison to finished drinks.","拿一小口市售汤力水作参照，等气泡消下去再尝一次。嘴里留着的苦味，和起初气泡带来的刺感，就容易分开了。这里只比较成品。"],
+ "quassia":[["cinchona","chiretta","wormwood"],"Cocchi Dopo Teatro includes quassia, cinchona and chiretta. Note where the bitterness peaks and when it fades. Timing alone cannot tell you how much each contributed.","柯奇的 Dopo Teatro 里，苦木、金鸡纳和印度獐牙菜都有。先试着记下苦味什么时候最强，什么时候退。仅凭这些很难把苦味分摊给每一样材料。"],
+ "chiretta":[["wormwood","quassia","gentian"],"Try to find a dry-leaf smell in Cocchi Dopo Teatro before you taste the bitterness. A clear bitter taste with no detectable leaf aroma is worth recording too.","喝柯奇的 Dopo Teatro，可以先找干叶的气味，再留意舌上的苦。若你只尝到苦，没有闻见干叶，这也是两条有用的记录。"],
+ "cacao":[["sesame","chicory","rooibos"],"Noilly Prat Rouge names cocoa beans and cloves. Smell dark chocolate before a sip. If the roast carries through to the vermouth, check whether clove follows it.","诺瓦利红味美思的公开配料里有可可豆和丁香。喝之前先闻一小块黑巧克力，记住它的焙香。酒里若也有这点味道，再看丁香的辛香有没有跟着出现。"],
+ "neroli":[["orange-blossom","petitgrain","bitter-orange"],"Compare the steam-distilled flowers with orange blossom absolute. Neroli usually smells greener and lighter.","闻一下蒸馏的橙花，再闻橙花原精。前者通常更青，也更轻。"],
+ "orange-blossom":[["neroli","jasmine","petitgrain"],"Here the comparison is with orange blossom absolute in perfume. Look for a deeper honey note beside neroli. If a ripe fruit comes to mind, name it.","这里谈的是香水里的橙花原精香调。和蒸馏橙花相比，可以先找更厚的蜜甜气。若想到熟透的水果，写下是哪一种，比只说「很浓」更准确。"],
+ "petitgrain":[["bitter-orange","neroli","makrut"],"Leaves and twigs of bitter orange bring a green snap. Compare it with the oil in the peel and the honeyed blossom. Which part of the tree smells greenest to you?","一棵苦橙树上，叶和细枝带来的香味有点像折断的青梗。和果皮的油香、橙花的蜜香放在一起，三者里最先让你想起「绿色」的是哪一种？"],
+ "jasmine":[["tuberose","hedione","honeysuckle"],"Find a ripe-fruit sweetness in jasmine tea. Compare it with a plain green tea. Did any of the aroma you assigned to the tea leaves disappear with the flowers?","熟悉茉莉花茶的人，可以从茶汤里先找熟水果似的甜香。再闻一杯不带花的绿茶，刚才觉得属于茶叶的那部分，有没有跟着花香一起消失？"],
+ "violet-leaf":[["orris","borage","galbanum"],"Think of cucumber peel and a faint metallic edge when you smell a violet-leaf accord on paper. For a powder-puff note, compare orris.","紫罗兰叶最容易被名字误导。想象刚削下来的黄瓜皮和一点金属气，再去闻带紫罗兰叶调的香纸。粉扑似的气味，可以留给鸢尾根作参照。"],
+ "tuberose":[["jasmine","ylang","neroli"],"From a little distance, look for creaminess around the white flowers on a tuberose blotter. Move closer and check for a green edge against jasmine and ylang.","隔着一点距离闻香纸上的晚香玉，花香里常带奶油般的厚度。靠近以后再闻，留意那层青气还在不在。茉莉和依兰可以分别作参照。"],
+ "osmanthus":[["davana","jasmine","labdanum"],"Tea may be your first memory of osmanthus. On a perfume strip, look for soft leather around the apricot. Does it suggest fresh stone fruit or dried apricots?","从桂花茶想起的常是杏子和甜花香。到了香水里，还可以多找一层细软的皮革气。两处的桂花让你想到鲜杏还是杏脯？"],
+ "mimosa":[["heliotrope","orris","heather"],"Picture a powder puff, then a spoonful of honey. As a mimosa accord dries down on paper, does the powdery quality last longer than the nectar?","闻含羞草香调时，可以先想一只扑过粉的粉扑，再想一小匙蜂蜜。花香里的粉感和蜜甜，哪一个等到香纸干了还在？"],
+ "immortelle":[["fenugreek","hay","davana"],"Maple syrup, hay and curry can all point to the same flower. Fenugreek offers a familiar sweet-spiced reference. What else do you notice in an immortelle accord?","枫糖、干草和咖喱竟然能同时让人想到一朵花。若你熟悉胡芦巴，先拿那股甜辛香作参照，再看看蜡菊香调里多了些什么。"],
+ "narcissus":[["hay","jasmine","galbanum"],"Picture cut stems beneath a bunch of narcissus. Smell for sap and flower separately. Check how long it takes before the dry hay note becomes obvious.","想象一束刚剪过茎的水仙。闻香纸时把切口的青汁气和花瓣的浓香分两次找。若过一阵只剩干草味，也值得记下时间。"],
+ "ylang":[["jasmine","tuberose","carnation"],"Ripe banana can dominate a first impression of ylang. Come back to the blotter later and check for creamy petals and a quieter spice.","把熟香蕉、奶油和一点辛香分开想。闻依兰香调时，若香蕉让你先入为主，隔一会儿再回来，试试还能不能找到花瓣的气味。"],
+ "heliotrope":[["almond","vanilla","mimosa"],"Almond and vanilla together can suggest a pastry. In a heliotrope accord, give the powdery smell its own line so it does not get lost in sweetness.","杏仁和香草放在一起很像甜点。天芥菜香调里还有一层像粉盒的气味。比较它们时不妨把「闻起来甜」和「闻起来像粉」写在两行。"],
+ "carnation":[["clove","pink-pepper","rose"],"Smell a clove before a carnation accord. The warm spice may be familiar. Can you also pick out pepper or a green stem behind the petals?","先闻一粒丁香，再回到带康乃馨调的香纸。两边都有的暖辛气很容易认。若还闻到胡椒或青花梗，把它和花瓣的甜分开记。"],
+ "patchouli":[["vetiver","oakmoss","cacao"],"Patchouli and vetiver can both recall wet earth. Look for a cocoa-like darkness in one and drier, smoky roots in the other.","广藿香和香根草常让人想到湿土。若要把两者分开，试着在前者里找可可似的深色焙香，在后者里找干根和烟气。"],
+ "davana":[["osmanthus","peach-blossom","hay"],"Davana can smell as though apricots had been steeped in liqueur. Which side of the scent retreats first on paper, the ripe fruit or the dry herbs?","达瓦那的熟果香常让人想起利口酒。把杏子泡在酒里的气味和干草药分开想，看看香纸上哪一边退得更快。"],
+ "hay":[["tonka","bedstraw","heather"],"Fresh grass, sun-warmed hay and tobacco are very different smells. If the word you chose was grassy, how dry a leaf did you have in mind?","从刚割的青草想到晒暖的干草，少了一点青汁味，多了些蜜甜。有时还能想到烟草。记录时把草的状态也写上，别人读起来会明白很多。"],
+ "ambrette":[["apple","osmanthus","ambergris"],"Look for fresh pear in an ambrette accord. As the fruit fades, check for a warmer, skin-like smell and give that part a separate note.","闻黄葵籽香调，先找一片刚切开的梨。等果香变淡以后，若还有一点像温热皮肤的气味，把这一层单独记下来。"],
+ "cedar":[["sandalwood","guaiac","iso-e"],"Remember the curls of wood left by a pencil sharpener. Compare that dry smell with the softer impression of sandalwood on paper.","刚削过铅笔，桌面上那一小堆木屑，是很容易记住的参照。把它和檀香的柔软气息放在一起，雪松调的干爽会显得更清楚。"],
+ "sandalwood":[["cedar","iso-e","benzoin"],"Compare sandalwood with cedar on separate strips. Would you describe one as creamy and the other as dry? Texture words can be surprisingly exact for wood.","同样说木香，雪松像干木屑，檀香却常让人想到奶油般的质感。试着给这两张闻香纸各选一个形容触感的词。"],
+ "oud":[["labdanum","guaiac","patchouli"],"Start with leather, resin and smoke as separate references for an oud accord. When does a warmer animal note become apparent?","沉香调里常能分出好几种深色气味。先拿皮革、树脂和烟作参照，再看那点近似动物皮毛的气息，是一开始就有，还是待久了才察觉。"],
+ "guaiac":[["cedar","incense","palo"],"Recall black tea with a trace of smoke. Which two parts of tea, smoke and wood remain easiest to pick out once a guaiac accord has settled?","闻愈创木香调时，先回想一杯带松烟气的红茶。茶叶、烟和木头三样里，等香纸放干了以后还有哪两样最清楚？"],
+ "galbanum":[["violet-leaf","petitgrain","narcissus"],"Imagine the sap at the break in a green flower stem. Does galbanum or petitgrain bring that image back more quickly?","想象折断一根水分很足的花梗，切口带一点青苦的汁液气。白松香里的绿意和橙叶相比，哪一种让你更先想到这个画面？"],
+ "labdanum":[["rockrose","benzoin","oud"],"Labdanum comes from rock rose. Compare the warmth of leather in this resin with the vanilla sweetness of benzoin. Which quality survives longest?","岩蔷薇脂来自岩蔷薇。闻香纸上若出现温热皮革似的气息，拿安息香的香草甜作参照，就比较容易说清这两种香脂有何分别。"],
+ "benzoin":[["vanilla","labdanum","opoponax"],"Smell a vanilla pod before a benzoin accord. If both suggest caramel, check the blotter again for dry wood and resin around that sweetness.","先闻香草荚，再闻带安息香调的香纸。若两者都让你想起焦糖，继续找一找有没有干木和树脂的气息。那点差别会让甜香显得更厚。"],
+ "myrrh":[["opoponax","incense","licorice"],"Give myrrh and opoponax separate strips. Look for bitter resin and liquorice in the first, then check how strongly the second suggests honey.","把没药和甜没药两张闻香纸隔开放。先从没药里找苦树脂和一点甘草气，再看甜没药里那股像蜂蜜的香气有多明显。"],
+ "incense":[["elemi","pine","myrrh"],"Frankincense can suggest smoke by association. Check the unburnt scent on paper for lemon peel or pine. Which part of the smell do you actually miss when it is gone?","乳香容易让人先想到烟。若在一张没有燃烧气的香纸上闻到柠檬皮或松针，把这两样也记进去，下一次就能分清自己喜欢的是树脂还是焚香。"],
+ "opoponax":[["myrrh","benzoin","labdanum"],"What sort of sweetness does opoponax suggest? Compare the vanilla of benzoin with honey, then check the strips later for any smoke that outlasts the sweetness.","甜没药里的甜像什么？先拿安息香的香草调作参照，再想蜂蜜。把两张香纸都放一会儿，比较甜香淡下去以后还剩多少烟气。"],
+ "elemi":[["incense","lemon","pepper"],"Find lemon and pepper in an elemi accord, then return to frankincense. Both may suggest peel. Does the spicy edge appear at the same moment?","榄香脂的气味里有时能认出柠檬和胡椒。再闻乳香，留意同样带着果皮气的树脂，辛香是不是来得一样快。"],
+ "oakmoss":[["patchouli","vetiver","hay"],"After rain, a forest floor can smell of soil, wet bark and stone. That cool stone impression helps distinguish oakmoss from the earth in patchouli.","雨停以后林地里有泥土、湿树皮和石头的气味。把三者分开想，橡木苔里那点像矿物的凉意，和广藿香里的土味就好分了。"],
+ "ambergris":[["ambrox","ambrette","oakmoss"],"Marine might mean salt, wet stone or a warm animal smell. Pick the closest of the three when you describe an ambergris accord.","说海洋气息时，有人想到盐，有人想到湿石头，也有人想到一阵温暖的动物气味。闻龙涎香调时把这个词拆开，选最贴近的一种。"],
+ "aldehydes":[["orange","petitgrain","neroli"],"Aldehydes cover a wide range. One can recall orange peel, another wax or soap. Name the impression on this strip without assigning it to the whole family.","「醛香」是很宽的说法。有的像橙皮，有的带蜡感或皂感。记下一次具体闻到的印象，比用同一个词概括整类分子更可靠。"],
+ "iso-e":[["cedar","sandalwood","ambrox"],"Compare the dry smell of pencil shavings with an Iso E Super blotter. If the woody edges feel soft or velvety, keep that texture in your notes.","拿铅笔屑的干木味作参照，再闻带 Iso E Super 的香纸。木香边缘若显得柔和，有点像摸到绒布，可以把这种触感也写进笔记。"],
+ "hedione":[["jasmine","neroli","ylang"],"Compare a jasmine tea memory with a Hedione blotter. Look for citrus around the white flowers and see how far that is from the riper fruit of the tea.","先回想浓一点的茉莉花茶，再闻带这类香调的香纸。留意白花周围那一点柑橘气，和你记忆里茶汤的熟果甜味有多远。"],
+ "ambrox":[["ambergris","iso-e","cedar"],"Start with dry wood and warm amber. Compare the blotter with an ambergris accord. Which marine notes can you actually pick out, and which did the name suggest?","闻降龙涎醚，可以先从干木质和温暖的琥珀调去找。和龙涎香调放在一起比时，哪些海洋气息还在，哪些只是名字让你想到的？"]
+};
+
 // Slugs are permanent. A producer's ingredient list is kept separate from sensory words.
 const plantMap=new Map(db.herbarium.map((h,i)=>[h.k,{...h,i,id:'botanicals/'+h.k}]));
 const plants=[...plantMap.values()];
@@ -15508,7 +16119,7 @@ const linkNames={lemon:'Lemon peel',lime:'Lime juice',peppermint:'Mint',spearmin
 const aliasPlant={fenugreek:'葫芦巴 葫芦巴籽 胡芦巴籽',angelica:'angelica archangelica 当归 圆叶当归',orris:'iris germanica 鸢尾花根 iris pallida',paradise:'melegueta aframomum melegueta guinea pepper 几内亚胡椒',cubeb:'piper cubeba 爪哇胡椒 荜澄茄 尾椒',cardamom:'小豆蔻 豆蔻',coriander:'cilantro 香菜籽 胡荽子',vetiver:'vetyver 岩兰草',bergamot:'佛手柑 bergamotto',shikuwasa:'shequasar shikuwasha 酸橘',wormwood:'artemisia absinthium 洋艾 苦艾草',shiso:'perilla 紫苏 大叶',gale:'sweet gale myrica',iris:'iris flower',juniper:'juniperus communis 杜松 杜松果',rosemary:'rosmarinus',lemon:'柠檬皮',sage:'salvia',elder:'sambucus elderflower 接骨木',lavender:'lavandula',sichuan:'花椒 四川胡椒 szechuan',cinnamon:'桂皮',clove:'cloves',basil:'罗勒 九层塔',licorice:'liquorice',makrut:'kaffir lime 箭叶橙',chilli:'chili chile',peppermint:'mint 薄荷',shikuwasa:'shequasar shikuwasha 酸橘',jambu:'buzz button paracress electric daisy 牙痛草','iso-e':'iso e super 香水分子',ambrox:'ambroxan ambroxide 龙涎醚',incense:'olibanum',oud:'agarwood oudh',tonka:'cumaru 香豆素 顿加豆',petitgrain:'苦橙枝叶',neroli:'bitter orange blossom 橙花油',palo:'palo santo',sakura:'cherry blossom 樱花',anise:'茴芹',kinome:'山椒叶','rice-paddy':'ngò om limnophila aromatica 稻田草',gorse:'金雀花 荆豆',hedione:'Hedione 茉莉酮酸甲酯',pandan:'班兰 班蘭'};
 const rarePlants=new Set('cubeb paradise orris sansho kinome angelica-seed galbanum galangal galbanum opoponax davana elemi ambrette immortelle galangal angelica ajwain asafoetida blue-fenugreek boldo borage vitex fish-mint black-cardamom epazote fingerroot gale grains-of-selim kewra jambu mahlab rice-paddy tarragon tasmanian zedoary southernwood lemon-myrtle salam hoja-santa bog-myrtle wood-sage gorse bedstraw red-clover meadowsweet kabosu amanatsu shikuwasa chiretta quassia elecampane mugo palo water-pepper galangal cicely mountain-tea labdanum tonka'.split(' '));
 const perfumeExtras=new Set('tonka lavender rose wormwood saffron vanilla coriander pepper cardamom iris rockrose juniper pink-pepper lemon cinnamon eucalyptus patchouli sage rosemary anise star-anise clove pine mint peppermint ginger anise-hyssop sandalwood neroli nutmeg allspice myrtle'.split(' '));
-const shelfWord={terroir:'',H:'孟买蓝宝石',K:'季之美 京都',L:'必富达',M:'海洋金酒',J:'日果',B:'植物学家 艾雷岛',T:'圣乔治',ro2:'六金酒'};
+const shelfWord={terroir:'',H:'孟买蓝宝石',K:'季之美 京都',L:'必富达',M:'海洋金酒',J:'日果 一甲 日卡 尼卡',B:'植物学家 艾雷岛',T:'圣乔治',ro2:'六金酒'};
 const plantGroup=h=>({flower:'flowers',spike:'flowers',umbel:'flowers',button:'flowers',rose:'flowers',daisy:'flowers',thread:'flowers',citrus:'citrus',root:'roots',rhizome:'roots',bulb:'roots',bark:'woods',wood:'woods',resin:'woods',vial:'molecules',frond:'leaves',blade:'leaves',grass:'leaves',leaf:'leaves',sprig:'leaves',pine:'leaves'})[h.shape]||'spices';
 const gardenWords={all:['All','全部'],gin:['Gin','金酒'],bottle:['Amaro & Vermouth','苦味酒与味美思'],perfume:['Perfumery','香水'],rarities:['Unusual','小众'],spices:['Seeds, fruits & spice','香料与果实'],leaves:['Leaves & herbs','香草与叶'],roots:['Roots & rhizomes','根与根茎'],flowers:['Flowers','花'],citrus:['Citrus','柑橘'],woods:['Woods & resins','木质与树脂'],molecules:['Aroma materials','香料分子']};
 const distillerOnly=new Set('orris angelica angelica-seed bitter-almond wormwood gentian sassafras rue borage tansy boldo mugwort southernwood vitex galbanum palo epazote mahlab poppy tonka chiretta elecampane aloe'.split(' '));
@@ -15628,38 +16239,31 @@ document.addEventListener('change',ev=>{
  if(ev.target.id==='plantPart'){herbState.part=ev.target.value;herbState.limit=36;fillHerbs()}
  if(ev.target.id==='plantSource'){herbState.part='';location.hash='botanicals/gin'+(ev.target.value?'/'+ev.target.value:'')}
 });
-const specimenNotes={
- juniper:['Crack a berry and compare the resin with the lighter, sweeter scent of coriander seed.','把杜松子轻轻压开，闻完松脂香，再对比芫荽籽更轻、更甜的柑橘味。'],
- coriander:['St. George wok-roasts the seeds for Terroir. Look for the toasted note underneath the citrus.','圣乔治会用炒锅焙芫荽籽。闻完柑橘香，再找一下底下的烘烤味。'],
- orris:['The iris flower and the dried rhizome smell quite different. The powdery violet note belongs to the rhizome.','鸢尾的花和干根茎闻起来差很多。像紫罗兰、带粉感的那一部分来自根茎。'],
- angelica:['Beefeater lists the seeds and the root separately. Compare the dry spice of the seed with the earthier root.','必富达把籽和根分开列了。籽偏干辛，根里的泥土气息更明显。'],
- cardamom:['Green and black cardamom give very different results. The green one is brighter. Black cardamom often carries smoke.','绿豆蔻清亮，黑豆蔻常有烟熏味。换一个，整杯的香气都会变。'],
- cubeb:['The little stalk gives it the nickname tailed pepper. Look for the cooling note after the first peppery hit.','看果实后面那条小尾巴，尾椒这个名字就是这么来的。辛味过后有一点凉。'],
- sansho:['KI NO BI uses the pepper and its young leaves. Smell for lime in the fruit and green citrus in the leaf.','季之美把山椒和木之芽都列出来了。果实像青柠，嫩叶里的柑橘香更青。'],
- shiso:['KI NO BI specifies red shiso. The Japanese name is aka-jiso.','季之美用的是赤紫苏，日文写作赤紫蘇。'],
- gyokuro:['Roku uses both sencha and gyokuro. The savoury, seaweed-like side is easier to pick out in gyokuro.','六把煎茶和玉露都用上了。玉露里的海苔鲜味会更好认。'],
- sakura:['Roku names the flower and leaf separately. The leaf has a sweeter, hay-like scent.','六的配料里樱花和樱叶分开列。樱叶带一点干草甜香。'],
- 'bitter-orange':['Follow the same tree from peel to flower to leaf. Neroli comes from the flowers, petitgrain from leaves and twigs.','同一棵苦橙树，果皮、花、叶闻起来都不同。Neroli 来自花，Petitgrain 来自枝叶。'],
- neroli:['Compare the steam-distilled flowers with orange blossom absolute. Neroli usually smells greener and lighter.','闻一下蒸馏的橙花，再闻橙花原精。前者通常更青，也更轻。'],
- vetiver:['The roots supply the scent. It can read as dry and smoky or as damp earth, depending on the material.','香气来自根部。有些闻起来干燥带烟，有些更像湿土。'],
- rhubarb:['The root is bitter and earthy. The tart pink stalk used in a syrup tastes very different.','这里说的是大黄根，苦味里带土香。做糖浆用的粉红叶柄则以酸味为主。'],
- wormwood:['Alta Verde puts wormwood up front. In Cocchi Extra Dry it sits alongside lemon peel and mint.','Alta Verde 里苦艾很突出。到柯奇特干里，旁边多了柠檬皮和薄荷。'],
- bergamot:['The distinctive citrus in Earl Grey. Compare the peel with petitgrain for the difference between citrus oil and crushed leaf.','伯爵茶里很容易认出的那股柑橘香。和苦橙叶对照闻，果皮油和青叶的区别就很清楚。'],
- cinnamon:['Ceylon cinnamon has many fine layers. Cassia is usually a thicker, stronger-tasting curl of bark.','锡兰肉桂的薄片一层层卷起来，桂皮通常更厚，味道也更冲。'],
- 'douglas':['St. George distills the fir separately. Its bay laurel and juniper are vapor-infused.','圣乔治把花旗松单独蒸馏，加州月桂和杜松子则用蒸汽萃取。'],
- 'california-bay':['A different species from culinary bay laurel. St. George uses its fresh leaves in the vapor path.','和厨房里常见的月桂叶是不同植物。圣乔治用新鲜叶片做蒸汽萃取。'],
- 'chicory':['SCARLET lists chicory in Radice and Fernet. The other botanicals take one towards citrus and the other towards mint.','绯红的根和费奈特都用了菊苣。一瓶还有柑橘，另一瓶有薄荷。'],
- 'tonka':['A fragrance reference for the overlap of almond, hay and vanilla. Keep it out of drinks.','只做闻香参照，注意杏仁、干草与香草香气重合的部分。请勿入杯。']
+// Shape references and optional readings are separate from producer-supplied ingredient lists.
+const plantSources={
+ "vanilla":["https://pubmed.ncbi.nlm.nih.gov/32024062/","Vanilla and sweetness","香草香与甜感实验"],
+ "sichuan":["https://pubmed.ncbi.nlm.nih.gov/33499781/","Tingle and touch","麻感与触觉研究"],
+ "makrut":["https://www.rhs.org.uk/plants/157902/citrus-hystrix/details","RHS · Makrut lime","RHS · Makrut lime"],
+ "culantro":["https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/culantro/","UF/IFAS · Culantro","UF/IFAS · Culantro"],
+ "jambu":["https://www.nparks.gov.sg/florafaunaweb/flora/5/2/5201","NParks · Acmella","NParks · Acmella"],
+ "yuzu":["https://citrusvariety.ucr.edu/crc1216","UC Riverside · Yuzu","UC Riverside · Yuzu"],
+ "caper":["https://hort.extension.wisc.edu/articles/capers-capparis-spinosa/","Wisconsin · Capers","Wisconsin · Capers"],
+ "ceylon":["https://extension.illinois.edu/blogs/good-growing/2025-12-23-bark-baking-cinnamons-journey-your-table","Illinois · Cinnamon","Illinois · Cinnamon"],
+ "cassia":["https://extension.illinois.edu/blogs/good-growing/2025-12-23-bark-baking-cinnamons-journey-your-table","Illinois · Cinnamon","Illinois · Cinnamon"],
+ "hibiscus":["https://ask.ifas.ufl.edu/publication/HS1517","UF/IFAS · Roselle","UF/IFAS · Roselle"],
+ "water-mint":["https://www.rhs.org.uk/plants/75995/mentha-aquatica/details","RHS · Water mint","RHS · Water mint"],
+ "red-clover":["https://plants.ces.ncsu.edu/plants/trifolium-pratense/","NC State · Red clover","NC State · Red clover"],
+ "sassafras":["https://plants.ces.ncsu.edu/plants/sassafras-albidum/common-name/sassafras/","NC State · Sassafras","NC State · Sassafras"],
+ "mace":["https://extension.illinois.edu/blogs/good-growing/2026-11-27-one-fruit-two-spices-nutmeg-and-mace","Illinois · Mace","Illinois · Mace"],
+ "nutmeg":["https://extension.illinois.edu/blogs/good-growing/2026-11-27-one-fruit-two-spices-nutmeg-and-mace","Illinois · Nutmeg","Illinois · Nutmeg"],
+ "fish-mint":["https://plants.ces.ncsu.edu/plants/houttuynia-cordata/","NC State · Houttuynia","NC State · Houttuynia"],
+ "sage":["https://plants.ces.ncsu.edu/plants/salvia-officinalis/","NC State · Sage","NC State · Sage"],
+ "rosemary":["https://plants.ces.ncsu.edu/plants/salvia-rosmarinus/common-name/rosemary/","NC State · Rosemary","NC State · Rosemary"],
+ "tuberose":["https://plants.ces.ncsu.edu/plants/agave-amica/common-name/polyanthus-lily/","NC State · Tuberose","NC State · Tuberose"],
+ "osmanthus":["https://plants.ces.ncsu.edu/plants/osmanthus-fragrans/","NC State · Osmanthus","NC State · Osmanthus"]
 };
-const contrasts=[
- 'juniper coriander angelica orris','orris iris violet-leaf','angelica angelica-seed celery','cubeb paradise pepper long-pepper','bitter-orange neroli petitgrain orange-blossom','sakura sakura-leaf','shiso basil peppermint','vetiver patchouli oakmoss','cinnamon ceylon cassia saigon','cardamom black-cardamom','sansho kinome sichuan','gyokuro sencha','wormwood gentian cinchona rhubarb','ylang jasmine tuberose hedione','ambergris ambrox iso-e','bergamot yuzu shikuwasa kabosu','cedar sandalwood guaiac oud','labdanum rockrose benzoin myrrh','gorse coconut almond','lime makrut lemon lemon-myrtle balm verbena','juniper pine douglas spruce mugo','peppermint spearmint apple-mint water-mint','black-cardamom galangal ginger turmeric','fennel star-anise anise licorice','coriander cilantro culantro','nutmeg mace','vanilla tonka benzoin','olive olive-leaf','bay california-bay salam'
-].map(g=>g.split(' '));
 function similarPlants(h){
- const candidates=new Set(contrasts.filter(k=>k.includes(h.k)).flat().map(k=>plantMap.get(k)));
- const words=h.en.toLowerCase().split(', ');
- const score=s=>Number(s.group===h.group)*2+words.filter(w=>s.en.toLowerCase().includes(w)).length*3+Number(h.fragrance&&s.fragrance)+Number(h.shape===s.shape);
- const others=plants.filter(s=>s.group===h.group||score(s)>2).sort((x,y)=>score(y)-score(x));
- return [...new Set([...candidates,...others])].filter(x=>x&&x!==h).slice(0,3);
+ return plantReadings[h.k][0].map(k=>plantMap.get(k))
 }
 function herbSource(k){
  if(ginHouses[k])return ginHouses[k];
@@ -15677,18 +16281,20 @@ function plantDetail(h){
  const dest=herbState.last&&herbState.last.startsWith('botanicals')?herbState.last:'botanicals';
  const row=(title,content,classes='')=>content?`<div class="plantRow ${classes}"><h2>${title}</h2><div>${content}</div></div>`:'';
  const relatedEssay=afMap.get(afPlants[h.k]?.[0]);
- const reading=specimenNotes[h.k]||(!h.reference&&!h.aromaOnly&&stock&&kitchenLeaves[stock.name]===h.k?[stock.note,zh(stock.note)]:null);
+ const [,en,cn]=plantReadings[h.k],extra=plantSources[h.k];
+ const sources=[...related,...h.gin].map(k=>ext(db.herbLinks[k],e(herbSource(k))));
+ if(extra)sources.push(ext(extra[0],e(bi(extra[1],extra[2]))));
  return `<article class="botProfile">
- <div class="context" translate="no"><span class="kicker">${a(dest,bi('Herbs & Spices','香草与香料'))} &nbsp;/&nbsp; ${bi(...gardenWords[h.group])}</span><span class="code">${pad(h.i+1)} / ${plants.length}</span></div>
+ <div class="context" translate="no"><span class="kicker">${a(dest,bi('Herbs & Spices','香草与香料'),'botBack')} &nbsp;/&nbsp; ${bi(...gardenWords[h.group])}</span><span class="code">${pad(h.i+1)} / ${plants.length}</span></div>
  <div class="specimen" translate="no"><div>${plantPrint(h)}</div><div><h1>${herbTitle(h)}</h1><div class="plantOther">${e(chinese?h.name:h.cnTitle)}</div>
  <p class="smallScent">${e(chinese?h.zh:h.en)}</p>
- ${reading?'<p class="specimenNote">'+e(bi(...reading))+'</p>':''}
+ <p class="specimenNote">${e(bi(en,cn))}</p>
  ${row(bi('Gin','金酒'),h.gin.map(k=>a('botanicals/gin/'+k,e(ginHouses[k])+' '+ic('next'),'plantLink')).join(''))}
  ${row(bi('Named in','公开用料'),bottleList,'botShelf')}
- ${row(bi('Compare','对照闻香'),same.map(plantLabel).join(''))}
+ ${row(bi('Compare','对照闻香'),same.map(s=>a(s.id,plantPrint(s)+'<b>'+herbTitle(s)+'</b><small>'+e((chinese?s.zh:s.en).split(/、|, /)[0])+'</small>','plantLink')).join(''),'plantCompare')}
  ${row(bi('From the shelf','原料图鉴'),stock&&!h.aromaOnly&&kitchenLeaves[stock.name]?a(guideLink(stock),e(bi(stock.name,zh(stock.name)))+' '+ic('next'),'plantLink'):'')}
  ${relatedEssay?row(afTitle(),a(afPath(relatedEssay),e(mText(relatedEssay.title))+' '+ic('next'),'plantLink')):''}
- ${row(bi('Sources','资料'),[...related,...h.gin].map(k=>ext(db.herbLinks[k],e(herbSource(k)))).join(' '),'herbSources')}
+ ${row(bi('Sources','资料'),sources.join(' '),'herbSources')}
  <p class="sourceKey">${safeNote} ${ext(db.herbLinks.poison,bi('Safety','安全说明'))}</p></div></div>
  ${actual.length?'<h2 class="subhead">'+bi('In the glass','相关配方')+'</h2><div class="compactList">'+actual.map(d=>indexHit(d)).join('')+'</div>':''}
  ${previousNext(h,plants)}</article>`
@@ -21832,6 +22438,7 @@ function shakeLesson(index){
     <output aria-live="polite" aria-atomic="true">${t('Start','起点')}</output>
    </div>
    <p class="strokeTip">${t(check,tip)}</p>
+   ${a('ice-lab/log/'+key.toLowerCase(),t('Measure this stroke','测一测这组动作的化水')+' '+ic('next'),'iqArrow')}
   </div>`;
 }
 function strokePlayLabel(pause){
@@ -22147,7 +22754,7 @@ function labHit(q){
   ['stir',/^(?:搅拌化水|搅拌多久|搅多久|搅拌曲线|搅拌时间|stirtime|stirringtime|stirdilution)$/],
   ['taste',/^(?:温度和味道|温度与味道|温度和风味|温度与风味|温度与甜度|回温|入口温度|低温|甜酸苦|甜度和温度|甜味和温度|糖与温度|咖啡因|奎宁|蔗糖|果糖|葡萄糖|sucrose|fructose|quinine|caffeine|warmingup|sweetness|tasteandtemperature|temperatureandtaste|tasteandcold|sugarandtemperature)$/],
   ['fizz',/^(?:冰苏打|气泡感|气泡温度|香槟温度|苏打水温度|气泡与温度|气泡和温度|champagnetemperature|bubblesandtemperature|carbonationandtemperature)$/],
-  ['log',/^(?:称重曲线|记录化水|测化水|称重记录|measurewater)$/],
+  ['log',/^(?:称重曲线|记录化水|测化水|称重记录|手法对比|摇法对比|摇法曲线|三段摇化水|一段摇化水|二段摇化水|摇和实验|comparetechniques|measurewater)$/],
   ['curves',/^(?:稀释率|化水率|化水量|化水曲线|化水比例|化水时间|时间曲线|wateradded|dilutioncurve)$/],
   ['martini',/^(?:马天尼化水|martinidilution)$/]
  ];
@@ -22167,7 +22774,7 @@ const benchCases={
   by:'America’s Test Kitchen · Paul Adams',src:'https://www.americastestkitchen.com/articles/7914-shaken-vs-stirred',
   caption:['At 30 seconds, the Martini was 28 °F (−2.2 °C), with about 25% added water. At 90 seconds it was 24 °F (−4.4 °C), with 32%. Most tasters preferred the second glass. The article reports percentages for the drink. Keep these separate from a starting-mass calculation.','搅拌 30 秒，马天尼约 −2.2 °C，原文记加水占比约 25%。90 秒时约 −4.4 °C，占比 32%。多数试饮者更喜欢后一杯。这里沿用文章的占比表述，不能直接当作按起始质量算出的增重率。']}
 };
-const benchState={shake:10,stir:30,records:[],draft:{kind:'shake',time:'',start:'',end:'',temp:''}};
+const benchState={shake:10,stir:30};
 const benchRound=x=>Number(x.toFixed(1));
 // Smooth monotone guide through the origin and two reported observations.
 // Solve (1-exp(-k*t1))/(1-exp(-k*t2)) = v1/v2 with bounded bisection.
@@ -22186,41 +22793,24 @@ function benchStatus(s,t){
  const label=s.points.some(([x])=>x===t)?bi('Reported','报道值'):t?bi('Illustrative','示意值'):bi('Baseline','起点');
  return `<span>${t} s</span><b>≈ ${benchRound(s.fit(t))}%</b><small>${label}</small>`;
 }
-function benchGraph(s,thermo=false){
- const personal=!s;
- const W=500,H=272,L=48,R=465,B=230,T=25;
- const records=thermo?benchState.records.filter(r=>r.temp!==null):benchState.records;
- const end=personal?Math.max(30,...benchState.records.map(r=>Math.ceil(r.time/15)*15)):s.end;
- const low=thermo?Math.min(0,...records.map(r=>Math.floor(r.temp/4)*4)):0;
- const high=thermo?Math.max(low+4,...records.map(r=>Math.ceil(r.temp/4)*4)):personal?Math.max(40,...records.map(r=>Math.ceil(r.gain/20)*20)):40;
+function benchGraph(s){
+ const W=500,H=272,L=48,R=465,B=230,T=25,end=s.end,low=0,high=40;
  const x=t=>L+t/end*(R-L),y=v=>B-(v-low)/(high-low)*(B-T);
- const label=thermo?bi('After straining · °C','滤出温度 · °C'):personal?bi('Net gain · % of starting mass','净增 / 起始质量 · %'):benchLegend(s.axis);
+ const label=benchLegend(s.axis);
  const tick=(a,b,str,anchor='middle')=>`<text x="${a}" y="${b}" text-anchor="${anchor}">${str}</text>`;
  const rule=(a,b,c,d,k='')=>`<path class="${k}" d="M${a} ${b}L${c} ${d}"/>`;
- const dots=(t,v,c,tag)=>`<circle cx="${x(t)}" cy="${y(v)}" r="6.4" fill="${c}" stroke="#fffbec" stroke-width="2"><title>${tag} · ${t} s · ${iceReadout(benchRound(v))}${thermo?' °C':'%'}</title></circle>`;
- const xticks=personal?[0,end/3,2*end/3,end]:s.key==='shake'?[0,5,10,15,19]:[0,15,30,45,60,75,90];
+ const dots=(t,v,c,tag)=>`<circle cx="${x(t)}" cy="${y(v)}" r="6.4" fill="${c}" stroke="#fffbec" stroke-width="2"><title>${tag} · ${t} s · ${iceReadout(benchRound(v))}%</title></circle>`;
+ const xticks=s.key==='shake'?[0,5,10,15,19]:[0,15,30,45,60,75,90];
  const grid=Array.from({length:5},(_,i)=>{const val=low+i*(high-low)/4;return rule(L,y(val),R,y(val),'ibGrid')+tick(L-10,y(val)+6,iceReadout(val),'end')}).join('')+xticks.map(v=>rule(x(v),B,x(v),B+6)+tick(x(v),B+28,v)).join('')+tick(491,B+28,'s');
  let data='';
- if(personal){
-  for(const method of Object.values(benchCases)){
-   const rows=records.filter(r=>r.kind===method.key).sort((a,b)=>a.time-b.time);
-   const val=r=>thermo?r.temp:r.gain;
-   const points=rows.map(r=>dots(r.time,val(r),method.color,benchLegend(method.label))).join('');
-   const times=[...new Set(rows.map(r=>r.time))];
-   const path=times.map(t=>{
-    const same=rows.filter(r=>r.time===t);
-    return x(t)+','+y(same.reduce((n,r)=>n+val(r),0)/same.length);
-   }).join(' ');
-   data+=rows.length?(times.length>1?`<polyline fill="none" stroke="${method.color}" stroke-width="3" points="${path}"/>`:"")+points:'';
-  }
- }else{
+ {
   const t=benchState[s.key],pos=x(t),height=y(s.fit(t));
   const curve=Array.from({length:97},(_,i)=>{const sec=i/96*end;return x(sec).toFixed(2)+' '+y(s.fit(sec)).toFixed(2)}).join('L');
   data=`<path d="M${curve}V${B}H${L}Z" fill="${s.color}" opacity=".07"/><path d="M${curve}" fill="none" stroke="${s.color}" stroke-width="3.6" stroke-dasharray="7 6" stroke-linecap="round"/>`+
    s.points.map(([a,b])=>dots(a,b,s.color,benchLegend(s.label))+tick(x(a)-9,y(b)-13,'≈'+b+'%','end')).join('')+
    `<g class="ibCursor"><path d="M${pos} ${B}V${height}H${L}" stroke="${s.color}" stroke-width="1.7" stroke-dasharray="3 4" fill="none"/><circle cx="${pos}" cy="${height}" r="10.3" fill="none" stroke="${s.color}" stroke-width="2.5"/></g>`;
  }
- return `<div class="ibAxis">${label}</div><svg viewBox="0 0 ${W} ${H}" class="ibPlot" role="img" aria-label="${label} · ${personal?bi('Your observations','本次称重'):s.points.map(([t,v])=>t+' s ≈ '+v+'%').join(' · ')}"><g class="ibAxes">${grid}${rule(L,T,L,B)}${rule(L,B,R,B)}</g>${data}</svg>`;
+ return `<div class="ibAxis">${label}</div><svg viewBox="0 0 ${W} ${H}" class="ibPlot" role="img" aria-label="${label} · ${s.points.map(([t,v])=>t+' s ≈ '+v+'%').join(' · ')}"><g class="ibAxes">${grid}${rule(L,T,L,B)}${rule(L,B,R,B)}</g>${data}</svg>`;
 }
 function benchExample(s){
  const val=benchState[s.key],name=benchLegend(s.label);
@@ -22241,77 +22831,340 @@ function benchChange(input){
  card.querySelector('.ibChart').innerHTML=benchGraph(s);
  card.querySelectorAll('[data-second]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.second===t)));
 }
-function benchReport(){
- const rows=benchState.records;
- if(!rows.length)return `<p class="ibBlank">${bi('Each trial adds a point. Enter a temperature for a second plot. Export the CSV before you reload this page.','加一组读数就有一个点。填了温度，会多一张降温图。数据只留在这一页，刷新前记得导出 CSV。')}</p>`;
- return `<div class="ibRecords"><div class="ibMine"><div class="ibSymbols"><span>${bi('Stir','搅拌')}</span><span>${bi('Shake','摇和')}</span></div>
- ${benchGraph(null)}${rows.some(r=>r.temp!==null)?benchGraph(null,true):''}
- <p class="ibLegend">${bi('A dot is one trial. Lines join means for the same method. Only measured temperatures are plotted.','一个点代表一次测量。同一种手法、同一秒数做了几次，线就连平均值。没量温度的杯子只画增重。')}</p></div>
- <div class="ibLedger"><table><thead><tr>${[bi('Method','手法'),'s','g → g','%','°C',''].map(v=>`<th>${v}</th>`).join('')}</tr></thead>
- <tbody>${rows.map(({kind,time,start,end,temp,gain},i)=>`<tr><th scope="row" style="color:${benchCases[kind].color}">${benchLegend(benchCases[kind].label)}</th><td>${time}</td><td>${start} → ${end}</td><td>${benchRound(gain)}</td><td>${temp??'—'}</td><td>${btn('benchRemove',ic('close'),'',`data-n="${i}" aria-label="${bi('Remove trial ','删除记录 ')+String(i+1)}"`)}</td></tr>`).join('')}</tbody></table>
- ${btn('benchExport',bi('Save measurements · CSV','保存称重数据 · CSV')+ic('next'),'ibExport')}
- <p class="ibLegend">${bi('Only in this tab. Reloading clears your measurements.','仅在本页临时显示，刷新即清空。')}</p></div></div>`;
-}
-function benchEntry(raw){
- const kind=raw.kind,time=Number(raw.time),start=Number(raw.start),end=Number(raw.end),temp=raw.temp===''?null:Number(raw.temp);
- if(!['shake','stir'].includes(kind)||!(time>0&&time<=600&&start>0&&start<=10000&&end>0&&end<=10000))return bi('Enter seconds (up to 600) and both positive weights (up to 10,000 g).','请填写 600 秒以内的时长和两次大于 0 的重量，每次不超过 10000 g。');
- if(temp!==null&&!(temp>=-50&&temp<=100))return bi('Check the temperature in °C.','请核对摄氏温度。');
- if(end<start)return bi('The strained liquid weighs less. Check the tare and what stayed on the ice.','滤后变轻了。请先核对去皮和冰上残留。');
- const gain=(end-start)*100/start;
- if(!(gain<=1000))return bi('Check both weights before plotting.','重量相差过大，请先核对。');
- return {kind,time,start,end,temp,gain};
-}
-function benchNote(){
- const d=benchState.draft;
- const field=(n,title,ph)=>`<label>${title}<input type="number" data-log="${n}" value="${e(d[n])}" step="any" inputmode="${n==='temp'?'text':'decimal'}" placeholder="${ph}"></label>`;
- return `${iceSec('log',bi('Weigh a drink of your own','自己量一杯'))}<div class="ibTry">
- <p>${bi('Use a fresh portion for each time. Weigh the liquid alone before adding ice and again after straining. Use the same vessel, ice weight, starting temperatures and drain time. If you use a thermometer, measure in the liquid away from the glass.','试 8 秒、12 秒和 16 秒，就分三份一样的酒。加冰前称一次，滤完再称一次，两次都只称酒液。用同一套器具，起始温度、冰重和滤冰时间尽量一致。量温度时，探针别碰杯底和杯壁。')}</p>
- <div class="ibForm"><label>${bi('Method','手法')}<select data-log="kind">${Object.values(benchCases).map(s=>`<option value="${s.key}" ${d.kind===s.key?'selected':''}>${benchLegend(s.label)}</option>`).join('')}</select></label>
- ${field('time',bi('Time · s','时长 · 秒'),'12')}${field('start',bi('Before · g','加冰前 · g'),'100')}${field('end',bi('Strained · g','滤出后 · g'),'120')}${field('temp',bi('Final °C (optional)','滤后 °C（选填）'),'−3')}
- ${btn('benchAdd',bi('Plot point','加入图表')+ic('next'),'ibAdd')}</div>
- <p role="status" id="ibStatus"></p><div id="ibResults">${benchReport()}</div>
- <small>${bi('Net gain = (strained mass − starting mass) ÷ starting mass. Liquid clinging to ice can lower the reading. Surface water can raise it.','净增率 =（滤后质量 − 初始质量）÷ 初始质量。挂在冰上的酒会让读数偏低，冰面带水则可能让读数偏高。')}</small></div></section>`;
-}
-const benchActions={
- benchExport(){
-  const csv=['method,time_s,start_g,strained_g,net_gain_pct,temperature_C',...benchState.records.map(r=>[r.kind,r.time,r.start,r.end,benchRound(r.gain),r.temp??''].join(','))].join('\r\n');
-  const file=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(file);a.download='Flavor-Atlas-ice.csv';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
- },
- benchJump(b){
-  const input=b.closest('.ibExample').querySelector('input');
-  input.value=b.dataset.second;benchChange(input);
- },
- benchAdd(){
-  const fields=$$('.ibForm [data-log]');
-  if(fields.some(f=>f.validity?.badInput)){$('#ibStatus').textContent=bi('Check each number.','请核对输入的数字。');return}
-  const r=benchEntry(Object.fromEntries(fields.map(f=>[f.dataset.log,f.value])));
-  if(typeof r==='string'){$('#ibStatus').textContent=r;return}
-  benchState.records.push(r);
-  $('#ibStatus').textContent=bi('Trial ','第 ')+benchState.records.length+bi(' · Net gain ',' 次 · 净增 ')+benchRound(r.gain)+'%';
-  $('#ibResults').innerHTML=benchReport();
-  for(const f of fields)if(['end','temp'].includes(f.dataset.log))f.value=benchState.draft[f.dataset.log]='';
- },
- benchRemove(b){
-  const i=Number(b.dataset.n);
-  benchState.records.splice(i,1);
-  $('#ibResults').innerHTML=benchReport();
-  $('#ibStatus').textContent=bi('Trial removed.','已移除这次测量。');
-  ($$('#ibResults button')[Math.min(i,benchState.records.length-1)]||$('.ibAdd'))?.focus({preventScroll:true});
- }
-};
 document.addEventListener('input',ev=>{
  const t=ev.target;
  if(t.id==='ib-stir'||t.id==='ib-shake')benchChange(t);
- if(t.dataset?.log&&owns(benchState.draft,t.dataset.log))benchState.draft[t.dataset.log]=t.value;
-});
-document.addEventListener('keydown',ev=>{
- if(ev.key==='Enter'&&!ev.isComposing&&ev.target.matches?.('.ibForm input')){ev.preventDefault();benchActions.benchAdd()}
 });
 function benchGlyph(){
  return '<svg aria-hidden="true" viewBox="0 0 42 29" class="ibGlyph" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor"><path d="M3 2v24h36M6 22C14 6 22 4 37 4" stroke-width="1.8"/><path d="M7 23C13 21 30 13 39 6" stroke="#b03a1c" stroke-width="2.2" stroke-dasharray="3 4"/><circle cx="14" cy="11" r="2.7" fill="#efba5d" stroke-width="1.5"/></svg>';
 }
+
+// Personal measurements use mass. Do not merge with the volume examples or
+// infer a shake pattern from a study which did not report one.
+const trialKinds=[
+ ['one','One level','一段摇','#226957','M7 15Q29 10 52 15Q29 21 7 15'],
+ ['two','Two levels','二段摇','#b64426','M7 15Q21 8 52 4Q44 11 7 15Q30 16 52 26Q24 24 7 15'],
+ ['twist','Two + twist','二段 Twist','#856129','M6 15Q19 9 44 4Q33 12 6 15Q26 17 44 26Q17 24 6 15M47 9C56 9 55 20 48 20L51 16M48 20L53 22'],
+ ['three','Three levels','三段摇','#505a8c','M7 15Q22 6 52 3Q33 10 7 15Q35 12 52 15Q34 19 7 15Q29 19 52 27Q18 24 7 15'],
+ ['stir','Stir','搅拌','#76465b','M48 19C41 28 7 26 7 16C7 5 50 3 51 14L46 10M51 14L55 8M26 21L36 2']
+];
+const trialNames=new Map(trialKinds.map(([key,en,cn,ink,d],i)=>[key,{key,en,cn,ink,d,i}]));
+const trialTitle=k=>{const t=trialNames.get(k);return bi(t.en,t.cn)};
+const trialKeys=['gain','grams','share','temp'];
+const trialModes={gain:['Gain %','净增率'],grams:['Grams','净增克数'],share:['Final %','占成杯'],temp:['Final °C','出杯温度']};
+const trialUnit=k=>k==='temp'?' °C':k==='grams'?' g':'%';
+const trialValue=(r,k)=>k==='temp'?r.temp:k==='grams'?r.end-r.start:k==='share'?100*(r.end-r.start)/r.end:r.gain;
+const trialFormat=n=>iceReadout(benchRound(n));
+const trialStorage='flavor-atlas.trials.tab.1';
+const trialBlank=()=>({name:'',conditions:'',records:[]});
+const trialBook={sets:[trialBlank()],current:0,method:'one',view:'gain',muted:new Set(),time:null,undo:null,tab:true,
+ draft:{time:'',start:'',end:'',temp:''}};
+const trialSet=()=>trialBook.sets[trialBook.current];
+const trialName=(group,i)=>group.name.trim()||bi('Set '+(i+1),'第 '+(i+1)+' 组');
+function trialNumber(v){
+ if(typeof v==='number')return Number.isFinite(v)?v:NaN;
+ if(typeof v!=='string')return NaN;
+ const x=v.trim().normalize('NFKC').replace('−','-').replace(',','.').replace('。','.');
+ return /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(x)?Number(x):NaN;
+}
+function benchEntry(raw={}){
+ const {kind}=raw,time=trialNumber(raw.time),start=trialNumber(raw.start),end=trialNumber(raw.end);
+ const temp=raw.temp==null||String(raw.temp).trim()===''?null:trialNumber(raw.temp);
+ if(!trialNames.has(kind)&&kind!=='shake')return bi('Choose a technique.','先选一种手法。');
+ if(!(time>0&&time<=600&&start>0&&start<=10000&&end>0&&end<=10000))return bi('Enter time (up to 600 seconds) and both weights (up to 10,000 g).','请填时长和两次重量，时长最多 600 秒，重量最多 10,000 克。');
+ if(temp!==null&&!(temp>=-50&&temp<=100))return bi('Check the reading in °C. Negative values are allowed.','请核对摄氏温度，零下可以填负数。');
+ if(end<start)return bi('The strained liquid weighs less. Check the tare and liquid left on the ice.','滤后变轻了。请核对去皮和冰上残留的酒液。');
+ const gain=(end-start)*100/start;
+ if(!(gain<=1000))return bi('Check the weights and units.','重量相差过大，请核对单位。');
+ return {kind,time,start,end,temp,gain}
+}
+function trialRead(data){
+ if(!data||!Array.isArray(data.sets)||!data.sets.length||!Number.isInteger(data.current)||!data.sets[data.current])return null;
+ const sets=[];
+ for(const g of data.sets){
+  if(!g||typeof g.name!=='string'||g.name.length>48||typeof g.conditions!=='string'||g.conditions.length>160||!Array.isArray(g.records))return null;
+  const records=[];
+  for(const raw of g.records){
+   if(!raw||!trialNames.has(raw.kind))return null;
+   const row=benchEntry(raw);
+   if(typeof row==='string'||records.length&&records[0].start!==row.start)return null;
+   records.push(row)
+  }
+  sets.push({name:g.name,conditions:g.conditions,records})
+ }
+ return {sets,current:data.current}
+}
+function trialSave(){
+ try{
+  sessionStorage.setItem(trialStorage,JSON.stringify({sets:trialBook.sets,current:trialBook.current}));trialBook.tab=true
+ }catch{trialBook.tab=false}
+}
+function trialRestore(){
+ try{
+  const str=sessionStorage.getItem(trialStorage);
+  if(!str)return;
+  const value=trialRead(JSON.parse(str));
+  if(value)Object.assign(trialBook,value)
+ }catch{trialBook.tab=false}
+}
+trialRestore();
+const trialMethodPath=key=>key==='stir'?'techniques/stir':'techniques/shake/drill-'+key;
+function trialWay(key){
+ const s=trialNames.get(key);
+ return `<svg aria-hidden="true" viewBox="0 0 60 30" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55" fill="none" stroke="currentColor"><path d="${s.d}"/><circle cx="7" cy="15" r="2.45" fill="currentColor" stroke="none"/></svg>`
+}
+function trialShape(k,cx,cy,r=5){
+ const i=trialNames.get(k).i;
+ const form=i===0?'<circle r="5"/>':i===1?' <rect x="-5" y="-5" width="10" height="10" rx=".9"/>':i===2?'<path d="M0-7L6.5 0L0 7L-6.5 0Z"/>':i===3?'<path d="M0-7L6.5 5H-6.5Z"/>':'<path d="M-2-6H2V-2H6V2H2V6H-2V2H-6V-2H-2Z"/>';
+ return `<g transform="translate(${cx} ${cy}) scale(${r/5})" fill="${trialNames.get(k).ink}" stroke="#fff8ed" stroke-width=".95">${form}</g>`
+}
+// Only compare repeats at identical times. A blank temperature is never a zero.
+function trialMeans(rows,view,muted){
+ const series=[];
+ for(const [k] of trialKinds){
+  if(muted?.has(k))continue;
+  const grouped=new Map();
+  for(const row of rows){
+   if(row.kind!==k)continue;
+   const value=trialValue(row,view);if(value==null)continue;
+   if(!grouped.has(row.time))grouped.set(row.time,[]);
+   grouped.get(row.time).push(value)
+  }
+  const points=[...grouped].sort(([a],[b])=>a-b).map(([t,values])=>({
+   t,values,mean:values.reduce((a,b)=>a+b,0)/values.length,
+   lo:Math.min(...values),hi:Math.max(...values)
+  }));
+  if(points.length)series.push({k,points})
+ }
+ return series
+}
+const trialSelector=(x,on,text,act,attrs='')=>btn(act,text,'iqPick','data-option="'+e(x)+'" aria-pressed="'+on+'" '+attrs);
+// Choose the step, then extend both ends. A 25 s run gets 5 s ticks.
+// Zero is always visible, even for all-negative final temperatures.
+function trialScale(low,high){
+ const width=Math.max(1,high-low),unit=10**Math.floor(Math.log10(width/5));
+ const step=([1,2,2.5,3,4,5,6,8,10].find(v=>5*v*unit+1e-9>=width)||10)*unit;
+ const start=Math.floor(low/step+1e-10);
+ const last=Math.max(start+1,Math.ceil(high/step-1e-10));
+ const ticks=Array.from({length:last-start+1},(_,i)=>+((start+i)*step).toFixed(3));
+ return {min:ticks[0],max:ticks[ticks.length-1],ticks}
+}
+function trialPlot(series,view,focus){
+ const unit=trialUnit(view),all=series.flatMap(g=>g.points);
+ const ts=trialScale(0,Math.max(1,...all.map(r=>r.t)));
+ const lo=Math.min(0,...all.map(r=>r.lo)),hi=Math.max(0,...all.map(r=>r.hi));
+ const vs=trialScale(lo,lo===hi?1:hi);
+ const x=t=>+(64+387*t/ts.max).toFixed(2),y=v=>+(227-199*(v-vs.min)/(vs.max-vs.min)).toFixed(2);
+ let grid='';
+ for(const t of ts.ticks)grid+=`<path d="M${x(t)} 227v6"/><text x="${x(t)}" y="255" text-anchor="middle">${t}</text>`;
+ for(const v of vs.ticks)grid+=`<path d="M64 ${y(v)}H451"/><text x="53" y="${y(v)+5}" text-anchor="end">${iceReadout(v)}</text>`;
+ const line=series.map(({k,points})=>{
+  const ink=trialNames.get(k).ink;
+  const trace=points.length<2?'':`<polyline points="${points.map(p=>x(p.t)+','+y(p.mean)).join(' ')}" fill="none" stroke="${ink}" stroke-width="2.45"/>`;
+  return trace+points.map(p=>{
+   const range=p.lo===p.hi?'':`<path d="M${x(p.t)} ${y(p.lo)}V${y(p.hi)}M${x(p.t)-4} ${y(p.lo)}h8M${x(p.t)-4} ${y(p.hi)}h8" stroke="${ink}" fill="none" stroke-width="1.9"/>`;
+   return `<g><title>${trialTitle(k)} · ${p.t} s · ${trialFormat(p.mean)}${unit} · n=${p.values.length}</title>${range}${trialShape(k,x(p.t),y(p.mean),p.t===focus?6.8:5)}</g>`
+  }).join('')
+ }).join('');
+ const label=bi(...trialModes[view])+' · '+bi('Time in seconds','时间（秒）');
+ return `<svg class="iqFigure" viewBox="0 0 500 270" role="img" aria-label="${label}">
+ <g class="iqGuide">${grid}<text x="2" y="14">${unit.trim()}</text><text x="483" y="255">s</text></g>
+ <path d="M64 26V227H455M64 ${y(0)}H451" stroke="#655844" stroke-width="1.3" fill="none"/>
+ <path d="M${x(focus)} 18V231" stroke="#87765e" stroke-dasharray="5 5" stroke-width="1.4"/>
+ ${line}</svg>`
+}
+function trialCompare(series,view){
+ const times=[...new Set(series.flatMap(g=>g.points.map(p=>p.t)))].sort((a,b)=>a-b);
+ const count=new Map();
+ for(const {points} of series)for(const {t} of points)count.set(t,(count.get(t)||0)+1);
+ const focus=times.includes(trialBook.time)?trialBook.time:times.reduce((a,b)=>count.get(a)>count.get(b)?a:b);
+ const rows=series.flatMap(g=>g.points.filter(p=>p.t===focus).map(p=>({k:g.k,p})));
+ const range=p=>p.values.length>1?'n='+p.values.length+' · '+trialFormat(p.lo)+'–'+trialFormat(p.hi):'n=1';
+ const unit=trialUnit(view);
+ return `${trialPlot(series,view,focus)}
+ <div class="iqTimes" role="group" aria-label="${bi('Read a time','选择秒数')}">${times.map(t=>trialSelector(t,t===focus,t+' s','trialTime')).join('')}</div>
+ <div class="iqMeans" aria-live="polite">
+ ${rows.map(({k,p})=>`<div><b style="color:${trialNames.get(k).ink}">${trialTitle(k)}</b><span>${trialFormat(p.mean)}${unit}</span><small>${range(p)}</small></div>`).join('')}
+ </div>
+ ${rows.length===1&&series.length>1?'<p class="iqFine">'+bi('Only one technique was measured at this time.','这个秒数只有一种手法的读数。')+'</p>':''}`
+}
+function trialGraphs(){
+ const rows=trialSet().records,view=trialBook.view;
+ if(!rows.length)return '';
+ const series=trialMeans(rows,view,trialBook.muted);
+ const legend=trialKinds.filter(([k])=>rows.some(r=>r.kind===k)).map(([k,,,ink])=>
+  trialSelector(k,!trialBook.muted.has(k),`<svg viewBox="0 0 22 22" aria-hidden="true">${trialShape(k,11,11,6.2)}</svg>`+trialTitle(k),'trialMute','style="--tr-ink:'+ink+'"')).join('');
+ const noReading=view==='temp'&&!rows.some(r=>r.temp!=null&&!trialBook.muted.has(r.kind));
+ const empty=noReading?bi('No measured temperatures to plot for this selection.','所选手法还没有温度读数。'):bi('Tap a technique below to show its measurements.','点下方手法，重新显示读数。');
+ return `<div class="iqViews" role="group" aria-label="${bi('Vertical axis','纵轴')}">${trialKeys.map(k=>trialSelector(k,view===k,bi(...trialModes[k]),'trialView')).join('')}</div>
+ ${series.length?trialCompare(series,view):'<p class="iqEmpty">'+empty+'</p>'}
+ <div class="iqLegend" role="group" aria-label="${bi('Show or hide techniques','显示或隐藏手法')}">${legend}</div>
+ <p class="iqFine">${bi('Choose a time to compare readings. Marks show means. Bars span the lowest to the highest repeat. Lines only connect measured times.','点秒数比较。符号标平均值，短竖线标同秒数下的最低和最高读数，n 是次数。连线只帮助读图。')}</p>`
+}
+
+function trialMethods(){
+ return `<div class="iqMethods" role="group" aria-label="${bi('Technique','手法')}">${trialKinds.map(([k,,,ink])=>trialSelector(k,k===trialBook.method,trialWay(k)+'<span>'+trialTitle(k)+'</span>','trialMethod','style="--tr-ink:'+ink+'"')).join('')}</div>`
+}
+function trialPractice(){
+ const k=trialBook.method;
+ return a(trialMethodPath(k),trialTitle(k)+' · '+bi('See the movement','看动作')+' '+ic('up'),'iqArrow')
+}
+const trialShelf=()=>trialBook.tab?bi('Saved in this tab. Export before closing.','读数留在当前标签页。关闭前请导出。'):bi('Storage unavailable. Export before reloading.','浏览器存储不可用。刷新前请导出。');
+function trialTable(){
+ const {records}=trialSet();
+ if(!records.length)return '';
+ return `<div class="iqRows"><table>
+ <caption>${bi('Measurements','本组记录')} <span>${records.length}</span></caption>
+ <thead><tr>${[bi('Technique','手法'),'s',bi('Out · g','滤后 g'),'+ %','°C',''].map(v=>'<th scope="col">'+v+'</th>').join('')}</tr></thead>
+ <tbody>${records.map((r,i)=>`<tr><th scope="row" style="color:${trialNames.get(r.kind).ink}">${trialTitle(r.kind)}</th><td>${r.time}</td><td>${r.end}</td><td>${trialFormat(r.gain)}</td><td>${r.temp===null?'—':iceReadout(r.temp)}</td>
+ <td>${btn('benchRemove',ic('close'),'iqErase','data-n="'+i+'" aria-label="'+bi('Remove trial '+(i+1),'移除第 '+(i+1)+' 条')+'"')}</td></tr>`).reverse().join('')}</tbody>
+ </table></div>`
+}
+function benchReport(){
+ const g=trialSet(),rows=g.records;
+ const table=rows.length?`<div class="iqOutput"><div id="iqChart">${trialGraphs()}</div><div class="iqLedger">
+ <b class="iqStart">${bi('Starting liquid','起始酒液')}　${rows[0].start} g</b>
+ ${trialTable()}
+ <p class="iqFine">${bi('A dash means no temperature was entered.','横线表示这次没有测温。')}</p>
+ </div></div>`:'';
+ return `${table}<div class="iqEnd">
+ <p class="iqFine">${trialShelf()}</p>
+ ${trialBook.sets.some(g=>g.records.length)?btn('benchExport',bi('Export all sets · CSV','导出全部记录 · CSV')+ic('next'),'iqArrow'):''}</div>`
+}
+function trialPage(){
+ const g=trialSet(),draft=trialBook.draft,locked=g.records.length>0;
+ const field=(n,label,hint,val=draft[n],fixed=false)=>`<label><span>${label}</span><input type="text" inputmode="${n==='temp'?'text':'decimal'}" autocomplete="off" data-log="${n}" value="${e(val)}" maxlength="10" placeholder="${hint}"${fixed?' readonly':''}></label>`;
+ const start=locked?g.records[0].start:draft.start;
+ const sets=trialBook.sets;
+ const current=sets.length===1?'<span>'+e(trialName(g,0))+'</span>':
+  `<select id="iqSet" aria-label="${bi('Measurement set','选择实验组')}">${sets.map((s,i)=>`<option value="${i}"${i===trialBook.current?' selected':''}>${e(trialName(s,i))} · ${s.records.length}</option>`).join('')}</select>`;
+ const settings=`<details class="iqSettings"><summary>${bi('Drink and conditions','酒名和实验条件')}</summary>
+ <div class="iqSetup"><label>${bi('Set name','组名')}<input type="text" maxlength="48" id="iqName" value="${e(g.name)}" placeholder="${bi('Daiquiri · large cubes','得其利 · 大冰')}"></label>
+ <label>${bi('Ice, vessel, starting temperatures and strain time','冰的重量与形状、容器、起始温度、滤冰时长')}<input type="text" maxlength="160" id="iqConditions" value="${e(g.conditions)}" placeholder="${bi('180 g cubes, steel tin, liquid 20 °C, drain 5 s','180 g 方冰、钢壶、酒液 20 °C、沥 5 秒')}"></label></div>
+ <p class="iqFine">${bi('Use a fresh, equal portion for each trial. Keep the recipe, ice and straining time constant. Note changes of vessel, including the switch to a mixing glass. If you change the setup, start a new set.','每次另取一份同配方、同重量的酒液。冰量、冰温和沥水时间尽量相同。用搅拌杯时把容器差别记下来，别把它算成手法的影响。换条件另开一组。')}</p></details>`;
+ return `<div class="iqToolbar"><div id="iqCurrent">${current}</div>
+ ${btn('trialNew','+ '+bi('New set','另开一组'),'iqArrow',locked?'':'disabled')}</div>
+ ${settings}
+ <div id="iqHands">${trialMethods()}</div>
+ <div class="ibForm iqInputs">
+ ${field('start',bi('Before ice · g','加冰前 · g'),'100',start,locked)}
+ ${field('time',bi('Time · s','时长 · 秒'),'12')}
+ ${field('end',bi('Strained · g','滤出后 · g'),'122.5')}
+ ${field('temp',bi('Final °C · optional','滤后 °C · 选填'),'−3')}
+ ${btn('benchAdd',bi('Plot reading','标在图上')+' '+ic('next'),'ibAdd')}
+ </div><div class="iqReport"><div id="ibStatus" role="status"></div><div id="iqPractice">${trialPractice()}</div></div>
+ <div id="ibResults">${benchReport()}</div>`
+}
+function benchNote(){
+ const [p,section,method]=route().split('/');
+ if(p==='ice-lab'&&section==='log'&&trialNames.has(method))trialBook.method=method;
+ return `${iceSec('log',bi('Same drink, different strokes','同一杯酒，换个手法'))}
+ <div class="ibTry iqBook"><p class="ibLead">${bi('Weigh the liquid before adding ice, then strain and weigh again. Start with two techniques at the same time. Repeat at a shorter and a longer time. Measure temperature in the liquid, clear of ice and glass.','先称酒液。加冰摇和或搅拌，滤掉冰，再称一次。可以先拿一段和二段各做一杯，都摇 10 秒。再各做一次 6 秒和 14 秒。量温度时，探针放在酒液里，别碰冰和杯壁。')}</p>
+ <div id="iqPage">${trialPage()}</div>
+ <details class="iqExplain"><summary>${bi('What did the scales measure?','秤上多的都是冰融化的水吗？')}</summary>
+ <p>${bi('A drink goes from 100 g to 125 g. That is a gain of 25 g, or 25% relative to what you started with. The same gain is 20% of the drink you serve.','100 克酒液滤出来有 125 克。秤上多了 25 克，除以原来的 100 克，净增率是 25%。除以现在的 125 克，占成杯的比例就是 20%。')}</p>
+ <p>${bi('Some liquid stays on the ice or in the tin. Wet ice also brings water with it. What you record here is net gain after straining, an estimate of added water. It is not a direct measurement of melting. Start with a simple clear mix, without pulp, leaves or foam.','有的酒挂在冰和壶壁上，湿冰表面又可能带进水。这张图记的是滤出液的净增重，只能用来估算添进多少水。拿不带果肉、叶片和泡沫的简单配方练习，更容易比较。')}</p>
+ <p>${bi('One, two and three refer to the heights in the illustrated drills. The two-level twist adds a turn of the wrist. These are comparison labels for your own measurements. The published studies above used different drinks and conditions.','一段、二段、三段，按送壶时的高度分。二段 Twist 多一步转腕。这些名字沿用本站的动作练习。上面的研究用了不同酒液和实验条件，数据分开看。')}</p>
+ <div class="ibSources">${iceLink('ice-lab/curves','Reported measurements','回看已发表的数据')+ext('https://www.jfb-businessacademy.com/?p=5624',bi('Japan Bartender School · Drills','日本调酒师学校 · 动作练习'))+ext('https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-913',bi('Oxford Companion · Hard shake','牛津烈酒与鸡尾酒指南 · 硬摇'))}</div></details></div></section>`
+}
+function trialRefresh(target,status='',undo=false){
+ const open=$('.iqSettings')?.open;
+ $('#iqPage').innerHTML=trialPage();
+ if(open&&!trialSet().records.length)$('.iqSettings').open=true;
+ const out=$('#ibStatus');out.textContent=status;
+ if(undo)out.insertAdjacentHTML('beforeend',btn('trialUndo',bi('Undo','撤销'),'iqArrow'));
+ if(target)$(target)?.focus({preventScroll:true})
+}
+function trialDraw(b){
+ const target='[data-act="'+b.dataset.act+'"][data-option="'+b.dataset.option+'"]';
+ $('#iqChart').innerHTML=trialGraphs();$(target)?.focus({preventScroll:true})
+}
+function trialSwitch(n,reset=false){
+ const g=trialBook.sets[n];if(!g)return;
+ trialBook.current=n;trialBook.time=null;trialBook.view='gain';trialBook.muted.clear();trialBook.undo=null;
+ trialBook.draft={time:'',start:String(g.records[0]?.start??''),end:'',temp:''};
+ trialSave();trialRefresh();
+ if(reset){$('.iqSettings').open=true;$('#iqName').focus({preventScroll:true})}
+}
+function trialCSV(sets){
+ const result=['set,set_name,conditions,method,time_s,start_g,strained_g,net_gain_g,net_gain_pct,share_of_final_pct,temperature_C'];
+ // Escape CSV quotes and keep free text from becoming spreadsheet formulas.
+ const cell=s=>'"'+(/^[\s\u0000-\u001f]*[-=+@＝＋－＠]/.test(s)?"'":'')+s.replace(/"/g,'""').replace(/[\r\n\t]/g,' ')+'"';
+ sets.forEach((g,i)=>g.records.forEach(r=>result.push([i+1,cell(g.name),cell(g.conditions),r.kind,r.time,r.start,r.end,+(r.end-r.start).toFixed(6),+r.gain.toFixed(4),+trialValue(r,'share').toFixed(4),r.temp??''].join(','))));
+ return '\uFEFF'+result.join('\r\n')
+}
+const benchActions={
+ benchExport(){
+  const url=URL.createObjectURL(new Blob([trialCSV(trialBook.sets)],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='Flavor-Atlas-ice.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ },
+ benchJump(b){
+  const input=b.closest('.ibExample').querySelector('input');
+  input.value=b.dataset.second;benchChange(input)
+ },
+ trialMethod(b){
+  const key=b.dataset.option;if(!trialNames.has(key))return;
+  trialBook.method=key;
+  if(route().startsWith('ice-lab/log/'))try{history.replaceState(history.state,'','#ice-lab/log/'+key)}catch{}
+  for(const c of $$('#iqHands button'))c.setAttribute('aria-pressed',String(c.dataset.option===key));
+  $('#iqPractice').innerHTML=trialPractice()
+ },
+ benchAdd(){
+  const g=trialSet(),raw=Object.fromEntries($$('.iqInputs [data-log]').map(f=>[f.dataset.log,f.value]));
+  const row=benchEntry({kind:trialBook.method,...raw}),status=$('#ibStatus');
+  if(typeof row==='string'){status.textContent=row;return}
+  if(g.records.length&&row.start!==g.records[0].start){status.textContent=bi('Use a new set for a different starting mass.','起始重量变了，请另开一组。');return}
+  trialBook.undo=null;g.records.push(row);trialBook.muted.delete(row.kind);
+  trialBook.time=row.time;trialBook.draft={time:String(row.time),start:String(row.start),end:'',temp:''};
+  trialSave();
+  trialRefresh('[data-act="benchAdd"]',trialTitle(row.kind)+' · '+row.time+' s · '+bi('Gain ','净增 ')+trialFormat(row.end-row.start)+' g')
+ },
+ benchRemove(b){
+  const i=+b.dataset.n,rows=trialSet().records;
+  if(!Number.isInteger(i)||!rows[i])return;
+  trialBook.undo={i,row:rows.splice(i,1)[0]};
+  trialSave();trialRefresh('[data-act="trialUndo"]',bi('Reading removed. ','已移除一条读数。'),true)
+ },
+ trialUndo(){
+  const u=trialBook.undo;if(!u)return;
+  trialSet().records.splice(u.i,0,u.row);trialBook.undo=null;trialSave();
+  trialRefresh('[data-act="benchRemove"][data-n="'+u.i+'"]',bi('Reading restored.','已恢复读数。'))
+ },
+ trialNew(){
+  if(!trialSet().records.length)return;
+  let n=trialBook.sets.findIndex(g=>!g.records.length&&!g.name&&!g.conditions);
+  if(n<0)n=trialBook.sets.push(trialBlank())-1;
+  trialSwitch(n,true)
+ },
+ trialView(b){if(!trialKeys.includes(b.dataset.option))return;trialBook.view=b.dataset.option;trialDraw(b)},
+ trialTime(b){trialBook.time=+b.dataset.option;trialDraw(b)},
+ trialMute(b){
+  const key=b.dataset.option,m=trialBook.muted;
+  if(!trialNames.has(key))return;
+  if(m.has(key))m.delete(key);else m.add(key);
+  trialDraw(b)
+ }
+};
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.dataset?.log&&owns(trialBook.draft,t.dataset.log))trialBook.draft[t.dataset.log]=t.value;
+ if(t.id==='iqName'||t.id==='iqConditions'){
+  const g=trialSet();
+  g[t.id==='iqName'?'name':'conditions']=t.value;
+  if(t.id==='iqName'){
+   const i=trialBook.current,menu=$('#iqSet');
+   if(menu)menu.options[i].textContent=trialName(g,i)+' · '+g.records.length;
+   else $('#iqCurrent span').textContent=trialName(g,i)
+  }
+  trialSave()
+ }
+});
+document.addEventListener('change',ev=>{
+ if(ev.target.id==='iqSet')trialSwitch(Number(ev.target.value))
+});
+document.addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'&&!ev.isComposing&&ev.target.matches?.('.iqInputs input')){ev.preventDefault();benchActions.benchAdd()}
+});
 
 // Time, dilution and temperature. Redrawn from primary sources. The plotted
 // coordinates are approximate readings from published graphics, not raw data.
@@ -22541,6 +23394,7 @@ function iceMartiniPaper(){
 function iceTrials(){
  return `${iceSec('curves',bi('How much water went in?','搅久一点，多化多少水？'))}
  ${icePanelStudy()}
+ <div class="ibSources">${iceLink('ice-lab/log','Compare four shaking drills and stirring','对照四种摇法与搅拌的实测读数')}</div>
  ${marginFilm('dilution')}
  <h3 class="ibWhy">${bi('Which percentage?','同一杯酒，怎么会算出两个化水率？')}</h3>
  <p class="ibLead">${bi('Two bars might call the same pour 20% or 25%. Start with 100 g of liquid and add 25 g water. That water makes up 20% of the finished drink. It’s also 25% of what you started with.','100 g 酒液，加进 25 g 水。你说化水 25%，朋友说是 20%，两个人都算对了。你拿 25 除以起初的 100，朋友除以调完的 125。')}</p>
