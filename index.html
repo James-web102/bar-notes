@@ -6441,6 +6441,467 @@ html[data-face=original]:lang(zh) #main .reelBook .reelScene header h2{letter-sp
   #main .pnPage .pnRow strong{font-size:1.05rem}
  }
 }
+
+/* Pairings · a plate sits on the paper, in the same columns as the tasting. */
+.pairLab{
+ --pl-ink:var(--q-text,#302e24);--pl-light:var(--q-soft,#665e51);--pl-leaf:var(--q-tint,#275d53);--pl-rouge:var(--q-russet,#983e20);
+ scroll-margin-top:clamp(12px,5vh,64px);outline:0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);
+ grid-template-rows:auto 1fr;column-gap:clamp(28px,6vw,74px);border-top:var(--q-fine,1px solid #72593040);
+ padding:clamp(20px,3vw,44px) 0 clamp(30px,4.5vw,66px);color:var(--pl-ink);max-width:100%
+}
+.pairLab header,.pairLab .plateCopy{grid-column:2;min-width:0;max-width:34em}
+.pairLab header{grid-row:1;position:static;height:auto;display:block;margin:0;padding:0;background:none;border:0}
+.pairLab figure{grid-column:1;grid-row:1/3;align-self:center;justify-self:center;width:min(100%,28rem);margin:0}
+.pairLab figure svg,.plSketch{width:100%;height:auto;display:block;overflow:visible}
+.plSketch text{font-family:var(--q-serif,Georgia,"Songti SC",serif);font-weight:500;letter-spacing:0;stroke:none}
+.plSketch text.plKey{font-family:var(--display,Arial,sans-serif);font-weight:450}
+.plSketch text.plNote{font-family:var(--q-serif,Georgia,serif)}
+.pairLab figcaption{text-align:center;margin:.9rem auto 0;color:var(--pl-light);font:400 .9rem/1.55 var(--display);text-wrap:balance}
+.platePicker{display:inline-flex;position:relative;align-items:center;width:fit-content;min-height:44px;max-width:100%;cursor:pointer}
+.platePicker>span{display:inline-flex;align-items:center;color:var(--pl-leaf);font:440 .88rem/1.43 var(--display);letter-spacing:.045em;white-space:pre}
+.platePicker svg{display:inline-block;fill:none;width:.85em;margin-left:.72em;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.platePicker select{position:absolute;inset:0;width:100%;height:100%;max-width:100%;min-width:0;font:400 1rem/1.5 var(--display);cursor:pointer;opacity:0;appearance:none;padding:0;margin:0}
+.platePicker:hover span,.platePicker:focus-within span{color:var(--pl-rouge)}
+.platePicker:has(select:focus-visible){outline:2px solid var(--pl-leaf);outline-offset:3px}
+#main .pairLab h2{font:500 clamp(1.52rem,2.55vw,2.04rem)/1.32 var(--q-serif,Georgia,serif);color:inherit;letter-spacing:-.018em;margin:.28em 0 .66em;text-wrap:balance}
+#main .pairLab h2:lang(zh){letter-spacing:.025em;line-height:1.55;font-size:clamp(1.4rem,2.33vw,1.95rem)}
+#main .pairLab .plateCopy>p{font:430 1.06rem/1.77 var(--display);text-wrap:pretty;letter-spacing:.006em;margin:0 0 .84em}
+#main .pairLab .plateCopy>p:lang(zh){line-height:1.88}
+#main .pairLab .plateStudy{margin:0;padding:0;border:none;color:var(--pl-light)}
+#main .plateStudy summary{font:440 .93rem/1.55 var(--display);display:flex;align-items:center;min-height:44px;width:fit-content;padding:0;color:var(--pl-leaf);margin:0;list-style:none;cursor:pointer}
+#main .plateStudy summary::-webkit-details-marker{display:none}
+#main .plateStudy summary::before{content:none}
+#main .plateStudy summary::after{content:'';display:inline-block;margin:-.24em 0 0 .9em;width:.4em;height:.4em;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0}
+#main .plateStudy[open] summary::after{transform:rotate(225deg);margin-top:.35em}
+#main .plateStudy summary:hover,#main .plateStudy a:hover{color:var(--pl-rouge)}
+#main .plateStudy p{font:420 .975rem/1.79 var(--display);margin:.28em 0 .4em}
+#main .plateStudy>div{display:flex;flex-wrap:wrap;gap:0 1.2rem;color:var(--pl-leaf)}
+#main .plateStudy a{font:420 .92rem/1.4 var(--display);display:inline-flex;align-items:center;min-height:44px;gap:.36rem;max-width:100%;text-decoration:none}
+#main .plateStudy a .icon{width:.88rem;height:.88rem;flex-shrink:0}
+.plNumber{font:400 1.1rem/1.1 var(--q-serif);color:var(--q-russet);letter-spacing:.03em}
+@media(max-width:760px){
+ .pairLab{display:flex;flex-direction:column;gap:0;scroll-margin-top:14px;padding:1.4rem 0 1.9rem}
+ .pairLab header,.pairLab .plateCopy{max-width:none}
+ #main .pairLab h2{font-size:1.55rem;line-height:1.36;margin:.24rem 0 .94rem}
+ #main .pairLab h2:lang(zh){font-size:1.38rem;line-height:1.55}
+ #main .pairLab .plateCopy>p{font-size:1rem}
+ .pairLab figure{width:min(100%,24rem);margin:0 auto 1.44rem}
+ .pairLab figcaption{margin-top:.52rem;font-size:.865rem}
+}
+@media print{
+ .pairLab{break-inside:avoid;display:block;margin:1em auto 2em;padding:1em 0}
+ .pairLab header,.pairLab .plateCopy{max-width:none}
+ .pairLab figure{max-width:22rem;margin:.8em auto 1em}
+ .platePicker select,.platePicker svg{display:none}
+}
+
+#main .plateStudy .platePrintLink{background:transparent;color:var(--q-tint);border:none;padding:0;margin:0;display:inline-flex;align-items:center;min-height:44px;text-align:left;font:405 .92rem/1.43 var(--display)}
+#main .plateStudy .platePrintLink:hover{color:var(--q-russet)}
+.pairPaper{display:none}
+@page tasteCard{size:auto;margin:10mm 11mm}
+@media print{
+ html:has(.pairPaper),body:has(.pairPaper){page:tasteCard;min-height:0;max-width:none;width:auto;display:block;background:white!important;color:#302d24;padding:0;margin:0}
+ body:has(.pairPaper)>:not(.pairPaper),body:has(.pairPaper)::before,body:has(.pairPaper)::after{display:none!important}
+ body>.pairPaper{display:block;max-width:184mm;font:400 11pt/1.51 var(--display);letter-spacing:0;margin:auto;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .pairPaper :is(p,h1,h2,h3,figure){padding:0;margin:0;font:inherit;letter-spacing:0;text-wrap:pretty;overflow-wrap:anywhere}
+ .pairPaper :is(.ppMark,.ppRecord,.ppTopic){display:flex;align-items:baseline;gap:6mm}
+ .pairPaper .ppMark,.pairPaper .ppTopic>span,.pairPaper .ppRecord span{font:400 9.9pt/1.33 var(--display);color:var(--q-tint)}
+ .pairPaper .ppMark{justify-content:space-between;border-bottom:var(--q-mid);padding-bottom:3.4mm}
+ .pairPaper .ppMark strong{font:500 15pt/1.25 var(--q-serif);color:var(--q-text)}
+ .pairPaper .ppOpening,.pairPaper .ppPage{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:8mm;align-items:center}
+ .pairPaper .ppOpening{padding:8mm 0 9mm}
+ html[data-face] body>.pairPaper:lang(zh) :is(h1,h2,h3){font-family:var(--q-serif)!important;font-weight:500;line-height:1.5;letter-spacing:.024em}
+ html[data-face] body>.pairPaper:lang(zh) .ppIntro h1{font-size:20pt}
+ .pairPaper .ppPage figure{max-width:100%}
+ .pairPaper .ppPage{grid-template-columns:41% minmax(0,1fr)}
+ body>.pairPaper:lang(zh) :is(.ppPage,.ppIntro) p{line-height:1.76;font-size:11.4pt}
+ .pairPaper .ppFood{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.6mm;align-items:baseline}
+ .pairPaper .ppSample{display:flex;align-items:center;flex-direction:column;text-align:center;gap:1.6mm}
+ .pairPaper .ppSample .plate{width:27mm;height:27mm;margin:0 auto}
+ .pairPaper .ppSample .plate .paperPrint{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .pairPaper .ppSample b{font:500 12.3pt/1.24 var(--q-serif)}
+ .pairPaper .ppSample>span:last-child{font:400 9.2pt/1.45 var(--display);color:var(--q-soft);text-wrap:balance}
+ .pairPaper .ppIntro h1{font:500 18.2pt/1.25 var(--q-serif);color:var(--q-text);text-wrap:balance;margin-bottom:2mm}
+ .pairPaper .ppIntro h3{font:500 12.7pt/1.44 var(--q-serif);margin:3mm 0 1.3mm;color:var(--q-russet)}
+ .pairPaper .ppTopic{border-top:var(--q-mid);padding:6.8mm 0 5.2mm;align-items:baseline;gap:5mm}
+ .pairPaper .ppTopic>span{flex:none}
+ .pairPaper .ppTopic h2{font:500 16pt/1.27 var(--q-serif);text-wrap:balance}
+ .pairPaper .ppPage figcaption{text-align:center;font:400 9.75pt/1.37 var(--display);margin-top:2.6mm;color:var(--q-soft);text-wrap:balance}
+ .pairPaper .ppPage p+p{margin-top:2.6mm}
+ .pairPaper .ppSmall{font:400 10pt/1.53 var(--display);margin:5.8mm 0 6.2mm;padding-top:5mm;color:var(--q-soft);border-top:var(--q-fine)}
+ .pairPaper .ppSmall a{font:400 9.65pt/1.42 var(--display);color:var(--q-tint);display:inline-flex;align-items:center;gap:1.4mm;border:none;margin:1.66mm 5mm 0 0}
+ .pairPaper .ppSmall .icon{width:3.3mm;height:3.3mm}
+ .pairPaper .ppRecord{align-items:center;padding-top:5.6mm;border-top:var(--q-mid);gap:7mm}
+ .pairPaper .ppRecord>div{flex:1}
+ .pairPaper .ppRecord i{display:block;border-bottom:var(--q-mid);height:11mm}
+ .pairPaper .ppRecord a{display:flex;flex-direction:column;align-items:center;text-decoration:none;gap:.7mm}
+ .pairPaper .ppRecord svg{width:21mm;height:21mm}
+ .pairPaper .ppRecord small{color:var(--q-tint);font:400 8.95pt/1.35 var(--display)}
+}
+
+/* Fit the tools on one side of the spread and let the drawings do the work. */
+@media screen{
+ #main :is(.flavorRoom,.myShelf) .sectHead{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.7rem;padding:0 0 1.2rem;min-height:auto}
+ #main :is(.flavorRoom,.myShelf) .sectHead .minor{display:inline-flex;align-items:center;font:400 .92rem/1.4 var(--display);min-height:44px;color:var(--q-tint);gap:.46rem}
+ #main :is(.flavorRoom,.myShelf) .workbench{border-top:var(--q-mid);grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(32px,6vw,82px)}
+ #main .workbench>section+section{margin-top:0;border-top:none}
+ #main .workbench :is(.stat,.stockPrompt){border:none;padding:1.35rem 0 .88rem;font:400 .91rem/1.54 var(--display);color:var(--q-soft);text-transform:none;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+ #main .workbench .compactList{display:block;border:none;min-width:0}
+ #main .workbench #flavorCount{border-bottom:var(--q-fine)}
+ #main .workbench .compactList .hit.entry{width:100%}
+ #main .workbench .chooser fieldset{border-bottom:var(--q-fine);margin:1.5rem 0 0;padding:0 0 .84rem}
+ #main .workbench .chooser legend{font:500 1.18rem/1.46 var(--q-serif);margin:0 0 .34rem;letter-spacing:.007em;color:var(--q-text)}
+ #main .workbench .chooser fieldset>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:clamp(1rem,2vw,2.2rem)}
+ #main .workbench .chooser fieldset>div:lang(zh){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:.35rem}
+ #main .workbench .chooser button.tone{isolation:isolate;display:inline-flex;align-items:center;justify-content:flex-start;gap:.43rem;min-height:44px;position:relative;border:0;background:none;min-width:0;color:var(--q-text);padding:0;margin:0;font:400 1rem/1.42 var(--display)}
+ #main .workbench .chooser button.tone:before{display:block;width:.52rem;height:.52rem;background:var(--tint,#507650);box-shadow:inset 0 0 0 .6px #37302349}
+ #main .workbench .chooser button.tone.dryChoice{color:var(--q-soft)}
+ #main .workbench .chooser button.tone.dryChoice:before{background:none;box-shadow:inset 0 0 0 1px #7263477a}
+ #main .workbench .chooser button.tone span{display:inline-flex;position:relative}
+ #main .workbench .chooser button.tone[aria-pressed=true]{font-weight:500;color:var(--q-tint)}
+ #main .workbench .chooser button.tone[aria-pressed=true]:before{box-shadow:0 0 0 2px #fff8e4,0 0 0 3px var(--q-tint)}
+ #main .workbench .chooser button.tone[aria-pressed=true] span:after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:3px;border-top:1.6px solid var(--q-tint);border-radius:52% 48%;transform:rotate(-2deg);transform-origin:0 center}
+ #main .workbench :is(.flavorRow,.flavorRoutes){display:flex;align-items:center;gap:.2rem 1.55rem;flex-wrap:wrap}
+ #main .workbench .flavorRow{border-bottom:var(--q-fine);padding:.5rem 0}
+ .softSelect{position:relative;min-width:0;max-width:100%;display:inline-flex;align-items:center}
+ .softSelect:after{content:"";position:absolute;right:3px;top:calc(50% - 5px);transform:rotate(45deg);width:.37rem;height:.37rem;pointer-events:none;border:solid currentColor;border-width:0 1.2px 1.2px 0}
+ #main .softSelect select{border:0;padding:0 1.26rem 0 0;color:inherit;font:400 .97rem/1.42 var(--display);min-height:44px;min-width:0;width:100%;max-width:100%;appearance:none;background:none;border-radius:0;text-overflow:ellipsis}
+ #main .softSelect select:focus-visible{outline:2px solid var(--q-tint);outline-offset:2px}
+ #main .workbench .flavorRow .softSelect{width:6.3rem}
+ #main .workbench .flavorRow .softSelect+.softSelect{width:4.6rem}
+ #main .workbench .flavorRow .hasTone:first-child{width:11.15rem;max-width:100%;color:var(--q-tint)}
+ #main .workbench .flavorRow .hasTone select{color:var(--q-tint);font-weight:500}
+ #main .workbench .flavorRow .toneReset{color:var(--q-russet);font:400 .94rem/1.43 var(--display);margin-left:auto;min-height:44px;padding:0}
+ #main .workbench .flavorRow .toneReset[hidden]{display:none}
+ #main .workbench .flavorRoutes{justify-content:flex-start;padding:.53rem 0;gap:0 1.4rem}
+ #main .workbench .flavorRoutes a{display:inline-flex;align-items:center;gap:.44rem;color:var(--q-tint);font:405 .93rem/1.48 var(--display);min-height:44px}
+ #main .workbench .flavorRoutes .icon{width:.95rem;height:.95rem}
+ #main .flavorRoom .workbench .empty{padding-block:1.1rem}
+ #main .workbench .empty h3{font:500 1.32rem/1.51 var(--q-serif);text-wrap:pretty;margin:0 auto .8rem}
+ #main .workbench .empty button{font:400 1rem/1.41 var(--display);margin-right:1.05rem;min-height:44px;border:none;color:var(--q-tint)}
+ #main .workbench :is(.fine,#whereSaved){font:400 .91rem/1.57 var(--display);letter-spacing:.012em;color:var(--q-soft)}
+ #main .myShelf .workbench .inSearch{margin-top:.98rem;margin-bottom:.34rem;border:0;border-bottom:var(--q-fine);border-radius:0;padding:.36rem 0;min-height:50px}
+ #main .myShelf .workbench .inSearch input{font:400 1.04rem/1.48 var(--display)}
+ #main .myShelf #mine:not(:empty){border-bottom:var(--q-fine);padding:0 0 .62rem}
+ #main .myShelf .onHand .rowTools{font:400 .92rem/1.48 var(--display);padding:.32rem 0 .1rem;color:var(--q-soft)}
+ #main .myShelf .onHand .rowTools button{color:var(--q-russet);font-size:.91rem;border:none;min-height:42px}
+ #main .myShelf #stockList{overflow:visible;max-height:none}
+ #main .myShelf .stockItems,#main .myShelf .stockResults{display:flex;flex-wrap:wrap;gap:0 1.3rem}
+ #main .myShelf .heldStock,#main .myShelf .stockWord{max-width:100%;min-height:43px;padding:.4em 0;display:inline-flex;align-items:center;gap:.4em;color:var(--q-tint);font:400 1rem/1.48 var(--display);overflow-wrap:anywhere;text-align:left;white-space:normal}
+ #main .myShelf .heldStock span{color:var(--q-soft);font-weight:400}
+ #main .myShelf .stockWord{color:var(--q-text)}
+ #main .myShelf .stockResults{max-height:15rem;overflow-y:auto;padding:.38rem .24rem}
+ #main .myShelf .stockResults button:focus-visible{outline-offset:0}
+ #main .myShelf details summary{font:400 .95rem/1.46 var(--display);min-height:44px;display:flex;width:fit-content;cursor:pointer;list-style:none;align-items:center;color:var(--q-tint);gap:.74rem;padding:0;border:none}
+ #main .myShelf details summary::-webkit-details-marker{display:none}
+ #main .myShelf details summary:before{content:none}
+ #main .myShelf details summary:after{content:'';width:.4rem;height:.4rem;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg);margin-bottom:.24rem}
+ #main .myShelf details[open]>summary:after{transform:rotate(225deg);margin-bottom:-.26rem}
+ #main .myShelf .stockPrompt{margin:0;padding:1.1rem 0 .96rem}
+ #main .myShelf .bottlePicker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:.8rem;padding:0 0 1.1rem}
+ #main .myShelf .shownStock{font:500 .97rem/1.41 var(--q-serif);color:var(--q-text);padding:0;display:flex;flex-direction:column;align-items:center;min-width:0;gap:.44rem;text-align:center;overflow-wrap:anywhere}
+ #main .myShelf .shownStock>.plate{width:min(100%,6rem);margin:0 auto}
+ #main .myShelf .shownStock>span:last-child{display:block;min-height:2.1em;text-wrap:balance}
+ #main .myShelf .extraStock{padding:.26rem 0;border-top:var(--q-fine)}
+ #main .myShelf #whereSaved{margin:.48rem 0 1.2rem}
+ #main .myShelf .startPantry{padding:.5rem 0 1.85rem;align-items:center;color:var(--q-text);gap:1.66rem}
+ #main .myShelf .startPantry p{font:500 clamp(1.23rem,1.8vw,1.62rem)/1.52 var(--q-serif);text-wrap:pretty}
+ #main .myShelf .startPantry p:lang(zh){line-height:1.83}
+ #main .myShelf .startPantry :is(.drinkArt,.menuGlass){display:block;width:clamp(80px,10vw,118px);height:auto;flex:none}
+ #main .shelfAnswers .sectionLabel{display:block;font:500 1.37rem/1.48 var(--q-serif);padding:1.18rem 0 .85rem;border-block:var(--q-fine);margin:0}
+ #main .shelfAnswers .sectionLabel sup{vertical-align:super;font:400 .67em/1.4 var(--display);color:var(--q-russet)}
+ #main .shelfAnswers .matchRow,#main .shelfAnswers .matchRow .hit{border-top:none;margin-top:0}
+ #main .shelfAnswers .matchRow .needed{display:block;margin:0;padding:1.02rem 0 0;color:var(--q-tint);font:400 .96rem/1.42 var(--display)}
+ #main .shelfAnswers .matchRow .needed+.hit{padding-top:.74rem}
+ #main .shelfAnswers .stockEnd{margin-top:1.42rem}
+ #main .workbench :is(.chooser button.tone,.flavorRoutes a,.softSelect,.stockWord,.heldStock,.shownStock):is(:hover,:focus-visible){color:var(--q-russet)}
+ @media(prefers-reduced-motion:no-preference){
+  #main .workbench .chooser button.tone[aria-pressed=true] span:after{animation:strokeLine .19s ease-out}
+  #main .myShelf .shownStock>.plate{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  #main .myShelf .shownStock:is(:hover,:focus-visible)>.plate{transform:translateY(-4px) rotate(-2deg)}
+ }
+ @keyframes strokeLine{from{transform:scaleX(.05) rotate(-2deg)}}
+ @media(max-width:908px){
+  #main :is(.flavorRoom,.myShelf) .workbench{display:block}
+  #main .workbench>section+section{border-top:var(--q-mid)}
+  #main .workbench .chooser fieldset{margin-top:.72rem;padding-bottom:.4rem}
+  #main .workbench .chooser legend{font-size:1.08rem;margin-bottom:0}
+  #main .workbench .chooser button.tone{font-size:.964rem}
+  #main :is(.flavorRoom,.myShelf) .sectHead{padding-bottom:.64rem}
+  #main .workbench .flavorRow{gap:0 1.2rem;display:grid;grid-template-columns:auto auto 1fr;padding:.24rem 0}
+  #main .workbench .flavorRow .hasTone:first-child{width:10.3rem}
+  #main .workbench .flavorRow .softSelect:first-child:lang(zh){width:5.2rem}
+  #main .workbench .flavorRow .hasTone:first-child:lang(zh){width:9.85rem}
+  #main .workbench .flavorRoutes{padding:.17rem 0}
+  #main .workbench :is(.stat,.stockPrompt){padding:.88rem 0 .76rem}
+  #main .myShelf .startPantry{max-width:31rem;gap:1.1rem}
+  #main .myShelf .startPantry p{font-size:1.17rem}
+  #main .myShelf .bottlePicker{padding-bottom:.64rem}
+  #main .myShelf .shownStock{font-size:.95rem}
+  #main .myShelf #whereSaved{margin:.18rem 0 .89rem;font-size:.86rem}
+  #main .myShelf .shownStock>.plate{width:min(100%,5rem)}
+ }
+ @media(max-width:460px){
+  #main .workbench .chooser fieldset>div{column-gap:1.05rem}
+  #main .workbench .chooser fieldset>div:lang(zh){column-gap:.37rem}
+  #main .workbench .flavorRow{gap:0 .78rem;grid-template-columns:minmax(0,max-content) 4.8rem minmax(0,auto)}
+  #main .workbench .flavorRow .softSelect:not(.hasTone):not(:first-child){width:4.25rem}
+  #main .workbench .flavorRow :is(.softSelect select,.toneReset){font-size:.9rem}
+  #main .myShelf .bottlePicker{column-gap:.6rem}
+ }
+ @media(max-width:360px){
+  #main .workbench .chooser fieldset>div{column-gap:.82rem}
+  #main .workbench .chooser button.tone{gap:.35rem;font-size:.91rem}
+  #main .workbench .flavorRoutes{gap:0 .75rem}
+  #main .workbench .flavorRoutes a{font-size:.87rem}
+  #main .workbench .flavorRow{gap:0 .52rem;grid-template-columns:minmax(0,1fr) 4.4rem 3rem}
+  #main .myShelf .bottlePicker{column-gap:.4rem}
+  #main .myShelf .shownStock{font-size:.88rem}
+ }
+}
+
+/* Small native indexes. The words and their caret are a single contact target. */
+.pageChoice{display:inline-flex;align-items:center;position:relative;gap:.65rem;min-width:0;max-width:100%;color:var(--q-tint);font:415 .99rem/1.39 var(--display);min-height:44px;cursor:pointer}
+.pageChoice>span{min-width:0;overflow-wrap:anywhere}
+.pageChoice>svg{width:.72em;height:.6em;flex:none;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+#main .pageChoice select{position:absolute;cursor:pointer;appearance:none;inset:0;opacity:0;display:block;width:100%;min-width:0;max-width:100%;height:100%;margin:0;padding:0;font:400 1rem/1.39 var(--display)}
+.pageChoice:has(select:focus-visible){outline:2px solid var(--q-tint);outline-offset:3px}
+.pageChoice:is(:hover,:focus-within){color:var(--q-russet)}
+@media screen{
+ #main .folioTools{display:flex;flex-wrap:wrap;gap:.2rem clamp(1.16rem,3vw,2.95rem);align-items:center;margin:0;padding:.69rem 0;border-top:var(--q-fine);min-width:0}
+ #main .folioTools .code{font:400 .91rem/1.4 var(--display);line-height:1.35;margin-left:auto;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--q-soft)}
+ #main .folioTools .softSelect{max-width:32%;font-size:.96rem}
+ #main .folioTools .softSelect select{font-size:1em;width:auto;min-height:44px}
+ #main .folioTools .deskKey{font-weight:400}
+ #main .folioLinks{color:var(--q-tint);font:400 .94rem/1.42 var(--display);padding-bottom:.75rem;gap:0 1.8rem}
+ #main .folioLinks>*{font:inherit;display:inline-flex;align-items:center;gap:.45em;min-height:44px;color:inherit}
+ #main .folioLinks :is(a,button):hover{color:var(--q-russet)}
+ #main :is(.cellarBook,.herbBook)>.sectHead{padding-bottom:1rem;border:0}
+ #main .herbBook .plantGrid{border-top:var(--q-mid)}
+ #main .cellarBook .quart .card{position:relative;display:flex;flex-direction:column;padding-top:1.56rem;align-items:center;text-align:center;min-width:0;justify-content:flex-start}
+ #main .cellarBook .quart .card .amaroPlate{width:100%;margin-bottom:.16rem}
+ #main .cellarBook .amaroPlate .code{display:block;background:none;padding:0;color:var(--q-soft);font:400 .8rem/1.45 var(--display);right:.1rem;bottom:0;letter-spacing:0}
+ #main .cellarBook .quart .card .bottleStats{font:400 .82rem/1.53 var(--display);color:var(--q-soft);display:flex;flex-wrap:wrap;justify-content:center;gap:.12rem .82rem;padding:.68rem 0 .18rem;margin:0;letter-spacing:.01em}
+ #main .cellarBook .bottleStats span:last-child{color:var(--q-tint)}
+ #main .cellarBook .quart .card .fwd{display:none}
+ html[data-face=original]:is(:lang(en),:lang(zh)) #main .cellarBook .card h3,
+ html[data-face=original]:is(:lang(en),:lang(zh)) #main .herbBook .plantText b{font:500 clamp(1.13rem,1.74vw,1.52rem)/1.34 var(--q-serif);letter-spacing:0;color:var(--q-text);text-wrap:balance}
+ html[data-face=original]:lang(zh) #main .cellarBook .card h3,
+ html[data-face=original]:lang(zh) #main .herbBook .plantText b{font-size:clamp(1.11rem,1.66vw,1.44rem);letter-spacing:.025em;line-height:1.52}
+ #main .cellarBook .card .originalName{font:400 .9rem/1.39 var(--q-serif);letter-spacing:.01em;color:var(--q-soft);margin:.22rem auto .28rem;overflow-wrap:anywhere}
+ #main .cellarBook .card .tags,#main .herbBook .plantText>span{color:var(--q-text);font:400 .94rem/1.57 var(--display);letter-spacing:.005em;margin:.38rem 0 0;text-wrap:pretty}
+ #main .herbBook .plantText small{font:400 .83rem/1.44 var(--display);letter-spacing:.02em;color:var(--q-tint);margin-top:.44rem}
+ #main .cellarBook .quart .card:hover h3,#main .herbBook .plantEntry:hover .plantText b{color:var(--q-russet)}
+ #main .herbBook .plantPath{padding-top:1.18rem}
+ #main .bIndex .bIntro{padding:0 0 .75rem;margin:0;align-items:center;gap:1rem;border:none}
+ #main .bIndex .bIntro>div{min-width:0;flex:1}
+ #main .bIndex .bIntro .bGlyph{position:static;width:clamp(6rem,10vw,8.7rem);flex:none;align-self:center;max-width:25%;height:auto}
+ html[data-face=original]:is(:lang(zh),:lang(en)) #main :is(.bPage .bIntro,.bPage .cHead,.recipeCompare .pairTop,.bookPage .bookTitle) h1{
+  font:500 clamp(2.03rem,3.78vw,3.15rem)/1.24 var(--q-serif);color:var(--q-text);letter-spacing:-.025em;text-wrap:balance;margin:.18em 0 .2em;overflow-wrap:anywhere}
+ html[data-face=original]:lang(zh) #main :is(.bPage .bIntro,.bPage .cHead,.recipeCompare .pairTop,.bookPage .bookTitle) h1{font-size:clamp(1.86rem,3.4vw,2.7rem);letter-spacing:.035em;line-height:1.44}
+ #main .bIndex .bIntro h1{max-width:100%}
+ #main .bIndex .bShelfLink{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin:0;padding:0}
+ #main .bIndex .bShelfLink a{font:400 .94rem/1.4 var(--display);min-height:44px;color:var(--q-tint);display:inline-flex;align-items:center;gap:.44rem}
+ #main .bIndex .bShelfLink svg{display:none}
+ #main .bIndex :is(.creatorLine,.bTools){position:relative;display:flex;align-items:center;gap:1.7rem;flex-direction:row;flex-wrap:wrap;border-block:var(--q-fine);padding:.67rem 0}
+ #main .bIndex .bQuery{border:0;border-radius:0;background:none;flex:1;min-width:12rem;padding:.35rem 0;min-height:44px;gap:.7rem}
+ #main .bIndex .bQuery:focus-within{box-shadow:inset 0 -1px var(--q-tint)}
+ #main .bIndex .bQuery input{background:none;font:400 1rem/1.45 var(--display);flex:1;min-width:0}
+ #main .bIndex .bQuery input::placeholder{color:var(--q-soft);opacity:1}
+ #main .bIndex .bCredit{min-width:0;max-width:100%;color:var(--q-tint)}
+ #main .bIndex .bCredit summary{font:400 .96rem/1.4 var(--display);min-height:44px;display:flex;align-items:center;gap:.7rem;text-align:right;width:fit-content;list-style:none;cursor:pointer}
+ #main .bIndex .bCredit summary::-webkit-details-marker{display:none}
+ #main .bIndex .bCredit summary:before{content:none}
+ #main .bIndex .bCredit summary:after{display:inline-block;content:'';width:.43rem;height:.43rem;border-right:1.15px solid;border-bottom:1.15px solid;margin-bottom:.23rem;transform:rotate(45deg)}
+ #main .bIndex .bCredit[open] summary:after{margin-bottom:-.2rem;transform:rotate(225deg)}
+ #main .bIndex .bCredit[open]{flex:0 0 100%;margin-top:0}
+ #main .bIndex .bCredit>div{display:flex;gap:.1rem 1.68rem;align-items:center;flex-wrap:wrap}
+ #main .bIndex .bCredit button{font:400 .92rem/1.4 var(--display);min-height:44px;color:var(--q-text);padding:0}
+ #main .bIndex :is(.bCount,.creatorLine>span,.creatorCaution){font:400 .92rem/1.62 var(--display);letter-spacing:.012em;color:var(--q-soft);margin:0}
+ #main .bIndex :is(.bCount,.creatorCaution){padding:.53rem 0;border:none;min-height:49px;display:flex;align-items:center;gap:1.9rem}
+ #main .bIndex .creatorLine{justify-content:space-between}
+ #main .bIndex .bCount button{border:none;color:var(--q-russet);font:400 .92rem/1.4 var(--display);padding:.5rem 0}
+ #main .bIndex .bTiles{border-top:var(--q-mid);gap:0 clamp(2.14rem,5vw,4.84rem)}
+ #main .bIndex .bTile{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:.54rem;padding:1.28rem 0;align-items:center;border-bottom:var(--q-fine);background:none}
+ #main .bIndex .bNo{font:400 .86rem/1.38 var(--display);letter-spacing:.024em;color:var(--q-russet);font-variant-numeric:tabular-nums}
+ #main .bIndex .bTile .icon{display:none}
+ html[data-face=original]:is(:lang(zh),:lang(en)) #main .bIndex .bTile strong{font:500 1.35rem/1.35 var(--q-serif);letter-spacing:0;color:var(--q-text)}
+ html[data-face=original]:lang(zh) #main .bIndex .bTile strong{font-size:1.26rem;letter-spacing:.022em}
+ #main .bIndex .bTile small{font:400 .9rem/1.55 var(--display);color:var(--q-soft);display:block;margin-top:.29rem;letter-spacing:.006em}
+ #main .bIndex .bTile :is(.cStatus,.cMini){color:var(--q-tint);font:400 .9rem/1.52 var(--display)}
+ #main .bIndex .bTile:is(:hover,:focus-visible) strong,#main .bIndex :is(.bCredit button,.bShelfLink a):is(:hover,:focus-visible){color:var(--q-russet)}
+ #main .bPage .bSpecHead{border-bottom:var(--q-fine)}
+ #main .bPage .bControls{border-color:#62563451}
+ #main .bPage .bSwitch{gap:1.1rem}
+ #main .bPage .bSwitch button{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;border-radius:0;padding:0;font:400 .96rem/1.47 var(--display);color:var(--q-soft)}
+ #main .bPage .bSwitch [aria-pressed=true]{color:var(--q-russet);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+ html[data-face=original]:is(:lang(zh),:lang(en)) #main :is(.bPage .bHead h2,.bPage .cColumns h2,.bPage .cMore h2,.frameEntry strong,.frameSection h2,.blankBook h2){font:500 clamp(1.32rem,2vw,1.64rem)/1.4 var(--q-serif);color:var(--q-text);letter-spacing:.005em}
+ #main .bPage :is(.bHead>span,.bAside h3,.cHead .kicker,.bIntro .kicker,.bHead small){font:400 .89rem/1.46 var(--display);color:var(--q-tint);letter-spacing:.025em}
+ #main .bPage :is(.bHead small,.bTip,.bBy div){color:var(--q-soft)}
+}
+
+@media screen{
+ #main .recipeCompare .pairTools{display:flex;justify-content:flex-start;gap:.2rem clamp(1.5rem,3vw,2.36rem);margin:.3rem auto 1rem;align-items:center;flex-wrap:wrap}
+ #main .recipeCompare .pairTools>*{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font:400 .96rem/1.44 var(--display);color:var(--q-tint);min-height:44px;padding:0}
+ #main .recipeCompare .pairTools>*:is(:hover,:focus-visible){color:var(--q-russet)}
+ #main .pairTools .pairShare{margin-left:auto;color:var(--q-soft)}
+ #main .recipeCompare .pairTable{border-top:var(--q-mid)}
+ #main .recipeCompare .pairTable th{border-bottom:var(--q-mid)}
+ #main .recipeCompare .pairPick{padding-top:.53rem}
+ #main .recipeCompare .pairPick button{color:var(--q-tint);font:400 .91rem/1.4 var(--display);text-decoration:none;min-height:44px}
+ #main .recipeCompare .pairCode{font:400 .85rem/1.34 var(--display);letter-spacing:.025em}
+ html[data-face=original]:is(:lang(en),:lang(zh)) #main .recipeCompare .pairTitle h2{font:500 clamp(1.38rem,2.35vw,2.04rem)/1.29 var(--q-serif);letter-spacing:-.012em;margin-bottom:.38em}
+ html[data-face=original]:lang(zh) #main .recipeCompare .pairTitle h2{letter-spacing:.022em;line-height:1.48}
+ #main .recipeCompare .pairTitle .tags{font:400 .96rem/1.55 var(--display);color:var(--q-text);line-height:1.5}
+ #main .recipeCompare .pairTitle .pairProof{font:400 .87rem/1.42 var(--display);color:var(--q-soft)}
+ #main .recipeCompare .pour .pourButton{font:400 1rem/1.55 var(--display);padding:.24em 0;margin:.08em 0;background:none;color:var(--q-tint);border:0;border-radius:0;text-align:left;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#63857991;text-decoration-thickness:.78px}
+ #main .recipeCompare .pour .pourButton:hover{color:var(--q-russet);text-decoration-color:currentColor}
+ #main .recipeCompare .quantity b{font:480 1.03rem/1.42 var(--display);font-variant-numeric:tabular-nums}
+ #main .recipeCompare .quantity .delta{font:420 .91rem/1.41 var(--display)}
+ #main .recipeCompare .pairLegend{color:var(--q-soft);font:400 .92rem/1.62 var(--display)}
+ #main .recipeCompare .pairMethods{border-block:var(--q-fine)}
+ #main .recipeCompare .pairMethods summary{font:500 1.3rem/1.55 var(--q-serif)}
+ #main .bookPage .bookNav{border-color:#72593040}
+ #main .bookPage .bookNav a{color:var(--q-tint);font:400 .93rem/1.39 var(--display);min-height:44px;display:inline-flex;align-items:center}
+ #main .bookPage .bookTitle{align-items:center;margin:.85rem 0 .64rem;gap:.6rem}
+ #main .bookPage .bookTitle sup{color:var(--q-russet);font:400 .41em/1.3 var(--display);letter-spacing:0}
+ #main .bookPage .bookTitle .solid{font:440 1rem/1.43 var(--display);display:inline-flex;align-items:center;color:var(--q-tint);background:none;border:0;border-radius:0;min-height:44px;margin:0;padding:0}
+ #main .bookPage .bookTitle .solid:hover{color:var(--q-russet)}
+ #main .bookPage .blankBook{border-block:var(--q-fine);margin-top:1.8rem;padding-block:clamp(1.8rem,4.9vw,4.9rem)}
+ #main .bookPage .blankBook :is(p,a),#main .bookPage .bookHint{color:var(--q-soft);font:400 .98rem/1.68 var(--display);text-wrap:pretty}
+ #main .bookPage .bookHint{font-size:.94rem}
+ #main .bookPage .blankBook a{color:var(--q-tint)}
+ #main .bookPage .bookBackup{border:none;margin:0;padding-top:.86rem}
+ #main .bookPage .bookBackup>summary{color:var(--q-tint);font:400 .97rem/1.46 var(--display);padding:.68rem 0;min-height:44px;width:fit-content}
+ #main .frameGrid{border-top:var(--q-mid)}
+ #main .frameEntry{border-color:#72593046;min-width:0;padding-top:1.1rem;padding-bottom:1.1rem}
+ #main .frameEntry .icon{display:none}
+ #main .frameEntry .frameNum{font:400 .85rem/1.49 var(--display);color:var(--q-tint);letter-spacing:.03em}
+ #main .frameEntry:hover strong{color:var(--q-russet)}
+ #main .frameEntry small{font:400 .93rem/1.57 var(--display);color:var(--q-soft)}
+ html[data-face=original]:is(:lang(zh),:lang(en)) #main .sectionLabel:has(+.frameGrid){font:500 1.34rem/1.46 var(--q-serif);letter-spacing:.016em;color:var(--q-tint);margin:2.3rem 0 .7rem}
+ @media(max-width:900px){
+  #main .bIndex .bTools{gap:.52rem 1.18rem}
+  #main .bIndex .bCredit[open]{margin-top:0}
+  #main .bIndex .bTile{grid-template-columns:3rem minmax(0,1fr);gap:.48rem}
+  #main .bIndex .cStatus{display:none}
+  #main .bIndex .cMini{display:block}
+  #main .bIndex .bTile{padding:1.06rem 0}
+  #main .bIndex .bTile small{font-size:.88rem}
+  #main .bIndex .bIntro .bGlyph{align-self:flex-start}
+  #main .bIndex .bShelfLink{gap:0 .93rem}
+  #main .bIndex .bShelfLink a{font-size:.91rem}
+  #main .bIndex .bIntro h1{max-width:none}
+  #main :is(.cellarBook,.herbBook)>.sectHead{padding-bottom:.35rem}
+  #main .folioTools{gap:.15rem 1.25rem;padding:.33rem 0}
+  #main .folioTools .softSelect{max-width:37%}
+  #main .folioTools .pageChoice,#main .folioTools .softSelect,#main .folioTools .deskKey{font-size:.92rem}
+  #main .folioTools .code{font-size:.87rem}
+  #main .cellarBook .quart .card .tags{font-size:.884rem}
+  #main .cellarBook .quart .card .bottleStats{font-size:.84rem;column-gap:.68rem;line-height:1.46}
+  #main .cellarBook .quart .card .bottleStats span:last-child{flex-basis:100%}
+  #main .cellarBook .quart .card .amaroPlate{margin-bottom:.14rem}
+  #main .cellarBook .quart .card .amaroPlate .code{font-size:.72rem;letter-spacing:0;padding:.13em .26em;background:var(--paper)}
+  #main .recipeCompare .pairTools{gap:.05rem clamp(.8rem,3.5vw,1.72rem);margin-block:.22rem .51rem;justify-content:space-between}
+  #main .recipeCompare .pairTools>*{min-height:44px;font-size:.91rem;gap:.4em}
+  #main .recipeCompare .pairTools .pairShare{margin-left:0}
+  #main .recipeCompare .pairTitle .tags{font-size:.904rem}
+  #main .recipeCompare .pairTitle .pairProof{font-size:.83rem}
+ }
+ @media(max-width:650px){
+  #main .bIndex .bTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.28rem 1rem;align-items:baseline;padding:.25rem 0}
+  #main .bIndex .bQuery{grid-column:1/-1;min-width:0;width:100%;border-bottom:var(--q-fine);padding-bottom:.67rem;margin-bottom:.18rem}
+  #main .bIndex .bTools .pageChoice{width:fit-content}
+  #main .bIndex .bCredit{position:static}
+  #main .bIndex .bCredit>div{position:relative;width:100%;gap:0 1rem;margin:0 auto;padding:0 0 .65rem}
+  #main .bIndex .bCredit[open]{grid-column:1/-1}
+  #main .bIndex .bCredit[open]>summary{margin-left:auto}
+  #main .bIndex .bTools:has(.bCredit[open]) .pageChoice{grid-area:2/1;position:relative;z-index:1}
+  #main .bIndex .bTools .bCredit[open]{grid-row:2}
+  html[data-face=original]:is(:lang(zh),:lang(en)) #main .bIndex .bTile strong{font-size:1.19rem}
+  #main .bIndex .creatorLine{padding-block:.13rem}
+  #main .bIndex .creatorCaution{padding-block:.72rem}
+  #main .bIndex :is(.creatorCaution,.bCount){font-size:.881rem}
+  #main .bIndex .bTools .pageChoice{font-size:.93rem}
+  #main .bIndex .bIntro .bGlyph{max-width:19%;margin-top:.42rem}
+  #main .bIndex .bIntro{position:relative}
+  #main .bIndex .bIntro .bGlyph{position:absolute;right:0;top:0}
+  #main .bIndex .bIntro h1{max-width:79%}
+  #main .cellarBook .folioTools{display:grid;grid-template-columns:max-content minmax(0,1fr) auto auto;gap:.9rem}
+  #main .cellarBook .folioTools .pageChoice{max-width:8.4rem}
+  #main .cellarBook .folioTools .softSelect{max-width:100%;width:fit-content}
+  #main .cellarBook .folioTools .softSelect select{min-width:0;max-width:100%;width:100%;padding-right:1.14rem}
+  #main .cellarBook .folioTools .code{font-size:.83rem}
+  #main .herbTools .softSelect{max-width:39%}
+  #main .recipeCompare .pairTools .pairShare{width:44px}
+  #main .recipeCompare .pairTools .pairShare span{display:none}
+  #main .recipeCompare .pairTools .pairShare .icon{width:18px;height:18px}
+  #main .recipeCompare .pairCode{font-size:.78rem}
+  #main .recipeCompare .pairTitle{padding-top:.35rem;padding-bottom:.96rem}
+  #main .recipeCompare .pour .pourButton{font-size:.97rem}
+  #main .bookPage .bookTitle h1{min-width:0}
+  #main .bookPage .bookTitle .solid{font-size:.93rem}
+ }
+ @media(max-width:420px){
+  #main .folioTools{gap:.16rem .92rem}
+  #main .folioTools .softSelect{font-size:.89rem}
+  #main .cellarBook .folioTools .pageChoice{max-width:6.5rem}
+  #main .cellarBook .folioTools{gap:.74rem}
+  #main .cellarBook .folioTools .deskKey{gap:.35rem}
+  #main .cellarBook .folioTools :is(.pageChoice,.deskKey,.softSelect){font-size:.877rem}
+  #main .bIndex .creatorLine{gap:.67rem}
+ }
+ @media(max-width:359px){
+  #main .cellarBook .folioTools .pageChoice{max-width:5.28rem}
+  #main .cellarBook .folioTools{gap:.45rem}
+  #main .cellarBook .folioTools .code{font-size:.76rem}
+  #main .recipeCompare .pairTools{gap:.51rem}
+  #main .recipeCompare .pairTools>*{font-size:.86rem;gap:.31em}
+  #main .recipeCompare .pairTools .icon{width:15px;height:15px}
+  #main .bIndex .bIntro .bGlyph{width:16%;margin-top:.56rem}
+ }
+}
+@media screen{
+ #main .bPage .bSpecHead>div:first-child{flex:1;min-width:0;max-width:100%}
+ #main .bPage .bSpecHead .bGlyph{width:clamp(102px,13vw,162px)}
+ #main .bPage .bSpecHead .bBy{font-size:.94rem}
+ #main .bPage .bSpecHead .bBy strong{font-weight:480}
+ #main .bPage .bContext :is(a,button){font:400 .94rem/1.42 var(--display);min-height:44px;display:inline-flex;align-items:center;gap:.44rem;border:none;color:var(--q-tint)}
+ #main .bPage .saveBar{gap:.15rem 1.67rem}
+ #main .bPage .saveBar .inkBtn{padding:0;min-height:44px;background:none;color:var(--q-tint);border:0;font:430 .95rem/1.42 var(--display);letter-spacing:.015em}
+ #main .bPage .saveBar .inkBtn:is(:hover,:focus-visible){color:var(--q-russet);text-decoration:underline;text-underline-offset:.25em}
+ #main .bPage .saveBar .icon{stroke-width:1.4}
+ #main .bPage .bControls{padding-bottom:.48rem}
+ #main .bPage .bQty dd,#main .bPage .bStep label{font:440 1rem/1.5 var(--display);font-variant-numeric:tabular-nums}
+ #main .bPage .bQty dt{font:400 1.02rem/1.5 var(--display)}
+ #main .bPage .bQty dd.unsaid{color:var(--q-soft);font-size:.9rem}
+ #main .bPage .bTip{font-size:.94rem;line-height:1.7}
+ #main .bPage .bIntro .kicker{font-size:.85rem}
+ @media(max-width:760px){
+  #main :is(.cellarBook,.herbBook)>.sectHead{padding-bottom:0}
+  #main .folioTools{border-top:0}
+  #main .bPage .bSpecHead{padding:.65rem 0 1.1rem;gap:1rem}
+  #main .bPage .bSpecHead .bGlyph{width:76px;right:0;position:absolute;top:7px}
+  #main .bPage .bSpecHead .kicker{max-width:calc(100% - 77px);line-height:1.58}
+  #main .bPage .bSpecHead:not(.cHead) h1{max-width:calc(100% - 77px)}
+  #main .bPage .bSpecHead .bBy{padding:.21rem 0 0;max-width:100%}
+  #main .bPage .bSpecHead.cHead{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  #main .bPage .bSpecHead.cHead>div:first-child{flex:1 1 12.7rem}
+  #main .bPage .bSpecHead.cHead .kicker{max-width:100%}
+  #main .bPage .bSpecHead.cHead .units{margin:0}
+  #main .bIndex .bIntro .bGlyph{width:4.7rem;max-width:19%}
+ }
+ @media(min-width:651px){
+  #main .bIndex .bTools{display:grid;grid-template-columns:minmax(12rem,1fr) max-content max-content;align-items:start;column-gap:1.88rem;row-gap:0}
+  #main .bIndex .bTools .pageChoice{grid-area:1/2;min-width:0;max-width:13rem;position:relative;z-index:2}
+  #main .bIndex .bTools .bQuery{grid-area:1/1;align-self:start;z-index:1;position:relative}
+  #main .bIndex .bTools .bCredit{grid-area:1/3}
+  #main .bIndex .bTools .bCredit[open]{grid-area:1/1/2/-1;padding:0}
+  #main .bIndex .bTools .bCredit summary{margin-left:auto}
+  #main .bIndex .bTools:has(.bCredit[open]){grid-template-columns:minmax(12rem,1fr) max-content 5.27rem}
+  #main .bIndex .bTools:has(.bCredit[open]):lang(zh){grid-template-columns:minmax(12rem,1fr) max-content 3.24rem}
+ }
+}
 </style>
 </head>
 <body>
@@ -8155,7 +8616,7 @@ function huntGroups(q){
  const byAuthor=r=>k.length>=2&&fold(r.c.by||r.c.author).startsWith(k);
  const special=[...creators.map(c=>({c,type:'c',view:creatorRow})),...batches.map(c=>({c,type:'b',view:batchRow})),...prep.map(c=>({c,type:'p',view:prepRow}))].sort((a,b)=>Number(exactRow(b))-Number(exactRow(a))||Number(byAuthor(b))-Number(byAuthor(a)));
  add('notes',bi('Creators & prep','博主与预处理'),special.some(exactRow)?1:special.some(byAuthor)?3:11,special,r=>r.view(r.c));
- reelSearch(k,add);filmSearch(k,add);sipSearch(k,add);postSearch(k,add);
+ reelSearch(k,add);filmSearch(k,add);sipSearch(k,add);postSearch(k,add);pairStudySearch(k,add);
  const link=trailHit(q)+labHit(q)+winterHit(q)+(/^(clink|碰杯|风味叠图|叠图)$/.test(k)?a('clink',clinkIcon()+clinkText()+ic('next'),'tastingHit') : ''),tech=techHits(q),taste=tastingSearch(q);
  const direct=link||tech.startsWith('<a')||techniqueLookup.some(x=>x.title.includes(k)||x.terms.some(row=>row.includes(k)));
  const guides=[link,tech,taste].filter(Boolean);
@@ -8275,7 +8736,7 @@ function restoreSearchPosition(){
 const readingPlaces=new Map();
 let placeId=Date.now(),returningTo=0;
 window.addEventListener('popstate',ev=>{returningTo=ev.state?.atlasLeaf||0});
-const placeRoutes=new Set(['','main','catalog','drinks','classic','journal','original','amaro','glasses','bottles','stars','finder','bars','techniques','prep','pairings','ice-lab','sip','cinema','frameworks','guide','botanicals']);
+const placeRoutes=new Set(['','main','catalog','drinks','classic','journal','original','amaro','glasses','bottles','stars','finder','bars','techniques','prep','pairings','ice-lab','sip','cinema','frameworks','guide','botanicals','explore','pantry','batch','creators','collection','tonight','compare']);
 function leavePlace(el,event){
  if(!document.documentElement||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.defaultPrevented||!el.closest('main'))return;
  const page=route(),[id,key]=page.split('/'),href=el.getAttribute('href');
@@ -8285,6 +8746,10 @@ function leavePlace(el,event){
  const value={page,href,n:links.indexOf(el),y:window.scrollY,top:el.getBoundingClientRect().top,
   folds:[...main.querySelectorAll('.deskKey')].map(b=>[b.getAttribute('aria-controls'),b.getAttribute('aria-expanded')]),
   opened:[...main.querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[])};
+ if(id==='explore')value.flavors=limit;
+ if(id==='pantry')value.stockQuery=$('#pantrySearch')?.value||'';
+ if(id==='batch'&&!bGet(key))value.batchFilter=batchQuery;
+ if(id==='botanicals'&&!plantMap.has(key))value.botany={...herbState};
  if(catalog)value.shelf={listFilter,frameFilter,searchText};
  if(id==='prep'&&key!=='n')value.prepSearch=pnQuery;
  if(id==='finder')value.finder={...finderState};
@@ -8302,6 +8767,8 @@ function returningPlace(page){
  const p=readingPlaces.get(returningTo);
  returningTo=0;
  if(!p||p.page!==page)return null;
+ if(p.batchFilter!==undefined){batchQuery=p.batchFilter;bPrev=page.split('/')[1]||'index'}
+ if(p.botany)Object.assign(herbState,p.botany);
  if(p.shelf)({listFilter,frameFilter,searchText}=p.shelf);
  if(p.five)({starQuery,starBase}=p.five);
  if(p.map)({atlasTerm,barScope,activeVenue}=p.map);
@@ -11132,7 +11599,8 @@ function browse(page){
    </div>
    ${shelf}</div>`
  }
- return heading+`${bs?cellarIntro():""}<div class="filterRow">${select}${tools}${status}</div>${shelf}`
+ if(bs)return `<div class="cellarBook">${heading}${cellarIntro(select,tools,status)}${shelf}</div>`;
+ return heading+`<div class="filterRow">${select}${tools}${status}</div>${shelf}`
 }
 function shelf(){
  let data=catalog.filter(d=>matches(d,$('#q')?.value||''));
@@ -11238,7 +11706,7 @@ const bottleFlavors=['Citrus','Flowers','Spice','Menthol','Roots','Caramel','Roa
 const cuesByBottle=[[0,2,5],[0,1,2],[0,1,2],[1,2,4],[1,2,5,6],[0,4,5,6],[0,2,6],[0,2,4,7],[0,1,4],[2,4,5,6],[0,3,4,6],[1,4,5],[1,3,4],[1,3,4],[0,4,5,7],[4,7],...db.cellar.map(b=>b.cues)];
 function bottleCard(b){
  const i=amari.indexOf(b);
- return a(b.id,`<div class="amaroPlate">${plate(amaroEntry(b))}<span class="code">ABV ${b.abv}%</span></div><h3>${e(chinese?b.cnTitle:b.name)}</h3>${originalTitle(b.name)}<span class="tags">${cuesByBottle[i].map(j=>bottleFlavors[j]).join(' · ')}</span><span class="bottleStats"><span>Bitter ${b.bitter}/5</span><span>Sweet ${b.sweet}/5</span><span>${b.reserve?e(chinese?b.cnStyle:b.style):new Set(amaroEntry(b).drinks.map(d=>d.id)).size+" recipes"}</span></span><span class="fwd">Profile ${ic('next')}</span>`,'card');
+ return a(b.id,`<div class="amaroPlate">${plate(amaroEntry(b))}<span class="code">ABV ${b.abv}%</span></div><h3>${e(chinese?b.cnTitle:b.name)}</h3>${originalTitle(b.name)}<span class="tags">${cuesByBottle[i].map(j=>bottleFlavors[j]).join(' · ')}</span><span class="bottleStats"><span>Bitter ${b.bitter}/5</span><span>Sweet ${b.sweet}/5</span><span>${b.reserve?e(chinese?b.cnStyle:b.style):countRecipes(new Set(amaroEntry(b).drinks.map(d=>d.id)).size)}</span></span><span class="fwd">Profile ${ic('next')}</span>`,'card');
 }
 function bottleRatings(b){
  return `<div class="ratings">${['sweet','bitter'].map(k=>`<span>${k} <b aria-label="${b[k]} of 5">${seq(5,i=>i<b[k]?'●':'○')}</b></span>`).join('')}</div>`;
@@ -11633,10 +12101,12 @@ function inCellar(b){
  return k==='all'||(k==='amari'?(!b.wine||b.style==='Vermouth amaro'):k==='vermouth'?b.wine:k==='dry'?['Dry','Extra dry'].includes(b.style):k==='blanc'?b.style==='Blanc':k==='rosso'?b.style==='Rosso':k==='amber'?['Amber','Rosé'].includes(b.style):['Bitter red','Vermouth amaro'].includes(b.style));
 }
 function clearCellar(){if(shelfKey()!=='all')location.hash='amaro'}
-function cellarIntro(){
+function cellarIntro(sort,tools,count){
  const k=shelfKey();
- return `<div class="folioBand" translate="no"><nav class="herbTabs">${Object.entries(cellarKinds).map(([id,t])=>a('amaro'+(id==='all'?'':'/'+id),bi(...t),'',id===k?'aria-current="page"':'')).join('')}</nav>
- <div class="folioLinks">${a('botanicals',bi('Herbs & Spices','香草与香料')+ic('up'))}${a(k==='all'||k==='amari'?'amaro/Montenegro/compare':'amaro/Dolin Dry/compare',bi('Compare bottles','对比两瓶')+ic('next'))}</div></div>`;
+ const rows=Object.entries(cellarKinds).map(([id,t])=>['amaro'+(id==='all'?'':'/'+id),id==='all'?bi('All styles','全部风格'):bi(...t),id===k]);
+ return `<div class="folioTools">${pageChoice('wineKind',bi('Bottle style','酒款风格'),rows)}
+ <label class="softSelect">${sort}</label>${deskKey('bottlePaths',bi('More','更多'))}${count}</div>
+ <div class="deskFold deskClosed" id="bottlePaths"><div class="folioLinks">${a('botanicals',bi('Herbs & Spices','香草与香料')+ic('up'))}${a(k==='all'||k==='amari'?'amaro/Montenegro/compare':'amaro/Dolin Dry/compare',bi('Compare bottles','对比两瓶')+ic('next'))}${tools}</div></div>`;
 }
 function cellarHerbs(b){
  if(!b.herbs?.length)return '';
@@ -11689,14 +12159,16 @@ function herbPage(key,sub){
  }
  const placeholder=bi('Search a scent, plant or bottle','搜索香气、植物或酒名');
  const searchbox=`<label class="inSearch">${ic('search')}<input id="herbQuery" aria-label="${placeholder}" type="search" value="${e(state.q)}" placeholder="${placeholder}" autocomplete="off"></label>`;
- const tabs=['all','gin','bottle','perfume','rarities'].map(k=>a('botanicals'+(k==='all'?'':'/'+k),bi(...gardenWords[k]),'',k===state.type?'aria-current="page"':'')).join('');
- const selector=(id,label,arr,cur)=>`<select id="${id}" aria-label="${label}"><option value="">${label}</option>${arr.map(([k,t])=>`<option value="${k}" ${cur===k?'selected':''}>${e(t)}</option>`).join('')}</select>`;
+ const kinds=['all','gin','bottle','perfume','rarities'];
+ const tabs=kinds.map((k,i)=>['botanicals'+(k==='all'?'':'/'+k),[bi('All uses','全部用途'),bi('Gin','金酒'),bi('Amaro & vermouth','苦味酒与味美思'),bi('Perfume','香水'),bi('Unusual','小众')][i],k===state.type]);
+ const selector=(id,label,arr,cur)=>`<label class="softSelect"><select id="${id}" aria-label="${label}"><option value="">${label}</option>${arr.map(([k,t])=>`<option value="${k}" ${cur===k?'selected':''}>${e(t)}</option>`).join('')}</select></label>`;
  return `<section class="herbBook" translate="no">${head(a('bottles',bi('Ingredients','原料图鉴')),bi('Herbs &amp; Spices','香草与香料'),'',searchbox)}
- <div class="folioBand"><nav class="herbTabs">${tabs}</nav><div class="folioLinks">${a('amaro',bi('Amaro & Vermouth','苦味酒与味美思')+ic('up'))}</div></div>
- <div class="herbTools">${selector('plantPart',bi('All families','全部类别'),Object.entries(gardenWords).slice(5).map(([k,t])=>[k,bi(...t)]),state.part)}
+ <div class="folioTools herbTools">${pageChoice('plantKind',bi('Use or collection','按用途与收录筛选'),tabs)}
+ ${selector('plantPart',bi('All families','全部类别'),Object.entries(gardenWords).slice(5).map(([k,t])=>[k,bi(...t)]),state.part)}
  ${state.type==='gin'?selector('plantSource',bi('All gins','所有金酒'),Object.entries(ginHouses),state.source):''}
  <span class="code" id="herbCount" role="status"></span></div>
  <div class="plantGrid" id="plantGrid"></div><div id="plantFoot"></div>
+ <div class="folioLinks plantPath">${a('amaro',bi('Amaro & Vermouth','苦味酒与味美思')+ic('up'))}</div>
  <p class="sourceKey">${bi('Aroma references only. Keep perfume materials, essential oils and raw distilling botanicals out of drinks.','这里的香气用来对照闻香。香水原料、精油和未经处理的蒸馏用料请勿入杯。')} ${ext(db.herbLinks.poison,bi('Safety','安全说明'))}</p></section>`;
 }
 function herbCard(h){
@@ -12373,7 +12845,7 @@ const pairByKey=k=>pairMap.get(k)||editionKey(k)||(byId.get(k)?.versions?getVer(
   const method=`<details class="block pairMethods" ${!hasMeasures?'open':''}><summary>Preparation</summary><div>${sideNotes(left)}${sideNotes(right)}</div></details>`;
   return `<div class="recipeCompare">
    <div class="pairTop"><h1>Side by side</h1>${units()}</div>
-   <div class="pairTools">${btn('viewPairs','Browse pairs '+ic('filter'))}${a(pairPath(right,left),swapIcon+' Swap','swap')}${hasMeasures?a(clinkPath(pairKey(left),pairKey(right)),clinkIcon()+bi('Overlap wheels','风味叠图'),'ckByTable','translate="no"'):''}${btn('share',ic('share')+' Share link')}</div>
+   <div class="pairTools">${btn('viewPairs',bi('Pairs','选两杯')+' '+ic('filter'),'','translate="no"')}${a(pairPath(right,left),swapIcon+' <span>'+bi('Swap','互换')+'</span>','swap','aria-label="'+bi('Swap recipes','交换两杯')+'" translate="no"')}${hasMeasures?a(clinkPath(pairKey(left),pairKey(right)),clinkIcon()+bi('Wheels','风味叠图'),'ckByTable','translate="no"'):''}${btn('share',ic('share')+'<span>'+bi('Share','分享')+'</span>','pairShare','aria-label="'+bi('Copy comparison link','复制对照链接')+'" translate="no"')}</div>
    <table class="pairTable"><caption class="srOnly">${pairHeading(left)} compared with ${pairHeading(right)}</caption>
    <thead><tr>${sideHeading(left,0)}${sideHeading(right,1)}</tr></thead>
    <tbody>${content||'<tr><td class="notListed">No measures recorded</td><td class="notListed">No measures recorded</td></tr>'}</tbody></table>
@@ -13019,28 +13491,71 @@ function chooseTone(k){
  if(i>=3)for(const v of menus[i][1])picked.delete(v);
  picked.add(k);
 }
-function explorePage(key=''){
- picked=new Set();limit=12;
+// Short words here are things a guest can taste, rather than names of cocktail families.
+const toneCN={Citrusy:'柑橘',Floral:'花香',Fruity:'果香',Herbal:'草本',Nutty:'坚果',Smoky:'烟熏',Refreshing:'清新',Coffee:'咖啡',Sweet:'甜',Sour:'酸',Bitter:'苦',Umami:'鲜',Creamy:'绵密',Fizzy:'气泡',Silky:'柔滑',Crisp:'清爽'};
+const toneName=v=>bi(v,toneCN[v]||zh(v));
+const tonePicker=(idx,empty,options)=>{
+ const labels=menus[idx][1];
+ const items=labels.map((k,i)=>`<option value="${k}"${picked.has(k)?' selected':''}>${e(options[i])}</option>`).join('');
+ return `<label class="softSelect"><select id="toneMenu${idx}" data-tone-menu="${idx}" aria-label="${e(empty)}"><option value="">${e(empty)}</option>${items}</select></label>`
+};
+function explorePage(key='',size=12){
+ picked=new Set();limit=size;
  const allowed=menus.flatMap(([,l])=>l);
  for(const id of key.split('+'))chooseTone(allowed.find(k=>flavorKey(k)===id));
- return head('','Explore by flavor','Pick any combination. Drinks match every selection.',a('finder','Advanced filters '+ic('filter'),'minor'))+
- `${a('pairings',bi('Explore ingredient pairings','探索食材搭配')+' '+ic('next'),'tastingHit')}<div class="workbench"><section><div class="chooser">${menus.map(([group,labels])=>`<fieldset><legend>${group}</legend>${labels.map(v=>btn('tone',v,'tone',`data-tone="${v}" aria-pressed="${picked.has(v)}"`)).join('')}${group==='Strength'?'<p class="fine">Light under 15% · Medium 15–24% · Strong 25%+</p>':''}</fieldset>`).join('')}</div><div class="rowTools">${btn('clearTones','Clear filters','under')}${btn('share',ic('share')+' Share','minor')}</div></section><section><div class="code stat" id="flavorCount" role="status"></div><div id="tasteList"></div></section></div>`;
+ const axes=menus.slice(0,3).map(([,labels],i)=>`<fieldset><legend>${bi(['Aroma','Taste','Texture'][i],['香气','味道','口感'][i])}</legend><div>${labels.map(v=>btn('tone','<span>'+e(toneName(v))+'</span>','tone',`data-tone="${v}" aria-pressed="${picked.has(v)}"`)).join('')}</div></fieldset>`).join('');
+ const power=tonePicker(3,bi('Strength','酒精度'),chinese?['无酒精','低度 · 低于 15%','中度 · 15% 至不足 25%','高度 · 25% 起']:['Zero-proof','Light · under 15%','Medium · 15 to <25%','Strong · 25%+']);
+ const serve=tonePicker(4,bi('Serve','杯式'),chinese?['长饮','短饮','一口饮']:['Long','Short','Shot']);
+ return `<div class="flavorRoom">${head('',bi('Explore by flavor','按风味找酒'),'',btn('share',ic('share')+' '+bi('Share','分享'),'minor'))}
+ <div class="workbench"><section class="flavorSide" translate="no">
+ <div class="chooser">${axes}</div>
+ <div class="flavorRow">${power}${serve}${btn('clearTones',bi('Reset','重选'),'toneReset',picked.size?'':'hidden')}</div>
+ <div class="flavorRoutes">${a('finder',bi('More filters','按原料筛选')+ic('filter'))}${a('pairings',bi('Ingredient pairings','食材搭配')+ic('next'))}</div>
+ </section><section class="flavorResults">
+ <div id="flavorCount" class="stat" role="status" translate="no"></div>
+ <div id="tasteList" class="compactList"></div>
+ </section></div></div>`
 }
 const flavorMatches=filters=>tones.filter(({flags})=>[...filters].every(k=>flags.has(k))).map(({d})=>d);
 function showExplorer(){
- const results=flavorMatches(picked);
- $('#flavorCount').textContent=countRecipes(results.length);
+ const rows=tones.filter(({flags})=>[...picked].every(k=>flags.has(k)));
+ const results=rows.map(r=>r.d);
+ $('#flavorCount').textContent=bi(countRecipes(results.length),results.length+' 款');
  const options=[...picked].filter(k=>flavorMatches([...picked].filter(t=>t!==k)).length);
- $('#tasteList').innerHTML=results.length?results.slice(0,limit).map(indexHit).join('')+(results.length>limit?btn('moreDrinks','Show more '+ic('next'),'minor moreRows'):''):
- `<div class="empty"><h3>No drinks with all these flavors.</h3>${options.map(k=>btn('tone','Remove '+k,'tone',`data-tone="${k}"`)).join('')||btn('clearTones','Clear filters','under')}</div>`;
+ const canDrop=options.map(k=>btn('tone',bi('Remove ','去掉「')+e(toneName(k))+bi('','」'),'under',`data-tone="${k}"`)).join('');
+ $('#tasteList').innerHTML=results.length?results.slice(0,limit).map(indexHit).join('')+(results.length>limit?btn('moreDrinks',bi('Show more','再看一些')+' '+ic('next'),'minor moreRows'):''):
+ `<div class="empty" translate="no"><h3>${bi('No drinks match every choice.','这几样放在一起，还没有合适的酒。')}</h3>${canDrop||btn('clearTones',bi('Start over','重新选择'),'under')}</div>`;
+ if(!document.documentElement)return;
+ const reset=$('.toneReset');if(reset)reset.hidden=!picked.size;
+ for(const el of $$('.chooser [data-tone]')){
+  const k=el.dataset.tone,on=picked.has(k);
+  const n=rows.reduce((t,r)=>t+Number(r.flags.has(k)),0);
+  el.setAttribute('aria-pressed',String(on));
+  el.classList.toggle('dryChoice',!n&&!on);
+  const hint=on?bi('Remove ','去掉')+toneName(k):toneName(k)+bi(' · '+countRecipes(n),' · '+n+' 款');
+  el.setAttribute('aria-label',toneName(k)+(on?'':bi(', '+countRecipes(n),'，'+n+' 款')));
+  el.title=hint
+ }
+ for(const el of $$('select[data-tone-menu]')){
+  const v=menus[+el.dataset.toneMenu][1].find(k=>picked.has(k))||'';
+  if(el.value!==v)el.value=v;
+  el.parentElement.classList.toggle('hasTone',!!v)
+ }
 }
 function updateTones(){
  limit=12;
  const slug=Array.from(picked,flavorKey).join('+');
- history.replaceState(null,'','#explore'+(slug?'/'+slug:''));
- for(const b of $$('.chooser [data-tone]'))b.setAttribute('aria-pressed',String(picked.has(b.dataset.tone)));
+ try{history.replaceState(history.state,'','#explore'+(slug?'/'+slug:''))}catch{}
  showExplorer();
 }
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(!['toneMenu3','toneMenu4'].includes(el.id))return;
+ const labels=menus[+el.dataset.toneMenu][1];
+ for(const k of labels)picked.delete(k);
+ if(labels.includes(el.value))picked.add(el.value);
+ updateTones()
+});
 // Match exact ingredient names first. A named pour may satisfy its style,
 // never the reverse. Alternatives appear only when the missing item is unique.
 const canon=k=>byIngredient.get(k)?.name||({ 'Mint leaves':'Mint','Cilantro leaves':'Cilantro','Plain yogurt':'Yogurt' })[k]||k;
@@ -13099,8 +13614,16 @@ function stockButton(name,inline=false){
  return btn('stock',inline?e(k)+(on?' ×':''):(on?'✓ In My Pantry':'+ My Pantry'),'tone',`data-item="${e(k)}" aria-pressed="${on}"`);
 }
 function pantryPage(){
- return head('','My Pantry','Choose what you have. We’ll check the recipes.',a('bottles','Ingredients '+ic('up'),'minor'))+
- `<div class="workbench"><section><div id="mine"></div><label class="inSearch">${ic('search')}<input type="search" placeholder="Find an ingredient" aria-label="Find an ingredient" autocomplete="off" id="pantrySearch"></label><div id="stockList"></div><p id="whereSaved" class="fine"></p></section><section><div id="pantryCount" class="code stat" role="status"></div><div id="makeList"></div></section></div>`;
+ const title=bi('My bar','我的酒柜'),hint=bi('What do you have?','搜手边的原料');
+ return `<div class="myShelf">${head('',title,'',a('bottles',bi('Ingredients','原料图鉴')+' '+ic('up'),'minor'))}
+ <div class="workbench"><section class="shelfSide">
+  <label class="inSearch" translate="no">${ic('search')}<input type="search" placeholder="${hint}" aria-label="${bi('Find an ingredient','搜索原料')}" autocomplete="off" id="pantrySearch"></label>
+  <div id="mine"></div>
+  <div id="stockList" translate="no"></div>
+  <p id="whereSaved" class="fine" translate="no"></p>
+ </section>
+ <section class="shelfAnswers"><div id="pantryCount" class="stat" role="status" translate="no"></div><div id="makeList"></div></section>
+ </div></div>`
 }
 function stockOptions(q=''){
  const terms=q.split(/[\s,，、]+/).map(fold).filter(Boolean);
@@ -13108,20 +13631,75 @@ function stockOptions(q=''){
  const candidates=stockMenu.filter(k=>!stock.has(k)&&terms.every(t=>(aliases.find(g=>g.includes(t))||[t]).some(s=>s==='gin'?byIngredient.get(k)?.style==='Gin':match(k).some(v=>v.includes(s))||(!/^[a-z\d]+$/.test(t)&&byIngredient.get(k)?.search.includes(s)))));
  return terms.length?candidates.sort((a,b)=>Number(match(b).includes(fold(q)))-Number(match(a).includes(fold(q)))):candidates.filter(k=>stockOrder.includes(k));
 }
+const starterBottles=['London dry gin','Tonic water','Campari','Sweet vermouth'];
+const stockName=k=>chinese?zh(k):k;
+function shelfOptions(links){
+ // Prefer an ingredient that completes a recipe with what is actually on hand.
+ const freq=new Map();
+ for(const {missing:[k]} of [...links.one,...links.swaps]){
+  if(!stock.has(k)&&stockNames.has(k)&&byIngredient.has(k))freq.set(k,(freq.get(k)||0)+1)
+ }
+ return [...freq].sort((a,b)=>b[1]-a[1]).map(([k])=>k).slice(0,4)
+}
+let shelfSuggestions=[];
+function shelfAdd(k,draw=false){
+ const b=byIngredient.get(k),text=stockName(k);
+ const label=e(bi('Add '+text+' to my bar','把'+text+'加进酒柜'));
+ const icon=draw&&b?plate(b):'';
+ return btn('stock',icon+'<span>'+e(text)+'</span>',icon?'shownStock':'stockWord',`data-item="${e(k)}" aria-label="${label}" aria-pressed="false"`)
+}
 function showStockList(q=''){
- const list=stockOptions(q);
- $('#stockList').innerHTML=list.length?list.map(v=>stockButton(v,true)).join(''):`<p class="fine">${q.trim()?'No more matches. Try a style or another name.':'Search for another ingredient above.'}</p>`;
+ const list=stockOptions(q),box=$('#stockList'),find=q.trim();
+ if(find){
+  box.innerHTML=list.length?`<div class="stockResults">${list.map(k=>shelfAdd(k)).join('')}</div>`:`<p class="fine">${bi('No more matches. Try a different name.','没找到其他原料，换个名字再搜搜。')}</p>`;
+  return
+ }
+ const shelf=shelfSuggestions.length?shelfSuggestions:starterBottles.filter(k=>!stock.has(k));
+ const first=shelf.length?shelf:list.slice(0,4),extra=list.filter(k=>!first.includes(k));
+ const choices=first.map(k=>shelfAdd(k,true)).join('');
+ const caption=shelfSuggestions.length?bi('One more ingredient makes a drink','添一样就能调酒'):bi('Start with a bottle you have','点选手边的原料');
+ const more=extra.length?`<details class="extraStock"><summary>${bi('More ingredients','其他常用原料')}</summary><div class="stockResults">${extra.map(k=>shelfAdd(k)).join('')}</div></details>`:'';
+ box.innerHTML=(choices?`<p class="stockPrompt">${caption}</p><div class="bottlePicker">${choices}</div>`:'')+more;
+}
+function pantryOnHand(){
+ const saved=Array.from(stock,k=>{
+  const s=e(stockName(k));
+  return btn('stock',s+'<span aria-hidden="true">×</span>','heldStock',`data-item="${e(k)}" aria-label="${bi('Remove '+s,'移除'+s)}" aria-pressed="true"`)
+ });
+ const first=saved.slice(-5),older=saved.slice(0,-5);
+ return `<div class="onHand" translate="no"><div class="rowTools"><span>${bi('On hand · '+saved.length,'已有 '+saved.length+' 样')}</span>${btn('emptyStock',bi('Clear','清空'),'under')}</div>
+ <div class="stockItems">${first.join('')}</div>${older.length?`<details class="earlierStock"><summary>${bi('Another '+older.length,'另有 '+older.length+' 样')}</summary><div class="stockItems">${older.join('')}</div></details>`:''}</div>`
 }
 function showPantry(){
- $('#whereSaved').textContent=durable?'Saved only in this browser.':'Temporary list. Storage is unavailable in this browser.';
- $('#mine').innerHTML=stock.size?`<div class="rowTools"><span class="kicker">On hand · ${stock.size}</span>${btn('emptyStock','Clear','under')}</div>${Array.from(stock,k=>stockButton(k,true)).join('')}`:'';
+ $('#whereSaved').textContent=durable?bi('Saved in this browser only.','酒柜只保存在当前浏览器。'):bi('Temporary list. Storage is unavailable in this browser.','浏览器无法存储，只在本次打开时保留。');
+ $('#mine').innerHTML=stock.size?pantryOnHand():'';
+ const lists=pantryMatches(stock),{ready,one,swaps,other}=lists;
+ shelfSuggestions=shelfOptions(lists);
  showStockList($('#pantrySearch').value);
- const {ready,one,swaps,other}=pantryMatches(stock);
- const group=(title,list,n=6)=>list.length?`<h2 class="sectionLabel">${title} <sup>${list.length}</sup></h2>`+list.map(({d,missing,sub},i)=>`<div class="matchRow">${missing.length?`<p class="needed">${e(sub?'Try '+sub+' for '+missing[0]:'Missing '+missing.join(' · '))}</p>`:''}${indexHit(d)}</div>`).reduce((s,r,i)=>s+(i===n?`<details><summary>Show ${list.length-n} more</summary>`:'')+r,'')+(list.length>n?'</details>':''):'';
- $('#pantryCount').textContent=stock.size?`${ready.length} ready · ${one.length} missing one · ${swaps.length} swaps`:'What can I make?';
- $('#makeList').innerHTML=!stock.size?`<div class="startPantry">${plate(byIngredient.get('Fever-Tree Light tonic'))} <p>Try <b>London dry gin</b> and <b>Tonic water</b> for a Gin &amp; Tonic.</p></div>`:
- `<p class="fine">Matches use ingredient names and styles. Check amounts before mixing. Ice and water are assumed. Garnishes are optional.</p>`+
- (group('Ready to make',ready)+group('Possible swaps',swaps)+group('Missing one',one)||group('Closest recipes',other.slice(0,4))||'<p>No recipe uses this selection yet. Try adding the base style.</p>');
+ // Group by missing bottle, retaining the label across a disclosure boundary.
+ const buckets=new Map();
+ for(const row of one){
+  const name=row.missing[0];
+  if(!buckets.has(name))buckets.set(name,[]);
+  buckets.get(name).push(row);
+ }
+ const byNeed=Array.from(buckets.values()).sort((a,b)=>b.length-a.length).flat();
+ const group=(title,list,n=5)=>list.length?`<section class="stockGroup"><h2 class="sectionLabel" translate="no">${title} <sup>${list.length}</sup></h2>`+
+  list.map(({d,missing,sub},i)=>{
+   const names=missing.map(stockName).join(' · '),subs=sub?.split(' + ').map(stockName).join(' + ');
+   const msg=sub?bi('Try '+subs+' for '+names,'用'+subs+'代替'+names):bi('Missing '+names,'还差'+names);
+   return `<div class="matchRow compactList">${missing.length&&(list!==byNeed||!i||i===n||list[i-1].missing[0]!==missing[0])?`<p class="needed" translate="no">${e(msg)}</p>`:''}${indexHit(d)}</div>`
+  }).reduce((s,r,i)=>s+(i===n?`<details><summary translate="no">${bi('Show '+(list.length-n)+' more','再看 '+(list.length-n)+' 款')}</summary>`:'')+r,'')+(list.length>n?'</details>':'')+'</section>':'';
+ const readyLabel=bi('Ready to make','现在能调'),swapsLabel=bi('Possible swaps','可替换原料'),oneLabel=bi('One ingredient away','只差一样');
+ $('#pantryCount').textContent=stock.size?[
+  bi(ready.length+' ready','能调 '+ready.length+' 款'),
+  one.length?bi(one.length+' nearly ready','差一样 '+one.length+' 款'):'',
+  swaps.length?bi(swaps.length+(swaps.length===1?' swap':' swaps'),'可替换 '+swaps.length+' 款'):''
+ ].filter(Boolean).join(' · '):bi('What can I make?','我能调什么？');
+ $('#makeList').innerHTML=stock.size?
+  (group(readyLabel,ready)+group(swapsLabel,swaps)+group(oneLabel,byNeed)||group(bi('Closest recipes','相近的酒谱'),other.slice(0,4))||`<p translate="no">${bi('Try adding another ingredient or the base style.','手边还有什么？试试加上基酒的类别。')}</p>`)+
+  `<p class="stockEnd fine" translate="no">${bi('Matches use names and styles. Check quantities before mixing. Ice and water are assumed. Garnishes are optional.','按原料名称和类别匹配，默认备有冰和水，装饰可省略。调酒前再核对余量。')}</p>`:
+  `<div class="startPantry" translate="no">${cupFor(byId.get('R064'))}<p>${bi('Have London dry gin and tonic water? Pick both to find a Gin &amp; Tonic.','手边有伦敦干金酒和汤力水？点选这两样，就能找到金汤力。')}</p></div>`;
 }
 const discoveryActions={
  tone(el){chooseTone(el.dataset.tone);updateTones()},
@@ -13133,8 +13711,15 @@ const discoveryActions={
   if(!stock.delete(key))stock.add(key);
   persistStock();
   if(route()==='pantry'){
-   if(stock.has(key))$('#pantrySearch').value='';
+   const input=$('#pantrySearch'),typing=!!input.value.trim();
+   const place=document.activeElement,usingKey=place===el&&el.matches(':focus-visible');
+   if(stock.has(key))input.value='';
    showPantry();
+   if(typing)input.focus({preventScroll:true});
+   else if(usingKey){
+    const same=$$('#mine [data-item], #stockList [data-item]').find(v=>v.dataset.item===key);
+    (same&&same.getClientRects().length?same:input).focus({preventScroll:true})
+   }
   }
   else{
    el.textContent=stock.has(key)?'✓ In My Pantry':'+ My Pantry';
@@ -13142,7 +13727,7 @@ const discoveryActions={
    if(!durable)notify('Temporary list in this tab');
   }
  },
- emptyStock(){if(confirm('Clear My Pantry in this browser?')){stock.clear();persistStock();showPantry()}}
+ emptyStock(){if(confirm(bi('Clear My Pantry in this browser?','清空这个浏览器里的酒柜？'))){stock.clear();persistStock();showPantry();$('#pantrySearch')?.focus({preventScroll:true})}}
 };
 
 /* Selected 2025 World's 50 Best Bars and extended list. Coordinates represent
@@ -13460,6 +14045,48 @@ function bindBarAtlas(){
  });
 }
 
+// A short printed label over a native menu. Each choice is still a standalone section.
+function pageChoice(id,label,rows){
+ const chosen=rows.find(row=>row[2])||rows[0];
+ const options=rows.map(([path,title,active,count])=>`<option value="${e(path)}"${active?' selected':''}>${e(title)}${count==null?'':'  ·  '+count}</option>`).join('');
+ return `<label class="pageChoice" translate="no"><span aria-hidden="true">${e(chosen[1])}</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.6 5 4.5 5-4.5"/></svg><select data-branch id="${id}" aria-label="${e(label)}">${options}</select></label>`
+}
+let chosenIndex=null;
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(!el.matches?.('select[data-branch]')||!el.value||el.value===route())return;
+ const [section]=el.value.split('/');
+ if(!['batch','creators','amaro','botanicals'].includes(section)||route().split('/')[0]!==section)return;
+ chosenIndex={page:el.value,id:el.id,section,y:window.scrollY};
+ if(section==='amaro')Object.assign(chosenIndex,{searchText,listFilter});
+ else if(section==='botanicals')Object.assign(chosenIndex,{q:herbState.q,part:herbState.part});
+ else if(section==='batch')chosenIndex.query=batchQuery;
+ location.hash=el.value
+});
+function indexMove(hash,keep){
+ if(keep)return null;
+ const change=chosenIndex;chosenIndex=null;
+ if(!change||change.page!==hash)return null;
+ if(change.section==='amaro'){
+  searchText=change.searchText;listFilter=change.listFilter
+ }else if(change.section==='botanicals'){
+  Object.assign(herbState,{last:hash,q:change.q,part:change.part,limit:36,type:hash.split('/')[1]||'all',source:''})
+ }else if(change.section==='batch'){
+  batchQuery=change.query;
+  bPrev=hash.split('/')[1]||'index'
+ }
+ return change
+}
+function refocusIndex(change){
+ if(!change)return;
+ const select=$('#'+change.id);
+ if(!select)return;
+ window.scrollTo(0,change.y);
+ select.focus({preventScroll:true});
+ const r=select.getBoundingClientRect();
+ if(r.top<0||r.bottom>window.innerHeight)select.scrollIntoView({block:'nearest'})
+}
+
 // Batching is independent of the original journal, ratings and pantry.
 const batchCatalog=db.batch.cards,batchWords=db.batch.words;
 const bi=(en,cn)=>chinese?cn:en;
@@ -13491,7 +14118,18 @@ function batchGlyph(k){
  '<path fill="#fffbef" d="M29 87h43v35H29Z"/><path d="M37 94h26m-22 20h19" stroke-width="1.4"/><ellipse fill="#9ea647" rx="10" ry="6" cx="50" cy="104" transform="rotate(-22 50 104)"/><circle fill="#ce4929" cx="56" cy="102" r="3"/>'+
  '<path fill="#fffcf3" d="M87 68h94c-4 23-20 34-47 34S92 90 87 68Z"/><path fill="'+color+'" stroke="none" d="M94 78h80q-8 20-40 20T94 78Z"/><path d="M94 78h80M134 102v32m-21 4 21-4 21 4Z"/><path stroke="#a5492a" stroke-width="4" d="m122 84 39-55"/><g transform="rotate(-45 149 47)"><ellipse fill="#a5a844" cx="149" cy="47" rx="18" ry="12"/><ellipse fill="#d9552d" cx="159" cy="47" rx="6" ry="8"/><path d="M138 43q4-4 11-4" stroke="#fff0bb"/></g><path stroke="#b13c29" stroke-width="2" d="M105 27v16m-8-8h16m55 73v10m-5-5h10"/></svg>';
 }
-const batchNav=(filter='')=>'<nav class="bTabs" aria-label="'+bi('Filter by technique','按技法筛选')+'">'+bFilters.map(([k,en,cn,test])=>a('batch'+(k?'/'+k:''),bi(en,cn)+' <small>'+batchCatalog.filter(test).length+'</small>','',k===filter?'aria-current="page"':'')).join('')+'</nav>';
+function batchChoices(filter,query){
+ const matches=batchMatches(query);
+ return bFilters.map(([k,en,cn,test])=>['batch'+(k?'/'+k:''),k?bi(en,cn):bi('All techniques','全部技法'),k===filter,matches.filter(test).length])
+}
+const batchNav=filter=>pageChoice('batchKind',bi('Filter by technique','按技法筛选'),batchChoices(filter,batchQuery));
+function applyBatchSearch(q){
+ batchQuery=q;
+ $('#bList').innerHTML=bTiles(bBack);
+ const picker=$('#batchKind');
+ if(!picker?.options)return;
+ batchChoices(bBack,q).forEach(([,name,,n],i)=>{picker.options[i].textContent=name+'  ·  '+n})
+}
 function prepShelfLink(from){
  const other=from==='batch'?a('creators',bi('Creator recipes','博主特调')+' · '+creatorCards.length+ic('next')):a('batch',bi('Batching','预调酒')+' · '+batchCatalog.length+ic('next'));
  return `<nav class="bShelfLink" aria-label="${bi('Related sections','相关栏目')}">${other}${a('prep',bi('Prep notes','预处理笔记')+ic('next'))}</nav>`;
@@ -13508,17 +14146,20 @@ const batchCredits=new Map();
 for(const {by} of batchCatalog)batchCredits.set(by,(batchCredits.get(by)||0)+1);
 function bTiles(filter){
  const entries=batchMatches(batchQuery,filter);
- return '<div class="bCount"><span>'+bi(entries.length+' recipes',entries.length+' 份配比')+'</span>'+btn('bReset',bi('Clear search','清空搜索'),'under')+'</div>'+
+ return '<div class="bCount"><span>'+bi(countRecipes(entries.length),entries.length+' 份配比')+'</span>'+(batchQuery.trim()?btn('bReset',bi('Clear search','清空搜索'),'under'):'')+'</div>'+
  (entries.length?'<div class="bTiles">'+entries.map(c=>a(bKey(c),'<div class="bNo">'+c.id+'</div><div><strong>'+e(bName(c))+'</strong><small>'+e(bTag(c))+'　·　@'+e(c.by)+'</small></div>'+ic('next'),'bTile')).join('')+'</div>':'<p class="bEmpty">'+bi('No match. Try another ingredient or technique.','没有匹配的配方。可改用其他原料或技法。')+'</p>');
 }
 function bMenu(filter){
  const t=bFilters.find(f=>f[0]===filter)||bFilters[0];
  bBack=t[0];
  const h=bi('Batching','预调酒');
- return '<div class="bPage" translate="no"><section class="bIntro"><div><div class="kicker">'+bi('Bar prep　/　'+batchCatalog.length+' recipes','吧台备料　/　'+batchCatalog.length+' 份配比')+'</div><h1>'+h+'</h1><p>'+bi('Filter by technique. Try one glass or scale up to a batch.','按技法选配方，先试一杯，或按杯数放大。')+'</p>'+prepShelfLink('batch')+'</div>'+batchGlyph(bFilters.indexOf(t))+'</section>'+
- batchNav(t[0])+'<div class="bTools"><label class="bQuery">'+ic('search')+'<input type="search" id="bQuery" aria-label="'+bi('Search batched drinks','搜索预调酒')+'" placeholder="'+bi('Drink, ingredient or creator','酒名、原料或作者')+'" value="'+e(batchQuery)+'"></label>'+
- '<details class="bCredit"><summary>'+bi(batchCredits.size+' creators on Xiaohongshu','小红书 · '+batchCredits.size+' 位作者')+'</summary>'+[...batchCredits].map(([by,n])=>'<div>@'+e(by)+' · '+n+'</div>').join('')+'</details></div>'+
- '<div id="bList" aria-live="polite">'+bTiles(t[0])+'</div></div>'
+ const active=c=>t[3](c);
+ const credits=[...batchCredits.keys()].map(by=>[by,batchCatalog.filter(c=>c.by===by&&active(c)).length]).filter(([,n])=>n).map(([by,n])=>btn('bAuthor','@'+e(by)+' · '+n,'',`data-person="${e(by)}"`)).join('');
+ const finder=`<label class="bQuery">${ic('search')}<input type="search" id="bQuery" aria-label="${bi('Search batched drinks','搜索预调酒')}" placeholder="${bi('Drink, ingredient or creator','酒名、原料或作者')}" value="${e(batchQuery)}" autocomplete="off"></label>`;
+ return `<div class="bPage bIndex" translate="no">
+ <section class="bIntro"><div><h1>${h}</h1>${prepShelfLink('batch')}</div>${batchGlyph(bFilters.indexOf(t))}</section>
+ <div class="bTools">${finder}${batchNav(t[0])}<details class="bCredit"><summary>${bi('Creators','作者')}</summary><div>${credits}</div></details></div>
+ <div id="bList" aria-live="polite">${bTiles(t[0])}</div></div>`
 }
 function bConvert(row,coeff,asUnit=unit){
  const [,u,n,end,approx]=row;
@@ -13551,7 +14192,7 @@ function bCalc(c,p,k){
  return '<details class="bCalc"><summary>'+bi('Scale from measured yield','按实测出量反算')+'</summary><p>'+bi('Measure this original batch after filtering. Enter the total needed in the same unit. This applies only to the ingredients above.','输入这组原批过滤后的实得量和所需总量。两项使用相同单位，结果只用于这一组。')+'</p><div class="bInputs" data-key="'+ref+'" data-step="'+k+'"><label>'+bi('Original yield','原批实得')+' <input type="number" min="0" step="any" inputmode="decimal" value="'+e(net)+'"></label><label>'+bi('Total needed','目标总量')+' <input type="number" min="0" step="any" inputmode="decimal" value="'+e(target)+'"></label></div><div class="bOut" aria-live="polite">'+(net>0&&target>0?bQuant(p.items,target/net):'')+'</div></details>';
 }
 function bInput(el){
- if(el.id==='bQuery'){batchQuery=el.value;$('#bList').innerHTML=bTiles(bBack);return}
+ if(el.id==='bQuery'){applyBatchSearch(el.value);return}
  const box=el.closest?.('.bInputs');if(!box)return;
  const [a,z]=[...box.querySelectorAll('input')].map(t=>t.value);
  bResult.set(box.dataset.key,[a,z]);
@@ -13592,7 +14233,12 @@ function bRedraw(){
  $$('.bCalc').forEach((el,i)=>el.open=!!open[i]);
 }
 const batchActions={
- bReset(){batchQuery='';$('#bQuery').value='';$('#bList').innerHTML=bTiles(bBack);$('#bQuery').focus()},
+ bAuthor(el){
+  const by=el.dataset.person;
+  if(!batchCredits.has(by))return;
+  $('#bQuery').value=by;applyBatchSearch(by);el.closest('details').open=false;$('#bQuery').focus({preventScroll:true});
+ },
+ bReset(){$('#bQuery').value='';applyBatchSearch('');$('#bQuery').focus()},
  bMode(el){bOriginal=el.dataset.original==='1';bRedraw()},
  bCount(el){bSize=Math.max(1,Math.min(200,bSize+Number(el.dataset.change)));bRedraw()}
 };
@@ -13627,17 +14273,17 @@ function creatorsPage(key){
  const selected=creatorCards.find(c=>c.id===key);
  if(selected)return creatorDetail(selected);
  const subset=creatorCards.filter(c=>cByLink(c)==='creators/'+key);
- const list=subset.length?subset:creatorCards,all=bi('All','全部');
+ const list=subset.length?subset:creatorCards;
  const author=by=>{
   const entries=by?creatorCards.filter(c=>c.by===by):creatorCards;
-  return a(by?cByLink(entries[0]):'creators',e(by||all)+' <small>'+entries.length+'</small>','',by===(subset[0]?.by||'')?'aria-current="page"':'');
+  return [by?cByLink(entries[0]):'creators',by||bi('All creators','全部作者'),by===(subset[0]?.by||''),entries.length];
  };
- return `<div class="bPage creatorPage" translate="no"><section class="bIntro"><div>
- <div class="kicker">${bi('Xiaohongshu','小红书')}　/　${list.length} ${bi('drinks','杯')}</div>
+ return `<div class="bPage creatorPage bIndex" translate="no"><section class="bIntro"><div>
  <h1>${bi('Creator recipes','博主特调')}</h1>
- <p>${bi('Coffee and cocktails. Missing measures are marked “Not stated”. Atlas trial ratios are untested.','咖啡与鸡尾酒。原帖缺少的用量标为「未注明」，另列本站的试调建议。')}</p>
  ${prepShelfLink('creators')}</div>${batchGlyph(1)}</section>
- <nav class="bTabs" aria-label="${bi('Filter by creator','按作者筛选')}">${['',...creatorAuthors].map(author).join('')}</nav>
+ <div class="creatorLine">${pageChoice('creatorBy',bi('Filter by creator','按作者筛选'),['',...creatorAuthors].map(author))}
+ <span>${bi('Xiaohongshu','小红书')}　·　${list.length}${bi(list.length===1?' drink':' drinks',' 杯')}</span></div>
+ <p class="creatorCaution">${bi('Missing quantities are marked “Not stated”. Suggested trial measures have yet to be tested.','原帖没写的用量标为「未注明」。另列的试调配比尚未实测。')}</p>
  <div class="bTiles">${list.map(c=>a(cPath(c),`<div class="bNo">${c.id}</div><div><strong>${e(cLabel(c))}</strong><small><span class="cMini">${cStatus(c)}</span>${subset.length?'':'@'+e(c.by)+' · '}${e(c.source.slice(0,3).map(r=>cLang(r).split(' / ')[0]).join(' · '))}</small></div><span class="cStatus">${cStatus(c)} ${ic('next')}</span>`,'bTile')).join('')}</div></div>`;
 }
 function creatorDetail(c){
@@ -14713,6 +15359,7 @@ function pairGuide(key,sub){
  <h2 class="pairingPairTitle">${e(tastingTitle(x,y))}</h2><p>${pairText(why)}</p>
  <section class="tastingThird"><div>${bi('A third ingredient','加一味试试')}</div><h3>${e(pairText(third))}</h3><p>${pairText(how)}</p></section>
  </div></section>
+ ${pairInset(x,y)}
  <nav class="tastingBrowse" aria-label="${bi('More pairings','更多搭配')}"><h3>${bi('What else goes with…','还可以搭什么')}</h3>${browse}</nav>
  </div>${tastingMatches(x,y)}${sipInvite()}${tastingReading()}`;
 }
@@ -14736,6 +15383,447 @@ document.addEventListener('change',ev=>{
  }
  if(id==='tastingPartner')pickPair(tastingPath($('#tastingStart').value,value),id);
 });
+
+// Canonical unordered pair, English then Chinese. ReportLab QR level M. Local to the printed sheet.
+const pairCodes={"strawberry/parmesan":[["1fd4b4ee7f","104bfe1941","17421ac55d","1752312f5d","175fa4675d","105f269141","1fd555557f","1aecf400","117f1ac1f9","8e4c6b1e","18ff2dbac8","1b96fdb0c6","14419bc5e7","f12ecab18","1e5a24fabc","5ba4aa634","645a7b2cd","1d88dc2b1a","1445d563b0","9bf49c40e","4f5a996ec","19a1ecaa30","bde2536fc","ab4139136","13f491d0ee","16bf8cebbc","6d6e43254","21dbed337","1d649bd7f6","12f12b10","1fdae9e950","1048afd11d","175244e1fe","174ad0aee9","17451df9c4","104008a296","1fd76bd627"],["1fd6a4ee7f","1049ce1941","17431ac55d","1750312f5d","175f24675d","105b269141","1fd555557f","1aecf400","11731ac1f9","8a84c6b1e","18df2dbac8","1b96fdb0c6","14439bc5e7","1f1aecab18","75aa4fabc","1c3e0aa634","1e49a7b2cd","1bbe9c2b1a","1645d563b0","f8c49c40e","f5a996ec","19a9ecaa30","3d6e536fc","ab8539136","10f951d0ee","12b98cebbc","d6e43244","40dbed317","1d469bd7fe","12712b10","1fd669e950","1040efd11d","175f84e1fe","174ed0aee5","17441df9c8","104308a296","1fd56bd627"]],"strawberry/basil":[["1fddd6ee7f","1043dd1941","174c5bc55d","1756532f5d","175bd4675d","1056569141","1fd555557f","173cf400","117b07c1f9","6b9db6b1e","11fcdcbac8","112f0db0c6","bd239c5e7","17352cab18","7dd24fabc","1c0602a634","19c8b3b2cd","8b6cc2b1a","1beaa563b0","160a38c40e","e578996ec","4a4a4aa30","1b64a936fc","19061f9136","1b5385d0ee","168ed8abbc","47953254","3248ed335","1e767bd7f4","1ef92b10","1fd1256950","104e63d11d","175b10e1fe","174cc4aee9","1741edf9c4","104078a296","1fd08bd627"],["1fdfc6ee7f","1041ed1941","174d5bc55d","1754532f5d","175b54675d","1052569141","1fd555557f","173cf400","117707c1f9","e9fdb6b1e","11dcdcbac8","112f0db0c6","bd039c5e7","73d2cab18","1edda4fabc","58242a634","1c4b3b2cd","e808c2b1a","19eaa563b0","103938c40e","a578996ec","4aca4aa30","136c6936fc","190a5f9136","185e45d0ee","1288d8abbc","647953244","5348ed315","1e547bd7fc","1e792b10","1fdda56950","104623d11d","1756d0e1fe","1748c4aee5","1740edf9c8","104378a296","1fd28bd627"]],"strawberry/rum":[["1fc955607f","10404e9741","175487b45d","1751df5e5d","175767e95d","105aa51f41","1fd555557f","1a108500","17ca654f7c","103978e526","45741cb0f","52f50c101","b69184bdf","93a8f2520","1e61788b7b","a45ed7f3","1970503cf5","1ac2da522","12557a1277","92967b5c9","1164ea18d4","193a072408","ee275473b","1017c3e0f1","b5d265ed6","1a39b86584","10cd894393","15a611a2f3","11dd5a59fc","1a1aa518","1fc4791957","10507fa11a","175bf26ff6","17546760d1","1759718803","104b25d351","1fd0a8581f"],["1fd3a6ee7f","104a9d1941","17429bc55d","1754c32f5d","175f04675d","1056469141","1fd555557f","1d0cf400","117e86c1f9","16279b6b1e","15f05dbac8","14a84cb0c6","553fbc5e7","170a6cab18","16e6e4fabc","8a702a634","f44b3b2cd","9a28e2b1a","1d26663b0","1e9d7bc40e","1b5c0996ec","170ae4aa30","176da936fc","19c9f9136","66805d0ee","10075bebbc","74a953244","2310dd314","1fc7b9d7fc","12792b10","1fdfe56950","104f23d11d","175ed1e1fe","174884eee5","174f6df9c8","104f39a296","1fda4bd627"]],"strawberry/cocoa":[["1fdfa6ee7f","1042dd1941","174c7bc55d","1754732f5d","1753d4675d","105e569141","1fd555557f","1bbcf400","117e47c1f9","43fdb6b1e","11cfddbac8","113f0cb0c6","bf03bc5e7","635acab18","16dd64fabc","48e42a634","1ad0f3b2cd","e978c2b1a","19dba563b0","10183bc40e","e558996ec","14a424aa30","3e46936fc","829f9136","12d645d0ee","100bd8abbc","645953254","1378ed335","1e547bd7f4","1e792b10","1fdda56950","1046a3911d","175b91e1fe","174bc4aee9","1740edf9c4","10427ba296","1fd089d627"],["1fddb6ee7f","1040ed1941","174d7bc55d","1756732f5d","175354675d","105a569141","1fd555557f","1bbcf400","117247c1f9","c19db6b1e","11efddbac8","113f0cb0c6","bf23bc5e7","163dacab18","fdde4fabc","1d0a02a634","2dcf3b2cd","8a1cc2b1a","1bdba563b0","162b3bc40e","a558996ec","14ac24aa30","beca936fc","8edf9136","11db85d0ee","140dd8abbc","45953244","7278ed315","1e767bd7fc","1ef92b10","1fd1256950","104ee3911d","175651e1fe","174fc4aee5","1741edf9c8","10417ba296","1fd289d627"]],"parmesan/tomato":[["1fd87b5d7f","10577e1941","175ae6ed5d","1747bcb95d","1759a64d5d","104551bc41","1fd555557f","82f4b00","13f3c21697","7a29c223a","ac5bbef9d","6115b328f","1de1612669","105642b18","114ee68a5f","89ba354ef","6f5cd5867","69fc042ac","1349d26fc1","1592b43bf1","8f61851f0","1207fee314","1e70f067a9","936f7077f","1b4aa92360","1a908cabbc","1eda6a0ab7","1708d045ec","1762317dfe","12eac716","1fdeaeb551","105fd06f12","1758b537f2","175542e7cd","174e88ac91","104fac20df","1fd71315a9"],["1fd453be7f","10454e1941","174868d55d","175ed10f5d","17538ce75d","10578ad141","1fd555557f","17d0b400","1173b3d1f9","6a00e6b1e","1ff0eebac8","14187fa0c6","1e6d59c5e7","110d642b18","10ede8b2bc","7848ee234","145367f2cd","d1f5b2f1a","d781573b0","c1e4bc40e","bea6996ec","1b2b6caa30","36d6532fc","1b33939536","1bc951c0ee","1e968cabbc","79e43244","783bdf317","1dea9bd7fc","14b1ab10","1fd3e9a950","10486f911d","175904f1fe","1745d0aee5","174addf9c8","104588b296","1fdb2bf627"]],"tomato/tea":[["1fdb06ae7f","1041dd1941","1744bbf55d","1756132f5d","1753e4675d","105ac65141","1fd555557f","1cacb400","117046c1f9","14825b2b1e","352ddbac8","d860c90c6","1b767be5e7","1f19ec2b18","e6de4f6bc","fae02a234","bfbb332cd","3a8ce3f1a","134ae673b0","13873bd40e","19d5c9b6ec","9bba4a230","1373e93efc","834df5536","14d70450ee","1b071bafbc","f9952254","2c0cf334","1b703bd7f7","10392310","1fd525e550","104123951d","1754d121fe","174a46eee9","174ceef9c4","104f7ba296","1fd609d627"],["1fd916ae7f","1043ed1941","1745bbf55d","1754132f5d","175364675d","105ec65141","1fd555557f","1cacb400","117c46c1f9","1ca45b2b1e","372ddbac8","d860c90c6","1b747be5e7","f11ec2b18","176d64f6bc","162a42a234","13f7b332cd","59e8e3f1a","114ae673b0","15b43bd40e","1dd5c9b6ec","9b3a4a230","1b7b293efc","8389f5536","17dac450ee","1f011bafbc","6f9952244","63c0cf314","1b523bd7ff","10b92310","1fd9a5e550","104963951d","17591121fe","174e46eee5","174deef9c8","104c7ba296","1fd409d627"]],"tomato/basil":[["1fd126ae7f","1049bd1941","174b5bc55d","1756832f5d","175f34675d","1052961141","1fd555557f","1adcb400","117546d1f9","88c1b6b1e","55d5dbac8","c114c90c6","15f5bbe5e7","f262c2b18","175ae476bc","1a8382a234","67b33f2cd","e1bce3f1a","9412673b0","1d217bd40e","8de49b6ec","1b1d64a230","f7e69fefc","10aadf9536","18f544d0ee","159d9bafbc","7c7952254","51b8cf335","1ae3fbd7f7","14b9a310","1fdba5a550","104c23d51d","17515121fe","174b46aee9","17436ef9c4","10433ba296","1fdcc9d627"],["1fd336ae7f","104b8d1941","174a5bc55d","1754832f5d","175fb4675d","1056961141","1fd555557f","1adcb400","117946d1f9","aa1b6b1e","57d5dbac8","c114c90c6","15f7bbe5e7","1f2e2c2b18","e5a6476bc","307c2a234","1e7733f2cd","82d8e3f1a","b412673b0","1b127bd40e","cde49b6ec","1b1564a230","776a9fefc","10a69f9536","1bf884d0ee","119b9bafbc","1c7952244","30b8cf315","1ac1fbd7ff","1439a310","1fd725a550","104463d51d","175c9121fe","174f46aee5","17426ef9c8","10403ba296","1fdec9d627"]],"coffee/orange":[["1fdc53ee7f","104c1e0941","174688d55d","175c610f5d","1757dc675d","10571a9141","1fd555557f","1da0f400","1173b3d1f9","180f4e2f1e","1dee6ebac8","15ac3f90c6","10ec99e5e7","113a242b18","115268fabc","b21cea634","9cbe6f2cd","4bc1b3f1a","1742d573b0","69b08f40e","1ec1eb96ec","885aca230","1fe0253efc","22d13d536","17e391d0ee","163d4eafbc","574e63254","2b63ff336","1c5959d7f4","18b12b10","1fdde92d50","1045af911d","175085f1fe","1746d3aee9","17475de9c4","1049c99296","1fd1ebd627"],["1fde43ee7f","104e2e0941","174788d55d","175e610f5d","17575c675d","10531a9141","1fd555557f","1da0f400","117fb3d1f9","10294e2f1e","1dce6ebac8","15ac3f90c6","10ee99e5e7","132242b18","852e8fabc","12a58ea634","11c7e6f2cd","28a5b3f1a","1542d573b0","a808f40e","1ac1eb96ec","88daca230","17e8e53efc","22153d536","14ee51d0ee","123b4eafbc","374e63244","4a63ff316","1c7b59d7fc","18312b10","1fd1692d50","104def911d","175d45f1fe","1742d3aee5","17465de9c8","104ac99296","1fd3ebd627"]],"coffee/campari":[["1fd286ae7f","104b8d0941","17438bc55d","1754e32f5d","175f84675d","105a061141","1fd555557f","198cb400","117ac6d1f9","14a39b2f1e","15f35dbac8","14a84c90c6","173fbe5e7","160a6cab18","7e2e4babc","92342a634","cd0b3f2cd","ba48e7f1a","5f36673b0","1abc7bf40e","1b5c0996ec","702642230","ee169fefc","11cdfd536","17f545d0ee","1e001bafbc","16b953254","4310cf334","1bc5b9d7f4","1af92b10","1fd325ed50","104f63911d","175251f1fe","174984eee9","174d6ce9c4","104d3a9296","1fda4bd627"],["1fc875207f","10415e8741","175597b45d","1751ff5e5d","1757e7e95d","1056e59f41","1fd555557f","1e90c500","17ce255f7c","12bd78a126","45441cb0f","52f50e101","f49186bdf","83a8f2520","f6578cb7b","1201ed7f3","1ae4507cf5","3aa2df122","16747a0277","d086785c9","1164ea18d4","93287ac08","176eb58f3b","109783a4f1","1ac0665ed6","143ef82184","16ec894383","13a61082d3","15df5a59f4","129aa518","1fc8b99d57","10503fe11a","1757727ff6","17556760dd","175b70980f","104926e351","1fd0a8581f"]],"coffee/cocoa":[["1fd206ae7f","104bad0941","174b4bc55d","1756832f5d","1757b4e75d","105696d141","1fd555557f","1a1cb400","1171c6d1f9","8385b2f1e","36f5dbac8","a024c90c6","15d5bbe5e7","e262c2b18","752a47abc","138302a634","1ee6f3f2cd","28a8e3f1a","f612673b0","19237bf40e","cdc4996ec","a1de4a230","7fae93efc","112e9f9536","1ae104d0ee","17af9bafbc","7c5953254","7398cf335","1ac1fbd7f7","1cb92b10","1fdba5ed50","104463911d","17509131fe","174946aee9","17436ee9c4","10403b9296","1fdcc9d627"],["1fd016ae7f","10499d0941","174a4bc55d","1754832f5d","175734e75d","105296d141","1fd555557f","1a1cb400","117dc6d1f9","1e5b2f1e","34f5dbac8","a024c90c6","15d7bbe5e7","1e2e2c2b18","1e52247abc","a0742a634","6eaf3f2cd","4bcce3f1a","d612673b0","1f107bf40e","8dc4996ec","a15e4a230","ff2293efc","1122df9536","19ecc4d0ee","13a99bafbc","1c5953244","1298cf315","1ae3fbd7ff","1c392b10","1fd725ed50","104c23911d","175d5131fe","174d46aee5","17426ee9c8","10433b9296","1fdec9d627"]],"coffee/coconut":[["1fd2d6ae7f","10489d0941","1741abc55d","1756e32f5d","175704e75d","105206d141","1fd555557f","11ccb400","1173c6d1f9","16929b2f1e","15c05dbac8","149b4c90c6","151fbe5e7","17026c2b18","e6ea47abc","9ab82a634","f4cf3f2cd","910ce3f1a","5c16673b0","189e7bf40e","1f5c0996ec","602e4a230","1669293efc","10905f9536","1c7085d0ee","12855bafbc","769943254","4220df334","1bc7bbd7f4","12f9ab10","1fdf652d50","104fa3d11d","175ad0f1fe","174d84eee9","174f6de9c4","104d399296","1fd84bd627"],["1fcefe4d7f","105a6e0541","1757b7b45d","175f8e995d","174f67695d","1046c5dd41","1fd555557f","1ef04700","1057255fce","179009663a","46741cb0f","714706309","2ddc30669","b3aaf2728","6e9380b7b","6b4af10ef","1978107cf5","3164d332a","1bf0a16fc1","d224707c1","1564ea18d4","f2e76eb14","fe6f54f3b","3132366f9","1cf37d3360","1ab398a38c","10ee884383","14a96045cf","15dd5859f4","12baa710","1fc2223151","1048df2312","174ff37ff6","174d16a7c1","174971980f","1041056159","1fd47335a9"]],"cocoa/chili":[["1fd9e3ae7f","104f1e1941","174d58e55d","175c010f5d","175f6ce75d","10538a1141","1fd555557f","16b0b400","117533d1f9","636ce2f1e","d736ebac8","b373f80c6","48d9c5e7","81e64ab18","16e28babc","18854ee634","197166f2cd","1b51b2f1a","1bc09573b0","13508d40e","d63abb6ec","492aca230","ff7a5fefc","b9fd39536","8629110ee","1125cebfbc","7e8e63254","3aebfe337","197d19d7f7","1671ab10","1fd9692950","10466f551d","17528471fe","174153aee9","17495df9c4","1044c89296","1fd56bf627"],["1fdbf3ae7f","104d2e1941","174c58e55d","175e010f5d","175fece75d","10578a1141","1fd555557f","16b0b400","117933d1f9","e10ce2f1e","d536ebac8","b373f80c6","4ad9c5e7","181664ab18","186ea8babc","1010ee634","17d66f2cd","7835b2f1a","19c09573b0","70608d40e","963abb6ec","49aaca230","7ff65fefc","b93939536","b6f5110ee","1523cebfbc","1e8e63244","5bebfe317","195f19d7ff","16f1ab10","1fd5e92950","104e2f551d","175f4471fe","174553aee5","17485df9c8","1047c89296","1fd76bf627"]],"chili/pineapple":[["1fc880207f","104d8d8741","175e64945d","175bed7e5d","17536f695d","105f695f41","1fd555557f","108c8500","17c7d05f7c","8cada126","a74f2db0f","38e63d101","1475ba4bdf","e3d07a520","16674cb7b","1f8792d7f3","11eb446cf5","da7f8a122","18fd090277","198b55a5c9","1d08838d4","151b8fac08","266f9833b","2b48fe0f1","1671b25ed6","12ba6f7184","17ccf84393","1005a192f0","17d27a79fc","14d2ad18","1fc4359157","105373a51a","1754667ff6","17587360d1","175dc09803","104194c351","1fd3c8781f"],["1fca90207f","104fbd8741","175f64945d","1759ed7e5d","1753ef695d","105b695f41","1fd555557f","108c8500","17cbd05f7c","8aaada126","a54f2db0f","38e63d101","1477ba4bdf","1e3507a520","1866f4cb7b","603d2d7f3","9e7446cf5","b91b8a122","1afd090277","1fb855a5c9","5d08838d4","15138fac08","a6e39833b","2b8cfe0f1","157c725ed6","16bc6f7184","11ccf84383","1615a192d0","17f07a79f4","1452ad18","1fc8b59157","105b33a51a","1759a67ff6","175c7360dd","175cc0980f","104294c351","1fd1c8781f"]],"pineapple/coconut":[["1fd2af4d7f","10508f1941","175c47cd5d","174bccb95d","1759d6cd5d","1049613c41","1fd555557f","f6f4b00","13f2235697","19b19e623a","dd5f8ff9d","83899328f","1d4c632669","e2d24ab18","646a60a5f","e8c6314ef","ae68c4867","199a0342ac","145dd37fc1","1c94f41bf1","12c25851f0","122b3e6b14","a46b027a9","10af37077f","15d9292360","18224cafbc","1f6b6b0ab7","11835255ed","127df37dfc","102acf16","1fd9ae3151","105e106f12","175fb437f2","175842e7cd","174fc8ac91","10466e20df","1fd39335a9"],["1fde87ae7f","1042bf1941","174ec9f55d","1752a10f5d","1753fc675d","105bba5141","1fd555557f","1090b400","11725291f9","18b30c2b1e","18e0adaac8","1a31bda0c6","1ec05bc5e7","1e2524ab18","7e5a832bc","1934ea234","184026e2cd","121a982f1a","a6c1463b0","5180be40e","11de2996ec","1b07ac2230","175b2572fc","2aa539536","155ad1c0ee","1c244cafbc","1c8e53244","1083fe316","18f559d7fe","1671a310","1fd4e92d50","1049af911d","175e05f1fe","1748d0aee5","174b9df9c8","104c4ab296","1fdfabd627"]],"pineapple/campari":[["1fdbc7ae7f","10418e1941","174fd8f55d","1752a30f5d","175bfc675d","105f7a5141","1fd555557f","1c10b400","11765391f9","12b14c2b1e","1ef1acaac8","1c33bea0c6","1ec05bc5e7","e2524ab18","1e696832bc","11138ea234","ad866e2cd","101e982f1a","85e1563b0","71b08e40e","11dc2b96ec","1b07ac2230","17dfe572fc","32a139536","ccfd1c0ee","18b60cafbc","7e8e43254","5183ce336","1cf75bd7f6","16f12310","1fd429ed50","10496f911d","175b84f1fe","174dd0aee9","17489df9c4","104c49b296","1fdfa9d627"],["1fd9d7ae7f","1043be1941","174ed8f55d","1750a30f5d","175b7c675d","105b7a5141","1fd555557f","1c10b400","117a5391f9","1a974c2b1e","1ed1acaac8","1c33bea0c6","1ec25bc5e7","1e2d24ab18","769e832bc","897cea234","12d466e2cd","1628d82f1a","a5e1563b0","12808e40e","15dc2b96ec","1b0fac2230","1fd72572fc","326539536","fc211c0ee","1cb00cafbc","1e8e43244","3083ce316","1cd55bd7fe","16712310","1fd8a9ed50","10412f911d","175644f1fe","1749d0aee5","17499df9c8","104f49b296","1fdda9d627"]],"rum/lime":[["1fd7e69e7f","10463d0941","17431bf55d","1758632f5d","175b94e75d","105af6d141","1fd555557f","1bec7400","11706651f9","8955b2b1e","6709dbac8","39fccb0c6","1ff97be5e7","1392c2b18","19e9e4fabc","103dc2a234","c64b332cd","149a4e6b1a","124ee673b0","1a827be40e","7e389b6ec","189764aa30","fc56936fc","19a11f5536","1a584450ee","11a79bafbc","578952254","6868cf335","1e4dfbf7f5","12792310","1fdea5e550","1048a3951d","17579135fe","174706eee9","174eaef9c4","1047bb9296","1fd289f627"],["1fd5f69e7f","10440d0941","17421bf55d","175a632f5d","175b14e75d","105ef6d141","1fd555557f","1bec7400","117c6651f9","b35b2b1e","6509dbac8","39fccb0c6","1ffb7be5e7","11312c2b18","e964fabc","9b982a234","1468b332cd","12ac0e6b1a","104ee673b0","1cb17be40e","3e389b6ec","189f64aa30","7cda936fc","19ad5f5536","19558450ee","15a19bafbc","378952244","968cf315","1e6ffbf7fd","12f92310","1fd225e550","1040e3951d","175a5135fe","174306eee5","174faef9c8","1044bb9296","1fd089f627"]],"rum/pineapple":[["1fdb63ae7f","104c2e0941","1744a8f55d","175e612f5d","1757dc675d","105f1a1141","1fd555557f","11e0b400","117733d1f9","168b4e6b1e","1bdd6eaac8","13ad3f90c6","14cc99e5e7","3aa42b18","10d268fabc","1aa10ee234","11dee6f2cd","4ba1b6b1a","1142d573b0","4bb08e40e","1ee1ebb6ec","8852c2a30","1f68e5f6fc","1bad53d536","76751d0ee","10394eafbc","775e62254","2963fe336","1c7b59d7f4","10b1a310","1fdde9a550","104defd51d","175005e5fe","174293aee9","17465df9c4","104ac99296","1fd1ebf627"],["1fd973ae7f","104e1e0941","1745a8f55d","175c612f5d","17575c675d","105b1a1141","1fd555557f","11e0b400","117b33d1f9","1ead4e6b1e","1bfd6eaac8","13ad3f90c6","14ce99e5e7","1032a42b18","9d2e8fabc","3254ee234","9d2e6f2cd","28c5b6b1a","1342d573b0","28808e40e","1ae1ebb6ec","88d2c2a30","176025f6fc","1ba113d536","46a91d0ee","143f4eafbc","175e62244","4863fe316","1c5959d7fc","1031a310","1fd169a550","1045afd51d","175dc5e5fe","174693aee5","17475df9c8","1049c99296","1fd3ebf627"]],"gin/campari":[["1fc740207f","1044fd9741","175b44945d","17591d5e5d","17578fe95d","1053299f41","1fd555557f","19ecc500","17c1d04f7c","a8f2de126","1ee772cb0f","1c8223c101","e523a6bdf","172607a520","9ed740f7b","180e1297f3","e40857cf5","339f8a122","847890277","16821495c9","7794818d4","baacf2c08","1778b9833b","13104fe4f1","4cb329ed6","15ba2d2184","104cfa4393","1038a3b2f0","1745fa59ff","1e922d18","1fc2355d57","105973211a","175ae7fbf6","175cb020d1","175c418803","1042d4e351","1fdf88781f"],["1fd550207f","105da02141","1747f24f5d","175b1d5e5d","174c625f5d","104a9f4441","1fd555557f","12817300","16e066944b","2a92de126","85c1f7dd4","7af951a6c","e503a6bdf","11b56a13fb","bc042d416","18a5297f3","d7e8ca2e","1e220e7a4f","a47890277","62a792312","1854fec3b9","ba2cf2c08","9eb1435e0","831b93f9c","7c6f29ed6","72740975f","d614c98ee","1628a3b2d0","1fc97effc","13a4f715","1fdeb55d57","105a5e9711","174a9121fb","1758b020dd","17562c3ed4","104c62383c","1fdd88781f"]],"campari/vermouth":[["1fd8c6ee7f","1040cd0941","174e6bd55d","1756530f5d","175bd4675d","1052d6d141","1fd555557f","1f3cf400","117fc7d1f9","ebbdb3f1e","11fcdcbac8","130e0ca0c6","ff039e5e7","63d2c2b18","7d5a4babc","140602a634","1d433f2cd","948c6f1a","1dd8a463b0","121a39c40e","a558b96ec","15ac242a30","a602972fc","18e5fd536","a5b04c0ee","1c38d8afbc","66953254","5048de335","1e747bd7f4","1e79a310","1fd1e5a550","104ee3951d","175290f1fe","174ac4aae9","1743ede9c4","10417ba296","1fd089d627"],["1fdad6ee7f","1042fd0941","174f6bd55d","1754530f5d","175b54675d","1056d6d141","1fd555557f","1f3cf400","1173c7d1f9","69ddb3f1e","11dcdcbac8","130e0ca0c6","ff239e5e7","16352c2b18","1ed524babc","d8242a634","19d833f2cd","6a2cc6f1a","1fd8a463b0","142939c40e","e558b96ec","15a4242a30","268e972fc","1821fd536","956c4c0ee","183ed8afbc","666953244","3148de315","1e567bd7fc","1ef9a310","1fdd65a550","1046a3951d","175f50f1fe","174ec4aae5","1742ede9c8","10427ba296","1fd289d627"]],"gin/vermouth":[["1fd266ae7f","10489d0941","17494bf55d","1754a30f5d","175734e75d","105256d141","1fd555557f","12dcb400","1175c6d1f9","4095b6f1e","74d5daac8","8114c80c6","15f5bbc5e7","1f2e2c2b18","1f5a64bebc","b0b82a634","def33e2cd","38ce6f1a","9512673b0","1f117bf40e","cfc4996ec","a15e42230","16f269b2fc","1a29fd536","96844d0ee","179c9bafbc","5f7952254","1398cd335","1ee1fbd7f7","1c39a310","1fdb65ed50","1048e3d11d","17511125fe","174b06aee9","17426ef9c4","10403b9296","1fdcc9f627"],["1fd076ae7f","104aad0941","17484bf55d","1756a30f5d","1757b4e75d","105656d141","1fd555557f","12dcb400","1179c6d1f9","c2f5b6f1e","76d5daac8","8114c80c6","15f7bbc5e7","f262c2b18","65ae4bebc","128fc2a634","15e333e2cd","60e8e6f1a","b512673b0","19227bf40e","8fc4996ec","a1de42230","1efaa9b2fc","1aedfd536","a6584d0ee","139a9bafbc","3f7952244","7298cd315","1ec3fbd7ff","1cb9a310","1fd7e5ed50","1040a3d11d","175cd125fe","174f06aee5","17436ef9c8","10433b9296","1fdec9f627"]],"gin/lime":[["1fcf45107f","104dde8741","175537845d","175f5f5e5d","175b77695d","105e155f41","1fd555557f","1cb00500","17cc45df7c","609f8a126","15e681cb0f","121ad0c101","15c3986bdf","1e014fa520","1166f88f7b","8ba1ed7f3","940d0bcf5","1203ade122","5e8fa0277","9346795c9","ddb6a38d4","16af872c08","7c275433b","112e4324f1","f7567ded6","17a9782184","14ce895393","17209082f2","10751879fd","1a9aad18","1fcdb99d57","10577fe11a","1757f2bbf6","175ca560d1","175bb28803","1043a7e351","1fd86a781f"],["1fcd55107f","104fee8741","175437845d","175d5f5e5d","175bf7695d","105a155f41","1fd555557f","1cb00500","17c045df7c","e2ff8a126","15c681cb0f","121ad0c101","15c1986bdf","e094fa520","866788f7b","113e5ed7f3","114cd0bcf5","1435ede122","7e8fa0277","f076795c9","9db6a38d4","16a7872c08","fcab5433b","11220324f1","c78a7ded6","13af782184","12ce895383","11309082d2","10571879f5","1a1aad18","1fc1399d57","105f3fe11a","175a32bbf6","1758a560dd","175ab2880f","1040a7e351","1fda6a781f"]],"gin/cucumber":[["1fd376ae7f","1048bd0941","174b7bf55d","1754832f5d","1757b4e75d","105e565141","1fd555557f","16dcb400","117506c1f9","ad5b2f1e","16d5dbac8","8104c80c6","15f5bbc5e7","e2eac2b18","ede647ebc","1a8b82e634","4e7b3f2cd","3c8e2f1a","f412673b0","1d037bf40e","8de4996ec","b1d642230","1f7229b2fc","8aa1f9536","169c4c0ee","118bdbefbc","7e4953254","53a8cc335","1ac3fbd7f7","1cb92310","1fd7a56d50","104063d11d","175d5135fe","174b06aee9","17436ef9c4","10413b9296","1fdec9f627"],["1fd166ae7f","104a8d0941","174a7bf55d","1756832f5d","175734e75d","105a565141","1fd555557f","16dcb400","117906c1f9","88b5b2f1e","14d5dbac8","8104c80c6","15f7bbc5e7","1e26ac2b18","17dee47ebc","30fc2e634","1cebb3f2cd","60ace2f1a","d412673b0","1b307bf40e","cde4996ec","b15642230","177ae9b2fc","8a65f9536","26404c0ee","158ddbefbc","1e4953244","32a8cc315","1ae1fbd7ff","1c392310","1fdb256d50","104823d11d","17509135fe","174f06aee5","17426ef9c8","10423b9296","1fdcc9f627"]],"cucumber/mint":[["1fc7a0307f","1045cd9741","175394b45d","175b5d5e5d","175fbf695d","105b395f41","1fd555557f","1e3cc500","17c3504f7c","1ea4ada126","c5872cb0f","40a23c101","1af47a4bdf","e02c72520","11d134cb7b","132292d7f3","17eb057cf5","482b8a522","2e5c91277","113d14b5c9","14db0818d4","16b5cf2408","1febb9873b","2aa0fe4f1","194f725ed6","1886ad2184","16c2fa4393","15212382f1","1243ba79fc","18522518","1fc6f55957","105eb3a51a","1755667ff6","17597064d1","1751408803","104ed5c351","1fd908581f"],["1fdd53be7f","104f1e1941","174588c55d","175e412f5d","1757dce75d","1057dad141","1fd555557f","1920b400","1177b3c1f9","18ba4e2f1e","1dff6ebac8","158d3fb0c6","14ce99c5e7","103224ab18","1956a8babc","1b21cea634","1dfe6f2cd","c8c1b2b1a","1162d563b0","68908c40e","1ee3eb96ec","18852caa30","66465f6fc","1321539536","147a51d0ee","12b84eafbc","145e63244","2b63ff316","1c5959f7fc","1031ab10","1fdd692950","1041efd51d","175045f1fe","174593eae5","17475cf9c8","104ac9b296","1fd3ebd627"]],"lime/mint":[["1fd6a3ee7f","10465e1941","1743b8d55d","175cb10f5d","175b3c675d","105f9a5141","1fd555557f","1480f400","11743311f9","18b88e2f1e","d6eeebac8","a807fa0c6","acb19e5e7","829a4a318","8556836bc","ca40e6234","1ee02672cd","e845b2f1a","1d95573b0","9a148f40e","1c482bb6ec","63c6c2230","13f225f2fc","b85939536","15c11110ee","19080eefbc","f6e63254","28b3fd336","18ecd9f7f7","1af1a310","1fd7e92550","1047af551d","17520471fe","174613bee9","1744ddf9c4","104a88b296","1fddabd627"],["1fd4b3ee7f","10446e1941","1742b8d55d","175eb10f5d","175bbc675d","105b9a5141","1fd555557f","1480f400","11783311f9","109e8e2f1e","d4eeebac8","a807fa0c6","ac919e5e7","1821a4a318","1155e836bc","15204e6234","6ec2672cd","8b21b2f1a","3d95573b0","f9248f40e","18482bb6ec","6346c2230","1bfae5f2fc","b89d39536","16ccd110ee","1d0e0eefbc","6f6e63244","49b3fd316","18ced9f7ff","1a71a310","1fdb692550","104fef551d","175fc471fe","174213bee5","1745ddf9c8","104988b296","1fdfabd627"]],"lemon/honey":[["1fc260207f","1044dd8741","175b44a45d","175b1d7e5d","17578f695d","105b695f41","1fd555557f","11ec8500","17c9505f7c","61e2da126","1ee672db0f","1e9323d101","a703a6bdf","72e07ad20","11e134c77b","86d2d3f3","740857cf5","90cb8e122","e64890277","169314a5c9","37b4838d4","aa2cf2408","7fcf9873b","1b104fe4f1","75e329ed6","118d6d3184","146dfa5393","163ba3a2f0","1745fa79ff","16122d18","1fca755557","1055f3251a","175667fff6","175cb020d1","175c418803","1040d4e351","1fdf88781f"],["1fc070207f","1046ed8741","175a44a45d","17591d7e5d","17570f695d","105f695f41","1fd555557f","11ec8500","17c5505f7c","e382da126","1ec672db0f","1e9323d101","a723a6bdf","172607ad20","8e1b4c77b","190292d3f3","1f4c857cf5","f3af8e122","c64890277","10a014a5c9","77b4838d4","aaacf2408","ff439873b","1b1c0fe4f1","453f29ed6","158b6d3184","126dfa5383","102ba3a2d0","1767fa79f7","16922d18","1fc6f55557","105db3251a","175ba7fff6","1758b020dd","175d41880f","1043d4e351","1fdd88781f"]],"lemon/basil":[["1fc500607f","1044dd8741","175954945d","17593d5e5d","175f8fe95d","105ba91f41","1fd555557f","1d2cc500","17c8905f7c","81e6da126","1ce772db0f","18a023f101","a723a4bdf","1726872d20","116974877b","180652d3f3","1549457cf5","b88b8a122","c46890277","108214a5c9","75b4838d4","aaacf2408","1674b9c73b","b100fa4f1","1f57729ed6","150e6d3184","106efa5393","1619a3a2f0","1365fa79ff","1e122d18","1fce755557","105173251a","1757e7fff6","1758f020d1","175c418803","1041d4e351","1fdd88781f"],["1fc710607f","1046ed8741","175854945d","175b3d5e5d","175f0fe95d","105fa91f41","1fd555557f","1d2cc500","17c4905f7c","386da126","1cc772db0f","18a023f101","a703a4bdf","72e872d20","869f4877b","18212d3f3","d45457cf5","dbef8a122","e46890277","16b114a5c9","35b4838d4","aa2cf2408","1e7c79c73b","b1c4fa4f1","1c5ab29ed6","11086d3184","166efa5383","1009a3a2d0","1347fa79f7","1e922d18","1fc2f55557","105933251a","175a27fff6","175cf020dd","175d41880f","1042d4e351","1fdf88781f"]],"honey/ginger":[["1fd656ae7f","1049bd0941","174b6be55d","1754a30f5d","1757b4e75d","105616d141","1fd555557f","1e1cf400","117986d1f9","40d1b2f1e","37c5dbac8","a124c90c6","15f5bbc5e7","e262c2318","16daa432bc","130f02a234","5ebf3f2cd","a2ece2f1a","f722673b0","1b317bd40e","cfc49b6ec","1a15e42230","1efa29befc","229f9536","106d84d0ee","193ddbffbc","1d7953254","5388ce335","1ee1fbf7f7","14b92310","1fdf656d50","1040a3d11d","17595121fe","174b46aee9","17426ef9c4","10403bb296","1fdcc9d627"],["1fd446ae7f","104b8d0941","174a6be55d","1756a30f5d","175734e75d","105216d141","1fd555557f","1e1cf400","117586d1f9","c2b1b2f1e","35c5dbac8","a124c90c6","15f7bbc5e7","1e2e2c2318","fda2432bc","a8b42a234","1de7f3f2cd","c188e2f1a","d722673b0","1d027bd40e","8fc49b6ec","1a1de42230","16f2e9befc","2edf9536","136044d0ee","1d3bdbffbc","7d7953244","3288ce315","1ec3fbf7ff","14392310","1fd3e56d50","1048e3d11d","17549121fe","174f46aee5","17436ef9c8","10433bb296","1fdec9d627"]],"ginger/lime":[["1fdeb3ae7f","104e3e1941","174e48f55d","175c010f5d","175fece75d","105f4a1141","1fd555557f","1a70b400","117433d1f9","4928e2f1e","9726ebac8","b163f90c6","68d9e5e7","91664ab18","66e8bebc","10890ea634","27c66f2cd","fb25b3f1a","1fc09563b0","10708c40e","d63ab96ec","49a2c2230","167be5b2fc","131b139536","1bea1100ee","1913ceafbc","1dae63254","19cbff337","1d5f19d7f7","1671a310","1fd5a92d50","10462f511d","17570471fe","174513aee9","174a5df9c4","1047c89296","1fd56bd627"],["1fdca3ae7f","104c0e1941","174f48f55d","175e010f5d","175f6ce75d","105b4a1141","1fd555557f","1a70b400","117833d1f9","cb48e2f1e","9526ebac8","b163f90c6","6ad9e5e7","191e64ab18","196668bebc","90d4ea634","1a7066f2cd","9841b3f1a","1dc09563b0","73408c40e","963ab96ec","4922c2230","1e7325b2fc","1317539536","18e7d100ee","1d15ceafbc","7dae63244","78cbff317","1d7d19d7ff","16f1a310","1fd9292d50","104e6f511d","175ac471fe","174113aee5","174b5df9c8","1044c89296","1fd76bd627"]],"tea/orange":[["1fda46ae7f","1041cd1941","1747bbd55d","1754330f5d","175b64675d","105246d141","1fd555557f","10acb400","117486d1f9","1c955b2b1e","173ddbac8","d950ca0c6","1b567bc5e7","1f196c2b18","f6da4b6bc","72a42a234","767332cd","58ece2f1a","175ae663b0","17a63bc40e","1dd5c996ec","19bba4aa30","37b6936fc","18381f5536","16524440ee","19055bafbc","6db953254","3f0cd334","1f723bf7f7","10b92b10","1fd165e150","104963951d","17509135fe","174c06eee9","174deef9c4","104d7b9296","1fd609f627"],["1fd856ae7f","1043fd1941","1746bbd55d","1756330f5d","175be4675d","105646d141","1fd555557f","10acb400","117886d1f9","14b35b2b1e","153ddbac8","d950ca0c6","1b547bc5e7","f116c2b18","166d24b6bc","1eae02a234","187a7332cd","3b88e2f1a","155ae663b0","11953bc40e","19d5c996ec","19b3a4aa30","b73a936fc","18345f5536","155f8440ee","1d035bafbc","db953244","62f0cd314","1f503bf7ff","10392b10","1fdde5e150","104123951d","175d5135fe","174806eee5","174ceef9c8","104e7b9296","1fd409f627"]],"orange/campari":[["1fd1a6ae7f","10489d0941","17439bc55d","1754e32f5d","175704675d","1056461141","1fd555557f","110cb400","117e06d1f9","18119b2f1e","11d25dbac8","14a94c90c6","551fbe5e7","170a6ca318","17e264bebc","9a342a634","cd833f2cd","596ce7b1a","1f06673b0","18be7bf40e","1b5e0996ec","160ae42a30","166da9fafc","8109fd136","df905d0ee","1a965bafbc","55b953254","4200cd334","1bc7b9d7f4","1a792b10","1fdf65e150","1043e3951d","175a51f1fe","1749c4eee9","174f6ce9c4","104d3a9296","1fda4bf627"],["1fcb55207f","10424e8741","175587b45d","1751ff5e5d","175f67e95d","105aa59f41","1fd555557f","1610c500","17cae55f7c","1e0f78a126","7541cb0f","52e50e101","b6b186bdf","93a8f2d20","1f65f8cf7b","1a01ed7f3","1aecd07cf5","d986df522","12777a0277","f0a6785c9","1166ea18d4","183a07a408","fe2758b3b","199bc3a0f1","cc265ed6","10a8b82184","12dc894383","13b710a2d3","15dd5a59f4","121aa518","1fc4f99157","105cbfe51a","175f727ff6","17552760dd","175970980f","104926e351","1fd0a8781f"]],"grapefruit/mezcal":[["1fc254207f","104a5c8741","1759f5845d","17579f5e5d","175b9f695d","1053599f41","1fd555557f","1b8cc500","17cbf04f7c","1abfefe126","b77b1db0f","984a0f101","10f8b84bdf","111d47a520","1ee6f4cf7b","1910d297f3","561442cf5","18327ba522","1de8091277","12bc16a5c9","1bc6c818d4","1537cf2408","17d4f94b3b","1ba5cfe0f1","2feb25ed6","160daf2184","126df84393","16ad2282f1","12edba59fe","1e122518","1fc3f5d157","105a73e51a","175fe77ff6","17553324d1","175d819803","104855d351","1fd548581f"],["1fd8a7ae7f","10408f0941","174fe9f55d","1752832f5d","1753fce75d","105fba1141","1fd555557f","1c90b400","117f13c1f9","1ca10c6f1e","1ad0adaac8","1803bc80c6","1ec25bc5e7","f2da42b18","166168bebc","11138ee634","1355a7a2cd","103cd82b1a","e6f1563b0","5080ad40e","11fe2b96ec","1b072caa30","e5b253afc","a2e939136","fcb91d0ee","1c334cafbc","5eae43244","13a3ef316","1cf759d7fe","1671ab10","1fd869a150","10452f951d","175ac4f1fe","1749d0aae5","174b9de9c8","104c49a296","1fdfabd627"]],"grapefruit/yuzu":[["1fc880207f","104c9d8741","175d54845d","175bcd5e5d","175bef695d","105fe99f41","1fd555557f","1c8cc500","17ca904f7c","e0bade126","c66f2db0f","58d63f101","1455ba4bdf","e3507a520","9e234cf7b","168fd297f3","106a842cf5","db1f8a522","1eff091277","198855a5c9","1f28818d4","51b0f2408","b6e394b3b","13b00fe0f1","760735ed6","128e2f6184","11fef84393","1425a282f0","13d27a59fc","14d22518","1fc0759157","105b73e51a","1758a77ff6","175d3364d1","175dc19803","104095d351","1fd3c8581f"],["1fca90207f","104ead8741","175c54845d","1759cd5e5d","175b6f695d","105be99f41","1fd555557f","1c8cc500","17c6904f7c","62dade126","c46f2db0f","58d63f101","1457ba4bdf","1e3d07a520","10e2b4cf7b","f0b9297f3","866842cf5","b87b8a522","1cff091277","1fbb55a5c9","5f28818d4","5130f2408","366f94b3b","13bc4fe0f1","46db35ed6","16882f6184","17fef84383","1235a282d0","13f07a59f4","14522518","1fccf59157","105333e51a","1755677ff6","17593364dd","175cc1980f","104395d351","1fd1c8581f"]],"grapefruit/campari":[["1fcea7207f","104fdc8741","175cf6845d","175d1d5e5d","175b4f695d","105a059f41","1fd555557f","13a0c500","17c3c54f7c","1a907fe126","76b81db0f","c80d0f101","547d84bdf","17250fa520","115ab8cf7b","3129e97f3","b72502cf5","1f8fafa522","959b81277","e9864a5c9","1e792818d4","ab8072408","1e59b54b3b","118c3e0f1","8ec275ed6","10a6bb2184","1652894393","14291182f3","15515a59fe","1cdaa518","1fc5f91157","10507fe51a","1755327ff6","175a6724d1","1756b19803","104ca4d351","1fdee8581f"],["1fccb7207f","104dec8741","175df6845d","175f1d5e5d","175bcf695d","105e059f41","1fd555557f","13a0c500","17cfc54f7c","12b67fe126","74b81db0f","c80d0f101","545d84bdf","72d0fa520","85a38cf7b","1a96de97f3","137e502cf5","19b9efa522","b59b81277","8ab64a5c9","1a792818d4","ab0072408","1651754b3b","11483e0f1","be1e75ed6","14a0bb2184","1052894383","12391182d3","15735a59f6","1c5aa518","1fc9791157","10583fe51a","1758f27ff6","175e6724dd","1757b1980f","104fa4d351","1fdce8581f"]],"yuzu/gin":[["1fd805107f","1057832141","1748917f5d","175d7f7e5d","17489adf5d","104b238441","1fd555557f","131db300","16ed73044b","ea9f8a526","15dec7dd4","d26660a6c","11e1986bdf","99aa21bfb","1bc70e5816","10b2ded7f3","1cc23d0a2e","90f5b3e4f","5dbfa0277","1dad0a1312","16d6dcc3b9","6a7872408","19dd58f1e0","30fb5ff9c","1eeda7ded6","11215935f","dc33f98fe","132190a2f2","2ce75cff6","172c7715","1fd9399957","1050925711","174f4465fb","175ae574d1","1752df3ed8","104e11183c","1fda6a581f"],["1fd2f69e7f","10463d1941","17433bd55d","1758630f5d","175b94e75d","105a76d141","1fd555557f","1f6c7400","11742651f9","8b71b2b1e","6619dbac8","78ccca0c6","1fdb7be5e7","1312c2318","86d24f2bc","18b182a634","1c6db332cd","1a2c4e6b1a","165ce673b0","1c827bd40e","7c38996ec","89764aa30","16c9e936fc","9a95f5536","13d88450ee","1db79babbc","169953244","4b68cd315","1a4ffbf7fd","12f92310","1fd2a5e950","1044a3911d","1757d131fe","174606fae5","174faef9c8","1047bbb296","1fd089d627"]],"mezcal/lime":[["1fde83ae7f","104e2e1941","174d68f55d","175c210f5d","17576ce75d","10574a1141","1fd555557f","1e70b400","117573d1f9","6078e2f1e","9516ebac8","f373f90c6","68d9e5e7","191ee4a318","16668b6bc","1814ea634","b75a6f2cd","5075b3f1a","19f09563b0","11608f40e","d41abb6ec","15922c2a30","fff25b6fc","139b539536","9ea5110ee","13908eabbc","5dae63254","5bfbfe337","1d7d19d7f7","1671a310","1fd9a92950","10426f511d","175b4471fe","174013aee9","174a5df9c4","1046c88296","1fd56bd627"],["1fdc93ae7f","104c1e1941","174c68f55d","175e210f5d","1757ece75d","10534a1141","1fd555557f","1e70b400","117973d1f9","e218e2f1e","9716ebac8","f373f90c6","6ad9e5e7","916e4a318","1866e8b6bc","18050ea634","1379a6f2cd","3311b3f1a","1bf09563b0","72508f40e","941abb6ec","159a2c2a30","7f7e5b6fc","1397139536","ae79110ee","17968eabbc","3dae63244","3afbfe317","1d5f19d7ff","16f1a310","1fd5292950","104a2f511d","17568471fe","174413aee5","174b5df9c8","1045c88296","1fd76bd627"]]};
+
+// Inks and line drawings for the twelve plates. No bitmap or remote font dependency.
+// Graph coordinates tied to quantities are calculated explicitly in the respective case.
+function drawPairPlate(plate){
+ const ink='#383425',leaf='#275e51',rust='#923c22',paper='#fff3d7',blue='#acd3ce',tea='#edb853',grey='#786947',pale='#e8dcc1',red='#d94e30';
+ const label=(x,y,str,size=17,color=ink,anchor='middle',cl='plKey')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${color}" class="${cl}">${e(str)}</text>`;
+ const number=(x,y,s,size=27,c=ink,where='middle')=>label(x,y,s,size,c,where,'plNum');
+ const path=(d,fill='none',stroke=ink,w=1.55,extra='')=>`<path d="${d}" stroke="${stroke}" stroke-width="${w}" fill="${fill}" ${extra}/>`;
+ const ellipse=(x,y,rx,ry,f,stroke=ink,w=1.25,d=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" stroke="${stroke}" stroke-width="${w}" transform="rotate(${d} ${x} ${y})"/>`;
+ const group=(tr,g)=>`<g transform="${tr}">${g}</g>`;
+ const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const line=(d,c=grey,w=1.2)=>path(d,'none',c,w);
+ const lead=(x,y,d)=>ellipse(x,y,2.4,2.4,ink,ink,.6)+line('M'+x+' '+y+d,ink,1.19);
+ const arrow=(x,y,end,c=leaf)=>line('M'+x+' '+y+'H'+end+'m'+(x<end?-6:6)+' -4l'+(x<end?6:-6)+' 4 '+(x<end?-6:6)+' 4',c,1.5);
+ const smallArrow=(x,y)=>line('M'+x+' '+y+'q-.4 7 0 17m-4.3-5 4.3 5 4.3-5',grey,1.5);
+ const dot=(x,y,c=grey,r=1)=>ellipse(x,y,r,r,c,'none');
+ const stroke=(d,c=ink,w=2.05)=>line(d,c,w);
+ const unit=(x,y,txt)=>label(x,y,txt,15.5,grey,'middle','plNote');
+ // Rounded tasting glass, with the fill following its tapered sides.
+ const glass=(x,y,s,color,decoration='')=>group(`translate(${x} ${y}) scale(${s})`,
+  path('M-40 0q2.7 39 7 94c.8 13 64 13 66 0q5-56 7-94', '#fff9e6',ink,1.95)+
+  path('M-34.8 28l4.3 60q28 10 61-.3l4.6-59.8Z',color,'none')+
+  ellipse(0,28,35,5,color,ink,1.18)+
+  line('M-31 88Q-2 99 31 88M-36 9q35 10.8 72 0M-29 96q31 8 57 0',grey,1.22)+
+  ellipse(0,0,40,6.9,'#fff8e5',ink,1.85)+line('M-30 3q28-8 59-.6',grey,1.08)+
+  decoration+line('M-27 36l2.2 33m.6 6 .25 4','#fff8df',4.3)+line('M27 36l-4 49m6-30-2 23',ink,.93));
+ let g='',alt='';
+ switch(plate.id){
+ case 'berry':{
+  // Two rows share a 0–100% scale. The stem and achenes follow the fruit.
+  const fruit=path('M11 51C4 23 36 15 52 24c17-9 52-4 51 19 1 32-16 68-34 82-10 8-19 6-29-4C23 104 12 74 11 51Z',red,ink,1.8)+
+   path('M81 28C110 49 75 116 55 125l7 3c23-15 45-71 37-89Z','#b83123','none')+
+   path('M19 59Q13 29 42 34L26 43Z','#f9864c','none')+
+   [7,7,6,5,4,3,2].map((n,j)=>times(n,i=>{
+    const x=56+(i-(n-1)/2)*10.95+Math.sin(j*i)*1.6,y=44+j*11.85-1.8*Math.abs(i-(n-1)/2);
+    return ellipse(x,y,1.34,3,'#ffdc78','#8b3426',.74,(55-x)*.49);
+   })).join('')+
+   path('M54 25Q42 20 31 7q17 3 24 11Q54 9 64-1l5 3-8 17Q80 6 93 9L74 22l20 5Q72 33 64 29l2 11-13-10-18 10 9-12Q29 34 15 25Z','#739457',ink,1.68)+
+   line('M54 24l-13-9m16 9 24-10m-28 11-27 2m32-1 8-12',ink,1.15);
+  g=group('translate(12 37) rotate(-13 53 65)',fruit);
+  g+=[30,55].map((n,i)=>{
+   const x=158,y=62+88*i,k=2.16;
+   return label(x,y-20,i?bi('Add volatiles','再计入挥发物'):bi('Sugars & acids','只看糖和酸'),17.5,ink,'start')+
+    line('M'+x+' '+(y+8)+'h'+(n*k+6)+'m63 0H'+(x+216),'#c7b997',1.1)+
+    path(`M${x} ${y}h${k*n}v15H${x}Z`,i?'#7da284':'#ee9866',ink,1.3)+
+    times(n/5,j=>line(`M${x+3+j*10.8} ${y+12}l4 -9`,i?leaf:rust,.83))+
+    number(x+n*k+12,y+14,n+'%',25,i?leaf:rust,'start');
+  }).join('');
+  alt=bi('Sugars and acids explained 30% of the variation in liking. With volatiles the model explained 55%.','喜好评分差异中，只看糖和酸能解释 30%，再计入挥发物能解释 55%。');
+  break
+ }
+ case 'tomato':{
+  const rind=path('M-92-1C-95-52-48-94-7-88 36-95 93-60 92-8 99 41 52 89 3 87-51 95-93 49-92-1Z','#ed7246',ink,1.85)+
+   path('M-82-5C-85-48-49-81-6-80 47-86 84-48 84-9 88 46 50 79-1 78-46 84-85 46-82-5Z','#f39562','#a93722',1.25)+
+   ellipse(0,-1,68,67,'#ffb579','#c44e28',1.24);
+  const pocket=path('M-54-33C-40-61 5-79 36-55Q50-45 31-37C10-30 19-6-14-16c-15-2-50-2-40-17Z','#ca4026',rust,1.5)+
+   path('M-48-40C-33-57 4-70 33-53 -4-60-7-47-19-41-28-36-40-37-48-40Z','#eec35e','none')+
+   path('M-34-34Q-24-38-13-32L-13-46Q-4-37-3-28L7-40 5-27 27-45 15-24 6-14-18-12Z','#ffa16a','none')+
+   [[-41,-33],[-33,-45],[-27,-37],[-21,-52],[-16,-41],[-9,-57],[-6,-46],[3,-53],[7,-41],[15,-48],[24,-49],[33,-47],[-37,-27],[-21,-25]].map(([x,y],i)=>ellipse(x,y,2.09,3.55,'#ffe295','#9c4c25',.86,12-12*i)).join('');
+  const tomato=group('translate(189 109) rotate(14)',rind+times(3,i=>group(`rotate(${120*i})`,pocket))+
+   path('M-10-6L-24-11-10-20 6-12 13-26 13-9 30-6 16 3 9 18-6 9-23 23-20 11Z','#ffc98c','none')+
+   line('M-67-46q23-32 60-36m-66 114Q-52 78-3 79m54-20Q72 47 79 22','#ffce97',2.9));
+  g=tomato+lead(116,98,'L74 81H12')+lead(207,145,'L302 128H390')+
+   label(12,42,bi('Flesh','外层果肉'),17,rust,'start')+number(12,72,'1.26',28,ink,'start')+
+   label(390,89,bi('Inner pulp','内瓤'),17,rust,'end')+number(390,119,'4.56',28,ink,'end')+unit(365,200,'g / kg');
+  alt=bi('Tomato in section. Free glutamic acid averaged 1.26 grams per kg in the flesh and 4.56 in the pulp around the seeds.','番茄横切面。每千克外层果肉平均含游离谷氨酸 1.26 克，内瓤含 4.56 克。');
+  break
+ }
+ case 'coffee':{
+  g=label(10,44,bi('Brew','冲煮'),16,grey,'start')+label(10,204,bi('Taste','品尝'),16,grey,'start');
+  const cup=path('M19-4c29-9 21 24-3 22l2-6c15-1 19-16 1-11Z',paper,ink,1.55)+path('M-23 -7q1 24 13 28 10 4 22 0 11-6 11-28Z',paper)+ellipse(0,-7,23,6,'#b46231')+line('M-16-6q18 5 31 .1','#fbd58e',1.7)+line('M-16 5l6 12m1 1-3-10',grey,.95);
+  g+=[4,22,92].map((t,i)=>group(`translate(${104+i*113} 0)`,
+   number(0,39,t+'°C',24,[leaf,ink,rust][i])+
+   glass(0,57,.46,'#8e4e27',line('M-29 35q30 7 57 .4','#f5b957',3.3))+
+   smallArrow(0,112)+group('translate(-2 152)',cup)+number(0,207,'4°C',24,leaf)
+  )).join('');
+  alt=bi('Three separate coffees brewed at 4, 22 and 92 degrees Celsius, each served at 4 degrees Celsius.','分别用 4、22、92 摄氏度的水冲煮咖啡，三杯都在 4 摄氏度品尝。');
+  break
+ }
+
+ case 'heat':{
+  const chili=path('M132 45C150 33 176 50 193 72Q226 109 254 108C231 124 178 99 146 86 112 75 108 58 132 45Z','#eb5131',ink,1.85)+
+   path('M142 79Q209 111 247 111C232 118 197 110 157 91Z','#b3321e','none')+
+   line('M144 49Q158 48 173 61m6 5 3 3','#ffe7b7',4.5)+
+   path('M134 43C111 38 131 10 92 17L90 22Q112 17 115 48L111 61 121 56 133 67 133 54 149 52Z','#86a553',ink,1.85)+
+   line('M118 46Q123 52 129 52M224 106l6 3',grey,1.24);
+  g=group('translate(-48 4)',chili)+glass(300,37,.87,'#c54924',line('M-5 40l-6 4m14 24 4-1m-3-24h.3m-20 28 4 2','#ffdda2',2))+
+   line('M20 154Q200 155 380 154',ink,1.65)+times(13,i=>{
+    const x=20+30*i;
+    return line('M'+x+' 147v'+(i%3?13:20),ink,i%3?1:1.75)+dot(x,154,i?leaf:rust,i%3?2.88:4.5)+
+     (i%3?'':number(x,192,(i*10),21,ink));
+   })+unit(206,215,bi('seconds','秒'));
+  alt=bi('13 equally spaced ratings from zero to 120 seconds. The marks are times at which the burn was rated.','从 0 到 120 秒，等间隔标出 13 次给辣感打分的时刻。');
+  break
+ }
+ case 'grapefruit':{
+  // The outline around each segment is intentionally separate from the thick pith.
+  const sector=path('M11 0Q32-9 69-20C77-21 80-13 80-2S80 19 72 21Q38 11 11 3Z','#f08a63','#b04e2d',1.24)+
+   path('M18 1L69-15Q77-12 76-4L77 13Q66 7 61 12Z','#e97757','none')+
+   line('M25 0l36-3m-19 1 25-7M44-7l20-6M33 5l22 3m-8-4 27 5M56 1l17-3','#ffdeb1',1.34)+
+   line('M60 12l9 2M38 2l7 .4M68-13l5-1',rust,.86);
+  const whole=path('M93-11C86-67 45-96 3-95-54-97-94-51-95-3c-3 50 38 96 94 97 53 1 99-40 94-105Z','#efb248',ink,1.96)+
+   ellipse(0,-1,90,89.5,paper,grey,1.26,1)+times(10,i=>group(`rotate(${i*36-18})`,sector))+
+   times(24,i=>group(`rotate(${i*15+1})`,line('M-1 84l3 1.8','#dca95d',1.45)))+ellipse(0,0,9,8,'#f3d189',grey,.96)+line('M-3-3l5 6M-1 4l4-6',paper,1.68);
+  g=group('translate(112 110)',whole)+lead(174,50,'L226 36H240')+lead(168,151,'L223 145H240')+
+   label(249,42,bi('Pith','白瓤'),18,leaf,'start')+label(249,70,bi('Naringin','柚皮苷'),20,ink,'start','plNum')+
+   label(249,151,bi('Membrane','囊衣'),18,leaf,'start')+label(249,179,bi('Limonin','柠檬苦素'),20,ink,'start','plNum');
+  alt=bi('Grapefruit cross-section. Naringin is abundant in the white pith and limonin in the segment membrane.','葡萄柚切面。外皮内的白瓤富含柚皮苷，瓣与瓣之间的囊衣有较多柠檬苦素。');
+  break
+ }
+ case 'mint':{
+  const blade=path('M0 0Q-12-1-19-11l5-1-8-8 5-1-7-10 6 1-5-13 5 2-2-13 5 2 1-11 4 1 1-7 3 2L0-80 6-66 9-68 10-59 14-62 14-50 19-53 18-38 23-40 19-28 23-28 17-18 21-18Q11-1 0 0Z','#81a459',ink,1.9)+
+   line('M-2 10Q2-29 0-71M-14-17L0-9 12-17M-18-30l18 10 16-13M-17-41l17 10 15-12M-12-52 0-42l10-10M-7-61 0-52l6-9',leaf,1.25)+
+   line('M-11-20l7 6m-11-19 9 7m-4-20 6 6m9 3 7-7m-7-3 5-6','#e8db8b',1.2);
+  g=group('translate(320 77) rotate(49) scale(.64)',blade)+group('translate(318 76) rotate(-2) scale(.52)',blade)+
+   glass(102,60,.88,blue)+glass(297,60,.88,blue)+line('M169 103l59-.4m-56 10h56',grey,1.56)+
+   label(102,31,bi('Control','对照组'),16.2,leaf)+label(265,31,bi('Menthol','薄荷醇组'),16.2,leaf)+
+   number(102,192,'21°C',29,ink)+number(297,192,'21°C',29,ink);
+  alt=bi('Water in both conditions was at 21 degrees Celsius. Only the second condition included prior exposure to menthol.','两组水温都是 21 摄氏度，只有第二组事先接触过薄荷醇。');
+  break
+ }
+
+ case 'acid':{
+  // Axes increase left-to-right. Arrows point towards more perceived sourness.
+  const sour=bi('more sour','更酸');
+  const seq=(y,x1,x2,ab,num1,num2,txt,c)=>{
+   const x=ab?318:162,xEnd=ab?162:318;
+   return label(14,y-7,x1,18.2,c,'start')+label(14,y+17,x2,15.6,grey,'start')+
+    number(147,y+5,num1,21,ink,'end')+number(334,y+5,num2,21,ink,'start')+
+    label(240,y-14,sour,16.5,c)+arrow(x,y,xEnd,c)+
+    label(241,y+32,txt,15.6,grey);
+  };
+  g=seq(54,'pH','',true,'3.00','3.75',bi('Acidity held at 4.0 g/L','可滴定酸度固定在 4.0 g/L'),rust)+
+    line('M13 109H388','#b09e7888',1)+seq(163,bi('Acidity','滴定酸度'),'g / L',false,'3.7','4.6',bi('pH held at 3.5','pH 固定在 3.5'),leaf);
+  alt=bi('Lower pH at equal titratable acidity, and higher titratable acidity at equal pH, both increased sourness.','可滴定酸度相同，pH 越低越酸。pH 相同，可滴定酸度越高越酸。');
+  break
+ }
+ case 'honey':{
+  const dipper=path('M15-5L146-6c12-1 13 11 0 12L15 5Z','#c79253',ink,1.8)+line('M48-2l82-1m-56 5 70 1','#f3d29b',1.3)+
+   times(6,i=>ellipse(-31+i*13.4,0,10.5,[21,29,33,33,30,22][i],'#e19a2a',ink,1.5))+
+   times(5,i=>line('M'+(-24+13.5*i)+' 2q1 7 -4 16','#ffdd76',2.2))+
+   path('M-40-8Q-7-39 35-18L43-10Q2-25-40-2Z','#f1bd39','none');
+  const from=30,axis=n=>from+(342/50)*n;
+  g=group('translate(50 -4)',group('translate(193 60) rotate(-16)',dipper)+
+   path('M160 82Q171 83 174 112Q177 91 191 89M174 120c-1 5-12 16-1 17s2-11 1-17Z','#e9a423',rust,1.19))+
+   label(54,49,bi('Honey','蜂蜜'),17,leaf)+number(54,76,'100 g/L',22)+
+   line('M30 168H372',ink,1.4)+times(6,i=>line('M'+axis(i*10)+' 163v12',ink,1.05))+
+   path(`M${axis(23)} 160H${axis(43)}v16H${axis(23)}Z`,'#ffbc37',ink,1.48)+
+   times(17,i=>line('M'+(axis(23)+2+i*7.95)+' 173l5-10','#b85c19',1.09))+
+   number(axis(23),151,'23%',24,rust)+number(axis(43),151,'43%',24,rust)+
+   number(30,199,'0',18,grey)+number(372,199,'50%',18,grey);
+  alt=bi('Across four honeys at 100 grams per litre, sweetness ratings rose by 23 to 43 percent without a nose clip relative to with one.','4 种蜂蜜水，浓度均为每升 100 克。摘掉鼻夹，甜味评分的相对增幅在 23% 到 43% 之间。');
+  break
+ }
+ case 'pineapple':{
+  // Ethyl 2-methylbutanoate and 4-hydroxy-2,5-dimethyl-3(2H)-furanone.
+  const chem=(x,y,n)=>number(x,y,n,19,rust);
+  const ester=stroke('M9 100L36 84 62 100 89 84 109 96M62 100v30M86 85V62M92 85V62M129 96 148 84 175 100')+chem(89,55,'O')+chem(119,107,'O');
+  const hdf=stroke('M290 49L259 71 275 119 325 119 341 71 310 49M321 111 334 73M259 71 232 62M341 71 368 62M325 119 338 139M271 117 255 138M277 120 261 142')+
+   chem(300,49,'O')+chem(251,157,'O')+chem(349,155,'OH');
+  g=group('translate(4 -6)',ester)+group('translate(0 -2)',hdf)+
+   path('M201 47v96','none','#aa9468',1,'stroke-dasharray="2 5"')+
+   label(95,184,bi('Ethyl 2-methylbutanoate','2-甲基丁酸乙酯'),chinese?16.5:14.6,ink)+label(95,207,bi('Fruity','果香'),16.5,leaf)+
+   label(302,184,bi('Furaneol','草莓呋喃酮'),16.5,ink)+label(302,207,bi('Caramel','焦糖香'),16.5,leaf);
+  alt=bi('Skeletal structures of fruity ethyl 2-methylbutanoate and caramel-like furaneol.','带果香的 2-甲基丁酸乙酯和带焦糖香的草莓呋喃酮的骨架式。');
+  break
+ }
+
+ case 'gin':{
+  // 3,7-dimethylocta-1,6-dien-3-ol, stereochemistry unspecified.
+  g=stroke('M54 83L96 59 138 83 180 59 222 83 264 59 306 83 348 59M54 75 91 54M264 67 298 87M306 83V123M138 83V123M138 83V45')+
+   number(138,37,'OH',21,rust)+
+   label(202,146,bi('Linalool','芳樟醇'),17,leaf)+
+   label(55,182,'Kini',18,ink)+number(137,184,'1,189',27,rust)+
+   line('M202 165v27','#9e8b61',.86)+label(265,182,'Gspusi',18,ink)+number(338,184,'39',27,rust);
+  alt=bi('Linalool structure. Odour activity value of linalool in Kini 1,189 and Gspusi 39.','芳樟醇的分子骨架。芳樟醇的气味活度值，Kini 为 1,189，Gspusi 为 39。');
+  break
+ }
+ case 'ginger':{
+  const root=i=>path('M-49 15c-17-6-25-25-13-37 4-5 15-9 22-6l6-16q6-13 20-11 16 1 17 20L2-20q13 3 19-6c7-10 6-21 17-25 10-3 18 2 22 8 7 15-7 32-18 39C25 9 14 20-14 16Z',i?'#c17a37':'#f4ce81',ink,1.82)+
+   path('M-54 8q25 2 31-3l-1 6q27 1 39-10l-2 8 18-12-3 9C-2 25-23 14-47 15Z',i?'#9b4924':'#deac5c','none')+
+   line('M-63-8q-1-13 17-17m7 30q10-12 2-25m3 28Q-22-1-31-22m2-11q8 7 21 6m-23-12q11 8 26 6M7-13Q14-8 7 9m7-22q7 5 5 14m11-24q6 5 14 5M34-29q7 6 16 5M-16-11l7 1',i?'#75321c':'#926230',1.23)+
+   ellipse(-15,-48,14,7,i?'#dfaa57':'#fff0ac',ink,1.42,-14)+ellipse(47,-46,11,6,i?'#c57a35':'#fcec9b',ink,1.31,21)+
+   (i?line('M-52-18l-5 13m12-17-7 18m24 4 16-12m-14 17 19-15M29-10l18-5M26-5l15-5','#74341e',1.8):'');
+  g=[0,1].map(i=>group('translate('+(100+202*i)+' 0)',
+    group('translate(0 84) rotate(-7)',root(i))+
+    label(0,137,i?bi('Roasted','烤姜'):bi('Raw','生姜'),18,leaf)+number(0,179,i?21:20,34)+
+    label(0,205,bi('odorants','种香气成分'),16,grey)
+  )).join('');
+  alt=bi('The fresh ginger aroma was reconstructed with 20 compounds. For roasted ginger the team used 21.','生姜的香气用 20 种物质重组，烤姜用了 21 种。');
+  break
+ }
+ case 'bitters':{
+  const tongue=path('M-47 0C-46 33-49 91-7 95 43 104 48 46 47 0', '#eaa085',ink,1.7)+
+   path('M-42 23q9 59 41 61t41-54C38 113-46 108-42 23Z','#cc6a53','none')+
+   path('M-47 0Q0 3 47 0','none',grey,.95,'stroke-dasharray="2 4"')+
+   path('M0 3Q2 38 0 89','none',rust,.95,'stroke-dasharray="4 4"')+
+   times(13,i=>dot(-38+(i*19+3)%74,10+(i*17)%27,'#b95c48',1.24));
+  const sugar=(x,y)=>path(`M${x} ${y}l7-8 7 8-7 8Z`,paper,ink,1.45);
+  const bitter=(x,y)=>ellipse(x,y,7,7,leaf,ink,1.3);
+  g=group('translate(32 23)',sugar(0,0)+label(25,6,bi('Sucrose','蔗糖'),17,ink,'start')+
+   bitter(169,0)+label(187,6,bi('Quinine HCl','盐酸奎宁'),17,ink,'start'))+
+   [0,1].map(i=>group('translate('+(102+198*i)+' 61)',
+    tongue+sugar(-31,48)+sugar(-25,66)+bitter(i?23:-9,50)+bitter(i?17:-11,65)+
+    label(0,137,i?bi('Opposite sides','分居两侧'):bi('Together','同一侧混合'),17,ink)
+   )).join('');
+  alt=bi('Schematic of sucrose and quinine salt applied together or to different sides of the front of the tongue.','蔗糖和盐酸奎宁在舌前部的同一侧或分开两侧给样的示意图。');
+  break
+ }
+ }
+ return `<svg class="plSketch" viewBox="0 0 404 224" width="404" height="224" role="img" aria-label="${e(alt)}" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+}
+
+
+// Each plate separates an observation in the kitchen from the experiment it draws on.
+// Keys describe unordered pairs. Only the first spelling is used in a search result.
+const pairStudies=[
+ {
+  id:'berry',links:'strawberry/parmesan strawberry/basil strawberry/rum strawberry/cocoa',
+  term:'草莓香 甜香 喜好度 挥发物 糖酸比 交叉验证 strawberry aroma volatiles flavour predictors LASSO',
+  title:'What the sugar reading misses|甜度计挑得出好草莓吗？',
+  cue:'Strawberry|草莓',
+  try:'Mash a ripe strawberry with a fork. Have a little with your nose gently pinched. Let go and breathe out through your nose. Is it sweeter now, or has it only just begun to taste of strawberry?|用叉子把一颗熟草莓压出汁。轻捏鼻翼尝一点，再松手，慢慢从鼻子呼气。是觉得更甜了，还是到这时，才尝出那股草莓味？',
+  read:'When you are choosing berries, smell the bottom of the punnet. Across seven years of harvests, researchers could predict how much people would like a berry more accurately when they knew its aroma compounds as well as its sugars and acids.|挑草莓，不妨闻闻盒底的气孔。研究者攒了七年的果样，拿糖和酸的含量去猜大家喜欢哪一颗。把挥发物也算进去，猜得就准多了。',
+  caption:'Variation in liking explained by the models|模型能解释的喜好评分差异',
+  note:'In 148 samples the team measured three sugars, two acids and 113 volatiles. In cross-validation, a sugars-and-acids model explained 30% of the variation in liking. With volatiles, LASSO explained 55%. Those percentages describe prediction, not a change in sweetness.|148 份果样，测了 3 种糖、2 种酸和 113 种挥发物。交叉验证时，糖和酸能解释喜好评分差异的 30%，加入挥发物的 LASSO 模型达到 55%。这两个数说的是模型能解释多少差异，跟甜了几成是两回事。',
+  sources:[['Fan et al. · 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8012349/']]
+ },
+ {
+  id:'tomato',links:'tomato/basil parmesan/tomato tomato/tea',
+  term:'谷氨酸 鲜味 番茄水 内瓤 籽瓤 番茄汁 游离氨基酸 umami glutamic acid glutamate tomato water seed pulp Blumenthal',
+  title:'Keep the jelly round the seeds|做番茄水，留着那一勺瓤',
+  cue:'Tomato|番茄',
+  try:'Cut a ripe tomato across its middle. Spoon the jelly round the seeds into a saucer. Chop an equal spoonful of the firm outer wall. Taste both at room temperature before you reach for the salt. Which one reminds you of broth?|熟番茄拦腰切开，舀一勺带籽的瓤，再把外层厚实的果肉切碎，也取一勺。都放到室温，先别撒盐。哪一口咽下去，嘴里像是还留了口汤？',
+  read:'In every one of 13 varieties the inner pulp had more free glutamic acid, one source of savouriness. For clear tomato water, strain the pulp along with the flesh. You can always leave the seeds in the cloth.|有种鲜味，来自游离谷氨酸。研究者把 13 个品种分开测了一遍，每一种都是内瓤里含得更多。想把番茄水做清，瓤也一道滤。籽留在滤布上就好。',
+  caption:'Free glutamic acid, mean across 13 varieties|游离谷氨酸含量，13 个品种的均值',
+  note:'The paper reports 1.26 g/kg in the flesh and 4.56 g/kg in the seed-containing pulp. It also found more AMP in the pulp. Texture, acidity and other compounds vary between the spoonfuls. A concentration ratio cannot tell us how many times more savoury something tastes.|外层果肉平均 1.26 g/kg，带籽的内瓤 4.56 g/kg。内瓤里的腺苷一磷酸（AMP）也较多。两勺的质地、酸度和其他成分都有差别，浓度的倍数不能直接换算成鲜味的倍数。',
+  sources:[['Oruna-Concha et al. · 2007','https://pubmed.ncbi.nlm.nih.gov/17567148/']]
+ },
+ {
+  id:'coffee',links:'coffee/orange coffee/campari coffee/cocoa coffee/coconut',
+  term:'冷萃 冰咖啡 萃取温度 冲煮水温 入口温度 热萃 冰镇 浸泡 咖啡浓度 咖啡温度 可溶性固形物 cold brew brew temperature iced coffee coffee temperature serving temperature TDS',
+  title:'Cold brew or coffee served cold?|都是冰咖啡，冷萃差在哪儿？',
+  cue:'Coffee|咖啡',
+  try:'Split a fresh brew between two metal cups and cover them. Cool one in a bowl of ice water, keeping the ice outside. Taste them side by side when the other is warm. Which is more fragrant? Which tastes more bitter?|刚冲好的咖啡，分装在两只带盖的金属杯里。一杯坐进冰水，另一杯放到温热。先闻，再尝。哪杯闻着香，哪杯尝着苦？冰留在杯外，免得薄了滋味。',
+  read:'That changes the temperature at the lip. To isolate the brew instead, a team served coffee from three different water temperatures equally cold and equally strong. A hot extraction still gave more bitterness and sourness. The cold brew was more floral.|你改的是喝的时候有多凉。有一组实验反过来做，拿三种水温泡咖啡，浓度调齐，一律冰到 4 °C 才喝。热水泡的还是偏酸、偏苦，冷萃的花香更明显。',
+  caption:'Three separate brews, tasted at 2% dissolved solids|三杯分开尝，可溶性固形物均为 2%',
+  note:'Batali and colleagues used full immersion to equilibrium, three origins and three roasts. Results varied with the beans and roast. In a separate experiment six trained tasters rated three coffees at 70, 55, 40 and 25 °C. Serving temperature made a significant difference to 18 of 32 attributes.|第一组用了三个产地、三种烘焙度，浸泡到萃取平衡。具体差异也和豆子、烘焙有关。另一组专门看入口温度，6 名训练过的品评员在 70、55、40、25 °C 品评三款咖啡，32 项里有 18 项随入口温度显著变化。',
+  sources:[['Batali et al. · 2022','https://pubmed.ncbi.nlm.nih.gov/36010440/'],['Chapko & Seo · 2019','https://pubmed.ncbi.nlm.nih.gov/31108788/']]
+ },
+ {
+  id:'heat',links:'cocoa/chili chili/pineapple',
+  term:'辣椒素 辣感 灼热感 退辣 余辣 余味 持续时间 解辣 capsaicin burn chilli heat chili burn time intensity',
+  title:'Wait before you add more chilli|咽下去，再等一会儿',
+  cue:'Chilli|辣椒',
+  try:'Next time you have something mildly spicy, set the spoon down. Count ten seconds, then another ten. At what point has the fruit or cocoa faded? How long can you still feel the chilli?|下次吃到微辣的东西，先把勺子放下。数十秒，再数十秒。果香或可可香是什么时候淡下去的？到那会儿，嘴里还有多少辣？',
+  read:'A useful tasting note for a chilli syrup might be “still warm after a minute”. That tells the next person at the bar something a single score for heat never could.|试一勺辣椒糖浆，记下「过了一分钟，舌尖还热」。下一回要拿它配菠萝，这句比「中辣」好用。菠萝的香气能陪它到什么时候，尝一遍就知道。',
+  caption:'One rating on swallowing, then every ten seconds|咽下时记一次，往后每十秒记一次',
+  note:'After spicy tomato juice, 72 adults rated the burn for two minutes. Some trials included a second drink. Across the full interval the largest reductions came with whole milk, skim milk and a sweet fruit drink. This leaves room for explanations beyond milk fat. Each mark is a time, not a burn rating.|72 位成人喝下辣番茄汁，连续两分钟给辣感打分。有几轮接着喝了另一种饮料。看两分钟的总体辣感，全脂奶、脱脂奶和一款甜果味饮料减得最多，乳脂不足以单独解释结果。图中只标记录时刻。',
+  sources:[['Nolden et al. · 2019','https://pubmed.ncbi.nlm.nih.gov/31121171/']]
+ },
+ {
+  id:'grapefruit',links:'grapefruit/mezcal grapefruit/yuzu grapefruit/campari',
+  term:'西柚 葡萄柚 柚皮苷 柚皮甙 白瓤 囊衣 柠檬苦素 延迟苦味 naringin limonin albedo pith grapefruit bitterness segment membrane',
+  title:'How much pith went into the glass?|这一瓣柚子，苦在哪儿？',
+  cue:'Grapefruit|葡萄柚',
+  try:'Peel the thin skin from one grapefruit segment. Leave the next one intact. Bite into each, then wait for the bitterness. Would you strip them both for a long drink?|剥一瓣葡萄柚，把薄薄的囊衣也揭下来。旁边那瓣留着囊衣。各尝一口，等等看，哪一口回苦？要给一杯长饮榨汁，你会剥到哪一层？',
+  read:'A survey of grapefruit tissues found plenty of naringin in the white pith and limonin in the skin of each segment. Both also turned up in the little juice sacs, so a carefully trimmed segment can still taste bitter.|厚厚的白瓤里，柚皮苷丰富。包着每一瓣的囊衣里，柠檬苦素较多。剥得干干净净，剩下那些晶亮的汁胞，两种苦味物质也都测得到。',
+  caption:'A section through the rind and one segment|从果皮、白瓤到一瓣果肉',
+  note:'Miyake and Kaneko separated the fruit into four parts for chromatography. In juice made with a household blender, limonin rose significantly within hours. If you are batching grapefruit, check the flavour again at service. The paper gives no universal deadline for juice.|研究者把果实分成四部分做色谱分析。用家用搅拌机打出的鲜汁，几小时内柠檬苦素显著增加。提前备汁，出杯前值得再尝一口。手榨的、换了品种的，不宜照搬时间。',
+  sources:[['Miyake & Kaneko · 2016','https://doi.org/10.2740/jisdh.28.1_41']]
+ },
+ {
+  id:'mint',links:'cucumber/mint lime/mint',
+  term:'薄荷醇 薄荷脑 凉感 冷感 水温 口腔温度 体感温度 menthol cooling cold sensation perceived coldness',
+  title:'Two glasses at the same temperature|水温没变，怎么凉了？',
+  cue:'Mint|薄荷',
+  try:'Fill two glasses from one jug. Taste the plain water first. Gently bruise a fresh peppermint leaf, steep it briefly in the second glass and lift it out. Is the coolness in the scent, on your tongue, or in the next breath?|同一壶水倒两杯，先喝一口清水。把一片新鲜胡椒薄荷轻轻揉破，放进另一杯，片刻后捞出。那点凉，是闻到的，落在舌面上的，还是吸下一口气才有的？',
+  read:'In one thirst experiment, people sensitive to menthol found even 21 °C water cooling after exposure to menthol. A thermometer would have missed what changed in the mouth.|研究口渴的学者做过一件有意思的事。先让人口腔接触薄荷醇，再喝 21 °C 的水。对薄荷醇敏感的人，喝出了凉意。这一回，温度计量不着嘴里的变化。',
+  caption:'The same 21 °C water, with different prior exposure|两杯水同温，区别在喝水前',
+  note:'The full comparison also included 6 °C water. The cooling analysis covered 12 participants selected for their response to menthol. A fresh leaf varies in aroma and menthol content. It is a kitchen comparison, not a copy of the experiment.|实验还有一组 6 °C 的冷水作对照。研究者只分析了 12 位对薄荷醇凉感敏感的参与者。鲜叶的香气和薄荷醇含量各异，家里这一杯只供比较。',
+  sources:[['Peyrot des Gachons et al. · 2016','https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0162261']]
+ },
+
+ {
+  id:'acid',links:'rum/lime gin/lime mezcal/lime lemon/basil',
+  term:'可滴定酸度 滴定酸度 总酸 酸味强度 酸度计 青柠酸度 酸度差 pH titratable acidity acid concentration pH meter sourness',
+  title:'Can a pH meter taste a lime?|pH 一样，尝着一样酸吗？',
+  cue:'Citrus|柑橘',
+  try:'Juice two limes separately. Put a teaspoon from each into its own glass with four teaspoons of water. Taste them side by side. If one is sharper, try blending the juices before you set the amount of sugar for the evening.|两颗青柠分开榨。各取一茶匙汁，分别兑四茶匙水，尝尝哪杯更酸。要是差得远，今晚要用的汁可以先混匀，尝过再定糖量。',
+  read:'A pH reading tells you about hydrogen ion activity. Titratable acidity tells you how much alkali it takes to bring a sample to a chosen endpoint. In the acid mixtures pictured here, the tasters could still pick up a change in sourness with pH held steady.|pH 说的是氢离子活度。换一种量法，往样品里滴碱液，滴到约定的终点，看用了多少，就能算可滴定酸度。实验里，即使把 pH 固定住，后一个数往上走，人也会觉得更酸。',
+  caption:'Two ways to vary acidity in model solutions|两组模型溶液，箭头指向尝着更酸的一端',
+  note:'Norris and colleagues varied pH from 3.00 to 3.75 at 4.0 g/L titratable acidity, then varied titratable acidity from 3.7 to 4.6 g/L at pH 3.5. They used tartaric and fumaric acid mixtures. Neither scale is a target range for a lime or a Daiquiri.|实验用的是酒石酸和富马酸的混合溶液。一组把可滴定酸度定在 4.0 g/L，另一组把 pH 定在 3.5。图里两段范围只属于这次实验，不能拿来给青柠汁或得其利定标准。',
+  sources:[['Norris et al. · 1984','https://pubmed.ncbi.nlm.nih.gov/6718550/']]
+ },
+ {
+  id:'honey',links:'lemon/honey honey/ginger',
+  term:'蜂蜜甜度 花蜜 橙花蜜 蜂蜜香气 甜味增强 鼻夹 嗅觉 honey aroma sweetness floral source nose clip',
+  title:'Does orange blossom smell sweet?|橙花蜜里，有多少甜是闻来的？',
+  cue:'Honey|蜂蜜',
+  try:'Stir 10 g of a fragrant honey into a little water, then top up to 100 ml. Taste one teaspoon with your nose gently pinched and another as usual. Try to give the sweetness a score before you name the flower.|取 10 克香气足的蜂蜜，用少许水搅开，再补水到 100 毫升。轻捏鼻翼尝一小勺，松开再尝一勺。先给甜味打个分，晚一点再想，它闻起来像什么花。',
+  read:'At this dilution the same honey earned higher sweetness ratings when people could smell it. The size of the lift depended on the flowers the bees had visited. Worth a taste before you swap honeys in a Bee’s Knees.|实验里，蜂蜜水调到这个浓度，能闻见香气时，甜味评分要高些。换一种蜜，差距又变了。做蜂膝，换了瓶蜜，值得重新尝一口再量柠檬汁。',
+  caption:'Relative increase in sweetness rating at 100 g/L|100 g/L 蜜水，能闻香时甜味评分的相对增幅',
+  note:'55 people rated four honeys and sucrose at six concentrations, with and without nose clips. Compared with the clipped condition, the increase at 100 g/L ranged from 23% to 43% across the honeys. Sugar ratings also shifted, so the clip itself deserves some caution. This is no syrup conversion table.|55 人评了 4 种蜂蜜和蔗糖，各做 6 个浓度。以戴鼻夹时的评分为基准，在 100 g/L 这一档，摘掉鼻夹后几种蜜的增幅介于 23% 和 43%。连蔗糖的评分也有变化，鼻夹本身可能有影响。换糖浆时别照着这两个百分数减量。',
+  sources:[['Mulheron et al. · 2024','https://pubmed.ncbi.nlm.nih.gov/39437307/']]
+ },
+ {
+  id:'pineapple',links:'pineapple/coconut rum/pineapple pineapple/campari',
+  term:'菠萝酮 呋喃酮 草莓呋喃酮 果香酯 2甲基丁酸乙酯 香气重组 缺失实验 HDF furaneol ethyl 2 methylbutanoate pineapple aroma omission experiment',
+  title:'Take one smell out of a pineapple|少了哪种香，就不像菠萝了？',
+  cue:'Pineapple|菠萝',
+  try:'Cut a ripe pineapple and smell the juice on the board. Look for two notes in turn, a high, almost apple-like fruitiness and something close to caramel. Smell the juice in a glass, then go back to the board. Which note lingers?|熟菠萝切开，先闻砧板上那点汁。除了明亮的果香，有没有一丝近似焦糖的甜香？把果汁盛进小杯。隔一会儿，再回头闻砧板，哪一股香还在？',
+  read:'Researchers rebuilt the scent of fresh juice with twelve compounds, then tried leaving some out. Two conspicuous absences were a fruity ester and a furanone that smells of caramel. Even an unheated pineapple has room for that second note.|有人用 12 种物质配出很像鲜菠萝汁的香气，再试着从中拿掉几样。少了果香浓的 2-甲基丁酸乙酯，差别明显。少了带焦糖香的呋喃酮，也一样。原来菠萝还没挨着火，就有这股香了。',
+  caption:'Two odorants tested by omission in a model aroma|从重组香气里试着拿掉的两种物质',
+  note:'The team detected 29 odour-active compounds in a distillate of fresh fruit and studied twelve in detail. The two compounds shown are furaneol (HDF) and ethyl 2-methylbutanoate. A sniff of fruit cannot identify an individual molecule.|研究者在鲜果蒸馏提取物中检出 29 种有气味活性的成分，挑出 12 种细究。图中右边的草莓呋喃酮，文献里缩写作 HDF。闻鲜果可以练习辨香，单凭鼻子不能确认是哪一个分子。',
+  sources:[['Tokitomo et al. · 2005','https://pubmed.ncbi.nlm.nih.gov/16041138/']]
+ },
+ {
+  id:'gin',links:'gin/vermouth gin/campari gin/cucumber yuzu/gin',
+  term:'芳樟醇 芳樟醇阈值 杜松子酒 气味活度 气味活性值 嗅觉阈值 气味阈值 linalool odour threshold odor activity value OAV gin botanicals',
+  title:'A little linalool goes a long way|金酒里那点花香',
+  cue:'Gin|金酒',
+  try:'Pour two gins into matching glasses, just enough to wet the bottom. Smell for juniper first. Set them down, then go back for the faint note of flowers behind it. Would you reach for the same garnish twice?|两只一样的杯子，各倒一种金酒，刚好铺满杯底。头一遍找杜松子那股松针味。歇一歇，第二遍只找花香。要替它们各挑一片果皮，还会挑同一种吗？',
+  read:'An aroma compound can matter at a very low concentration if the nose is sensitive to it. Divide its concentration by the amount needed to detect it. In two Bavarian gins, floral linalool gave the highest such ratio among the compounds compared.|有些东西，一丁点儿就闻得着。把某种物质的浓度除以它被闻到所需的最低浓度，得到气味活度值。研究者比较了两款巴伐利亚金酒，测算的几种物质里，两次排头的都是带花香的芳樟醇。',
+  caption:'Linalool, with its odour activity value in each gin|芳樟醇的结构和它在两款金酒中的气味活度值',
+  note:'Both gins were 45% ABV. Buck and colleagues used a published threshold for linalool. Values of 1,189 and 39 refer to that threshold. They cannot tell us how many times stronger the floral note will smell in a mixture, or which botanical supplied it.|两款酒的酒精度都是 45% vol。芳樟醇的阈值引自既有文献。1,189 和 39 是各自浓度与阈值的比值。混在酒里到底闻着有多香、来自哪一种植物，光凭这个数还答不了。',
+  sources:[['Buck et al. · 2020','https://www.mdpi.com/2076-3417/10/20/7269']]
+ },
+ {
+  id:'ginger',links:'ginger/lime',
+  term:'生姜 烤姜 桉叶素 月桂烯 热处理 姜香 raw ginger roasted ginger cineole myrcene aroma recombination',
+  title:'Ginger before and after the pan|姜片在锅里打个转',
+  cue:'Ginger|姜',
+  try:'Cut two thin slices from the same knob of ginger. Lightly toast one in a dry pan. When it has cooled, break both and smell the cut faces. Put a strip of lime zest beside each and smell again.|同一块姜，挨着切两片。留一片生的，另一片放干锅里烘到边缘微黄。等它凉下来，把两片都掰开，闻断面。再各配一条青柠皮闻闻，哪一片跟果皮更投缘？',
+  read:'The surprise in a study of roasted ginger was what stayed. Eucalyptus-like 1,8-cineole and myrcene still ranked high. What changed was the company they kept, including a newly formed furanone with a caramel scent.|有趣的是，烤过以后，那股近似桉叶的气息还有来处。1,8-桉叶素和月桂烯依旧显眼，旁边却多了些新气味，其中就有一种带焦糖香的呋喃酮。',
+  caption:'Odour models of one raw and one roasted sample|重组两份姜样香气所用的成分数',
+  note:'To approximate the two aromas the researchers used 20 reference compounds for raw ginger and 21 for roasted. These are distinct recipes for a smell. The extra count does not mean that roasting produced just one new compound. A quick toast at home will give its own result.|生姜的重组配方用了 20 种物质，烤姜用了 21 种。两张配方的组成和用量都有变化，不能据此说加热只生出一种新物质。家里的干锅和论文中的烘烤条件也有差别。',
+  sources:[['Schaller & Schieberle · 2020','https://pubmed.ncbi.nlm.nih.gov/33300793/']]
+ },
+ {
+  id:'bitters',links:'orange/campari campari/vermouth tea/orange',
+  term:'苦味抑制 苦甜 甜苦平衡 遮苦 掩苦 奎宁 苦味和甜味 蔗糖和苦味 味觉混合 quinine sugar bitterness masking taste suppression bitter sweet',
+  title:'Where did the bitterness go?|添一点糖，苦味去哪儿了？',
+  cue:'Bitterness|苦味',
+  try:'Make a strong black tea. Put 40 ml in each of two cups. Stir 5 ml of water into one and 5 ml of plain syrup into the other. Compare the bitterness, then the dry feeling along your gums. Did they change by the same amount?|把红茶泡浓些，分两杯，各 40 毫升。一杯加 5 毫升清水，一杯加等量糖浆。先尝舌头上的苦，再留意牙龈边那点发紧的涩。两样都退了吗？',
+  read:'In a split-tongue experiment, sugar softened the bitterness of quinine even when the two touched different sides of the tongue. That is a good reason to think beyond what happens when two liquids meet in the glass.|有个实验，把蔗糖和苦味的奎宁盐分别点在舌头两边。两样东西没在杯里碰过面，苦味照样减轻了。调一杯苦甜酒，杯里发生的事只能解释一部分。',
+  caption:'Sugar and quinine salt, together and apart|蔗糖与盐酸奎宁，同处和分开给样',
+  note:'Kroeze and Bartoshuk worked on the front of the tongue. Bitterness suppression by sucrose was similar in the mixed and separated conditions, consistent with a central contribution. Tea and aperitifs contain different bitter compounds. The cups are a comparison you can make at home.|研究者在舌头前部给样。蔗糖和盐酸奎宁混合给，或左右分开给，苦味受抑制的程度相近，支持中枢参与的解释。红茶和开胃酒的苦味来源各异，家里的两杯只用来练习分辨苦和涩。',
+  sources:[['Kroeze & Bartoshuk · 1985','https://pubmed.ncbi.nlm.nih.gov/4080842/']]
+ }
+];
+
+
+// Pair pages and their plates remain ordinary URLs. No preference or taste log is stored.
+const pairPlateMap=new Map();
+for(const plate of pairStudies){
+ for(const link of plate.links.split(' ')){
+  pairPlateMap.set(link,plate);
+  pairPlateMap.set(link.split('/').reverse().join('/'),plate);
+ }
+}
+const plateByPair=(x,y)=>pairPlateMap.get(x+'/'+y);
+const platePath=p=>'pairings/'+p.links.split(' ')[0]+'/note';
+const plateNumber=p=>two(pairStudies.indexOf(p)+1);
+const plateLabel=()=>bi('Flavor plates','风味图版');
+function pairPlatePicker(p){
+ const opt=pairStudies.map(s=>`<option value="${s.id}"${p===s?' selected':''}>${plateNumber(s)}  ${e(pairText(s.cue))} · ${e(pairText(s.title))}</option>`).join('');
+ return `<label class="platePicker"><span aria-hidden="true">${plateLabel()}${bi(' ','　')}${plateNumber(p)} / ${pairStudies.length}<svg viewBox="0 0 14 9"><path d="M1 1.7l6 5 6-5"/></svg></span><select id="platePick" aria-label="${bi('Read another flavor plate','换一幅风味图版')}">${opt}</select></label>`
+}
+const plateReferences=p=>p.sources.map(([label,url])=>ext(url,e(label))).join(' ');
+function pairInset(x,y){
+ const p=plateByPair(x,y);
+ if(!p)return '';
+ return `<article class="pairLab" data-plate="${p.id}" aria-labelledby="plateName" tabindex="-1" translate="no">
+ <header>${pairPlatePicker(p)}<h2 id="plateName">${e(pairText(p.title))}</h2></header>
+ <figure>${drawPairPlate(p)}<figcaption>${e(pairText(p.caption))}</figcaption></figure>
+ <div class="plateCopy"><p>${e(pairText(p.try))}</p><p>${e(pairText(p.read))}</p>
+ <details class="plateStudy"><summary>${bi('Methods & sources','实验与出处')}</summary><p>${e(pairText(p.note))}</p><div>${plateReferences(p)}${btn('pairPrint',bi('Print this pairing','打印这组搭配'),'platePrintLink')}</div></details></div>
+ </article>`
+}
+function pairStudySearch(k,add){
+ if(k.length<2||(/^[a-z]{2}$/.test(k)&&k!=='ph'))return;
+ const all=/^(风味图版|图版|风味实验|flavou?rplates?|tastingplates?)$/.test(k);
+ const match=all?pairStudies:pairStudies.filter(p=>k==="gin"?p.id==="gin":[...p.title.split('|'),...p.cue.split('|'),p.term,...p.sources.map(r=>r[0])].some(x=>fold(x).includes(k)));
+ const exact=all||match.some(p=>p.term.split(' ').some(x=>fold(x)===k)||p.cue.split('|').some(x=>fold(x)===k));
+ add('plates',plateLabel(),all?0:exact?3:8,match,p=>a(platePath(p),'<span class="plNumber">'+plateNumber(p)+'</span>'+e(pairText(p.title))+ic('next'),'tastingHit plateHit','translate="no"'));
+}
+function focusPairPlate(hash,keep){
+ if(!document.documentElement)return;
+ const box=$('.pairLab'),p=box&&pairStudies.find(x=>x.id===box.dataset.plate);
+ if(!p)return;
+ const [,x,y,show]=hash.split('/');
+ const lead=show==='note'&&p===plateByPair(x,y);
+ const names=tastingTitle($('#tastingStart').value,$('#tastingPartner').value);
+ document.title=(lead?pairText(p.title):names)+' · '+bi('Flavor pairings','风味搭配')+' — Flavor Atlas';
+ if(lead&&!keep){
+  box.scrollIntoView({block:'start'});box.focus({preventScroll:true});
+ }
+}
+document.addEventListener('change',ev=>{
+ if(ev.target.id!=='platePick')return;
+ const p=pairStudies.find(x=>x.id===ev.target.value);
+ if(p)location.hash=platePath(p)
+});
+
+// Generate only the selected pairing when printing. Keep the reading view intact.
+// The code points to the unordered pair. The on-paper wording follows the reader's order.
+function pairStamp(rows){
+ const size=rows.length,side=size+8,ink=rows.map((r,y)=>parseInt(r,16).toString(2).padStart(size,'0').replace(/1+|0+/g,(s,x)=>s[0]==='1'?'M'+x+' '+y+'h'+s.length+'v1h-'+s.length+'z':'')).join('');
+ return `<svg aria-hidden="true" viewBox="-4 -4 ${side} ${side}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M-4-4h${side}v${side}h-${side}Z"/><path fill="#162f28" d="${ink}"/></svg>`
+}
+function pairingPaper(x,y){
+ const edge=tastingPairs.find(([a,b])=>x===a&&y===b||x===b&&y===a);
+ if(!edge)return '';
+ const [l,r,third,why,how]=edge,p=plateByPair(x,y);
+ const url=($('link[rel="canonical"]')?.href||'https://james-web102.github.io/bar-notes/')+'?lang='+bi('en','zh')+'#'+tastingPath(l,r);
+ const art=k=>tastingFoodArt(k).replaceAll('id="','id="pairpaper-').replaceAll('url(#','url(#pairpaper-');
+ const words=k=>tastingFoods[k][2].split(' ').map(s=>pairText(scentWords[s])).join(' · ');
+ const sample=k=>`<div class="ppSample">${art(k)}<b>${e(tastingName(k))}</b><span>${e(words(k))}</span></div>`;
+ const legend=bi('Pairing ','搭配 ')+two(tastingPairs.indexOf(edge)+1)+' / '+tastingPairs.length;
+ return `<div class="ppMark"><strong>Flavor Atlas</strong><span>${bi('Flavor pairings','风味搭配')}</span><span>${legend}</span></div>
+ <div class="ppOpening">
+ <div class="ppFood">${sample(x)}${sample(y)}</div>
+ <div class="ppIntro"><h1>${e(tastingTitle(x,y))}</h1><p>${e(pairText(why))}</p><h3>${bi('Try　','加一味　')}${e(pairText(third))}</h3><p>${e(pairText(how))}</p></div></div>
+ <div class="ppTopic"><span>${plateLabel()}　${plateNumber(p)}</span><h2>${e(pairText(p.title))}</h2></div>
+ <div class="ppPage"><figure>${drawPairPlate(p)}<figcaption>${e(pairText(p.caption))}</figcaption></figure><div><p>${e(pairText(p.try))}</p><p>${e(pairText(p.read))}</p></div></div>
+ <div class="ppSmall"><p>${e(pairText(p.note))}</p><div>${plateReferences(p)}</div></div>
+ <div class="ppRecord"><div><span>${bi('What changed?','尝到了什么？')}</span><i></i><i></i></div>
+ <a href="${e(url)}">${pairStamp(pairCodes[l+'/'+r][chinese?1:0])}<small>${bi('Recipes','相关酒谱')}</small></a></div>`
+}
+window.addEventListener('beforeprint',()=>{
+ if(!document.documentElement||!$('.tastingGuide')||$('.pairPaper'))return;
+ const paper=document.createElement('article');
+ paper.className='pairPaper';paper.setAttribute('translate','no');
+ paper.innerHTML=pairingPaper($('#tastingStart').value,$('#tastingPartner').value);
+ if(paper.innerHTML)document.body.append(paper)
+});
+window.addEventListener('afterprint',()=>{if(document.documentElement)$('.pairPaper')?.remove()});
 
 // Etched plates for the technique notebook. All marks are local to each drawing.
 function techniqueArt(id){
@@ -17529,7 +18617,7 @@ function render(keep=false){
  document.body.classList.toggle('front',isFront);
  $('#top').innerHTML=top(page);catalog=null;drinkNow=null;wheelNow=[];
  if(!keep){listFilter='all';searchText='';frameFilter=''}
- const previous=keep?null:returningPlace(hash);
+ const previous=keep?null:returningPlace(hash),change=indexMove(hash,keep);
  let html;
  clinkReset();currentMark=null;ckMotion=null;ckChoice=null;
  if(!keep&&!(id==='bars'&&key?.startsWith('menus')))postBookmark=null;
@@ -17549,7 +18637,7 @@ function render(keep=false){
  else if(id==='pairings')html=pairGuide(key,sub);
  else if(id==='glasses')html=browsePrints(key==='blind',keep||!!previous?.blind,key==='blind'?sub:key);
  else if(id==='stars')html=starPage(key);
- else if(id==='explore')html=explorePage(key);
+ else if(id==='explore')html=explorePage(key,keep?limit:previous?.flavors);
  else if(id==='frameworks')html=framePage(key,sub);
  else if(id==='pantry')html=pantryPage();
  else if(id==='techniques')html=techniquesPage(key,sub);
@@ -17587,7 +18675,10 @@ function render(keep=false){
  if(id==='finder')refilter();
  if(id==='stars')refreshStars();
  if(id==='explore')showExplorer();
- if(id==='pantry')showPantry();
+ if(id==='pantry'){
+  if(previous?.stockQuery)$('#pantrySearch').value=previous.stockQuery;
+  showPantry()
+ }
  if(id==='bottles'&&!bySlug.has(key))fillIngredients();
  if(id==='botanicals'&&!plantMap.has(key))fillHerbs();
  if(catalog){$('#q').value=searchText;shelf()}
@@ -17619,6 +18710,8 @@ function render(keep=false){
   }
  }
  focusPick(hash);
+ if(id==='pairings')focusPairPlate(hash,keep);
+ refocusIndex(change);
  resumePlace(previous);
 }
 function setUnit(u){
@@ -17635,7 +18728,7 @@ function setUnit(u){
 }
 function comparison(){$('#comparison').innerHTML=compareBottles(byId.get(route().split('/').slice(0,2).join('/')),amari[+$('#versus').value])}
 const acts={
- ...huntActions,...pourActions,...clinkActions,...reelActions,filmPick,...sipActions,postPrint:()=>window.print(),...benchActions,iceIndex,deskToggle,...vinylActions,studyView,uncover,switchIndex,
+ ...huntActions,...pourActions,...clinkActions,...reelActions,filmPick,...sipActions,pairPrint:()=>window.print(),postPrint:()=>window.print(),...benchActions,iceIndex,deskToggle,...vinylActions,studyView,uncover,switchIndex,
  ...gardenActions,
  turnPour,tryFace,switchPeel,changeTrail,trailEdit:b=>trailPick(b.dataset.side,b.dataset.other),
  clearHome(){const input=$('#indexQuery');input.value='';filterHome('');input.focus()},
