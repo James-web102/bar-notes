@@ -4522,7 +4522,33 @@ html[data-face=original]:lang(zh) #main .rtHero h1{line-height:1.36;letter-spaci
 }
 
 
-/* Opening spread. Reading, browsing and clinking share the very same six links. */
+/* A quick example is part of the link, never another choice. */
+@media screen{
+ #top #pourMenu .miLead small,#top #pourMenu .miRoads small{
+  display:block;margin-top:.43rem;font:400 .89rem/1.39 var(--mi-font);
+  color:#665942;letter-spacing:.012em;text-wrap:pretty
+ }
+ #top #pourMenu.miniBook .miRoads a{display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:0;min-height:54px}
+ #top #pourMenu .miRoads{padding:1.28rem 0 1.02rem;gap:.85rem 1rem}
+ #top #pourMenu .miRoads small{font-size:.835rem;margin-top:.23rem}
+ #top #pourMenu .miLead>span{max-width:65%}
+ #top #pourMenu.miniBook .miLead{padding:.3rem 0 .48rem}
+ #top #pourMenu .miRoads a:is(:hover,:focus-visible) small,#top #pourMenu .miLead:is(:hover,:focus-visible) small{color:var(--q-text)}
+}
+@media screen and (max-width:370px){
+ #top #pourMenu .miLead small{font-size:.82rem}
+ #top #pourMenu .miRoads{column-gap:.4rem}
+ #top #pourMenu .miRoads small{font-size:.779rem}
+}
+@media screen and (max-height:620px){
+ #top #pourMenu .miRoads{padding:.63rem 0;row-gap:.22rem}
+ #top #pourMenu .miRoads small{display:none}
+ #top #pourMenu.miniBook .miRoads a{justify-content:center;min-height:44px}
+ #top #pourMenu .miLead .miGlass{width:30%;max-height:84px}
+ #top #pourMenu.miniBook .miLead{min-height:90px}
+}
+
+/* Opening spread. Reading, browsing and clinking share the same five links. */
 .cvReading,.cvDial{display:none}
 @media screen{
  #main .bill .indexBar{border:0;display:flex;flex-wrap:nowrap;gap:1.4rem;padding:clamp(.6rem,1.5vw,1.4rem) 0 0;justify-content:space-between}
@@ -4532,11 +4558,11 @@ html[data-face=original]:lang(zh) #main .rtHero h1{line-height:1.36;letter-spaci
  #main .bill .indexBar .indexLookup input{min-width:0;width:100%;font-family:var(--q-serif);min-height:44px}
  #main .bill .indexBar .shakerBtn{margin:0;gap:.32rem}
  html[data-face] #main .bill .indexBar .shakerBtn span{font:400 1rem/1.2 var(--q-serif);letter-spacing:.045em}
- #main #indexDefault #sixClassics.inGlasses:not(.choosingTwo){grid-template-columns:repeat(5,minmax(0,1fr));padding:0 0 .85rem;row-gap:0}
+ #main #indexDefault #sixClassics.inGlasses:not(.choosingTwo){grid-template-columns:repeat(4,minmax(0,1fr));padding:0 0 .85rem;row-gap:0}
  #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child{
   display:grid;grid-column:1/-1;align-items:center;grid-template-columns:minmax(0,1fr) 47%;
   grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:"k art" "name art" "sub art" "story art" "go art";
-  text-align:left;justify-items:start;padding:clamp(2.25rem,4vw,3.2rem) 7% clamp(2.15rem,4vw,3.2rem);
+  text-align:left;justify-items:start;padding:clamp(1.9rem,3.6vw,3rem) 7% clamp(2rem,3.55vw,3rem);
   margin:0 0 1.28rem;gap:0 4%;border-bottom:var(--q-fine);cursor:pointer;
  }
  #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child .miniPrint{position:relative;grid-area:art;width:100%;margin:0 auto;max-width:355px;isolation:isolate}
@@ -4569,16 +4595,9 @@ html[data-face=original]:lang(zh) #main .rtHero h1{line-height:1.36;letter-spaci
  #main #indexDefault .cvBrowse .indexChoices{padding:0;justify-content:flex-end}
  #main #indexDefault .cvBrowse .indexChoices .allPrints{color:var(--q-soft)}
  #main #indexDefault #coverPour{margin:clamp(1.9rem,3vw,3rem) 0}
- #main .cvFurther{margin:0 0 1rem;border-top:var(--q-mid);border-bottom:var(--q-fine)}
- #main .cvFurther>summary{font:400 1.23rem/1.45 var(--q-serif);display:flex;align-items:baseline;gap:1rem;color:var(--q-tint);padding:1.1rem 0;cursor:pointer;list-style:none}
- #main .cvFurther>summary small{color:var(--q-soft);font-size:.9rem}
- #main .cvFurther>summary::after{content:'+';margin-left:auto;align-self:center;font:400 1.14rem/1 var(--typewriter)}
- #main .cvFurther>summary::-webkit-details-marker{display:none}
- #main .cvFurther[open]>summary::after{content:'−'}
 }
 @media screen and (max-width:850px){
  #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child{padding:2.1rem 2.8% 2.3rem;grid-template-columns:minmax(0,1fr) 43%;gap:0 3%}
- #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:not(:first-child) .styleNotes{display:none}
  #main #sixClassics .cvVoice{font-size:1rem;line-height:1.68}
  #main #sixClassics .cvKicker{padding-bottom:.7rem}
  #main #sixClassics .cvSub{font-size:1.23rem}
@@ -4611,12 +4630,9 @@ html[data-face=original]:lang(zh) #main .rtHero h1{line-height:1.36;letter-spaci
  #main #indexDefault .cvBrowse .indexChoices :is(.clinkEntry,.allPrints){font-size:.9rem;gap:.28rem}
  #main #indexDefault .cvBrowse .indexChoices .allPrints .icon{display:none}
  #main #indexDefault #coverPour{margin:1.76rem 0 1.8rem}
- #main .cvFurther>summary{font-size:1.1rem;gap:.76rem}
- #main .cvFurther>summary small{font-size:.83rem}
 }
 @media screen and (max-width:382px){
  #main .bill .indexBar{gap:.7rem}
- html:lang(en)[data-face] #main #indexDefault #sixClassics.inGlasses:not(.choosingTwo){grid-template-columns:1fr .94fr .91fr 1.27fr .87fr}
  #main #indexDefault .cvBrowse .indexChoices{gap:.7rem}
  #main #indexDefault .cvBrowse .indexChoices .clinkEntry .clinkIcon{width:1.42rem}
  #main #sixClassics .cvRead{font-size:.94rem;padding-inline:.78rem}
@@ -4633,6 +4649,153 @@ html[data-face=original]:lang(zh) #main .rtHero h1{line-height:1.36;letter-spaci
  #main #sixClassics.inGlasses .printedRow:first-child:is(:hover,:focus-visible) .cvDial{transform:translateY(-50%) rotate(5deg)}
  .printedRow:first-child:is(:hover,:focus-visible) .cvRead .icon{transform:translateX(3px)}
 }
+
+/* The five glasses share a single baseline. Only the lead gets a call to action. */
+@media screen{
+ #main #sixClassics .cvKicker{display:flex;align-items:center;white-space:nowrap;gap:0;padding-bottom:.86rem}
+ #main #sixClassics .cvKicker time{display:inline-flex;align-items:center;color:var(--q-soft);font-size:.92em;letter-spacing:.055em}
+ #main #sixClassics .cvKicker time:before{content:"";height:.85em;margin:0 .93em 0 .85em;border-left:1px solid #91734e89;transform:rotate(19deg)}
+ #main #sixClassics .printedRow:first-child{min-width:0}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong{overflow-wrap:break-word;word-break:normal;text-wrap:balance}
+ html:lang(zh)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="medium"]{font-size:clamp(2.2rem,4.25vw,4.2rem)}
+ html:lang(zh)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="long"]{font-size:clamp(2rem,3.53vw,3.35rem)}
+ html:lang(en)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="medium"]{font-size:clamp(2.8rem,5.25vw,5.1rem)}
+ html:lang(en)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="long"]{font-size:clamp(2.6rem,4.7vw,4.46rem)}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:not(:first-child){border:0;text-align:center;min-width:0}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:not(:first-child) .styleNotes{display:block;color:var(--q-soft);letter-spacing:.028em}
+ #main #sixClassics .cvSub{max-width:100%;letter-spacing:.018em;line-height:1.36;text-wrap:balance}
+ #main #sixClassics .cvVoice{max-width:23em}
+ #main #sixClassics.inGlasses.choosingTwo{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #main #indexDefault .cvBrowse{justify-content:flex-start;gap:0 clamp(1.7rem,3.2vw,3rem)}
+ #main #indexDefault .cvBrowse .cvAll{margin-right:auto}
+ #main .cvRoute,#main .cvTools{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#514633;font:400 1.035rem/1.3 var(--q-serif);text-decoration:none}
+ #main .cvTools{width:44px;margin-right:-.65rem}
+ #main .cvTools .icon{height:1.29em;width:1.29em}
+ #main .cvBrowse :is(.cvRoute,.cvTools):hover,#main .cvBrowse .cvTools[aria-expanded=true]{color:var(--q-russet)}
+ #main .cvBrowse :is(.cvRoute,.cvTools,.cvAll):focus-visible,#main #indexDefault .cvAfter:focus-visible{outline:1.7px solid var(--q-tint);outline-offset:1px}
+ #main #indexDefault .cvBrowse #cvTray{width:100%;border-top:var(--q-fine);padding-top:.43rem;margin-top:.4rem;justify-content:flex-end}
+ #main #indexDefault .cvBrowse #cvTray[hidden]{display:none!important}
+ #main #indexDefault .cvBrowse #cvTray .indexView{margin-left:0}
+ #main #indexDefault .cvBrowse #cvTray :is(a,button){color:#594d3a;min-height:44px}
+ #main #cvFoot:empty{display:none}
+ #main .cvAfter{display:flex;align-items:center;gap:clamp(.75rem,2.2vw,2rem);padding:1.65rem .3rem 1.46rem;border-bottom:var(--q-fine);text-decoration:none;text-align:left;color:var(--q-text)}
+ #main #cvFoot .cvInk{width:clamp(4.6rem,8.7vw,7.7rem);flex:none;height:auto}
+ #main #cvFoot .cvAfter>span{flex:1;min-width:0}
+ #main #cvFoot .cvAfter small{display:block;font:400 .94rem/1.38 var(--q-serif);color:var(--q-russet);letter-spacing:.03em;margin-bottom:.4rem}
+ #main #cvFoot .cvAfter i{margin:0 .78em;vertical-align:middle;display:inline-block;width:1.45em;border-top:1px solid #a167428c}
+ #main #cvFoot .cvAfter strong{font:500 clamp(1.34rem,2.12vw,1.97rem)/1.47 var(--q-serif);letter-spacing:.016em;text-wrap:pretty}
+ #main #cvFoot .cvAfter .icon{width:1.35rem;height:1.35rem;flex:none;color:var(--q-tint)}
+ #main #cvFoot .cvAfter:hover strong{color:var(--q-tint)}
+ #main #indexDefault #coverPour{margin-top:clamp(1.45rem,2.73vw,2.47rem)}
+}
+@media screen and (max-width:850px){
+ #main #sixClassics .cvKicker{font-size:.8rem;padding-bottom:.6rem}
+ #main #sixClassics .cvKicker:before{width:1.24rem;margin-right:.62em}
+ #main #sixClassics .cvKicker time{font-size:.94em}
+ #main #sixClassics .cvKicker time:before{margin:0 .66em 0 .55em}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:not(:first-child) .styleNotes{font-size:.88rem;margin-top:.3rem}
+ #main #indexDefault .cvBrowse{gap:0 clamp(.6rem,3.6vw,1.5rem)}
+ #main #indexDefault .cvBrowse #cvTray{justify-content:space-between}
+}
+@media screen and (max-width:620px){
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child{padding:1.45rem .09rem 1.47rem;margin-bottom:.76rem;grid-template-columns:minmax(0,1fr) 43%;gap:0 .5%}
+ #main #sixClassics .cvKicker{font-size:clamp(.73rem,3.37vw,.93rem);letter-spacing:.09em}
+ #main #sixClassics .cvKicker time{letter-spacing:.02em}
+ #main #sixClassics .cvKicker:before{width:1.15rem;margin-right:.5em}
+ #main #sixClassics .cvVoice{font-size:clamp(.905rem,3.93vw,1.08rem);margin:.8rem 0 1rem;line-height:1.61;max-width:100%}
+ #main #sixClassics .cvSub{font-size:clamp(.98rem,4.4vw,1.2rem)}
+ #main #sixClassics .cvRead{min-height:44px}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child .miniPrint{width:106%;margin-left:-3%}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child .cvDial{width:114%;left:-7%}
+ html:lang(zh)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="medium"]{font-size:clamp(1.45rem,7.92vw,2.7rem)}
+ html:lang(zh)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="long"]{font-size:clamp(1.16rem,5.88vw,2.05rem);letter-spacing:.01em}
+ html:lang(en)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="medium"]{font-size:clamp(1.98rem,8.67vw,3.2rem)}
+ html:lang(en)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="long"]{font-size:clamp(1.56rem,7.28vw,2.85rem)}
+ html:lang(en)[data-face=pencil] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="medium"]{font-size:clamp(2.27rem,11.8vw,4rem)}
+ html:lang(en)[data-face=pencil] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:first-child strong[data-length="long"]{font-size:clamp(1.97rem,9.57vw,3.49rem)}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:not(:first-child){padding:0 .1rem .33rem}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:not(:first-child) .miniPrint{width:97%;max-width:95px;margin-bottom:.45rem}
+ #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow:not(:first-child) .styleNotes{font-size:clamp(.72rem,3.24vw,.92rem);margin-top:.26rem;line-height:1.32;letter-spacing:0;text-wrap:balance}
+ #main #indexDefault .cvBrowse:not(.open){padding:.14rem 0 .54rem;gap:0 clamp(.42rem,3.9vw,1.7rem)}
+ #main .cvRoute,#main #indexDefault .cvBrowse .cvAll{font-size:clamp(.86rem,3.95vw,1.06rem);letter-spacing:.015em}
+ #main .cvTools{margin-right:-.76rem}
+ #main .cvAfter{padding:1.17rem 0 1.1rem;gap:.69rem}
+ #main #cvFoot .cvInk{width:clamp(3.28rem,15.1vw,5.4rem)}
+ #main #cvFoot .cvAfter small{font-size:.81rem;letter-spacing:0;margin-bottom:.22rem}
+ #main #cvFoot .cvAfter strong{font-size:clamp(1.03rem,4.4vw,1.42rem);line-height:1.48}
+ #main #cvFoot .cvAfter .icon{width:1.08rem;height:1.08rem}
+ #main #sixClassics.inGlasses.choosingTwo{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:370px){
+ #main #indexDefault .cvBrowse:not(.open){gap:0 .61rem}
+ #main .cvBrowse .cvAll .icon{display:none}
+ #main .cvTools{width:39px}
+ #main #sixClassics .cvKicker:before{width:.92rem}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #main .cvAfter svg{transition:transform .33s ease}
+ #main .cvAfter:hover .cvInk{transform:rotate(-4deg)}
+ #main .cvAfter:hover .icon{transform:translateX(3px)}
+}
+@media print{#main .cvTools,#main #cvFoot,#main .cvRoute{display:none}}
+
+/* A reader can see the question before committing to a chapter. */
+@media screen{
+ #main #indexDefault .cvFurther{margin:0 0 1.2rem;border-top:var(--q-mid);font:400 1rem/1.45 var(--q-serif)}
+ html[data-face] #main #indexDefault .cvFurther>h2{margin:0;padding:clamp(1.2rem,2.4vw,2rem) 0 1rem;color:var(--q-tint);font:500 clamp(1.45rem,2.32vw,2rem)/1.4 var(--q-serif);letter-spacing:.064em}
+ #main .cvChapter{scroll-margin-top:1.75rem;border:0;border-bottom:var(--q-fine);margin:0;padding:0}
+ #main .cvChapter>summary{display:grid;grid-template-columns:clamp(5rem,10vw,8rem) minmax(0,1fr) auto;align-items:baseline;gap:1rem;list-style:none;cursor:pointer;margin:0;padding:1.18rem 0;min-height:53px;color:var(--q-text);font:400 clamp(1.14rem,1.71vw,1.45rem)/1.43 var(--q-serif);text-wrap:pretty;scroll-margin-top:95px}
+ #main .cvChapter>summary::-webkit-details-marker{display:none}
+ #main .cvChapter>summary small{color:#8d482b;font:400 .98rem/1.3 var(--q-serif);letter-spacing:.045em}
+ #main .cvChapter>summary:after{content:'+';color:var(--q-tint);align-self:center;font:400 1.2rem/1 var(--typewriter);margin-right:.15em}
+ #main .cvChapter[open]>summary:after{content:'−'}
+ #main .cvChapter[open]>summary,#main .cvChapter>summary:hover{color:var(--q-tint)}
+ #main .cvChapter>summary:focus-visible{outline:1.4px solid var(--q-tint);outline-offset:3px}
+ #main .cvInside{padding:.5rem 0 1rem}
+ #main .cvInside .quickBrowse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:.3rem 0 0;gap:clamp(1rem,4vw,3.1rem);border-top:var(--q-fine)}
+ #main .cvInside .quickBrowse a{color:var(--q-tint);font:500 1rem/1.44 var(--q-serif);letter-spacing:.008em;text-wrap:balance;min-height:48px}
+ #main .cvInside .quickBrowse a:is(:hover,:focus-visible){color:var(--q-russet)}
+ #main .cvInside .quickBrowse a .icon{display:inline-flex;flex:none}
+ #main .cvInside :is(.afInvite,.sipSpread,.postHome,.voyCover){border:0;margin:0}
+ #main .cvInside .sipSpread{display:block;padding:0}
+ #main .cvInside .sipSpread .reelHome{border:0;padding:1.25rem 0 2rem}
+ #main #cvFoot .cvAfter strong{display:block;text-wrap:balance}
+}
+@media screen and (min-width:761px){
+ #main .cvInside .sipSpread .reelHome{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:1fr;gap:4.6%;align-items:center}
+ #main .cvInside .sipSpread .reelHome :is(.reelInk,.sipPortrait){grid-column:2;grid-row:1;width:94%;margin:0}
+ #main .cvInside .sipSpread .reelHome :is(.reelLead,.sipLead){grid-column:1;grid-row:1}
+ #main .cvInside .sipSpread .reelHome:after{display:none}
+}
+@media screen and (max-width:620px){
+ #main .cvChapter>summary{grid-template-columns:4.65rem minmax(0,1fr) auto;gap:.59rem;font-size:clamp(.99rem,4.19vw,1.18rem);padding:1.01rem 0}
+ html:lang(zh) #main .cvChapter>summary{grid-template-columns:2.86rem minmax(0,1fr) auto}
+ #main .cvChapter>summary small{font-size:.865rem;letter-spacing:0}
+ #main .cvInside{padding:0 0 .65rem}
+ #main .cvInside .quickBrowse a{font-size:.95rem;gap:.25em}
+ #main .cvInside .sipSpread .reelHome{padding:.72rem 0 1.6rem}
+ #main .cvInside .sipSpread .reelHome+.reelHome{padding:0}
+ html:lang(en) #main #cvFoot .cvAfter small{font-size:.785rem}
+ #main .cvAfter{gap:.58rem}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #main .cvChapter[open]>.cvInside{animation:cvUnfold .29s ease-out both}
+ @keyframes cvUnfold{0%{opacity:.46;transform:translateY(-3px)}100%{opacity:1;transform:none}}
+}
+
+@media screen and (max-width:620px){
+ html:lang(zh)[data-face] #main #sixClassics.inGlasses .printedRow:not(:first-child) strong{word-break:keep-all;overflow-wrap:anywhere}
+ html:lang(en)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow[href="#R205"]:not(:first-child) strong{font-size:clamp(.73rem,3.38vw,.98rem);letter-spacing:-.027em}
+ html:lang(en)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow[href="#R613"]:not(:first-child) strong{font-size:clamp(.745rem,3.38vw,1rem);letter-spacing:-.012em}
+ #main #indexDefault .cvBrowse #cvTray:has(.indexView) .indexView{display:inline-flex;width:auto;min-width:44px;font:400 .87rem/1.2 var(--q-serif)}
+ #main #indexDefault .cvBrowse #cvTray .clinkEntry{width:auto}
+ #main #indexDefault .cvBrowse #cvTray .clinkEntry span{display:inline-block;position:static;width:auto;height:auto;clip-path:none}
+}
+@media screen and (max-width:354px){
+ html:lang(en)[data-face] #main #sixClassics.inGlasses:not(.choosingTwo) .printedRow[href="#R205"]:not(:first-child) strong{letter-spacing:-.045em}
+ html:lang(en) #main #indexDefault .cvBrowse #cvTray{gap:.4rem}
+ html:lang(en) #main #indexDefault .cvBrowse #cvTray .indexView .icon{display:none}
+}
 </style><template id="paper-19"></template>
 <a class="skip" href="#main">Skip to recipes</a>
 <div id="edgeType" aria-hidden="true" translate="no"></div>
@@ -4647,7 +4810,7 @@ html[data-face=original]:lang(zh) #main .rtHero h1{line-height:1.36;letter-spaci
 let chinese=/(?:\?|&)lang=zh(?:-(?:CN|Hans|TW|HK))?(?:&|$)/i.test(location.search||'')||
  (!/[?&]lang=/i.test(location.search||'')&&typeof navigator!=='undefined'&&/^zh\b/i.test(navigator.language||''));
 let face,calendarMonth,plateIndex,artStill,railStill,platesOpen=true;
-const {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass}=(()=>{
+const {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,dailyBook,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass}=(()=>{
 // Common drawing and navigation functions run as soon as the paper and type are ready.
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4805,7 +4968,7 @@ function brandMark(front,section){
  const button=btn('martini',glass+'<span class="menuInk" aria-hidden="true" translate="no">'+bi('Menu','目录')+'</span>','martiniBtn',`aria-label="${bi('Martini menu','马天尼菜单')}" aria-controls="pourMenu" aria-expanded="false" title="${title}"`);
  const places=[['collection','My Collection','我的收藏'],['tonight','Tonight’s Menu','今晚酒单'],['season','In season','当季食材'],['cinema','Screen notes','杯中放映室'],['sip','Anatomy of a Sip','怎么尝一杯酒'],['trails','Flavor trails','两杯之间'],['ice-lab','Dilution & temperature','化水与温度'],['glasses','Cocktails by sight','看杯识酒'],['pairings','Flavor pairings','风味搭配'],['creators','Creator recipes','博主特调'],['prep','Prep notes','预处理笔记'],...nav,['amaro','Amaro & Vermouth','苦味酒与味美思'],['botanicals','Herbs & Spices','香草与香料'],['catalog','Recipe index','配方索引'],['guide','Field guide','调酒手册'],['type','Aa · Type proofs','Aa · 字体试样']];
  const labels=new Map([...places,['taste-lab','Recipe studies','风味实验室'],['stars','Difford’s five stars','迪福德五星'],['versions/sources','Recipe editions','配方版本'],['recent','Recently opened','最近翻过'],['cinema/recipes','Films by drink','酒谱视频'],['techniques/films','Films by technique','手法影像'],['about','About James','关于 James'],['credits','Recipe credits','配方署名'],['affinities','Pairing notebook','举一反三'],['drinks','All drinks','全部酒款'],['bottles','Ingredient guide','原料图鉴'],['finder','Find a recipe','按条件找酒'],['bars/menus','Bar Post','酒单邮册'],['type','Type proofs','字体试样']].map(([id,en,cn])=>[id,bi(en,cn||en)]));
- const link=id=>id==='recent'?btn('recent',labels.get(id),'recentMenu','aria-haspopup="dialog"'):a(id,e(labels.get(id)),'',(route()===id||(id==='season'&&route().startsWith('season/'))||(!labels.has(route())&&!route().startsWith('season/')&&section===id))?'aria-current="page"':'');
+ const link=id=>id==='recent'?btn('recent',bi('Recent','最近翻过'),'recentMenu','aria-haspopup="dialog"'):a(id,e(labels.get(id)),'',(route()===id||(id==='season'&&route().startsWith('season/'))||(!labels.has(route())&&!route().startsWith('season/')&&section===id))?'aria-current="page"':'');
  const sections=[
   [bi('Find a drink','找酒'),['drinks','glasses','finder','explore','stars','catalog','frameworks','versions/sources']],
   [bi('Ingredients & pairings','食材与搭配'),['season','bottles','amaro','botanicals','pairings','affinities','trails']],
@@ -4815,14 +4978,17 @@ function brandMark(front,section){
  ];
  const close=btn('martini',ic('close'),'mClose',`aria-label="${bi('Close menu','关闭菜单')}"`);
  const main=[
-  ['season','In season','当季食材'],['techniques','Learn a technique','学调酒'],['taste-lab','Taste & compare','风味实验室'],['bars/places','Bar map','逛酒吧']
+  ['season','In season','当季食材',...menuSeasonHint()],
+  ['techniques','Techniques','学调酒','Watch a shake','看摇酒的慢动作'],
+  ['taste-lab','Taste test','风味实验室','A little more lime?','多加一勺青柠汁呢？'],
+  ['bars/places','Bar map','逛酒吧','Find a signature drink','找各地的招牌酒']
  ];
  const go=(id,name,style='')=>a(id,name,style,route()===id?'aria-current="page"':'');
  const menu=`<div role="navigation" id="pourMenu" class="miniBook" aria-label="${title}" hidden translate="no">
  <section class="miFirst">
  <div class="miCap"><span>${bi('Contents','目录')}</span>${close}</div>
- ${go('drinks','<span>'+bi('Pick a drink','选一杯酒')+ic('next')+'</span>'+menuSketch(),'miLead')}
- <div class="miRoads">${main.map(([id,en,cn])=>go(id,bi(en,cn))).join('')}</div>
+ ${go('drinks','<span>'+bi('Pick a drink','选一杯酒')+ic('next')+'<small>'+bi('Search by name or taste','搜酒名，或按口味挑')+'</small></span>'+menuSketch(),'miLead')}
+ <div class="miRoads">${main.map(([id,en,cn,hint,example])=>go(id,bi(en,cn)+'<small>'+e(bi(hint,example))+'</small>')).join('')}</div>
  <div class="miOwn">${link('collection')}${link('tonight')}${link('recent')}</div>
  ${btn('menuPage',bi('Full index','完整目录')+ic('next'),'miSee','data-index="all" aria-controls="miAll" aria-expanded="false"')}
  </section>
@@ -4839,9 +5005,15 @@ function dismissMartini(refocus=false){
  menu.hidden=true;b.setAttribute('aria-expanded','false');
  if(refocus)b.focus({preventScroll:true});
 }
+function menuSeasonHint(){
+ const ingredient=marketIndex[monthlyPlates[thisPlate()][0]];
+ return ['Try '+ingredient[0].toLowerCase(),ingredient[1]+'能搭什么？']
+}
 function martini(){
  const b=$('.martiniBtn'),menu=$('#pourMenu');
  if(!menu.hidden){dismissMartini(true);return}
+ const hint=menu.querySelector('.miRoads [href="#season"] small');
+ if(hint)hint.textContent=bi(...menuSeasonHint());
  menu.querySelector('.miFirst').hidden=false;menu.querySelector('#miAll').hidden=true;
  menu.querySelector('.miSee').setAttribute('aria-expanded','false');
  menu.hidden=false;menu.scrollTop=0;b.setAttribute('aria-expanded','true');
@@ -5987,27 +6159,86 @@ const tastingWords={
  S06:["Kiwi · Coconut water · Juniper · Green acidity", "猕猴桃 · 椰子水 · 杜松 · 青绿果酸"]
 };
 
-// Whitelisted drawing inputs for the six glasses, projected by edition.py.
-const frontDrinks={"R043":{"id":"R043","cnTitle":"尼格罗尼","glass":"Rocks","garnish":"Orange twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Negroni"},"R127":{"id":"R127","cnTitle":"得其利","glass":"Coupe","garnish":"Lime twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Daiquiri"},"R055":{"id":"R055","cnTitle":"遗言","glass":"Coupe","garnish":"None","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Last Word"},"R226":{"id":"R226","cnTitle":"边车","glass":"Coupe","garnish":"Half sugar rim","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Sidecar"},"R085":{"id":"R085","cnTitle":"曼哈顿","glass":"Coupe","garnish":"Cocktail cherry","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Manhattan"},"R050":{"id":"R050","cnTitle":"蜂之膝","glass":"Coupe","garnish":"Lemon twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Bee’s Knees"}};
-const featured=Object.entries(frontDrinks).map(([id,d])=>[id,d.label]);
+// Keep a reader's edition of the day on this device. A new page load can
+// lead with another glass. Returning from a recipe never shuffles the page.
+const frontDrinks={"R061":{"id":"R061","cnTitle":"汤姆柯林斯","glass":"Highball","garnish":"Lemon wheel","ice":"Cubed ice","method":"Shake everything except the soda with ice. Strain and top with soda.","label":"Tom Collins","slot":0,"pair":"R061","cue":["Lemon fizz","柠檬汽水"],"voice":["Think fresh lemonade with a pour of Old Tom gin. Taste for juniper as the fizz settles.","一杯柠檬汽水能有多好喝？这里用老汤姆金酒，喝到最后还有杜松子的清香。"],"topic":"film"},"R070":{"id":"R070","cnTitle":"法兰西75","glass":"Flute","garnish":"Lemon twist","ice":"No ice","method":"Shake the gin, lemon and syrup with ice. Strain into a flute and top with Champagne.","label":"French 75","slot":0,"pair":"R070","cue":["Crisp fizz","干爽起泡"],"voice":["Twice as much Champagne as gin. Taste past the lemon for a hint of toast.","这杯里的香槟足有金酒的两倍。柠檬的酸很鲜明，后面还跟着一缕烤面包香。"],"topic":"acid"},"R130":{"id":"R130","cnTitle":"莫吉托","glass":"Highball","garnish":"","ice":"Cubed ice","method":"Press mint with sugar and lime. Loosen with soda, add ice and rum, then top with soda and lift gently from the bottom.","label":"Mojito","slot":0,"pair":"R130-iba","cue":["Cool mint","薄荷清凉"],"voice":["Take in the mint before your first sip. The lime and white rum arrive a second later.","薄荷有一半的妙处在杯口。凑近就闻得到，入口才轮到青柠和朗姆酒。"],"topic":"film"},"R178":{"id":"R178","cnTitle":"帕洛玛","glass":"Highball","garnish":"","ice":"Cubed ice","method":"Pour over fresh ice in a tall glass. Stir gently.","label":"Paloma","slot":0,"pair":"R178-iba","cue":["Salty citrus","西柚微咸"],"voice":["Tequila, lime and ice-cold grapefruit soda. A pinch of salt can bring the sweetness of the fruit forward.","冰西柚汽水里添龙舌兰和青柠，记得捏一撮盐。西柚的甜会更显眼些。"],"topic":"film"},"R250":{"id":"R250","cnTitle":"阿佩罗橙光","glass":"Wine glass","garnish":"Orange slice","ice":"Cubed ice","method":"Fill the glass with ice. Add the ingredients in order and stir gently.","label":"Aperol Spritz","slot":0,"pair":"R250","cue":["Bitter orange","橙香微苦"],"voice":["If you like the peel as much as the orange, try this. Prosecco keeps the finish brisk.","喜欢橙子，又不想喝得太甜？果皮的微苦跟起泡酒的酸很合得来。"],"topic":"film"},"R063":{"id":"R063","cnTitle":"拉莫斯金菲士","glass":"Highball","garnish":"None","ice":"Cubed ice","method":"Dry shake without soda, then shake again with ice. Strain over a splash of soda and ice. Let the foam settle before topping up.","label":"Ramos Gin Fizz","slot":0,"pair":"R063","cue":["Creamy fizz","橙花奶泡"],"voice":["Sip through that cap of foam. Under the orange blossom and cream there’s a bright, fizzy streak of citrus.","从白泡沫里抿一口，先是橙花和奶油，底下还有柠檬的酸和苏打的气。"],"topic":"temp"},"R037":{"id":"R037","cnTitle":"干马天尼","glass":"Martini","garnish":"Lemon twist","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Dry Martini","slot":1,"pair":"R037","cue":["Very dry","凛冽干爽"],"voice":["Try the gin at its coldest. Give the glass a minute, then look for the herbs in the vermouth.","趁冰凉先尝一口，搁一分钟再尝。刚才躲在杜松子后面的味美思，闻得出来了吗？"],"topic":"film"},"R039":{"id":"R039","cnTitle":"脏马天尼","glass":"Martini","garnish":"Green olive","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Dirty Martini","slot":1,"pair":"R039","cue":["Briny","橄榄咸鲜"],"voice":["Always eat the olive first? A little of its brine gives you that same savoury edge in every sip.","如果你总是先吃掉马天尼里的橄榄，不妨再往酒里添一点泡橄榄的盐水。"],"topic":"film"},"R001":{"id":"R001","cnTitle":"Leone 马天尼","glass":"Martini","garnish":"3 almond-stuffed olives","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Leone Martini","slot":1,"pair":"R001","cue":["Nutty & dry","干果花香"],"voice":["Look for orange blossom above the glass and the nutty edge of dry Marsala on the finish.","闻着有橙花的清香，喝到最后，马沙拉酒还留下一点烤坚果的味道。"],"topic":"temp"},"R002":{"id":"R002","cnTitle":"特浓脏马天尼","glass":"Martini","garnish":"Smoked olive","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Filthy Martini","slot":1,"pair":"R002","cue":["Smoky brine","烟熏咸鲜"],"voice":["Vodka and smoked olive brine. The salt gets there first. The smoke stays for a good while.","伏特加和烟熏橄榄水，两瓶就够。橄榄的咸味来得快，烟香倒是留了很久。"],"topic":"film"},"R043":{"id":"R043","cnTitle":"尼格罗尼","glass":"Rocks","garnish":"Orange twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Negroni","slot":1,"pair":"R043","cue":["Bittersweet","苦橙草本"],"voice":["Bitter orange first, then the spice of sweet vermouth. As the ice melts, can you pick out the juniper?","一口苦橙，接着是甜味美思的香料味。让冰再化一点，看看杜松香会不会更清楚。"],"topic":"editions"},"R085":{"id":"R085","cnTitle":"曼哈顿","glass":"Coupe","garnish":"","ice":"No ice","method":"Stir with ice until thoroughly cold. Strain into a chilled glass.","label":"Manhattan","slot":1,"pair":"R085-iba","cue":["Rye spice","黑麦辛香"],"voice":["Sweet vermouth brings a hint of raisins. Follow the next sip to the finish, where the rye comes through.","甜味美思让人想起葡萄干。等这股甜香过去，黑麦那点像胡椒的辛辣还在。"],"topic":"film"},"R082":{"id":"R082","cnTitle":"古典","glass":"Rocks","garnish":"Orange twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Old Fashioned","slot":1,"pair":"R082","cue":["Oak & spice","木香微甜"],"voice":["Bourbon, a touch of sugar and a few dashes of bitters. Take your time and see how the vanilla changes over ice.","想慢慢喝一杯波本，就添一点糖和苦精。等大冰块化开，再尝尝桶里的香草味。"],"topic":"film"},"R619":{"id":"R619","cnTitle":"逍遥","glass":"Old-fashioned","garnish":"Orange peel twist","ice":"Large cube","method":"Stir with ice until cold. Strain over one large cube in a chilled rocks glass and express the orange peel over the surface.","label":"Fancy Free","slot":1,"pair":"R619","cue":["Cherry stone","樱桃核香"],"voice":["Start with an Old Fashioned and let maraschino do the sweetening. There’s a trace of almond behind the bourbon.","把古典里的糖换成马拉斯奇诺樱桃酒。还是那口波本，收尾多了一点杏仁香。"],"topic":"temp"},"R620":{"id":"R620","cnTitle":"樱桃曼哈顿","glass":"Coupe","garnish":"Skewered maraschino cherry","ice":"No ice","method":"Count the vanilla bitters in drops. Stir everything over ice and double-strain into a chilled coupe.","label":"Cherry Manhattan","slot":1,"pair":"R620","cue":["Cherry spice","樱桃辛香"],"voice":["Two whiskies, two cherry liqueurs. Look past the rye and bourbon for a faint almond note from the cherry pits.","这里用了两种樱桃酒。第一口先尝黑麦和波本，等一等，再找那点果核香。"],"topic":"film"},"R128":{"id":"R128","cnTitle":"海明威特调","glass":"Coupe","garnish":"Grapefruit twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Hemingway Special","slot":2,"pair":"R128","cue":["Grapefruit","西柚清酸"],"voice":["A cousin of the Daiquiri with grapefruit and maraschino. Try it if you like a little bitterness with your lime.","爱喝得其利，又喜欢西柚皮的微苦，可以试试这杯。樱桃酒还给它添了些果核香。"],"topic":"acid"},"R127":{"id":"R127","cnTitle":"得其利","glass":"Coupe","garnish":"Lime twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Daiquiri","slot":2,"pair":"R127","cue":["Tart lime","青柠酸甜"],"voice":["Rum, lime and sugar. With so little else in the glass, you can taste what one more teaspoon of lime does.","只用白朗姆、青柠和糖。平常挤汁时多出来的那一小勺，在这杯里倒很容易尝出来。"],"topic":"acid"},"R172":{"id":"R172","cnTitle":"玛格丽特","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Margarita","slot":2,"pair":"R172-iba","cue":["Zesty lime","青柠橙香"],"voice":["Lime up front, orange just behind it. Try salting half the rim so you can taste it both ways.","青柠的酸里藏着一点橙香。不妨给半边杯沿抹上盐，两边各尝一口。"],"topic":"film"},"R205":{"id":"R205","cnTitle":"大都会","glass":"Martini","garnish":"Orange twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Cosmopolitan","slot":2,"pair":"R205","cue":["Tart berry","莓果酸甜"],"voice":["Cranberry gives it that blush. Smell the orange and lime first, then notice the little tug of cranberry at the finish.","看颜色会以为蔓越莓最抢眼，凑到鼻尖却先闻到橙皮。青柠的酸里带着些果涩。"],"topic":"acid"},"R226":{"id":"R226","cnTitle":"边车","glass":"Coupe","garnish":"Half sugar rim","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Sidecar","slot":2,"pair":"R226","cue":["Orange peel","橙香暖甜"],"voice":["Orange liqueur and lemon give the Cognac a light touch. Take another sip for the dried fruit and oak.","橙酒和柠檬把干邑衬得很轻。慢一点喝，能尝到葡萄干和一点木头香。"],"topic":"film"},"R100":{"id":"R100","cnTitle":"威士忌酸","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Whiskey Sour","slot":2,"pair":"R100-iba","cue":["Soft lemon","绵柔柠檬"],"voice":["Sip the bourbon and lemon through the foam. Come back as it settles and see if the sour edge feels sharper.","蛋白摇出的细泡贴着嘴唇，柠檬的酸也显得柔和。等泡沫散些，再喝一口比比。"],"topic":"film"},"R050":{"id":"R050","cnTitle":"蜂之膝","glass":"Coupe","garnish":"Lemon twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Bee’s Knees","slot":2,"pair":"R050","cue":["Lemon honey","柠蜜清甜"],"voice":["If you make honey lemonade at home, try it with gin. Look for a cool note of pine just past the honey.","喝惯了蜂蜜柠檬，不妨试试加金酒。闻得到花香，收口还带一点松针的清凉。"],"topic":"acid"},"R613":{"id":"R613","cnTitle":"血橙玛格丽特","glass":"Old-fashioned","garnish":"Blood orange wheel","ice":"Cubed ice","method":"Moisten the outside of the cold rim with citrus and dip it in salt. Shake the liquids with ice and strain over fresh cubes.","label":"Blood Orange Margarita","slot":2,"pair":"R613","cue":["Blood orange","血橙酸苦"],"voice":["Blood orange rounds off the lime. A measure of red bitter gives the tequila a distinctly pithy finish.","血橙比青柠圆润，红色苦酒又添一点果皮的苦。两样都尝得到，龙舌兰还在。"],"topic":"temp"},"R003":{"id":"R003","cnTitle":"柚子尼格罗尼","glass":"Rocks","garnish":"Lemon twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Yuzu Negroni","slot":3,"pair":"R003","cue":["Yuzu zest","柚香微苦"],"voice":["If you like a Negroni for its bitterness, try yuzu and gentian together. The peel and the root take turns.","喜欢尼格罗尼的苦，想换一种香气？找找柚子的清香，底下是龙胆根的苦。"],"topic":"water"},"R053":{"id":"R053","cnTitle":"飞行","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with cracked ice and strain into a chilled coupe.","label":"Aviation","slot":3,"pair":"R053-iba","cue":["Violet","紫罗兰香"],"voice":["One barspoon of violet liqueur perfumes the glass. Give the maraschino a moment to show its almond note.","一吧勺紫罗兰酒，整杯就有了花香。樱桃酒里那股杏仁味，得慢慢尝。"],"topic":"temp"},"R055":{"id":"R055","cnTitle":"遗言","glass":"Coupe","garnish":"None","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Last Word","slot":3,"pair":"R055","cue":["Herbal lime","草本浓香"],"voice":["Equal measures, very different voices. Which do you notice first, the fresh lime or the herbs in green Chartreuse?","四样原料各占一份，尝起来可分不出四等份。你先认出的是青柠，还是绿查特？"],"topic":"film"},"R058":{"id":"R058","cnTitle":"金酒罗勒碎","glass":"Rocks","garnish":"Basil tip","ice":"Large cube","method":"Lightly press the basil. Shake with ice and fine-strain.","label":"Gin Basil Smash","slot":3,"pair":"R058","cue":["Fresh basil","鲜罗勒"],"voice":["A dozen basil leaves go into one glass. The scent of a freshly torn leaf is lovely against the sharp lemon.","一杯金酒要用十二片罗勒叶。刚掐下来的那股青香，和柠檬格外搭。"],"topic":"film"},"R021":{"id":"R021","cnTitle":"纸飞机","glass":"Coupe","garnish":"None","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Paper Plane","slot":3,"pair":"R021","cue":["Soft bitters","杏香微苦"],"voice":["There’s no apricot here. Aperol and Nonino suggest ripe stone fruit, then the bourbon comes through.","明明没放杏子，阿佩罗和Nonino凑在一起，倒有点像熟杏。波本的甜香留在最后。"],"topic":"acid"},"R147":{"id":"R147","cnTitle":"丛林鸟","glass":"Rocks","garnish":"Pineapple frond","ice":"Large cube","method":"Shake with ice and fine-strain.","label":"Jungle Bird","slot":3,"pair":"R147","cue":["Pineapple","菠萝带苦"],"voice":["Ripe pineapple and dark rum lead the way. Campari catches up just as the fruit starts to taste very sweet.","喜欢菠萝，又怕果汁太甜？深色朗姆衬着熟果香，金巴利的苦把甜味收得刚好。"],"topic":"film"},"R615":{"id":"R615","cnTitle":"西西里尼格罗尼","glass":"Old-fashioned","garnish":"Slice of orange","ice":"Cubed ice","method":"Chill a rocks glass and add fresh cubes. Shake the three equal measures with ice and strain into the prepared glass.","label":"Sicilian Negroni","slot":3,"pair":"R615","cue":["Orange pith","血橙回苦"],"voice":["Blood orange juice takes the place of sweet vermouth. Plenty of fruit at first, then a little bite of pith.","把尼格罗尼里的甜味美思换成血橙汁。果汁很鲜，咽下去却像咬到了橙皮的白瓤。"],"topic":"temp"},"R616":{"id":"R616","cnTitle":"罗勒吉姆雷特","glass":"Coupe","garnish":"Express lime peel and discard. Float one basil leaf.","ice":"No ice","method":"Press the basil leaves and their stalks in the shaker. Add the remaining ingredients and ice. Shake and double-strain into a cold coupe.","label":"Basil Gimlet","slot":3,"pair":"R616","cue":["Basil & lime","罗勒青柠"],"voice":["Bruised basil on the nose, then two kinds of lime. See if you can taste the fresh juice alongside the cordial.","闻着是刚揉开的罗勒。喝起来又有两种青柠，一种像果酱，另一种像现挤的汁。"],"topic":"film"},"R617":{"id":"R617","cnTitle":"结案陈词","glass":"Coupe","garnish":"Twist of lime peel","ice":"No ice","method":"Shake with ice. Strain through a fine sieve into a chilled coupe, then twist a strip of lime peel over it.","label":"Closing Argument","slot":3,"pair":"R617","cue":["Herbal smoke","烟熏草本"],"voice":["A Last Word with mezcal in place of gin. The herbs and lime are familiar. The wisp of smoke lasts a little longer.","把遗言里的金酒换成梅斯卡尔。青柠和草药香还在，多出的那缕烟一直留到最后。"],"topic":"acid"},"R032":{"id":"R032","cnTitle":"意式浓缩马天尼","glass":"Coupe","garnish":"3 coffee beans","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Espresso Martini","slot":4,"pair":"R032","cue":["Espresso","浓咖啡"],"voice":["Like the crema on an espresso? Sip through the fresh foam, then taste the roast and sweetness underneath.","喜欢浓缩咖啡上那层细沫？趁刚摇好抿一口，再尝尝底下的烘烤香和甜味。"],"topic":"film"},"R004":{"id":"R004","cnTitle":"橄榄油酸","glass":"Coupe","garnish":"Grated nutmeg","ice":"No ice","method":"Dry shake, shake again with ice, then fine-strain.","label":"Olive Oil Sour","slot":4,"pair":"R004","cue":["Nutty & rich","绵滑坚果"],"voice":["Olive oil in a sour? Notice how it feels on your tongue, then try to pick out the walnut note of Oloroso.","杯里有橄榄油，也有雪莉酒。先试试酒液有多滑，再找蜂蜜底下那点核桃香。"],"topic":"film"},"R020":{"id":"R020","cnTitle":"盘尼西林","glass":"Rocks","garnish":"Candied ginger","ice":"Large cube","method":"Shake everything except the peated Scotch with ice. Strain, then float the Scotch over the back of a spoon.","label":"Penicillin","slot":4,"pair":"R020","cue":["Smoke & ginger","烟熏姜蜜"],"voice":["Smoke on the nose, then honey and ginger on the tongue. A little peated Scotch floats on the surface.","闻起来烟味挺重，喝下去却是蜂蜜和姜。那层泥煤威士忌，原来浮在上面。"],"topic":"film"},"R052":{"id":"R052","cnTitle":"三叶草俱乐部","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Clover Club","slot":4,"pair":"R052-iba","cue":["Raspberry","覆盆子泡沫"],"voice":["A spoonful of raspberry jam comes to mind. Under the foam, the gin and lemon taste surprisingly fresh.","隔着泡沫闻，很像覆盆子果酱。糖浆和柠檬汁等量，喝起来倒很清爽。"],"topic":"film"},"R101":{"id":"R101","cnTitle":"纽约酸","glass":"Rocks","garnish":"None","ice":"Large cube","method":"Shake everything except the wine with ice. Strain and float the red wine over a spoon.","label":"New York Sour","slot":4,"pair":"R101","cue":["Red wine","红酒果涩"],"voice":["Leave the red wine afloat. Taste a little from the surface, then take a sip of both layers. What happened to the tannin?","先别搅。贴着杯沿尝一点红酒，再让下面的威士忌酸一起入口，看看涩味去哪儿了。"],"topic":"film"},"R124":{"id":"R124","cnTitle":"杏仁酸","glass":"Rocks","garnish":"Lemon twist and cherry","ice":"Large cube","method":"Dry shake, shake again with ice, then fine-strain.","label":"Amaretto Sour","slot":4,"pair":"R124","cue":["Almond","杏仁绵甜"],"voice":["Imagine an almond biscuit dipped in lemon curd. A half measure of strong bourbon brings a little oak to the finish.","有点像杏仁饼干蘸柠檬酱。波本只用了杏仁酒的一半，木香却很清楚。"],"topic":"film"},"R614":{"id":"R614","cnTitle":"血橙蜂之膝","glass":"Coupe","garnish":"Twist of orange peel","ice":"No ice","method":"Use three parts honey to one part water by weight for the syrup. Shake all four ingredients with ice and double-strain into a cold coupe.","label":"Blooded Knees","slot":4,"pair":"R614","cue":["Orange honey","橙蜜柔酸"],"voice":["Blood orange joins lemon and honey. Smell the sweeter citrus first, then notice how much of the lemon still comes through.","蜂蜜柠檬里添些血橙汁。两样都是柑橘，闻着偏甜，入口还是柠檬的酸占上风。"],"topic":"acid"},"R621":{"id":"R621","cnTitle":"百年雪茄","glass":"Coupe","garnish":"None","ice":"No ice","method":"Coat a cold coupe with absinthe and pour off the excess. Stir the remaining ingredients with ice and strain into the rinsed glass.","label":"100 Year Old Cigar","slot":4,"pair":"R621","cue":["Rum & smoke","深焙烟香"],"voice":["No tobacco here. Aged rum, bitter herbs and a little peated malt can bring to mind the inside of a cigar box.","杯里没放烟草。陈年朗姆、苦酒和一点泥煤，凑在一起倒像打开了雪茄盒。"],"topic":"film"}};
+const featured=[];
+const dailyBook=(()=>{
+ const ring="FNQYgCJTejBLSZnDIUcmEHPXkAOVfiFKWblBMRahEGQdnDNTfmCJUbgAOSYhFHRclBLPekEIWaiDMVZgCKTbjANRXnEGQdhBMUfmDLWYjAJPakFOSZiCKVclDIRenEHTXgAGWfkBLSdiCNPZjFJQYhDKUelAOSbmCHVciBMQXkEITagDGRdnFOWflAJUYhENPZjBMRbmCLVXiFKSckDHQdgEITelCGUahAJWcjFOPXnBMVfiENSbmCKRegDHWahALTYlEIQZnBJPdkFMUcmDGRbjCLVelBNPXiAHSfnFOWZgDKQYhEITakCGUdiAJRfmFMPcjBNVbnDHQZlEOUXgALWekCGSdhFITblEKRfmDJVYnCNWajBMSciAOUXgEHQYhFLPZkDMTemBKRbgCISfjFGPchAOQalBNUdnELVZkDGTXiCJWYjFOPcmAHSbhEIVflDKRagBJQekCMTdnALWZiENUXjFOSYgDHRcmCIVbhBJTdlAGPfiFLQakCKWenEMUXjDNSYmBJRZhFOTdiEGPagCIQekAKUcnBLVflDHWbjFNSXgCMRYmBJQZiAKWfkEGTelDOVanBHUchCIPbjALSdiFNRagDMVXnEGWekAOPcmCHUYlBNQZhFITbgDMVdnEKSfjBJRekALPalCGQbmDHUYhFMTdiEIWZnAOSXgDNVcjCKUfmBLTdkFJQYiEHWXhAORZlDIPenCKSfjBJUakFGQcgENVYiAMTbmBLWehCKRZlEIPdkDOSXjFNUagAHTfnBLRcmEJVYhFGPbiDKQZlCMWejAIUcgBOSbmFNTdkEGQXnDLVahBHWflCKPeiFJRXgEMTYjAOUdnDIScmCGWZhFNRalBJVfkAHQbiCMPYjELSXmDGUdnBJTegFOWahANVclEHPZkDIQfmCKRYiBMTbjELVagDHSXnAJWehCGUdkFIQfiEKPZlAORcmBMVbgDLSYjFNUXnCIRakAGTfhBMQelEHPZiFKWbgDLVdkANScjCORXmBJPelEHTYnFNWZhDIQdiCMUamAGSfkBJPbjFKRclCLVYiDHTanEOUdgBGWbhFJQXkDMVcjCISfmALReiEKPZnBNQYlFOTagDHWehAJUXkEKQfjCGSbmBMVcgFOPZiALUdnCIRXlEGTehDNWYjBLQakAKScgCHVfnFOWZiDIUdlAJPbmEMRXjBNTYhCKSanDGUdiFLQcmEOVelBMPZgAHRbkFIWfhEJTamDNUXjCKPYiBMQenAGTckEISdgFOVflDHRZhBNWbjCLUXmAJQaiFITcnDKPelENVYhCGSdgAJRZkBHWfiDMVbjFLQahEOPXmCISelAKTcgBMRdnDGWZkFJUfjEHQYiCNRamALSZhBOVcnFIPblCKWegDHTXkEGUfjBNSbmAMPYhFORdiDJVZgEHQXkBLTelCKUanAIWfhDGPcm",size=ring.length/5;
+ const ids=Object.keys(frontDrinks),alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+ const draw=n=>Math.floor(Math.random()*n);
+ const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
+ // No visitor ID, account, history or search terms. These are small indexes
+ // into a public book, independent of the recent-recipe setting.
+ let saved={},store='',value;
+ if(document.documentElement){
+  try{value=localStorage.getItem('fa-five-v1');store='local'}catch{
+   try{value=sessionStorage.getItem('fa-five-v1');store='tab'}catch{}
+  }
+  try{saved=JSON.parse(value)||{}}catch{}
+ }
+ const start=whole(saved.start,size)?saved.start:store?draw(size):0;
+ const onPage=n=>Array.from(ring.slice(5*n,5*n+5),k=>ids[alphabet.indexOf(k)]);
+ const dayNo=now=>Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
+ let date,number,page,lead,written=false;
+ function fill(now=new Date(),show=true){
+  const n=dayNo(now),changed=n!==number;
+  if(changed){
+   date=now;number=n;written=false;
+   page=((n+start)%size+size)%size;
+   const list=onPage(page);
+   const choices=[0,1,2,3,4].filter(i=>saved.page!==page||saved.lead!==i);
+   lead=choices[draw(choices.length)];
+   list.unshift(list.splice(lead,1)[0]);
+   featured.splice(0,featured.length,...list.map(id=>[id,frontDrinks[id].label]))
+  }
+  if(show&&!written){
+   saved={start,page,lead};written=true;
+   if(store==='local')try{localStorage.setItem('fa-five-v1',JSON.stringify({start,page,lead}))}catch{}
+   else if(store==='tab')try{sessionStorage.setItem('fa-five-v1',JSON.stringify({start,page,lead}))}catch{}
+  }
+  return changed
+ }
+ fill(new Date(),false);
+ function stamp(){
+  const month=date.getMonth(),day=date.getDate(),year=date.getFullYear();
+  const str=bi(seasonBook[month][0].slice(0,3)+' '+day,(month+1)+' 月 '+day+' 日');
+  const pad=n=>String(n).padStart(2,'0');
+  return `<time datetime="${year}-${pad(month+1)}-${pad(day)}">${str}</time>`
+ }
+ return {fill,stamp,size,onPage,card:id=>frontDrinks[id],today:()=>number===dayNo(new Date())}
+})();
+
+// A single link per drink works for mouse, keyboard, touch and the two-glass study.
 function printedRow([id,name]){
- const d=frontDrinks[id];
- const notes=bi(...tastingWords[id]).split(' · ');
- const first=id===featured[0][0];
- const aside=first?`<span class="cvReading" translate="no"><span class="cvKicker">${bi('From the bar','本期选酒')}</span><span class="cvSub" lang="en">${chinese?e(name):''}</span><span class="cvVoice">${bi('Equal parts gin, Campari and vermouth. What happens if gin takes half the glass?','金酒、金巴利、甜味美思，各占一份。金酒加到一半，还能先尝到苦橙吗？')}</span><span class="cvRead">${bi('Recipe','看配方')} ${ic('next')}</span></span>`:'';
+ const d=frontDrinks[id],first=id===featured[0][0],title=chinese?d.cnTitle:name;
+ const note=e(bi(...d.cue)),caption=e(bi(...d.voice));
+ const aside=first?`<span class="cvReading" translate="no"><span class="cvKicker">${bi('Today’s five','今日五杯')}${dailyBook.stamp()}</span><span class="cvSub" lang="en">${chinese?e(name):''}</span><span class="cvVoice">${caption}</span><span class="cvRead">${bi('See recipe','看配方')} ${ic('next')}</span></span>`:'';
+ const length=chinese?Array.from(title).reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.56),0):Math.max(title.length*.59,...title.split(' ').map(s=>s.length));
+ const cut=length>(chinese?6:9)?'long':length>(chinese?4:6)?'medium':'short';
+ // Let long Chinese titles break at a word boundary on the four small plates.
+ const split=chinese&&!first&&({R003:2,R616:2,R032:4,R063:3,R615:3,R052:3,R002:2,R613:2,R614:2,R058:2,R128:3,R620:2,R621:2})[id];
+ const captionName=split?e(title.slice(0,split))+'<wbr>'+e(title.slice(split)):e(title);
+ const method=/^Stir/i.test(d.method)?bi('Stir','搅拌'):/^Pour|^Fill|^Press mint/i.test(d.method)?bi('Build','兑和'):bi('Shake','摇和');
  return a(id,`<span class="miniPrint">${first?coverDial():''}${drawServe(d,'homeGlass')}</span>
- <strong>${chinese?e(d.cnTitle):e(name)}</strong><span class="styleNotes" translate="no">${e(notes.slice(0,2).join(' · '))}<span class="finishNotes">${e(' · '+notes.slice(2).join(' · '))}</span></span>
- <span class="serveStyle">${/^Stir/i.test(d.method)?(chinese?'搅拌':'Stirred'):(chinese?'摇和':'Shaken')}</span>${ic('up')}${aside}`,'printedRow',`data-pick-glass="${id}" draggable="false"`);
+ <strong data-length="${cut}">${captionName}</strong><span class="styleNotes" translate="no">${note}</span>
+ <span class="serveStyle">${method}</span>${ic('up')}${aside}`,'printedRow',`data-pick-glass="${d.pair}" draggable="false"`);
 }
 function firstRows(append=''){
- const hint=chinese?'酒名、原料或风味':'Search the atlas';
+ dailyBook.fill();
+ const hint=bi('Search the atlas','搜酒名、原料或风味');
  return `
- <div class="indexBar"><h2>${chinese?'鸡尾酒索引':'Cocktail index'}</h2>
- <label class="indexLookup">${ic('search')}<input type="search" id="indexQuery" maxlength="100" autocomplete="off" aria-label="${hint}" placeholder="${hint}"></label>${surpriseButton()}</div>
+ <div class="indexBar"><h2>${bi('Cocktail index','鸡尾酒索引')}</h2>
+ <label class="indexLookup">${ic('search')}<input type="search" id="indexQuery" maxlength="100" autocomplete="off" aria-label="${bi('Search drinks, ingredients or flavors',hint)}" placeholder="${hint}"></label>${surpriseButton()}</div>
  <div id="indexResults" hidden></div>
  <div id="indexDefault">
- <div id="returnLeaf" translate="no"></div>${clinkHint()}<div id="sixClassics" class="${platesOpen?'inGlasses':''}">${featured.map(printedRow).join('')}</div>
- <div class="cvBrowse" translate="no">${a('drinks',bi('All drinks','全部酒谱')+' '+ic('next'),'cvAll')}</div>
+ <div id="returnLeaf" translate="no"></div>${clinkHint()}<div id="sixClassics" role="group" aria-label="${bi('Five drinks for today','今日五杯')}" class="${platesOpen?'inGlasses':''}">${featured.map(printedRow).join('')}</div>
+ <nav class="cvBrowse" translate="no" aria-label="${bi('Choose a drink','选一杯酒')}">
+ ${a('drinks',bi('All recipes','全部酒谱')+' '+ic('next'),'cvAll')}
+ ${a('explore',bi('By taste','按口味找'),'cvRoute')}
+ ${a('pantry',bi('My bottles','用手边的酒'),'cvRoute')}
+ </nav>
+ <div id="cvFoot" translate="no"></div>
  <div id="coverPour" class="movingMarket" translate="no">${featuredPour()}</div>
  ${append}</div>`;
 }
@@ -6070,27 +6301,17 @@ function firstGlass(){
  <path d="M130 106c38-6 78-18 110-32" stroke="#9b662e" stroke-width=".72" stroke-dasharray="1 3.65" opacity=".82"/>
  </svg>`
 }
-function bookSeen(){
- try{if(localStorage.getItem('fa-welcome-1')==='read')return true}catch{}
- try{return sessionStorage.getItem('fa-welcome-1')==='read'}catch{return false}
-}
-function markBook(){
- try{localStorage.setItem('fa-welcome-1','read');return}catch{}
- try{sessionStorage.setItem('fa-welcome-1','read')}catch{}
-}
 function inBook(){return !!(document.documentElement&&modal.open&&modal.classList.contains('bookplate'))}
-function leaveBook(remember=true){
+function leaveBook(){
  if(!inBook())return;
- if(remember)markBook();
  const back=modal.dataset.menuReturn;
  modal.close();
  if(back==='yes')$('.martiniBtn')?.focus({preventScroll:true});
 }
-function bookLeaf(manual=false,swap=false){
+function bookLeaf(swap=false){
  if(!document.documentElement||typeof modal.showModal!=='function')return;
- if(!manual&&(route()||bookSeen()||modal.open||window.scrollY>1||location.search?.includes('lite=1')))return;
  modal.classList.add('bookplate');
- if(!swap)modal.dataset.menuReturn=manual?'yes':'no';
+ if(!swap)modal.dataset.menuReturn='yes';
  modal.setAttribute('aria-describedby','firstWords');
  modal.innerHTML=`<article class="frontNote" translate="no" lang="${chinese?'zh-CN':'en'}">
  <div class="bookRim">${btn('letterLang',chinese?'EN':'中文','bookLang',`aria-label="${bi('用中文阅读','Read in English')}"`)}<span aria-hidden="true"></span>
@@ -6180,7 +6401,7 @@ function openCover(){
   if(submitted!==search)submitted='';
  }
  function initial(){
-  if(inBook()&&target!==route())leaveBook(false);
+  if(inBook()&&target!==route())leaveBook();
   target=route();front=!target||target==='main';
   const root=document.documentElement;
   root.lang=chinese?'zh-CN':'en';
@@ -6227,11 +6448,11 @@ function openCover(){
    case 'turnPour':turnPour(el);break;
    case 'currentMonth':plateIndex=calendarMonth;paintSeason();break;
    case 'still':pausePrint(el);break;
-   case 'welcome':bookLeaf(true);break;
+   case 'welcome':bookLeaf();break;
    case 'letterLang':case 'language':{
     chinese=!chinese;
     try{const url=new URL(location.href);url.searchParams.set('lang',chinese?'zh':'en');history.replaceState(history.state,'',url)}catch{}
-    initial();if(job==='letterLang')bookLeaf(true,true);else $('.language').focus({preventScroll:true});break
+    initial();if(job==='letterLang')bookLeaf(true);else $('.language').focus({preventScroll:true});break
    }
    case 'recent':case 'find':case 'surprise':later(job);break
   }
@@ -6250,7 +6471,6 @@ function openCover(){
  }
  function entered(ev){if(ev.target.id==='indexQuery'){if(queued)cancelRequest();waiting()}}
  initial();
- if(front)bookLeaf();
  document.addEventListener('input',entered);
  document.addEventListener('click',use);
  document.addEventListener('keydown',key);
@@ -6267,7 +6487,7 @@ function openCover(){
 }
 
 
-return {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass};
+return {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,dailyBook,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass};
 })();
 let handoff=face==='original'&&!(window.atlasPocket&&window.atlasPocket.active())?openCover():null;
 if(handoff&&window.atlasPocket)window.atlasPocket.cover();
@@ -7637,6 +7857,15 @@ html:has(#mise[open]){overflow:hidden}
 
 /* A tracing sheet between the painted glass and the tasting wheel. */
 #main .pEntry{display:inline-flex;align-items:center;gap:.25rem;flex:none;min-height:42px;color:var(--red);font:500 1.3rem AtlasInk,AtlasKai,var(--display);position:relative;white-space:nowrap}
+.pEntry .pKeep,.pHint{display:none}
+#mise #miseTitle .pTicketEdition{display:block;margin-top:.42rem;font:400 1rem/1.4 var(--q-serif);color:var(--green);letter-spacing:.01em}
+@media screen{
+ #main .boBook .formula .pHint{display:flex;align-items:center;gap:.42rem;margin:.7rem 0 0;color:var(--bo-muted);font:400 .86rem/1.56 var(--q-serif);letter-spacing:0;text-wrap:pretty}
+ #main .boBook .formula .pHint .pGlyph{width:1.38rem;height:1.38rem;stroke:var(--bo-muted)}
+ #main .boBook .formula .pAmount{text-decoration:underline dotted #735a394e;text-underline-offset:.3em}
+ #main .boBook .formula .pAmount:is(:focus-visible,:hover),#main .boBook .formula .pPoint .pAmount{color:var(--bo-side);text-decoration:underline}
+ #main .boBook .reading:has(#insidePour:not([hidden])) .pHint{display:none}
+}
 :lang(zh) #main .pEntry{font-size:1.15rem}
 .pGlyph{width:1.4em;height:1.4em;stroke:var(--dark);fill:none;stroke-width:1.45;flex:none}
 #main .pEntry:after{content:"";position:absolute;left:1.3em;right:-2px;bottom:6px;height:2px;border-top:1.4px solid;border-radius:100%;transform:rotate(-3deg)}
@@ -11104,11 +11333,16 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
 .drinkLesson:before{content:"";position:absolute;width:5px;height:5px;background:#ac7642;left:50%;top:-3px;transform:rotate(45deg)}
 .passageLocator,.passageBottom{display:flex;align-items:center;justify-content:space-between;gap:0 1rem;min-height:51px}
 .passageLocator{border-bottom:var(--q-fine);padding:.18rem 0;color:var(--cfMuted);font:480 .95rem/1.44 var(--q-serif);letter-spacing:.02em}
-.passageLocator>span{min-width:0;overflow-wrap:anywhere}
+.passageLocator>span{display:flex;align-items:center;min-width:0;overflow-wrap:anywhere}
+.passageLocator>span>span{flex:none;max-width:9rem}
+.passageLocator>span>i{flex:none}
 .passageLocator i{display:inline-block;margin:0 .55em;vertical-align:middle;width:1.7rem;border-top:var(--q-mid)}
 .passageLocator button,.passageBottom>*{font:480 .93rem/1.43 var(--q-serif);min-height:44px;color:var(--cfInk);text-align:left}
 .passageBottom{margin-top:.85rem;border-top:var(--q-fine);flex-wrap:wrap}
 .passageLocator button{flex:none;color:var(--cfMuted)}
+.passageLocator .passageRecipe{display:flex;align-items:center;flex:0 1 auto;min-width:0;gap:.32em;color:var(--q-tint);overflow-wrap:anywhere}
+.passageLocator .passageRecipe .icon{transform:rotate(-90deg)}
+.passageLocator .passageRecipe:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.26em}
 .passageLocator .icon,.passageBottom .icon,.nextTaste .icon,.examplePage .icon{width:1em;height:1em;flex:none}
 .drinkSpread{display:grid;grid-template-columns:1.095fr 1fr;gap:0 clamp(1.3rem,3.55vw,3.65rem);padding:1.6rem 0 .5rem}
 .drinkScreen,.inThisGlass{min-width:0}
@@ -11153,6 +11387,7 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
 }
 @media(max-width:520px){
  .passageLocator{font-size:.875rem;gap:.65rem}
+ .passageLocator>span>span{max-width:min(25vw,7.5em);text-wrap:balance}
  .passageLocator i{width:.95rem;margin:0 .22em}
  .passageLocator button,.passageBottom>*{font-size:.88rem;gap:.36rem}
  .passageBottom{gap:0 .55rem}
@@ -11343,9 +11578,10 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
 #main .boBook .boEditions>summary{color:var(--bo-ink);font-size:1rem;letter-spacing:0;min-height:54px;justify-content:space-between}
 #main .boBook .boEditions>summary::after{font-size:1.04rem;margin-left:0}
 #main .boBook .boEditions>summary>span{font:inherit;color:inherit;margin:0;letter-spacing:0;font-weight:520}
+#main .boBook .boEditions>summary>span small{color:var(--bo-muted);font:400 .82rem/1.45 var(--q-serif);margin-inline-end:.27rem}
 #main .boBook .boEditions>summary em{font:inherit;font-size:.9rem;font-style:normal;margin-left:auto;color:var(--bo-action);white-space:nowrap}
 #main .boBook .boControls{min-width:0}
-#main .boBook .boList>summary{font-size:.88rem;letter-spacing:.02em;min-height:42px}
+#main .boBook .boList>summary{font-size:.88rem;letter-spacing:.02em;min-height:44px}
 #main .boBook .boList>summary span{color:var(--bo-side);font-size:1rem}
 #main .boBook .boList>summary::after{content:"";display:inline-block;margin-left:.15rem;border:solid currentColor;border-width:0 1px 1px 0;width:.47rem;height:.47rem;transform:rotate(45deg) translateY(-2px)}
 #main .boBook .boList[open]>summary::after{content:"";transform:rotate(-135deg) translateY(-2px)}
@@ -11357,8 +11593,9 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
 #main .boBook .boSpread :is(th,td){text-transform:none;font:inherit;color:var(--bo-muted);padding:.63rem 0;text-align:right;letter-spacing:0;border:none;vertical-align:middle;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #main .boBook .boSpread th:first-child{width:43%;text-align:left}
 #main .boBook .boSpread thead th{color:var(--bo-action);vertical-align:bottom}
-#main .boBook .boSpread thead th:not(:first-child){font:500 1.53rem/1 var(--q-serif)}
+#main .boBook .boSpread thead th:not(:first-child){font:500 1.53rem/1 var(--q-serif);vertical-align:top}
 #main .boBook .boSpread thead th:last-child{color:var(--bo-side)}
+#main .boBook .boSpread thead .boRole{font:500 .82rem/1.36 var(--q-serif);letter-spacing:0;vertical-align:.13em}
 #main .boBook .boSpread thead small{display:block;font:400 .83rem/1.4 var(--q-serif);padding:.25rem 0 0 .5rem}
 #main .boBook .boSpread tbody tr{border-top:var(--bo-dot)}
 #main .boBook .boSpread tbody th{position:relative;padding-left:1rem}
@@ -11371,12 +11608,16 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
 #main .boBook .boSpread tfoot td{padding-left:.3rem}
 #main .boBook .boSpread .boKey,#main .boBook .boBy{display:block;font:400 .84rem/1.55 var(--q-serif);color:var(--bo-muted);margin:.38rem 0}
 #main .boBook .boReading{margin:1rem 0 0;color:var(--bo-ink);font:400 1rem/1.78 var(--q-serif);max-width:36em;text-wrap:pretty}
-#main .boBook .boNext{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 .86rem;padding-top:.65rem}
+#main .boBook .boNext{display:flex;justify-content:space-between;align-items:center;gap:.3rem 1rem;padding:.98rem 0 .26rem}
 #main .boBook .boNext a{font:500 .97rem/1.56 var(--q-serif);display:flex;gap:.46em;min-height:44px;padding:0;align-items:center;text-decoration:none;color:var(--bo-action)}
-#main .boBook .boNext a:last-child{font-size:.86rem;color:var(--bo-muted);text-decoration:underline;text-decoration-color:#74563769;text-underline-offset:.3em}
-#main .boBook .boNext a:hover{color:var(--bo-side)}
+#main .boBook .boNext .boCompare{flex:none;max-width:33%;font-size:.86rem;color:var(--bo-muted);text-decoration:underline;text-decoration-color:#74563769;text-underline-offset:.3em;text-align:right;text-wrap:balance}
+#main .boBook .boNext .boCompare:is(:hover,:focus-visible){color:var(--bo-side)}
+#main .boBook .boNext .boTake{min-width:0;border-radius:2px;letter-spacing:.01em;padding:.55rem 1rem;line-height:1.42;color:#fff9e8;background:var(--bo-action);text-wrap:pretty}
+#main .boBook .boNext .boTake .icon{flex:none;width:1.1em;height:1.1em}
+#main .boBook .boNext .boTake:is(:hover,:focus-visible){background:#0e3e34}
 #main .boBook .boFold>summary{min-height:75px;font-size:clamp(1.11rem,1.68vw,1.47rem);font-weight:480;color:var(--bo-ink);padding:.95rem 0;gap:1rem}
 #main .boBook .boFold>summary:before{content:none}
+#main .boBook .boFold>summary>span{margin:0;font:inherit;letter-spacing:inherit;color:inherit}
 #main .boBook .boFold>summary small{color:var(--bo-action);font:400 .87rem/1.4 var(--q-serif);white-space:nowrap;margin-left:auto}
 #main .boBook .boFold>summary:has(small)::after{margin-left:0}
 #main .boBook .boFold[open]>summary{color:var(--bo-action)}
@@ -11401,6 +11642,15 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
  #main .boBook .walkSteps a,#main .boBook .walkOrigin,#main .boBook .walkChoose{color:var(--bo-muted);font-weight:400}
  #main .boBook .walkNav .walkCount,#main .boBook .walkNav .walkThread{visibility:hidden}
  #main .boBook .walkSteps a:is(:focus-visible,:hover),#main .boBook .walkChoose:is(:focus-visible,:hover){color:var(--bo-action)}
+ #main .boBook .walkEnds:not(:empty){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:stretch;gap:clamp(.75rem,3vw,2.2rem);padding-top:1.15rem;margin-top:1rem;border-top:var(--bo-rule)}
+ #main .boBook .walkEnds a{width:100%;gap:.6rem;text-decoration:none;line-height:1.37;letter-spacing:0}
+ #main .boBook .walkEnds a:only-child{grid-column:1/-1}
+ #main .boBook .walkEnds .icon{flex:none;width:1.02rem}
+ #main .boBook .walkEnds .boTurn{display:block;font:400 .83rem/1.4 var(--q-serif);margin-bottom:.19rem;color:var(--bo-muted)}
+ #main .boBook .walkEnds .walkBack{color:var(--bo-muted);font:400 1rem/1.4 var(--q-serif)}
+ #main .boBook .walkEnds .walkForward{font:500 clamp(1.18rem,2vw,1.62rem)/1.34 var(--q-serif);color:var(--bo-action)}
+ #main .boBook .walkEnds .boTurnGlass{width:clamp(3.7rem,6vw,5.6rem);height:auto;flex:none}
+ #main .boBook .walkEnds a:is(:focus-visible,:hover){color:var(--bo-side)}
  #main .boBook .recipeTitle{position:relative;margin-top:0;min-width:0}
  #main .boBook .recipeTitle .name{margin:.13rem 0 .37rem;max-width:100%;font-family:var(--q-serif);font-size:clamp(2.65rem,4.82vw,4.55rem);line-height:1.15;letter-spacing:-.038em;font-weight:480;text-wrap:balance;overflow-wrap:anywhere;color:var(--bo-ink)}
  #main .boBook .recipeTitle .name.long{font-size:clamp(2rem,3.68vw,3.5rem)}
@@ -11420,6 +11670,12 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
  #main .boBook .reading .formula .specHead{gap:.35rem 1rem;padding:.82rem 0 .66rem}
  #main .boBook .reading .formula .specHead .pEntry{display:inline-flex;align-items:center;justify-content:center;gap:.53rem;min-height:43px;background:var(--bo-action);border:0;color:#fff9e8;padding:.42rem 1.15rem;font:500 1rem/1.37 var(--q-serif);letter-spacing:.025em;border-radius:2px}
  #main .boBook .reading .formula .specHead .pEntry:is(:focus-visible,:hover){background:#0e3e34}
+ /* In a comparison the only filled action changes the edition. The
+    working list below still belongs to A, including its ticket. */
+ #main .boBook .reading .formula .boEditions[open]+.specHead .pEntry{background:none;color:var(--bo-action);font-size:.98rem;min-width:0;max-width:100%;padding:.4rem 0;text-align:left;white-space:normal;letter-spacing:.005em;overflow-wrap:anywhere;justify-content:flex-start}
+ #main .boBook .reading .formula .boEditions[open]+.specHead .pEntry:is(:hover,:focus-visible){color:var(--bo-side)}
+ #main .boBook .boEditions[open]+.specHead .pMain{display:none}
+ #main .boBook .boEditions[open]+.specHead .pKeep{display:inline;text-decoration:underline;text-decoration-color:#17534677;text-underline-offset:.33em}
  #main .boBook .reading .formula .specHead:has(.pEntry) h2{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
  #main .boBook .reading .formula .specHead .pGlyph{display:none}
  #main .boBook .reading .formula .specHead .pEntry:after{content:'→';font:400 1.08rem/1 Georgia}
@@ -11434,6 +11690,9 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
  #main .boBook .boActions .specActions svg{display:none}
  #main .boBook .boActions .specActions button{padding:0;border:none;background:none}
  #main .boBook .boNotes:empty{margin-top:0}
+ #main .boBook .boNotes>.boFold:first-child>summary{font-size:clamp(1.26rem,2.12vw,1.8rem);line-height:1.45;color:var(--bo-action);padding-block:1.24rem;min-height:5rem}
+ #main .boBook .boNotes>.boFold+.boFold>summary{font-size:clamp(1.02rem,1.48vw,1.24rem);min-height:3.8rem}
+ #main .boBook .boNotes>.boFold>summary:is(:hover,:focus-visible){color:var(--bo-side)}
  #main .boBook>.bo-archive>summary{font-size:1rem;color:var(--bo-muted)}
 }
 @media screen and (max-width:760px){
@@ -11456,6 +11715,8 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
  #main .boBook .boActions :is(a,button){font-size:.87rem}
  #main .boBook .boFold>summary{gap:.62rem;min-height:62px;font-size:1.08rem;line-height:1.62}
  #main .boBook .boFold>summary small{font-size:.81rem}
+ #main .boBook .boNotes>.boFold:first-child>summary{font-size:1.21rem;min-height:4.5rem;padding-block:.98rem}
+ #main .boBook .boNotes>.boFold+.boFold>summary{font-size:1.01rem;min-height:3.6rem}
  #main .boBook .boEditions>summary{font-size:.95rem;min-height:48px}
  #main .boBook .boEditions>summary em{font-size:.85rem}
  #main .boBook .boSpread table{font-size:.91rem}
@@ -11465,6 +11726,18 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
  #main .boBook .boBranch{gap:.78rem}
  #main .boBook .boBranch strong{font-size:1.04rem}
  #main .boBook .boBranch>span span{font-size:.95rem}
+ #main .boBook .walkEnds a{gap:.36rem}
+ #main .boBook .walkEnds .boTurnGlass{width:clamp(2.6rem,12vw,3.65rem)}
+ #main .boBook .walkEnds .walkForward{font-size:1.09rem}
+ #main .boBook .walkEnds .walkBack{font-size:.95rem}
+}
+@media screen and (max-width:760px) and (min-height:480px){
+ /* Keep the edition names in sight when a long comparison spans two screens. */
+ #main .boBook .boSpread table:has(tbody tr:nth-child(7)) thead{position:sticky;top:0;z-index:1;background:var(--paper);box-shadow:0 1px #67451c42}
+}
+@media screen and (max-width:760px) and (max-height:740px){
+ #main .boBook #serving{max-width:clamp(13rem,30vh,15rem)}
+ #main .boBook .reading.illustrated{gap:.4rem}
 }
 @media screen and (max-width:359px){
  #main .boBook .boActions :is(.saveBar,.specActions){gap:0 .65rem}
@@ -11568,6 +11841,57 @@ html[data-face=original]:lang(zh) #main .mkBook :is(h1,h2){letter-spacing:.038em
  #main .boBook .boNotes{margin-top:1.3rem}
 }
 
+
+/* A single illustrated question. Other reading stays in the margin. */
+@media screen{
+ #main .boBook .boNotes{margin-top:1.3rem}
+ #main .boBook .boNotes .boTrail,
+ #main .boBook .boNotes>.bo-screen:first-child>summary{
+  display:flex;align-items:center;gap:clamp(.77rem,2vw,1.9rem);
+  padding:1.45rem 0;text-decoration:none;color:var(--bo-ink);
+  font:500 clamp(1.32rem,2.1vw,1.88rem)/1.46 var(--q-serif)
+ }
+ #main .boBook .boTrail{border-top:var(--bo-rule)}
+ #main .boBook .boNotes .cvInk{display:block;flex:none;width:clamp(4rem,8.2vw,6.8rem);height:auto}
+ #main .boBook .boNotes .boPrompt{display:block;min-width:0;flex:1;text-wrap:balance;letter-spacing:.012em}
+ #main .boBook .boNotes .boPrompt small{display:block;max-width:none;white-space:normal;color:#93482c;margin:0 0 .33rem;font:400 .91rem/1.25 var(--q-serif);letter-spacing:.04em}
+ #main .boBook .boNotes .boTrail .icon{width:1.27rem;height:1.27rem;flex:none;color:var(--bo-action)}
+ #main .boBook .boNotes .boTrail+.boFold>summary{font-size:clamp(1.02rem,1.48vw,1.24rem);min-height:3.8rem}
+ #main .boBook .boNotes .boTrail:is(:hover,:focus-visible),#main .boBook .boNotes>.bo-screen:first-child>summary:is(:hover,:focus-visible){color:var(--bo-action)}
+ #main .boBook .boNotes .boTrail:focus-visible{outline:2px solid var(--bo-action);outline-offset:1px}
+ #main .boBook .boNotes>.bo-screen:first-child>summary:after{font-size:1.21rem}
+ #main .boBook .bo-screen{scroll-margin-top:1.04rem}
+}
+@media screen and (max-width:620px){
+ #main .boBook .boNotes{margin-top:.88rem}
+ #main .boBook .boNotes .boTrail,
+ #main .boBook .boNotes>.bo-screen:first-child>summary{padding:1.07rem 0;gap:.64rem;font-size:clamp(1.04rem,4.35vw,1.42rem)}
+ #main .boBook .boNotes .cvInk{width:clamp(3rem,14vw,4.2rem)}
+ #main .boBook .boNotes .boPrompt small{font-size:.82rem}
+ #main .boBook .boNotes .boTrail+.boFold>summary{font-size:1.01rem;min-height:3.6rem}
+}
+@media screen and (min-width:921px){
+ /* The open summary already carries the full question above this spread. */
+ #main .boBook .bo-screen .inThisGlass #tasteQuestion{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
+ #main .boBook .bo-screen .inThisGlass>p{margin-top:0}
+}
+@media print{.boTrail,.boPrompt small,.bo-screen .cvInk{display:none}}
+
+/* A margin note on the recipe page. Inherit the same fold as its neighbours. */
+#main .boBook .orLeaf .orCopy{max-width:42rem;min-width:0;font:400 1.04rem/1.8 var(--q-serif);color:var(--bo-ink);overflow-wrap:break-word;text-wrap:pretty}
+#main .boBook .orLeaf .orCopy p{margin:0;padding:0;max-width:none;font:inherit;letter-spacing:normal;color:inherit}
+#main .boBook .orLeaf .orCopy .orTry{margin-top:.8em}
+#main .boBook .orLeaf :is(.orTry,.orSources)>span{font:500 .88rem/1.45 var(--q-serif);letter-spacing:.05em;color:var(--bo-action);margin-right:.85em;white-space:nowrap}
+#main .boBook .orLeaf .orSources{border-top:var(--bo-rule);display:flex;align-items:flex-start;margin-top:1rem;padding-top:.42rem}
+#main .boBook .orLeaf .orSources>span{line-height:1.35rem;padding-top:.65rem;color:var(--bo-muted)}
+#main .boBook .orLeaf .orSources>div{min-width:0;display:flex;column-gap:1.15rem;flex-wrap:wrap}
+#main .boBook .orLeaf .orSources a{min-height:2.7rem;box-sizing:border-box;display:block;max-width:100%;font:400 .92rem/1.35rem var(--q-serif);overflow-wrap:anywhere;padding:.65rem 0;letter-spacing:normal;color:var(--bo-action);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:currentColor;border:0}
+#main .boBook .orLeaf .orSources a svg{display:inline;width:.85em;height:.85em;margin-inline-start:.28em;vertical-align:baseline}
+#main .boBook .orLeaf .orSources a:is(:hover,:focus-visible){color:var(--bo-side)}
+@media(max-width:600px){
+ #main .boBook .orLeaf .orCopy{font-size:1rem;line-height:1.73}
+ #main .boBook .orLeaf .orSources>div{flex-direction:column;align-items:flex-start}
+}
 
 /* Recipe studies. Set the questions in type. Keep the arithmetic in the margin. */
 .tbBook{width:min(100%,66rem);margin:0 auto;font:400 1.08rem/1.74 var(--q-serif);color:var(--q-text);--tb-rule:#9c80575c}
@@ -12246,10 +12570,11 @@ html[data-face] #main .tbBook>header>h1{font:500 clamp(2.18rem,4vw,3.55rem)/1.23
  #main .maWatching .maSheet{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:1.5rem;align-items:center}
  #main .maWatching .maSheet .reelMount{width:100%;margin:0;min-height:auto}
  #main .maWatching .maSheet .maLeaf{grid-column:2}
+ #main .maWatching .maSheet .reelVertical~.maLeaf{grid-row:1}
  #main .maWatching .maSheet .cfMoment,#main .maWatching .maSheet figcaption{grid-column:1/-1}
 }
 @media print{#main .maSheet .maRun,#main .maSheet figcaption{display:none}#main .maLeaf{break-inside:avoid}}
-/* Ueno’s pair of Highball studies can be read with the remote player closed. */
+/* The whole study can be read with the remote player closed. */
 #main .maSheet[data-draw-first] .maMove{padding:0 .94rem;background:var(--q-tint);color:#fff6df;border-radius:2px}
 #main .maSheet[data-draw-first] .maMove:is(:hover,:focus-visible,[aria-pressed=true]){background:#214538}
 #main .maSheet[data-draw-first] .maRun{margin-block:.4rem .85rem}
@@ -13253,10 +13578,12 @@ function toggleLanguage(){
  chinese=!chinese;
  try{const url=new URL(location.href);url.searchParams.set('lang',chinese?'zh':'en');history.replaceState(history.state,'',url)}catch{}
  const open=$$('main details').map(n=>n.open),y=window.scrollY;
+ const toolsOpen=$('#cvTray')?.hidden===false;
  const homeQuery=$('#indexQuery')?.value,previousSearch=huntState.home;
  const desks=$$('#main .deskKey').map(b=>[b.getAttribute('aria-controls'),b.getAttribute('aria-expanded')]);
  const changes=$('#changesOnly')?.checked,compare=$('#versus')?.value,pantry=$('#pantrySearch')?.value;
  render(true);
+ if(toolsOpen&&$('#cvTray')?.hidden)glassTools($('.cvTools'));
  if(homeQuery&&$('#indexQuery')){$('#indexQuery').value=homeQuery;filterHome(homeQuery,previousSearch)}
  $$('main details').forEach((n,i)=>n.open=!!open[i]);
  restoreDesk(desks);
@@ -14178,7 +14505,7 @@ function drinkPlate(index,small=false,yuzu=false){
  </g><g class="plateGlass">${index===0?rocks():stem()}</g>${sideArt}${yuzu?lemonPrint():''}</svg>`;
 }
 
-// Keep the six illustrated drinks in the printed index.
+// Keep the five illustrated drinks in the printed index.
 const homeViewLabel=()=>platesOpen?bi('List view','列表视图'):bi('Illustrated view','插画视图');
 function homeView(){
  const icon=platesOpen?'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12':sightGroups[0][3];
@@ -14197,28 +14524,37 @@ function filterHome(value,previous){
  huntSet('home',query,previous);
 }
 function moreReading(){
- return `<div class="indexChoices" translate="no">
+ return `<div class="indexChoices" id="cvTray" translate="no" hidden>
  ${a('glasses',bi('<b>Cocktails </b>by sight','看杯识酒')+ic('up'),'allPrints')}
  ${clinkButton()}
  ${btn('switchIndex',homeView(),'indexView','aria-controls="sixClassics" title="'+homeViewLabel()+'" aria-label="'+homeViewLabel()+'"')}</div>
- <details class="cvFurther"><summary><span>${bi('Further reading','再翻几页')}</span><small>${bi('Pairings, films & more','风味搭配、影像与专栏')}</small></summary>
- ${afInvite()}
- ${roomInvite()}
- <section class="sipSpread" aria-label="${bi('Illustrated essays','插画专栏')}">${reelHome()}${sipHome()}</section>
- <section id="voyCover" class="voyCover" aria-label="${trailTitle()}" translate="no">${trailCover()}</section>
- ${postHome()}
- <nav class="quickBrowse" aria-label="${bi('Explore the atlas','浏览图谱')}">
- ${a('drinks',(chinese?'所有酒款':'All drinks')+' <span>'+boundDrinks(allDrinks).length+'</span>'+ic('next'))}
- ${a('stars',`<b>★</b> Difford’s ${chinese?'五星精选':'Five stars &amp; up'} <span>${starRefs.length}</span>`+ic('next'))}
- ${a('creators',(chinese?'博主特调':'Creator recipes')+' <span>'+creatorCards.length+'</span>'+ic('next'))}
- ${a('finder',(chinese?'高级筛选':'Advanced filters')+ic('filter'))}
- ${a('techniques',bi('Techniques','调和手法')+ic('next'))}
- ${a('pairings',bi('Flavor pairings','风味搭配')+ic('next'))}
- ${a('ice-lab',labTitle()+ic('next'),'entryBench')}
- ${a('bars/places',bi('Bar map','酒吧地图')+' <span>'+barBook.length+'</span>'+ic('next'))}
- ${a('prep',pnTitle()+ic('next'))}</nav></details>`;
+ ${openQuestions()}`;
 }
 
+// Each question opens a single illustrated example, then a small pair of
+// relevant destinations. The complete index stays in the martini menu.
+function openQuestions(){
+ const notes=bi('More to explore','再翻几页');
+ const more=(url,label,cl='')=>a(url,label+ic('next'),cl);
+ const plate=(tag,title,inside,links)=>`<details class="cvChapter" name="cvChapters">
+ <summary><small>${tag}</small><span>${title}</span></summary>
+ <div class="cvInside">${inside}<nav class="quickBrowse" aria-label="${tag}">${links.join('')}</nav></div>
+ </details>`;
+ const picture=(name,art)=>`<section class="sipSpread" aria-label="${name}">${art}</section>`;
+ return `<section class="cvFurther" translate="no" aria-label="${notes}"><h2>${notes}</h2>
+ ${plate(bi('Pairings','搭配'),bi('What goes with white chocolate?','白巧克力能配什么？'),
+  afInvite(),[more('pairings',bi('Ingredient pairings','按食材找搭配')),more('affinities',afTitle())])}
+ ${plate(bi('Technique','手法'),bi('Juice the lemon or twist the peel?','柠檬该挤汁，还是拧皮？'),
+  picture(reelLabel(),reelHome()),[more('techniques',bi('Watch the technique','看调酒师示范')),more('prep',pnTitle())])}
+ ${plate(bi('Tasting','品尝'),bi('How much of an apple do you smell?','捏住鼻子，还尝得出苹果吗？'),
+  picture(sipLabel(),sipHome()),[more('taste-lab',bi('Change one ingredient','试着改一处')),more('ice-lab',labTitle(),'entryBench')])}
+ ${plate(bi('Recipes','选酒'),bi('If I like this one, what else might I like?','喜欢这杯，还能试试哪杯？'),
+  `<section id="voyCover" class="voyCover" aria-label="${trailTitle()}">${trailCover()}</section>${roomInvite()}`,
+  [more('stars',bi('Difford’s favorites','迪福德五星精选')),more('finder',bi('Filter by ingredient','按条件找酒'))])}
+ ${plate(bi('Bars','酒吧'),bi('What would I order here?','第一次去，点哪杯？'),
+  postHome(),[more('bars/places',bi('Find a bar','找一家酒吧')),more('creators',bi('Creator recipes','博主特调'))])}
+ </section>`
+}
 
 // One set of index cards for the front page and the search drawer.
 // Use token boundaries for short spirit names. In particular, "gin" is not "ginger".
@@ -14541,6 +14877,7 @@ function leavePlace(el,event){
   opened:[...main.querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[])};
  if(/^[RC]\d{3}$/.test(id))value.diagram=diagramMark();
  if(drinkNow)value.pickedVersion=boundSelected();
+ if(el.closest('#cvTray'))value.tools=true;
  if(id==='amaro'&&$('#versus'))value.bottle=$('#versus').value;
  if(id==='cinema'&&key==='recipes')value.watchQuery=$('#watchQuery')?.value||'';
  if(id==='explore'){value.flavors=limit;value.tonePage=tpAxis}
@@ -14593,6 +14930,7 @@ function restoreDesk(folds){
 function resumePlace(p){
  if(!p)return;
  if(p.diagram)restoreDiagram(p.diagram);
+ if(p.tools&&$('#cvTray')?.hidden)glassTools($('.cvTools'));
  if(p.pickedVersion)boundRestore(p.pickedVersion);
  if(p.bottle&&$('#versus')){$('#versus').value=p.bottle;comparison()}
  const main=$('#main'),details=[...main.querySelectorAll('details')];
@@ -15164,15 +15502,27 @@ function pourEtching(m,check=false){
 }
 
 const measureMark=()=>'<svg class="pGlyph" aria-hidden="true" viewBox="0 0 28 28" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h16l-5.5 11h-5z" fill="#e6b055"/><path d="M8.5 16 4 24h14l-4.5-8M4 8h11m-9 3h6M20 13l3-5 2 5q1 4-2 4t-3-4Z" fill="none"/></svg>';
+function pourEdition(d){
+ const stack=typeof boundVersions==='function'?boundVersions(d):[];
+ return stack.length>1?boundEditionName(d,stack):''
+}
 function pourEntry(d,trial=false){
  if(!pourOK(d))return '';
- return btn('openMeasure',measureMark()+(trial?bi('Make trial','按试调做'):bi('Make this','调这杯')),'pEntry','translate="no" aria-haspopup="dialog"');
+ const tag=!trial&&pourEdition(d);
+ let label=trial?bi('Make trial','按试调做'):bi('Make this','调这杯');
+ // Opening the comparison never changes the working recipe. Only a switch
+ // to the other URL can change the edition used by this button.
+ if(tag)label=`<span class="pMain">${label}</span><span class="pKeep">${bi('Make A','按 A 调')} · ${e(tag)}</span>`;
+ return btn('openMeasure',measureMark()+label,'pEntry','translate="no" aria-haspopup="dialog"');
 }
 function pourSpec(d){
  if(d.unmeasured)return '<ul class="rows recordedOnly">'+d.items.map(row=>'<li>'+ingredientButton(row)+'</li>').join('')+'</ul>';
  if(!pourOK(d))return spec(d.items);
  const lines=doses({kind:"drink",d});
- return `<dl class="rows">${d.items.map((row,i)=>`<div data-spec-row="${i}"><dt>${ingredientButton(row)}</dt><dd>${btn('readMeasure',e(measure(row[1])),'pAmount',`data-index="${i}" title="${bi('See proportions','在杯中看比例')}" aria-label="${e(doseName(lines[i])+' · '+measure(chinese?zh(row[1]):row[1])+' · '+bi('See proportions','看比例'))}"`)}</dd></div>`).join('')}</dl>`;
+ const notes=d.items.some(([k,,b])=>byIngredient.has(b||k)||byIngredient.has(k));
+ const prompt=notes?bi('New to an ingredient? Tap its name for notes, or the amount for ratios.','有不认识的原料？点名字查，点用量看比例。'):bi('How much goes into the glass? Tap an amount to see the ratios.','每种原料占几成？点用量看比例。');
+ const hint=lines.some(pourFixed)?`<p class="pHint" translate="no">${measureMark()}${prompt}</p>`:'';
+ return `<dl class="rows">${d.items.map((row,i)=>`<div data-spec-row="${i}"><dt>${ingredientButton(row)}</dt><dd>${btn('readMeasure',e(measure(row[1])),'pAmount',`data-index="${i}" title="${bi('See proportions','在杯中看比例')}" aria-label="${e(doseName(lines[i])+' · '+measure(chinese?zh(row[1]):row[1])+' · '+bi('See proportions','看比例'))}"`)}</dd></div>`).join('')}</dl>${hint}`;
 }
 const pTrial=r=>r.fixed&&r.base!==r.n;
 function pourDeck(m){
@@ -15300,7 +15650,17 @@ function makePour(button){
  // The one in the tracing sheet carries the pencilled edits into a separate ticket.
  const adjusted=!!button.closest('#insidePour')&&m.changed;
  const items=adjusted?m.d.items.map((row,i)=>pTrial(m.rows[i])?[row[0],m.rows[i].n+' ml',row[2]]:row):null;
- openMise(m.d,items)
+ openMise(m.d,items);
+ const edition=pourEdition(m.d),title=edition&&document.querySelector('#mise[open] #miseTitle');
+ if(title){
+  title.textContent=boundLabel(m.d);
+  if(!document.querySelector('#mise .miseCode')?.textContent.includes(edition)){
+   const name=document.createElement('small');
+   name.className='pTicketEdition';
+   name.textContent=edition;
+   title.append(name)
+  }
+ }
 }
 const pourActions={
  readMeasure:b=>pourShow(+b.dataset.index),openMeasure:makePour,
@@ -15583,7 +15943,7 @@ document.addEventListener('keydown',ev=>{
 });
 
 
-// The fifteen pairings on the front sheet have a short comparative exercise.
+// The original six plates have fifteen individually written comparisons.
 // Tie every reading to the specific printed pair, not to other editions.
 const doubleReadings={
  'R043-R127':['Taste the peel, then the juice. Negroni carries orange in the garnish and in Campari. Daiquiri presses lime right into the drink. Where does each one linger?','先找橙皮，再找果汁。尼格罗尼的橙来自杯口的皮油和金巴利，得其利则把青柠汁直接摇进酒里。两种柑橘香，各停在哪里？'],
@@ -15602,7 +15962,37 @@ const doubleReadings={
  'R050-R226':['Both pair lemon with a sweet ingredient. Leave the sugar rim alone for the first sip of Sidecar, then compare Cointreau with the honey in Bee’s Knees.','两杯都让柠檬配一份甜。先从边车没沾糖的那一侧尝，和蜂之膝里的蜂蜜比一比，再换到糖边。'],
  'R050-R085':['Listen for warmth in two places. Rye and bitters bring it to the finish of Manhattan. In Bee’s Knees, start by looking for the floral warmth of honey.','暖意出现的位置不同。曼哈顿在尾段留下黑麦和苦精的辛香，蜂之膝则可以从蜂蜜的花香开始找。']
 };
-const clinkReading=ctx=>doubleReadings[ctx.keys.slice().sort().join('-')];
+// A prompt for each pairing of the five columns. Only apply it to the
+// exact two editions on the daily spread, including preferred IBA prints.
+const dailyExercises={
+ '01':['Try the sparkling drink first. Put it down, wait for the bubbles to subside on your tongue and sip the stirred drink. Do you feel the same prickle? What might account for it this time?',
+ '先尝有气泡的那杯。等舌尖的刺感消了，再抿一口搅拌的那杯。如果也有点刺，这回可能是什么在起作用？'],
+ '02':['Compare the tingle of bubbles with the pull of citrus. After each sip, wait a moment. Which one still makes your mouth water?',
+ '一杯有气，一杯有鲜榨柑橘汁。每喝一小口就停几秒，试着把舌尖的刺感和两颊的生津分开。哪种感觉留得更久？'],
+ '03':['Smell both glasses before tasting. Take a second pass after the fizz has softened. Is the glass that smelled stronger at first still the one you notice?',
+ '先闻两杯，再尝。等气泡弱一点，重新闻一遍。刚才香气更明显的那杯，现在还那么突出吗？'],
+ '04':['Pay attention to the first second of each sip. Once the bubbles break, does the sparkling drink still feel lighter than its neighbour?',
+ '先比刚入口的那一秒。等气泡在嘴里散掉，再比一次，带气的那杯喝着还更轻吗？'],
+ '12':['Try a drop of each on a spoon. Look for sweetness as you swallow. Does the fresh citrus change how long it lasts?',
+ '各取一小勺，用舌尖找甜味。再等几秒，放了鲜榨果汁的那杯，甜味消失得更快吗？'],
+ '13':['First look for the base spirit in each glass. Take another sip and follow the last aroma you notice. Which glass leaves you with a clearer impression of the spirit?',
+ '先在两杯酒里各找一找基酒。再抿一口，等到嘴里只剩最后一点香气，哪一杯还能认出刚才的基酒？'],
+ '14':['Tip each glass just far enough to wet your lips. Which feels fuller? Now compare the warmth after swallowing. Do the two answers match?',
+ '让酒刚好沾到嘴唇。哪杯感觉更厚？咽下一小口，再比一比哪杯更暖。两次选的是同一杯吗？'],
+ '23':['Find the fruit in each glass with your nose. Taste them in reverse order. Is the one that smells most like fresh fruit also the one that tastes sharper?',
+ '先闻两杯，找找新鲜水果的气味。倒过来换个顺序尝，闻着果香更鲜明的那杯，入口也更酸吗？'],
+ '24':['Compare the first impression of sweetness with the finish. Does one seem richer on the tongue even if the other tastes sweeter?',
+ '先比哪杯更甜。再小口尝一次，这次只留意酒液滑过舌头的感觉。喝起来更厚的，是刚才更甜的那杯吗？'],
+ '34':['Smell the drinks a little way above the rim. Then take a sip and breathe out gently through your nose. Which aroma only became obvious after you tasted it?',
+ '离杯口稍远一点，闻闻两杯。各抿一口，从鼻子里慢慢呼气。有没有一种香气，刚才没闻出来，喝下去才认得？']
+};
+function clinkReading(ctx){
+ const old=doubleReadings[ctx.keys.slice().sort().join('-')];
+ if(old)return old;
+ const pair=ctx.keys.map(key=>dailyBook.card(key.split('-')[0]));
+ if(!pair.every((d,i)=>d?.pair===ctx.keys[i]))return;
+ return dailyExercises[pair.map(d=>d.slot).sort().join('')]
+}
 function commonFlavors(ctx){
  const [left,right]=ctx.drinks;
  if(Array.isArray(left.tags)||Array.isArray(right.tags))return [];
@@ -16478,13 +16868,13 @@ function reelControls(d,f,inset=false){
 }
 function reelFilm(f,v){
  const d=reelLibrary[f.film],n=two(v.films.indexOf(f)+1),l=reelLang,start=f.cuts[0][0],end=f.cuts[0][1];
- const study=f.film==='high'?(f.slug==='second'?'twist':'soda'):f.slug==='oil'?'zest':'';
- const sequence=study?maPlayer(study,{d,f},reelControl(d,f,'full',bi('Full film','播放全片')+` <small>${reelTime(d.length)}</small>`,'reelFull')):'';
- const poster=`${filmDrawing(f.slug)}<span class="reelPlay"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M19 13l18 12-18 12Z" fill="currentColor"/></svg><span>${bi('Play '+(end-start)+' sec','看这 '+(end-start)+' 秒')}</span></span>`;
+ const study=({juice:'white',oil:'zest',second:'twist',peel:'jam',syrup:'limes',ginger:'smoke',soda:'soda'})[f.slug];
+ const sequence=study?maPlayer(study,{d,f},reelControl(d,f,'full',bi('Full film','播放全片')+` <small>${reelTime(d.length)}</small>`,'reelFull'),start):'';
+ const poster=study?'':`${filmDrawing(f.slug)}<span class="reelPlay"><svg viewBox="0 0 50 50" fill="none" aria-hidden="true"><path d="M19 13l18 12-18 12Z" fill="currentColor"/></svg><span>${bi('Play '+(end-start)+' sec','看这 '+(end-start)+' 秒')}</span></span>`;
  return `<section class="reelScene" data-scene="${f.slug}" data-volume="${v.key}" tabindex="-1" aria-labelledby="reelScene${n}">
   <header><span>${n}</span><div><h2 id="reelScene${n}" aria-level="1">${measure(l(f.action))}</h2><div class="reelCredit">${chinese?d.name+' <i>/</i> ':''}${l(d.who)}</div></div></header>
   <figure>
-   ${sequence?sequence+`<small class="cfCredit">${e(d.by)}</small>`:`<div class="reelMount${d.portrait?' reelVertical':''}">${reelControl(d,f,0,poster,'reelStart')}</div>
+   ${sequence?sequence+(d.by===l(d.who)?'':`<small class="cfCredit">${e(d.by)}</small>`):`<div class="reelMount${d.portrait?' reelVertical':''}">${reelControl(d,f,0,poster,'reelStart')}</div>
    ${reelControls(d,f)}`}
   </figure>
   ${study?maBasis(study):v.key==='ice'?maLeaf(({hard:'uyeda',mori:'mori'})[f.film],true):''}
@@ -16595,6 +16985,7 @@ const reelActions={
   silenceForFilm();
   if(!/^https?:$/.test(location.protocol)){
    maSync(w,b.dataset.cut);maSync(w,null);
+   if(!full&&w.querySelector('.maSheet'))maLink(w,d,s);
    window.open(reelUrl(d,s),'_blank','noopener,noreferrer');return;
   }
   $$('.reelMount iframe').forEach(player=>reelUnmount(player.closest('.reelScene,.barFilm')));
@@ -17428,7 +17819,7 @@ const tastingPages=[
   ["R305","Loosen the raspberry jam before the egg white goes in. Seeds in the sieve are fine. A spoonful of jelly left behind costs you sweetness.","先把覆盆子酱搅散，再加蛋白。滤网上留籽很正常，留下整块果酱才会影响甜度。"],
   ["R345","Dissolve the honey as well. Taste a drop before adding the smoky tea so you can tell peel bitterness from tea’s dry grip.","朗姆里还要化开蜂蜜。先尝一滴混合液，再加烟熏红茶，容易分出橙皮苦和茶涩。"]],
  ["R020","smoke","same",
-  ["What if the smoky whisky goes into the shaker?","泥煤威士忌从一开始就放，会怎样？"],
+  ["Does stirring in the whisky soften the smoke?","搅匀以后，烟味还那么重吗？"],
   ["Shake the honey, ginger, lemon and blended whisky together and divide the drink. Float the same measure of peated whisky on one half as you stir into the other. A float can give you a noseful of smoke and a mouthful of ginger. Stirred through, the smoke may start more quietly and keep the honey company for longer.","把姜蜜、柠檬和调和威士忌一起摇好，分成两份。泥煤威士忌一份轻轻浮上去，另一份搅匀。前者常是鼻子先碰到烟，嘴里却有鲜姜的辣。后者第一下没那么冲，喝到后半杯，烟味仍跟着蜂蜜。想让人先闻到什么，决定了最后这一下怎么倒。"],
   ["R101","Taste the wine on top, then fold it through. Notice when the lemon’s acidity and the dry grip of the wine meet.","红酒浮在酸酒上，先尝葡萄的涩，再把两层搅匀。留意柠檬的酸和红酒的涩在哪一口遇到。"],
   ["R022","Reserve a little of the measured mezcal for the surface. Can you smell the sweet agave under the orange peel as clearly?","从原量里留一点梅斯卡尔到最后，和全部搅匀的版本比。橙皮下方，还闻不闻得到龙舌兰的甜香？"]],
@@ -18112,7 +18503,7 @@ function openPassage(direct=false,fromPear=false){
   return
  }
  part.focus({preventScroll:true});
- part.scrollIntoView({block:'start',behavior:direct||noMotion()?'instant':'smooth'})
+ (fold||part).scrollIntoView({block:'start',behavior:direct||noMotion()?'instant':'smooth'})
 }
 function pairingName(id){
  const card=atKey(id),d=byId.get(id);
@@ -18159,8 +18550,10 @@ function tasteAndWatch(d){
  const extra=d.id==='R127'?diffordMeasures():['R037','R039','R085','R071','R020','R051','R118'].includes(d.id)?filmOnPaper(k):'';
  const more=counterClips[k]?a(counterPath(k),(watchEssays[k].topic?bi('Technique notes','手法笔记'):bi('Bar notes','酒吧笔记'))+ic('next'),'lessonFurther'):'';
  const title=passageTitle(myKey(d));
+ const back=bi('See measures for '+title,'看'+title+'的用量');
+ const cue=btn('measures','<span>'+e(title)+'</span>'+ic('next'),'passageRecipe',`aria-label="${e(back)}" title="${e(back)}"`);
  return `<section class="drinkLesson" id="drinkLesson" translate="no" tabindex="-1" aria-labelledby="tasteQuestion" data-reading="${k}" data-relation="${relation}">
- <div class="passageLocator"><span>${kind} <i></i> ${e(title)}</span>${btn('sharePassage',ic('share')+bi('Share notes','分享这页'),'sharePassage')}</div>
+ <div class="passageLocator"><span><span>${kind}</span><i></i>${cue}</span>${btn('sharePassage',ic('share')+bi('Share notes','分享这页'),'sharePassage')}</div>
  <div class="drinkSpread">
  <div class="drinkScreen">${source}${extra}</div>
  <div class="inThisGlass">
@@ -28049,7 +28442,7 @@ function folioSource(el,link){
  const place=origin?.page===page?origin:null;
  const from=(label,rows)=>({label,rows,path:page,place});
  if(el.closest('.menuIndex'))return {rows:printedMenu.map(k=>folioCards.get(k)),path:'journal',label:['On the menu','手记酒单']};
- if(el.closest('#sixClassics'))return from(['Home','首页'],featured.map(([k])=>folioCards.get(k)));
+ if(el.closest('#sixClassics,#cvFoot'))return from(['Today’s five','今日五杯'],featured.map(([k])=>folioCards.get(k)));
  if(id==='room')return from(['No ice','常温酒谱'],folioStudy());
  if(id==='season'&&el.closest('.mkRecipes')){
   const [,group,key]=page.split('/'),x=marketMap.get(key);
@@ -28091,7 +28484,7 @@ function folioFollow(el,ev){
   if(walkCurrent?.path===link)walkReturn=walkCurrent;
   return;
  }
- const d=folioCard(link);
+ const d=folioCard(el.closest('#cvFoot')?link.replace(/\/watch$/,''):link);
  if(!d)return;
  let deck;
  if(el.closest('.walkHits'))deck=walkPanel?.pick;
@@ -28121,8 +28514,11 @@ function walkAdjacent(d,deck,bottom){
  const {rows}=deck,n=rows.length,i=rows.findIndex(x=>x.id===d.id);
  if(n<=1)return '';
  return [rows[(i+n-1)%n],rows[(i+1)%n]].map((item,j)=>{
+  if(bottom&&n===2&&!j)return ''; // Both directions would lead to the same drink.
   const title=e(deck.path==='drinks'?boundLabel(item):folioName(item)),arrow=ic(j?'next':'prev'),label=j?bi('Next drink','下一杯'):bi('Previous drink','上一杯');
-  return a(folioPath(item),(j?'':arrow)+'<span>'+title+'</span>'+(j?arrow:''),j?'walkForward':'walkBack',
+  const turn=bottom?'<small class="boTurn">'+label+'</small>':'';
+  const sketch=bottom&&j?glassPrint(item,'boTurnGlass'):'';
+  return a(folioPath(item),(j?'':arrow)+'<span>'+turn+title+'</span>'+sketch+(j?arrow:''),j?'walkForward':'walkBack',
    'rel="'+(j?'next':'prev')+'" aria-label="'+label+' · '+title+'" title="'+label+' · '+title+'"');
  }).join('')
 }
@@ -30960,11 +31356,11 @@ function boundPreferred(d,stack){
 }
 const boundComparisons={
  'R043/gin':[
-  'Both start at 90 ml. Here gin takes the place of 7.5 ml each of Campari and vermouth. Smell for juniper on the first sip. The way bitter orange lingers is a separate question.',
-  '两杯调和前都是 90 ml。金酒多了 15 ml，金巴利和甜味美思各少了 7.5 ml。试试第一口能不能更早闻到杜松子，咽下后再比苦橙味留了多久。'],
+  'Both start at 90 ml. The gin-led version trades 7.5 ml each of Campari and vermouth for 15 ml more gin. Does the juniper reach you sooner? See how long the bitter orange lasts.',
+  '两杯加冰前都是 90 ml。金酒加重的那杯，金巴利和甜味美思各减了 7.5 ml，腾出 15 ml 给金酒。第一口能不能更早闻到杜松子？咽下后，再比比苦橙味留了多久。'],
  'C005/v1':[
   'In the three-rum glass, each rum takes an extra 5 ml. Nonino fills the last 5 ml in place of the 151. Smell the pineapple first, then look for a little orange peel as the ice melts.',
-  '少了 20 ml 的 151，另三种朗姆各添 5 ml，余下的 5 ml 留给诺尼诺。菠萝之后，有没有尝到橙皮的苦香？'],
+  '三朗姆版省去 20 ml 的 151，另三种朗姆各添 5 ml，余下的 5 ml 留给诺尼诺。菠萝之后，有没有尝到橙皮的苦香？'],
  'C009/v1':[
   'One bitter peach liqueur does two jobs. The other glass divides them between the herbs in Nonino and the fruit and sugar in peach syrup. Taste them at the same temperature before adjusting lemon.',
   'SCARLET 一瓶带来桃香和草本的苦。替代版把两件事分给诺尼诺和桃糖浆，糖也随之多了一处来源。两杯冰到一样凉，再决定要不要补柠檬。']
@@ -31047,8 +31443,11 @@ function boundGeneric(x,y){
 function boundComparison(l,r,stack){
  const tags=[l,r].map(d=>boundEditionName(d,stack));
  const table=boundRows(l,r);
+ let changed=false,omitted=false;
  const cells=table.map(({ink,sides})=>{
   const [x,y]=sides,change=!x||!y||x.q!==y.q||x.label!==y.label;
+  if(!x||!y)omitted=true;
+  if(change)changed=true;
   const variant=x&&y&&x.label!==y.label;
   const broad=boundGeneric(x,y);
   const key=variant?bi(broad,zh(broad)):(x||y).label;
@@ -31058,19 +31457,21 @@ function boundComparison(l,r,stack){
  const amount=d=>{const rows=doses({d,kind:'drink'});return rows.length&&rows.every(r=>r.u==='ml'&&pourFixed(r))?measure(Number(rows.reduce((n,r)=>n+r.n,0).toFixed(2))+' ml'):null};
  const total=[l,r].map(amount),note=boundContrast(l,r);
  const heat=d=>sipBand(servingGuess(d));
- const tip=[l,r].some(d=>d.items.some(row=>/\*/.test(row[1])))?bi(' * Optional.',' * 可选。'):'';
+ const tip=[changed?bi('Differences in B are in red.','红字是 B 的改动。'):'',
+  omitted?bi('A dash means the ingredient is left out.','短线表示没放这一味。'):'',
+  [l,r].some(d=>d.items.some(row=>/\*/.test(row[1])))?bi('* Optional.','* 可选。'):''].filter(Boolean).join(chinese?'':' ');
  return `<div class="boSpread">
  <table aria-label="${bi('Two versions of ','两份配方 · ')}${e(boundLabel(l))}">
- <thead><tr><th scope="col" class="boSideName">${e(boundLabel(l))}<small>${bi('Per drink','每杯')}</small></th><th scope="col">A<small>${e(tags[0])}</small></th><th scope="col">B<small>${e(tags[1])}</small></th></tr></thead>
+ <thead><tr><th scope="col" class="boSideName">${e(boundLabel(l))}<small>${bi('Per drink','每杯')}</small></th><th scope="col">A <span class="boRole">${bi('Current','当前')}</span><small>${e(tags[0])}</small></th><th scope="col">B <span class="boRole">${bi('Compare','对照')}</span><small>${e(tags[1])}</small></th></tr></thead>
  <tbody>${cells}</tbody>
  <tfoot>
  ${total.every(Boolean)?'<tr><th scope="row">'+bi('Before ice','加冰前')+'</th><td>'+e(total[0])+'</td><td>'+e(total[1])+'</td></tr>':''}
  ${[l,r].some(d=>d.abv!=null)?'<tr><th scope="row">'+bi('Est. ABV','估计酒精度')+'</th>'+[l,r].map(d=>'<td>'+(d.abv==null?'–':d.abv+'%')+'</td>').join('')+'</tr>':''}
  ${heat(l)===heat(r)?'':'<tr><th scope="row">'+bi('Try at','试饮建议')+'</th><td>'+heat(l)+'</td><td>'+heat(r)+'</td></tr>'}
  </tfoot></table>
- <small class="boKey">${bi('Changes are in red. A dash means the ingredient is omitted.','红字标出改动，短线表示这份配方里没放。')+tip}</small>
+ ${tip?'<small class="boKey">'+tip+'</small>':''}
  ${note?'<p class="boReading">'+e(measure(note))+'</p>':''}
- <div class="boNext">${a(recipePath(r),bi('Use B','切换到 B')+' '+ic('next'),'boTake','data-switch-spec="true"')}${a(pairPath(l,r),bi('Compare in detail','完整对照'),'boCompare')}</div>
+ <div class="boNext">${a(recipePath(r),'<span>'+bi('Switch to B','切换到 B')+' · '+e(tags[1])+'</span>'+ic('next'),'boTake','data-switch-spec="true"')}${a(pairPath(l,r),bi('Full comparison','完整对照'),'boCompare')}</div>
  </div>`
 }
 function boundEdition(d){
@@ -31080,8 +31481,8 @@ function boundEdition(d){
  const n=stack.length;
  const switches=past.map(x=>btn('boundPick',e(boundEditionName(x,stack)),'boPick',`aria-pressed="${myKey(x)===myKey(other)}" data-bound-key="${e(myKey(x))}"`)).join('');
  return `<details class="boEditions" translate="no" data-bound-current="${e(myKey(d))}">
- <summary><span>${e(boundEditionName(d,stack))}</span><em>${bi('Compare '+n+' versions',n+' 份酒谱 · 对照')}</em></summary>
- <div class="boControls">${past.length>1?`<details class="boList"><summary>${bi('Choose B','换一份对照')} <span>${e(boundEditionName(other,stack))}</span></summary><div>${switches}</div></details>`:''}</div>
+ <summary><span><small>${bi('Current','当前')}</small> ${e(boundEditionName(d,stack))}</span><em>${bi('Compare '+n+' versions','对照 '+n+' 份酒谱')}</em></summary>
+ <div class="boControls">${past.length>1?`<details class="boList"><summary>${bi('Choose B','对照方 B')} <span>${e(boundEditionName(other,stack))}</span></summary><div>${switches}</div></details>`:''}</div>
  <div class="boOutput" aria-live="polite">${boundComparison(d,other,stack)}</div>
  </details>`
 }
@@ -31124,15 +31525,30 @@ function boundDrawer(kind,title,body,caption=''){
  if(!body)return '';
  return `<details class="boFold bo-${kind}"><summary translate="no">${title}${caption?'<small>'+caption+'</small>':''}</summary><div class="boInside">${body}</div></details>`
 }
+function boundPairQuestion(d,read){
+ if(read){
+  const {x,y,rule}=glassMatch(d);
+  if(rule&&x&&y){
+   const names=[x,y].map(r=>bi(r.k,zh(r.k)));
+   if(names[0]!==names[1]&&names.join('').length<=(chinese?13:30)&&!names.some(n=>/[()（）/]/.test(n)))return e(bi('Why pair '+names[0]+' with '+names[1]+'?',names[0]+'和'+names[1]+'为什么搭？'))
+  }
+ }
+ return bi('Why these ingredients?','这些原料为什么合得来？')
+}
 function boundNarrative(d){
  const lesson=tastingFor(d),lecture=tasteAndWatch(d),read=glassStudy(d,false);
  const label=lesson?e(reelLang(lesson.question)):'';
+ const prompt=recipeThread(d);
+ const guide=lesson&&maFilms[lesson.k]?bi('Motion study','动作图解'):bi('Film notes','视频笔记');
+ const screenLabel=prompt?label:trailMark('film')+'<span class="boPrompt"><small>'+guide+'</small>'+label+'</span>';
  const riff=riffBelow(d),branches=riff+boundBranches(d,!!riff),reference=methodReference(d);
- const more=read||reference?boundDrawer('flavor',bi('Why these ingredients?','这些原料为什么合得来？'),read+reference):'';
+ const more=read||reference?boundDrawer('flavor',boundPairQuestion(d,read),read+reference):'';
  return `<div class="boNotes">
- ${lecture?boundDrawer('screen',label,lecture,['twist','soda'].includes(lesson.k)?bi('Slow study','看图解'):bi('Watch','看视频')):''}
+ ${prompt}
+ ${lecture?boundDrawer('screen',screenLabel,lecture,prompt?guide:''):''}
  ${more}
- ${branches?boundDrawer('branch',bi('Where to go next','接着试哪一杯'),branches):''}
+ ${typeof originLeaf==='function'?originLeaf(d):''}
+ ${branches?boundDrawer('branch',bi('What else might you like?','喜欢这一杯，还能试什么？'),branches):''}
  </div>`
 }
 function boundHitNote(d){
@@ -31169,7 +31585,23 @@ function boundCurrent(){
  if(!document.documentElement)return;
  const page=$('.boBook');
  if(!page)return;
+ const editions=page.querySelector('.boEditions');
+ // Scroll only for an explicit opening near the foot of a phone. History
+ // traversal, changing units and closing the fold keep their own positions.
+ editions?.querySelector('summary')?.addEventListener('click',()=>{
+  if(editions.open||window.innerWidth>760||editions.getBoundingClientRect().top<window.innerHeight*.4)return;
+  requestAnimationFrame(()=>{
+   if(editions.isConnected&&editions.open)editions.scrollIntoView({block:'start',behavior:noMotion()?'instant':'smooth'})
+  })
+ });
  for(const item of page.querySelectorAll('.boFold')){
+  const tab=item.querySelector('summary');
+  tab?.addEventListener('click',()=>{
+   if(item.open||item.getBoundingClientRect().top<window.innerHeight*.51)return;
+   requestAnimationFrame(()=>{
+    if(item.isConnected&&item.open&&item.getBoundingClientRect().bottom>window.innerHeight)item.scrollIntoView({block:'start',behavior:noMotion()?'instant':'smooth'})
+   })
+  });
   item.ontoggle=()=>{
    if(!item.open&&item.classList.contains('bo-screen'))for(const frame of item.querySelectorAll('.reelMount iframe'))reelUnmount(frame.closest('.reelScene,.barFilm'));
   }
@@ -31201,6 +31633,369 @@ function boundVolume(title,code,body){
  return leafFold(title,body,{cls:'lfBookTitle',group:'printedSamples',by:e(code)})
 }
 
+
+// Brief histories belong to the drink family, never to an edition's byline.
+// Source rows are [URL, English label, optional Chinese label]. The trial is
+// our editorial suggestion, distinct from both the evidence and the recipe.
+const originLeaves={
+ R043:{
+  title:['A Negroni with a lemon twist?','尼格罗尼原来配柠檬皮？'],
+  story:['The story about a count ordering a stronger Americano in Florence is still disputed. The old books offer another clue. In 1929 L’Heure du Cocktail printed equal measures of gin, Campari and Italian vermouth under another name, Campari Mixte. The garnish was lemon zest. The IBA’s Negroni comes with half a slice of orange.',
+   '常听人说，佛罗伦萨有位伯爵嫌美式开胃酒不够烈，请酒保把苏打水换成金酒。这个故事至今有争议。倒是翻开 1929 年的《L’Heure du Cocktail》，能读到一杯叫 Campari Mixte 的酒。金酒、金巴利、意大利味美思各一份，配的是柠檬皮。如今国际调酒师协会（IBA）的尼格罗尼配半片橙子。'],
+  trial:['Split the drink before garnishing. Express lemon over one half and orange over the other. Leave both peels out and see which glass makes you notice the gin first.',
+   '先别放橙片。把酒分成两杯，一杯挤柠檬皮油，一杯挤橙皮油，果皮都拿走。闻哪杯时，你先想到了金酒？'],
+  sources:[['https://www.diffordsguide.com/g/1078/negroni-cocktail/history','Difford’s Guide · Campari Mixte'],['https://iba-world.com/iba-cocktail/negroni/','IBA · Negroni']]
+ },
+ R127:{
+  title:['How the Daiquiri got its name','得其利这个名字从哪儿来？'],
+  story:['In 1948 the engineer Francesco Pagliuchi wrote to a Havana newspaper to dispute an obituary. He recalled drinking rum, citrus and sugar with Jennings Cox near Santiago de Cuba and proposing the name of the local mine. He also remembered Cox telling a bartender to get the drink very cold. It was a recollection written decades later.',
+   '1948 年，古巴一份报纸把得其利的发明归给了一位刚去世的酒保。工程师 Francesco Pagliuchi 写信去纠正。他说，当年他和 Jennings Cox 在古巴圣地亚哥附近拿朗姆、柑橘汁和糖调酒，就近借了矿区的名字。几十年过去，他还记得 Cox 教酒保做这杯时，特意叮嘱要摇得很冷。'],
+  trial:['Pour a little into each of two small glasses. Leave one on the counter and stand the other in an ice bath. After two minutes compare the aroma of lime and the sweetness. No melting ice has entered either sample.',
+   '滤好后分两小杯，一杯搁桌上，一杯隔着杯子坐在冰水里。两分钟后比较青柠香和甜味。杯里都没加冰，少了化水这层干扰。'],
+  sources:[['https://www.diffordsguide.com/g/1083/daiquiri-cocktail/story','Pagliuchi’s letter · Difford’s Guide','Pagliuchi 来信 · Difford’s Guide'],['https://iba-world.com/iba-cocktail/daiquiri/','IBA · Daiquiri']]
+ },
+ R085:{
+  title:['When whiskey and vermouth shared the glass','曼哈顿也有对半调的？'],
+  story:['In George Winter’s 1884 bar manual the whiskey and vermouth take up equal space. The bartender adds gum syrup and bitters, then stirs with finely shaved ice. Today the IBA calls for 50 ml of rye to 20 ml of sweet vermouth. Ordering a Manhattan by name leaves quite a bit undecided.',
+   'George Winter 在 1884 年的调酒书里写，威士忌和味美思各半，再点些阿拉伯胶糖浆和苦精，用细刨冰搅拌。今天 IBA 的做法是 50 ml 黑麦威士忌配 20 ml 甜味美思。想点一杯曼哈顿，看来还得多说一句自己喜欢的比例。'],
+  trial:['Mix two small samples, one at equal parts and one at two parts rye to one part vermouth. Give them the same bitters and no syrup. How much of the wine can you still taste after swallowing?',
+   '只借老配方的比例。两小杯都不添糖浆，苦精也一样多。一杯各半，一杯黑麦和甜味美思二比一。咽下以后，哪杯还能尝到葡萄酒的味道？'],
+  sources:[['https://www.diffordsguide.com/g/1221/manhattan-cocktail/ingredients','Winter, 1884 · Difford’s Guide'],['https://iba-world.com/iba-cocktail/manhattan/','IBA · Manhattan']]
+ },
+ R226:{
+  title:['How much room for Cognac?','边车里，干邑占几成？'],
+  story:['Robert Vermeire’s 1922 Side-Car gave Cognac, Cointreau and lemon juice a third each. Eight years later The Savoy Cocktail Book gave brandy half the glass. The ratio of orange liqueur to lemon stayed exactly the same.',
+   '1922 年，Robert Vermeire 写下的边车里，干邑、君度、柠檬汁各占三分之一。八年后，《萨伏伊鸡尾酒书》把白兰地的份额提到一半。有意思的是，两本书里，橙酒和柠檬汁始终一样多。'],
+  trial:['Keep the total at 60 ml. Try 20 ml of each, then 30 ml Cognac with 15 ml each of the other two. Skip the sugar rim this time. Is it the lemon you notice first, or the fruit in the brandy?',
+   '各调 60 ml。第一杯三样各 20 ml，第二杯干邑 30 ml，君度和柠檬汁各 15 ml。这次都不做糖边。入口先碰到柠檬的酸，还是干邑里的果香？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/4791/sidecar','The 1922 and 1930 recipes · Difford’s Guide','1922 与 1930 年酒谱 · Difford’s Guide']]
+ },
+ R050:{
+  title:['Two names on the Bee’s Knees','蜂之膝该署谁的名？'],
+  story:['Two accounts from 1929 give different answers. A Brooklyn newspaper reporting on Paris credited Margaret Brown. Cocktails de Paris named Frank Meier of the Ritz. The French recipe contains one especially useful instruction. Mix the honey and lemon first.',
+   '同在 1929 年，布鲁克林的《Standard Union》报道巴黎酒吧时，把这杯酒记在 Margaret Brown 名下。法国酒谱《Cocktails de Paris》署的却是丽兹酒店的 Frank Meier。谁先想到的，很难说。法文版倒是留下了一句实用的叮嘱，蜂蜜和柠檬汁要先搅匀。'],
+  trial:['With undiluted honey, drag the spoon across the bottom of the tin before adding ice. If the spoon still comes up sticky, part of the sweetness you measured may stay in the shaker.',
+   '用原蜜时，加冰前拿勺子刮一下壶底。勺背还挂着一层黏黏的蜜，就再搅几下。否则量得再准，甜味也有一部分留在壶里。'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/2144/bees-knees','The two 1929 accounts · Difford’s Guide','两份 1929 年记录 · Difford’s Guide'],['https://iba-world.com/iba-cocktail/bees-knees/','IBA · Bee’s Knees']]
+ },
+ R020:{
+  title:['Why is the smoky Scotch poured last?','泥煤威士忌为什么最后倒？'],
+  story:['At New York’s Milk & Honey, Sam Ross set out to vary the Gold Rush, a Bourbon sour sweetened with honey. Blended Scotch took the place of the Bourbon and ginger went in with the honey. He saved the smoky Islay whisky for the surface, right where your nose meets the drink.',
+   '在纽约 Milk & Honey，Sam Ross 拿店里的淘金热试新方。原来是波本、柠檬和蜂蜜，他把波本换成调和苏格兰威士忌，又添了姜。最有意思的是第二瓶威士忌。带烟熏味的艾雷岛酒最后才淋上去，杯子刚端到嘴边，鼻子就先遇上了它。'],
+  trial:['Split the base before the final pour. Add the same small measure of smoky whisky to each half, stirring it into just one. Smell both, then check whether the ginger arrives at the same point in the sip.',
+   '淋酒前分成两杯，各加等量的泥煤威士忌，只搅匀其中一杯。先闻，再喝。两杯里，姜的辣味是在同一刻冒出来的吗？'],
+  sources:[['https://www.liquor.com/recipes/penicillin/','Liquor.com · Penicillin'],['https://imbibemagazine.com/recipe/penicillin-cocktail/','Imbibe · Sam Ross']]
+ },
+ R118:{
+  title:['The stir before the soda','苏打水还没倒，先搅什么？'],
+  story:['Suntory traces the popularity of the whisky highball in Japan to its bars in the 1950s. Its current Toki serve puts most of the spoon work up front. Chill the whisky over ice, pour in three to four parts cold soda per part whisky, then lift the spoon from the bottom just once.',
+   '上世纪五十年代，三得利在日本的酒吧里推广威士忌高球。看它今天给 Toki 威士忌写的做法，吧勺最忙的时候，苏打水还没倒。先用冰把酒搅冷，再给一份威士忌添三到四份冰苏打水，最后从杯底往上轻轻带一次。'],
+  trial:['Try the same whisky at one to three and one to four with the same chilled soda. Have a bite of something salty between sips. At which ratio can you still pick out the whisky over the food?',
+   '同一瓶酒、同一瓶冰苏打水，试试一比三和一比四。中间吃一口咸香的下酒菜。嘴里还有菜香的时候，哪杯仍喝得出威士忌的味道？'],
+  sources:[['https://house.suntory.com/kakubin-whisky','Suntory · Kakubin'],['https://house.suntory.com/cocktails/whisky-highball','Suntory · Toki Highball']]
+ },
+ R172:{
+  title:['Before the name Margarita','那时酒单上还写着 Picador'],
+  story:['A 1937 book from London’s Café Royal lists a Picador. Tequila takes half the measure, Cointreau a quarter and citrus juice the last quarter. Anyone who has made a Margarita will recognise the proportions. That resemblance alone can’t tell us who named the drink.',
+   '翻开伦敦 Café Royal 在 1937 年出版的酒谱，有一杯叫 Picador。龙舌兰酒占一半，君度和柑橘汁各占四分之一。做过玛格丽特的人，大概一眼就能认出这个比例。至于后来谁给它取了现在的名字，这页酒谱没法作答。'],
+  trial:['The IBA suggests salting only half the rim. Alternate sides of the same glass and notice what happens to the bitterness of the orange liqueur after the lime fades.',
+   '照 IBA 的建议，只给半边杯口抹盐。转半圈就能尝到另一种喝法。等青柠的酸劲过去，橙酒那点苦在两边一样明显吗？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/2191/picador','Picador, 1937 · Difford’s Guide'],['https://iba-world.com/iba-cocktail/margarita/','IBA · Margarita']]
+ },
+ R037:{
+  title:['A dry Martini with half vermouth','各占一半，也算干马天尼？'],
+  story:['In 1904 Frank Newman called for equal measures of gin and dry vermouth in a Dry Martini, plus a few drops of bitters. The IBA’s present recipe calls for six parts gin to one of dry vermouth. A century separates two rather different ideas of dry.',
+   '1904 年，Frank Newman 写的干马天尼里，金酒和干味美思各半，还滴了几滴苦精。今天 IBA 的配方里，六份金酒才配一份干味美思。隔了一百多年，点酒时说的那个「干」字，已经很难替你说明想喝多少味美思。'],
+  trial:['Make two small Martinis at one to one and six to one. Leave out the garnish and bitters in both. Smell for the wine first, then see how long the juniper stays.',
+   '各做一小杯，一比一和六比一。先都不加苦精，也不挤皮油。闻香时找味美思里的酒香，咽下再留意杜松子能留多久。'],
+  sources:[['https://www.diffordsguide.com/g/1121/martini/martini-history','Newman, 1904 · Difford’s Guide'],['https://iba-world.com/iba-cocktail/dry-martini/','IBA · Dry Martini']]
+ },
+ R082:{
+  title:['The fourth ingredient is water','古典的第四样原料'],
+  story:['In May 1806 a reader asked a New York newspaper what the word cocktail meant. The editor named spirits, sugar, water and bitters. The name Old Fashioned came later. Of those four ingredients, the one you can easily forget to measure is water.',
+   '1806 年 5 月，纽约州一位读者写信问报社，cocktail 是什么？编辑列了四样东西，烈酒、糖、水和苦精。「古典」这个酒名是后来的事。今天调酒，最容易忘了量的恰好是那份水。'],
+  trial:['Taste the finished drink, then stir in 5 ml of water at the same temperature. Has the burn eased? Smell again. Which is easier to pick out now, the orange peel or the bitters?',
+   '酒调好先尝一口，再给整杯添 5 ml 同样凉的水，轻搅一下。酒精的刺激淡了多少？这时再闻，橙皮和苦精里，哪一样更容易认出来？'],
+  sources:[['https://www.diffordsguide.com/g/1198/old-fashioned-cocktail/history','The 1806 definition · Difford’s Guide','1806 年的释义 · Difford’s Guide'],['https://iba-world.com/iba-cocktail/old-fashioned/','IBA · Old Fashioned']]
+ },
+ R154:{
+  title:['What was in bottle No. 4?','四号瓶里装的是什么？'],
+  story:['When Jeff Berry set out to reconstruct Donn Beach’s 1930s Zombie, an old notebook sent him looking for an ingredient called Spices #4. Bartender Bob Esmino identified it as cinnamon syrup. In Berry’s reconstruction, two parts grapefruit juice and one part of that syrup make Don’s Mix. The pineapple and passion fruit in the Atlas four-rum edition take the drink in a different direction.',
+   'Jeff Berry 追查 Donn Beach 在上世纪三十年代做的僵尸时，在一本旧笔记里碰到一个代号，Spices #4。后来老酒保 Bob Esmino 认了出来，四号就是肉桂糖浆。按 Berry 复原的做法，两份西柚汁配一份肉桂糖浆，调成 Don’s Mix。本站四朗姆版用菠萝和百香果，走的是另一条路。'],
+  trial:['Before opening any rum, try two spoonfuls of grapefruit juice with one of cinnamon syrup. Alongside it, taste pineapple sweetened with a little passion fruit syrup. Notice the finish once the first rush of fruit has gone.',
+   '先别开朗姆。两勺西柚汁拌一勺肉桂糖浆，旁边再放一点菠萝汁和百香果糖浆。第一阵果香过去以后，比比两边嘴里留下的味道。'],
+  sources:[['https://beachbumberry.com/recipe-zombie.html','Jeff Berry · Zombie Punch'],['https://iba-world.com/iba-cocktail/zombie/','IBA · Zombie']]
+ },
+ R021:{
+  title:['The first Paper Plane used Campari','纸飞机最初用的是金巴利'],
+  story:['Sam Ross remembers using Campari in his first Paper Plane. The drink was on the summer menu at Chicago’s Violet Hour in 2008. By the time the recipe travelled widely he had settled on Aperol. A small change to one corner of a four-way split made the drink we know.',
+   'Sam Ross 在访谈里说，最初试纸飞机时，他拿的是金巴利。2008 年夏天，芝加哥的 Violet Hour 把这杯酒印上了酒单。后来定下来的做法用阿佩罗。四样东西各占一份，换掉其中一瓶，整杯的苦甜就跟着变。'],
+  trial:['Divide a mix of Bourbon, Nonino and lemon into two small portions. Finish one with Aperol and the other with the same volume of Campari. Which leaves room for the lemon on the finish?',
+   '波本、Nonino 和柠檬汁调匀后分成两份。一边加阿佩罗，一边加同量金巴利。咽下去再找一找，哪边还能尝到柠檬？'],
+  sources:[['https://www.liquor.com/articles/ultimate-bourbon-cocktail/','Sam Ross in Liquor.com','Sam Ross 访谈 · Liquor.com'],['https://www.liquor.com/recipes/the-paper-plane/','Liquor.com · Paper Plane']]
+ },
+ R055:{
+  title:['A name in 1916, a recipe in 1951','1916 年的酒单缺了什么？'],
+  story:['A 1916 souvenir menu from the Detroit Athletic Club lists the Last Word without saying what went into it. Ted Saucier’s 1951 book Bottoms Up! credits the club and supplies four equal measures. The menu establishes the name. We can’t tell if the first glass matched the later recipe.',
+   '底特律体育俱乐部 1916 年的纪念酒单上有「遗言」这个名字，没写用什么调。到 1951 年，Ted Saucier 在《Bottoms Up!》里注明配方来自这家俱乐部，四样原料各占一份。至于三十五年前的那杯是不是也这样做，光凭酒单还不知道。'],
+  trial:['Smell the green Chartreuse and maraschino separately. After shaking, look for the aroma of each in turn. Equal measures rarely mean equal time in the spotlight.',
+   '先分别闻闻绿查特酒和马拉斯奇诺樱桃利口酒。摇好再喝，第一口先认出哪一个，咽下以后又是哪一个？量杯里一样多，在嘴里可不一定。'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/1133/last-word','The menu and Saucier’s recipe · Difford’s Guide','酒单与 Saucier 酒谱 · Difford’s Guide']]
+ },
+ R064:{
+  title:['An order after the races','赛马散场后的一杯'],
+  story:['Kew’s botanists and The Oxford Companion to Spirits & Cocktails both point to an 1868 report from a day at the races. Someone was already ordering a gin and tonic by name. The two accounts disagree about which racecourse. One of the drink’s most distinctive flavours comes from the quinine in tonic water.',
+   '英国皇家植物园邱园和《牛津烈酒与鸡尾酒指南》都提到 1868 年的一篇赛马报道。那时已经有人在赛后点名要喝金汤力。两份资料写的赛马地点却不一样。倒是汤力水里的奎宁，只要单喝一口，那股苦就很好认。'],
+  trial:['Taste a spoonful of tonic on its own. Now add the gin. Wait a moment after the bubbles subside. How much of what you thought was the gin’s bitterness was already in the mixer?',
+   '先单尝一勺冰汤力水，再喝调好的金汤力。等舌尖的气泡感过去。刚才以为是金酒带来的苦，有多少在第一勺里就尝到了？'],
+  sources:[['https://www.kew.org/read-and-watch/just-the-tonic-history','Royal Botanic Gardens, Kew','英国皇家植物园邱园'],['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-330','The Oxford Companion','牛津烈酒与鸡尾酒指南']]
+ },
+ R001:{
+  title:['Two wines in one Martini','这一杯，为什么开了两瓶葡萄酒？'],
+  story:['In Difford’s adaptation of Lorenzo Antinori’s Martini at Bar Leone in Hong Kong, the gin outnumbers the wines two to one. Look closer at the smaller measure. Dry vermouth accounts for only three fifths of it. Dry Marsala from Sicily fills the rest. The recipe also calls for two drops of orange flower water.',
+   '香港 Bar Leone 的 Lorenzo Antinori 做了一杯以店名命名的马天尼。按 Difford 改写的酒谱，金酒和葡萄酒是二比一。再看看那一份葡萄酒，15 ml 干味美思之外，另有 10 ml 是西西里的干型马沙拉。最后再添两滴橙花水。'],
+  trial:['Taste the two wines side by side. Mix three drops of vermouth with two of Marsala in a spoon. When you add the gin, which part of that little blend can you still recognise?',
+   '先分别尝尝这两瓶酒，再在小勺里把三份干味美思、两份马沙拉调在一起。喝完这一勺，再去尝马天尼。隔着金酒，还能认出哪种味道？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/43304/leone-martini','Difford’s Guide · Leone Martini']]
+ },
+ R002:{
+  title:['Why keep the olive brine?','橄榄吃完了，那罐汁呢？'],
+  story:['In Bar Leone’s recipe for 50 Best, the Spanish olives come out of their brine to be smoked over cherry wood. Then they go straight back into the jar. An hour or more later the brine itself is the seasoning. The bar stirs it with vodka and ice, leaving the vermouth out altogether.',
+   '香港 Bar Leone 给 50 Best 的做法里，西班牙橄榄要先捞出来，用樱桃木熏过，再放回原先的盐水里泡上至少一个钟头。调酒时要用的，恰恰是这罐带了烟香的汁。加伏特加和冰搅冷，连味美思也省了。'],
+  trial:['Taste a little brine diluted with cold water. If you switch jars, try this again before measuring. The new olives might bring plenty of salt long before you get much smoke.',
+   '舀一点橄榄汁兑凉水尝尝。每换一罐都值得先试一勺。有的才刚闻到烟香，咸味就已经够了。'],
+  sources:[['https://www.the50.com/stories/News/bar-leone-asias-50-best-bars-2025-recipes.html','50 Best · Bar Leone']]
+ },
+ R003:{
+  title:['Two accounts of the same Yuzu Negroni','同一家店，两张柚子尼格罗尼酒谱'],
+  story:['Imbibe credits Lorenzo Antinori of Bar Leone with a White Negroni variation made with yuzu sake, Suze and Cocchi Americano. The version published by 50 Best uses yuzu liqueur and bianco vermouth, with less gin. Both call for the same small measure of yuzu, but they’re pouring from different bottles.',
+   '《Imbibe》刊出的香港 Bar Leone 酒谱里，Lorenzo Antinori 从白尼格罗尼改起，在 Suze 和 Cocchi Americano 之外添了柚子清酒。50 Best 刊出的同名酒，写的是柚子利口酒和白味美思，金酒也少一些。两张酒谱里，柚子都是 7.5 ml，拿的却是不同的瓶子。'],
+  trial:['If you have both yuzu bottles, dilute a spoonful of each with the same amount of cold water. Find out which carries more sweetness before you change anything else in the drink.',
+   '要是两种柚子酒都在手边，各舀一小勺，兑等量凉水。先比甜度，再闻果皮香。知道两瓶差在哪儿，再决定要不要连味美思也换掉。'],
+  sources:[['https://imbibemagazine.com/recipe/yuzu-negroni-from-bar-leone/','Imbibe · Lorenzo Antinori'],['https://www.the50.com/stories/News/bar-leone-asias-50-best-bars-2025-recipes.html','50 Best · Bar Leone']]
+ },
+ R004:{
+  title:['Before the olive oil goes in','橄榄油酸的酒底，为什么开三瓶？'],
+  story:['In Lorenzo Antinori’s Olive Oil Sour at Bar Leone, Bourbon accounts for just half the 60 ml of spirits and wine. Italian brandy takes another third, oloroso sherry the remaining sixth. The much-discussed olive oil gets a single teaspoon, shaken first with the egg white and the rest of the drink, then again with ice.',
+   '看香港 Bar Leone 的 Lorenzo Antinori 给《Imbibe》的酒谱，很容易被那一小勺橄榄油吸引，漏看了前面三行。60 ml 的酒里，波本只占一半，另外是 20 ml 意大利白兰地和 10 ml 奥洛罗索雪莉酒。橄榄油和蛋白随其他材料一起先干摇，再加冰摇。'],
+  trial:['Compare a spoonful of Bourbon with a spoonful of the three-way blend before adding lemon or oil. Look for dried fruit and nuts. How much of the richness is there already?',
+   '还没加柠檬和油的时候，一勺单尝波本，一勺尝这三样调在一起的味道。留意果干和坚果香。你原以为来自橄榄油的厚味，有多少这时就有了？'],
+  sources:[['https://imbibemagazine.com/recipe/olive-oil-sour-from-bar-leone/','Imbibe · Lorenzo Antinori']]
+ },
+ R032:{
+  title:['The espresso machine beside the bar','咖啡机就在手边'],
+  story:['Dick Bradsell told Simon Difford that the espresso machine at London’s Soho Brasserie stood beside his station. Coffee grounds got everywhere. No wonder coffee was on his mind. His early Vodka Espresso came over ice, years before the stemmed glass and the Martini name caught on.',
+   '伦敦 Soho Brasserie 的咖啡机就挨着 Dick Bradsell 调酒的地方。他后来告诉 Simon Difford，咖啡渣弄得到处都是，想忘了咖啡都难。最早那杯叫 Vodka Espresso，端上来时杯里还有冰。高脚杯和马天尼这个名字都是后话。'],
+  trial:['Shake once and split the drink. Serve half over a large cube and half in a chilled stemmed glass. Come back in three minutes and compare the coffee finish as the ice begins to melt.',
+   '同一壶摇好，分到两只杯子里。一边放一块大冰，一边用冰过的高脚杯。三分钟后再尝，冰化了一点，咖啡留在嘴里的苦香有什么变化？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/725/espresso-martini','Dick Bradsell in Difford’s Guide','Dick Bradsell 访谈 · Difford’s Guide']]
+ },
+ R039:{
+  title:['An olive, crushed or poured?','橄榄要捣，还是倒？'],
+  story:['One New York story credits bartender John O’Connor with crushing a Martini’s olive into the drink in 1901. The date and attribution are hard to pin down. The version you’re likely to meet now takes its seasoning from the brine, a much easier ingredient to measure by the spoonful.',
+   '纽约流传着一个说法，1901 年，酒保 John O’Connor 把马天尼里的装饰橄榄捣碎了调进酒里。这段掌故的年份和人名还难坐实。今天常见的做法是舀一勺浸橄榄的盐水，咸淡也就能一勺一勺地试了。'],
+  trial:['Before adding any brine, set aside a little Martini and press a piece of olive into it. Taste alongside the finished drink. Can you tell the flavour of the flesh apart from the salt?',
+   '倒橄榄汁前留一小口马天尼，放一小块橄榄肉进去压一压。和调好的脏马天尼对着尝，除了盐，还有哪些味道只有果肉里才有？'],
+  sources:[['https://www.liquor.com/recipes/dirty-martini/','Liquor.com · Dirty Martini']]
+ },
+ R053:{
+  title:['The missing violet','消失的紫罗兰'],
+  story:['Hugo Ensslin’s 1916 Aviation used crème de violette alongside gin, maraschino and lemon. Harry Craddock later left out the violet. It was Craddock’s three-ingredient version that many bartenders rediscovered first, before Ensslin’s book resurfaced in 2003.',
+   '1916 年，Hugo Ensslin 写下的「飞行」里，金酒、马拉斯奇诺樱桃利口酒和柠檬汁之外，还有紫罗兰利口酒。Harry Craddock 后来写的版本省去了紫罗兰。许多当代酒保最先学到的恰好是这个三种原料的版本。直到 2003 年，Ensslin 的书才又被翻出来。'],
+  trial:['Leave out the violet, shake, then split the drink. Stir just a few drops into one half. Smell both with your eyes closed. When can you identify the flower by scent alone?',
+   '先不加紫罗兰，摇好分杯。只给其中一杯滴几滴紫罗兰利口酒。闭上眼再闻，少了颜色的提示，几滴才闻得出花香？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-240','The Oxford Companion','牛津烈酒与鸡尾酒指南'],['https://iba-world.com/iba-cocktail/aviation/','IBA · Aviation']]
+ },
+ R063:{
+  title:['A Fizz before the orange blossom','少了橙花，还是那杯菲士吗？'],
+  story:['George Kappeler printed a New Orleans Fizz in 1895 without orange flower water. Henry Ramos was already making a name for himself in New Orleans that year. In the drink that bears his name today, a few drops of orange blossom are often the easiest part to recognise, even under all that foam.',
+   '1895 年，新奥尔良的报纸已经在写 Henry Ramos 做的酒。同年 George Kappeler 出版的酒谱里也有一杯 New Orleans Fizz，偏偏没写橙花水。今天喝一杯以 Ramos 命名的金菲士，隔着厚厚一层泡沫，最容易认出来的有时正是那几滴橙花。'],
+  trial:['Try a quick test with no shaking. Put one drop of orange flower water in a small glass of milk. Smell, then sip. How much would you want in a full glass of citrus and cream?',
+   '先做个不用摇壶的小试验。往一小杯牛奶里滴一滴橙花水，闻一闻，再喝一口。换到一整杯带柠檬和奶油的菲士里，你想留多重的花香？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-396','The Oxford Companion','牛津烈酒与鸡尾酒指南']]
+ },
+ R052:{
+  title:['From a club in Philadelphia to a bar in Brooklyn','费城的俱乐部，布鲁克林的酒吧'],
+  story:['Clover Club was the name of a Philadelphia journalists’ club before it was the name above Julie Reiner’s bar in Brooklyn. A detail of Reiner’s house cocktail goes back to Paul Lowe in 1909. Some of the gin makes way for dry vermouth. The IBA leaves the vermouth out.',
+   '三叶草俱乐部原是费城一群新闻人办的社团。一个多世纪后，Julie Reiner 在布鲁克林开酒吧，也挂了这块招牌。店里的同名酒有个细节可以追溯到 1909 年的 Paul Lowe，少倒些金酒，给干味美思留个位置。IBA 收录的版本里则没有味美思。'],
+  trial:['Next time replace 10 ml of the gin with dry vermouth. Keep the raspberry syrup the same. Where does the berry flavour end and the taste of wine begin?',
+   '下次从金酒里减去 10 ml，补上 10 ml 干味美思。覆盆子糖浆照旧。等咽下去，分得出哪一段是莓果，哪一段是葡萄酒吗？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-282','The Oxford Companion','牛津烈酒与鸡尾酒指南'],['https://iba-world.com/iba-cocktail/clover-club/','IBA · Clover Club']]
+ },
+ R058:{
+  title:['Jörg Meyer’s Gin Pesto','当时还有个名字，叫金酒青酱'],
+  story:['On 10 July 2008 Jörg Meyer wrote about a drink he was recommending at Le Lion in Hamburg whenever he could get good basil at the wholesale market. His blog post gave it two names, Gin-Basil Smash and Gin Pesto. He liked what a firm muddling did for the colour and scent of basil, even though he’d avoid treating mint that way.',
+   '2008 年 7 月 10 日，Jörg Meyer 在博客里写，只要批发市场能买到好罗勒，他就在汉堡 Le Lion 向客人推荐这杯酒。那篇文章标题里，Gin-Basil Smash 后面还跟着一个名字，Gin Pesto，金酒青酱。他还写道，捣薄荷时他怕出苦味，换成罗勒，下手重些反倒更绿、更香。'],
+  trial:['Divide a few leaves from the same bunch between two glasses of lemonade. Clap one batch between your hands, crush the other firmly. Compare the aroma now and the green, leafy taste a minute later.',
+   '从同一枝罗勒上摘几片叶子，分到两杯柠檬糖水里。一份用手轻拍，一份用力捣。马上闻，再等一分钟尝尝。哪杯多了点青菜梗的味道？'],
+  sources:[['https://bitters-blog.blogspot.com/2008/07/#:~:text=Gin-Basil%20Smash%20-%20GIN%20PESTO','Jörg Meyer · Bitters Blog, 2008'],['https://www.diffordsguide.com/cocktails/recipe/3282/gin-basil-smash','Difford’s Guide · Gin Basil Smash']]
+ },
+ R061:{
+  title:['What did Tom have to do with the gin?','汤姆和老汤姆是一回事吗？'],
+  story:['By 1948 David Embury was already explaining why a Tom Collins in one book might be a John Collins in the next. He associated Tom with Old Tom gin and John with Dutch genever. When London dry became popular, bartenders couldn’t agree on which name to give the new drink.',
+   '1948 年，David Embury 就在书里解释，怎么同一杯酒在这本书里叫 Tom，翻到另一本又叫 John。按他的说法，Tom 原来用老汤姆金酒，John 用荷兰金酒。等伦敦干金酒流行起来，大家却没商量好这杯该沿用谁的名字。'],
+  trial:['If your Old Tom tastes sweet on its own, hold back a little syrup. Taste again after the soda goes in. You can always stir the rest into the glass.',
+   '先单尝一口手里的老汤姆。酒本身带甜，就把糖浆留一点，等苏打水加完再尝。还觉得酸，直接在杯里补就来得及。'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/1972/tom-collins','David Embury, 1948 · Difford’s Guide']]
+ },
+ R070:{
+  title:['The French 75 before Champagne','早先那杯法兰西 75，没放香槟'],
+  story:['A 1915 account of a French Seventy-five mentions gin, apple brandy and grenadine. In 1927 Here’s How! printed the name with the Champagne drink familiar today. One useful way to read that later recipe is as a Tom Collins with sparkling wine in place of soda.',
+   '1915 年就有人写过一杯叫 French Seventy-five 的酒，用的是金酒、苹果白兰地和石榴糖浆。到 1927 年的《Here’s How!》里，这个名字才和今天熟悉的香槟配方碰到一起。读这张酒谱时，不妨把汤姆柯林斯放在旁边，只看最后添的那一瓶。'],
+  trial:['Split the gin, lemon and syrup mix. Top one part with cold soda and the other with the same amount of brut sparkling wine. Does the second one still want as much lemon?',
+   '金酒、柠檬汁和糖浆调好分杯。一半加冰苏打水，另一半加等量的干型起泡酒。再尝尝，有了酒里的酸，起泡酒那杯还需要这么多柠檬吗？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-317','The Oxford Companion','牛津烈酒与鸡尾酒指南'],['https://www.liquor.com/recipes/french-75-2/','Liquor.com · French 75']]
+ },
+ R124:{
+  title:['Why there’s Bourbon in an Amaretto Sour','杏仁酸里怎么还有波本？'],
+  story:['In 2012 Jeffrey Morgenthaler published his answer to an Amaretto Sour that tasted too sweet yet somehow disappeared under the lemon. For every two measures of amaretto he put in one of cask-proof Bourbon. With that much weight behind the liqueur, he still had room for a teaspoon of rich syrup.',
+   'Jeffrey Morgenthaler 嫌常喝到的杏仁酸太甜，偏偏杏仁利口酒碰上柠檬又显得单薄。2012 年他公开了自己的做法。两份杏仁利口酒搭一份原桶强度的波本。翻到糖浆那一行，还有一小勺浓糖浆。'],
+  trial:['Mix the lemon, syrup and amaretto first. Taste a few drops before and after the Bourbon goes in. Is the big difference how sweet it tastes, or how long the almond lasts?',
+   '先把杏仁利口酒、糖浆和柠檬汁拌匀。倒波本之前和之后各尝一点。变化最大的是甜度，还是杏仁味在嘴里停留的时间？'],
+  sources:[['https://jeffreymorgenthaler.com/i-make-the-best-amaretto-sour-in-the-world/','Jeffrey Morgenthaler · 2012','Jeffrey Morgenthaler 本人酒谱 · 2012']]
+ },
+ R147:{
+  title:['The bird outside the bar window','酒吧窗外，真有一群鸟'],
+  story:['From the Aviary Bar at the old Kuala Lumpur Hilton, guests could see birds by the pool. The hotel served Jeffrey Ong’s Jungle Bird as a welcome drink. Its 1982 training manual, reproduced by Malaysia’s Thirst, gives one measure each of dark rum and Campari to three of pineapple. It even specifies a bird-shaped cup.',
+   '在老吉隆坡希尔顿酒店的 Aviary Bar，隔着玻璃就能看见泳池边养的鸟。Jeffrey Ong 做的丛林鸟是酒店的迎宾酒。马来西亚《Thirst》刊出过一页 1982 年的酒店培训手册，黑朗姆、金巴利各一份，菠萝汁三份。连端酒的杯子也指定要用鸟形的。'],
+  trial:['Try the pineapple and Campari on their own, first three to one, then two to one. Which balance would you choose for a long drink over ice? Which would you give the rum?',
+   '先只拿菠萝汁和金巴利，试试手册里的三比一，再试二比一。要是添冰做成长饮，你会选哪杯？要添朗姆呢？'],
+  sources:[['https://thirstmag.com/drinks/The-truth-about-Jungle-Bird-classic-cocktail','Thirst · Hilton manual, 1982','Thirst · 希尔顿 1982 年培训手册'],['https://www.liquor.com/recipes/jungle-bird/','Liquor.com · Jungle Bird']]
+ },
+ R178:{
+  title:['Tequila and grapefruit, before the Paloma','先有了西柚汽水，后来才叫帕洛玛'],
+  story:['A 1950 Squirt brochure suggested adding tequila to grapefruit soda. The Oxford Companion places the later additions of lime and salt in Jalisco, Mexico. Who brought them together is still unclear. You can taste the history of the drink in the order you make it.',
+   '1950 年，西柚汽水 Squirt 的宣传册就建议拿它兑龙舌兰酒。《牛津烈酒与鸡尾酒指南》把后来添青柠和盐的做法追溯到墨西哥哈利斯科州。至于最早是谁添的，仍没有确切答案。自己调的时候，倒可以顺着这个先后尝一遍。'],
+  trial:['Start with tequila and grapefruit soda. Put a squeeze of lime in the next sip. Taste the last one from a lightly salted spot on the rim. At which point does the grapefruit come through most clearly?',
+   '第一口只喝龙舌兰酒兑西柚汽水。第二口挤点青柠。再给杯口一小块地方抹上薄盐，从这里喝第三口。哪一口最像咬到了西柚？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-379','The Oxford Companion','牛津烈酒与鸡尾酒指南'],['https://iba-world.com/iba-cocktail/paloma/','IBA · Paloma']]
+ },
+ R205:{
+  title:['What changed on the way to New York?','从旧金山到纽约，换了哪几瓶？'],
+  story:['A drink called the Cosmopolitan was being served in San Francisco in 1987. The Oxford Companion traces the familiar modern version to Toby Cecchini at New York’s Odeon around 1988. He used citron vodka and Cointreau, and squeezed fresh lime in place of sweetened bottled lime.',
+   '1987 年，旧金山已经有酒吧在卖大都会。至于今天熟悉的做法，《牛津烈酒与鸡尾酒指南》认为很可能出自 1988 年前后纽约 Odeon 的 Toby Cecchini。他换上柠檬味伏特加和君度，又把瓶装的甜青柠汁换成了鲜榨汁。'],
+  trial:['Try a spoonful of the cranberry drink with a squeeze of fresh lime. Then taste it with a dash of lime cordial instead. The difference is a good reason to check how much sugar is in your cranberry bottle, too.',
+   '一勺蔓越莓饮料挤点鲜青柠，另一勺加一点青柠甜露。比过两口，再看看手里蔓越莓那瓶的含糖量。要调甜度，这两处都得算上。'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-291','The Oxford Companion','牛津烈酒与鸡尾酒指南'],['https://iba-world.com/iba-cocktail/cosmopolitan/','IBA · Cosmopolitan']]
+ },
+ R128:{
+  title:['From a spoonful to 40 ml','西柚汁，从一吧勺到 40 ml'],
+  story:['The Oxford Companion describes a relative of Daiquiri No. 3 at Havana’s Floridita, with a barspoon each of white grapefruit juice and maraschino. In the IBA’s Hemingway Special, grapefruit gets a full 40 ml, more than twice the lime. You can see how two drinkers might remember quite different Daiquiris.',
+   '《牛津烈酒与鸡尾酒指南》把海明威得其利追溯到哈瓦那 Floridita 的三号得其利。书中写到的白西柚汁和马拉斯奇诺樱桃利口酒，各只用一吧勺。翻到 IBA 的海明威特调，西柚汁有足足 40 ml，比青柠汁的两倍还多。两个人都说喝过，记得的果香可能大不一样。'],
+  trial:['Hold back half the grapefruit. Taste before and after adding it to the mix. Which changes more, the sharpness at the start or the slight bitterness after you swallow?',
+   '先把西柚汁留下一半，尝一小口，再添回去。前后变化大的，是刚入口时那点酸，还是咽下去以后的微苦？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-338','The Oxford Companion','牛津烈酒与鸡尾酒指南'],['https://iba-world.com/iba-cocktail/hemingway-special/','IBA · Hemingway Special']]
+ },
+ R100:{
+  title:['An early Whiskey Sour had more water','早年的威士忌酸，水倒得更大方'],
+  story:['Haney’s 1869 bar manual called for plenty of water and very little lemon in a Whiskey Sour. Later recipes cut the water and gave the lemon a bigger role. Egg white came into fashion later still, in the 1920s. The IBA still lists it as optional.',
+   '1869 年 Haney 的调酒手册里，做威士忌酸要兑不少水，柠檬汁倒下得很轻。后来的酒谱渐渐省掉那份水，加重了柠檬。至于蛋白，到了上世纪二十年代才逐渐流行起来，今天 IBA 也还写着「可选」。'],
+  trial:['Taste a spoonful after shaking. Add 5 ml of chilled water to the glass, then taste again. If the lemon seems gentler, that’s one way to soften a Sour without adding more syrup.',
+   '摇好先尝一口，再给整杯加 5 ml 冰水。若觉得柠檬没那么冲了，下回调酸酒嫌酸，除了加糖浆，还可以试着多给一点水。'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-445','The Oxford Companion','牛津烈酒与鸡尾酒指南'],['https://iba-world.com/iba-cocktail/whiskey-sour/','IBA · Whiskey Sour']]
+ },
+ R101:{
+  title:['A Chicago bar and a Boston newspaper','芝加哥的酒吧，波士顿的报纸'],
+  story:['In 1883 the Chicago Tribune described a bartender adding claret to the top of a Whiskey Sour. He gave the reporter no name for the drink. Two years later a Boston paper was already calling it a New York Sour. Neither clipping tells us who first floated the wine.',
+   '1883 年，《芝加哥论坛报》写到一位酒保在威士忌酸上浮了一层干红，没留下酒名。两年后，《波士顿先驱报》上已经见得到「纽约酸」这个称呼。至于最早给这杯酒淋上红酒的是谁，两张剪报都没说。'],
+  trial:['Take a sip while the layers are distinct. Stir the wine in and take another. Does the wine make itself known first by its aroma or by the way it dries the sides of your mouth?',
+   '趁分层还清楚，先从杯沿喝一小口。接着把红酒搅进去，再喝一口。两次提醒你杯里有红酒的，是鼻子闻到的果香，还是两颊微微发涩的感觉？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-376','The Oxford Companion · 1883 & 1885','牛津烈酒与鸡尾酒指南 · 两份旧报'],['https://www.liquor.com/recipes/new-york-sour/','Liquor.com · New York Sour']]
+ },
+ R130:{
+  title:['What happened to the squeezed lime?','青柠挤完，半个果壳也进了杯'],
+  story:['Juan A. Lasa’s 1929 Cuban bar book gives a recipe called Mojo de Ron. Alongside rum, lime juice, sugar, cracked ice, soda and a sprig of mint, Lasa puts half the squeezed lime back in the glass. The IBA’s Mojito keeps the juice and leaves out the shell.',
+   '1929 年，古巴一册酒谱里有杯 Mojo de Ron。作者 Juan A. Lasa 写了朗姆、青柠汁、糖、碎冰、苏打水和一枝薄荷，还交代把榨过汁的半个青柠也放回杯里。今天 IBA 的莫吉托只写了青柠汁，那半个果壳没跟过来。'],
+  trial:['Use two small glasses of the same mint and lime soda. Put a piece of squeezed lime in just one. Smell it straight away, then taste both after five minutes. Would you leave the shell in?',
+   '用两小杯一样的薄荷青柠苏打水，只给其中一杯放一块挤过汁的青柠皮。马上闻一次，五分钟后再尝。喝得慢的时候，你愿意让果皮一直泡着吗？'],
+  sources:[['https://www.spiritsanddistilling.com/dictionary/acref-9780199311132-e-369','Lasa, 1929 · The Oxford Companion','Lasa 酒谱 · 牛津烈酒与鸡尾酒指南'],['https://iba-world.com/iba-cocktail/mojito/','IBA · Mojito']]
+ },
+ R250:{
+  title:['Three, two, one. Which comes first?','三、二、一，先倒哪一瓶？'],
+  story:['Aperol was created in Padua in 1919. The brand’s current Spritz recipe begins with a glass full of ice and three parts Prosecco. Two parts Aperol follow, then one of soda. Half the drink before the ice melts is sparkling wine, so its sweetness is worth checking.',
+   '阿佩罗 1919 年诞生在意大利帕多瓦。看品牌今天给出的 Spritz 酒谱，杯里先装满冰。三份普罗塞克起泡酒，两份阿佩罗，一份苏打水，按这个顺序倒。冰还没化的时候，杯里有一半都是起泡酒。嫌甜时，值得先尝尝这一瓶。'],
+  trial:['Pour a small taste of the Prosecco before making the drink. If you find the Spritz too sweet, try the same proportions with a drier bottle next time. You’ll keep the orange bitterness intact.',
+   '动手前留一口普罗塞克单尝。要是喝完觉得整杯偏甜，下回照旧用三比二比一，只换一瓶喝来更干的起泡酒。这样也能留下原来那份苦橙味。'],
+  sources:[['https://www.aperol.com/aperol-spritz-cocktail/','Aperol · 3–2–1'],['https://www.liquor.com/recipes/aperol-spritz/','Liquor.com · Aperol Spritz']]
+ },
+ R613:{
+  title:['Two oranges and a small measure of bitter','两种橙香之外，还有一小勺苦酒'],
+  story:['Difford’s Guide traces its adaptation to Ben Davidson in Sydney in 2000. Blood orange juice shares the glass with lime, and the triple sec stays in place. What caught my eye was the smallest pour alongside the syrup, just 5 ml of red bitter aperitif.',
+   '2000 年，Ben Davidson 在悉尼做了一杯血橙玛格丽特。Difford 改写的酒谱里，血橙汁和青柠汁一样多，橙味利口酒也留着。有一瓶用量特别小的酒值得留意。整杯只倒了 5 ml 红色苦味开胃酒。'],
+  trial:['Set aside a spoonful of the mixture before adding the bitter. Return to it after tasting the finished drink. Does the red bitter leave you thinking more of orange flesh or peel?',
+   '先留一小勺没加苦酒的酒液。等整杯调好，回头对着尝。那一点苦，是让你想到血橙果肉，还是剥橙子时手指上沾的皮油？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/3346/blood-orange-margarita','Difford’s Guide · Blood Orange Margarita']]
+ },
+ R614:{
+  title:['The lemon stayed in','有了血橙，还要放柠檬吗？'],
+  story:['To turn a Bee’s Knees into Blooded Knees, Difford’s Guide gives blood orange juice and lemon juice equal measures. The honey syrup is also quite specific. Its three parts honey to one part water are weighed, so a kitchen scale is more useful here than a jigger.',
+   'Difford 从蜂之膝改出这杯酒，留下了柠檬汁，又加了和它一样多的血橙汁。蜂蜜糖浆的比例也值得细看。三份蜜、一份水，这里指的是重量。要把第二杯做得和第一杯一样，量杯旁最好有台厨房秤。'],
+  trial:['Weigh out 30 g honey and 10 g water. Sweeten a little blood orange juice with the syrup, then add lemon a few drops at a time. When does the honey stop lingering quite so heavily?',
+   '称 30 克蜂蜜和 10 克水拌匀。取一点给血橙汁调甜，再逐滴加柠檬汁。哪一口开始，蜂蜜咽下去没那么黏了，香味还在？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/3338/blooded-knees','Difford’s Guide · Blooded Knees']]
+ },
+ R615:{
+  title:['A Sicilian Negroni in San Francisco','在旧金山遇到的西西里尼格罗尼'],
+  story:['Difford’s Guide records finding this drink at The Last Supper Club in San Francisco in 2006. That tells us where the writer encountered it, leaving its birthplace open. The familiar three equal measures are still there. Blood orange juice takes the place of sweet vermouth.',
+   'Difford 写道，2006 年，他在旧金山的 The Last Supper Club 遇见了这杯酒。光凭名字，还不能把它的出生地写成西西里。金酒和红色苦酒照旧，第三份从甜味美思换成了血橙汁，三样仍然等量。'],
+  trial:['Try a spoonful of sweet vermouth next to the juice. Then taste each with a few drops of the red bitter. Notice what happens to the bitter finish when wine gives way to fruit.',
+   '一勺甜味美思，一勺血橙汁。先分别尝，再各滴几滴红色苦酒。换掉葡萄酒以后，咽下去那阵苦来得更快，还是停得更久？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/1772/sicilian-negroni','Difford’s Guide · Sicilian Negroni']]
+ },
+ R616:{
+  title:['Two Basil Gimlets in 2006','同一年，两座城的罗勒吉姆雷特'],
+  story:['In 2006 Greg Lindgren at Rye in San Francisco was making a Basil Gimlet with fresh lime and sugar syrup. Difford’s Guide credits him with the idea but adapts the drink it found at Stella in Boston that year. The Boston recipe pairs lime cordial with the fresh juice.',
+   '2006 年，旧金山 Rye 的 Greg Lindgren 用鲜青柠汁和糖浆做罗勒吉姆雷特。Difford 把这个创意归给他，收录的方子却改自同年在波士顿 Stella 喝到的一杯。两边的差别藏在青柠里，波士顿这杯还用了青柠甜露。'],
+  trial:['Make a little limeade with sugar syrup. In a second glass, replace some syrup with cordial and match the sweetness. Once the basil goes in, can you still tell which glass has cordial?',
+   '做一点青柠糖水，另一杯用青柠甜露换掉一部分糖浆，尽量调到一样甜。两边都放进罗勒，还能尝出哪杯有青柠甜露吗？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/538/basil-gimlet','Difford’s Guide · Basil Gimlet']]
+ },
+ R617:{
+  title:['The Last Word, one bottle later','从遗言到结案陈词，只换一瓶'],
+  story:['Follow the Last Word recipe printed in Ted Saucier’s 1951 Bottoms Up! and replace its gin with mezcal. You now have the four equal measures Difford’s Guide lists for Closing Argument. The two recipes tell us how to get from one to the other. They don’t settle who made the switch first.',
+   '翻开 Ted Saucier 在 1951 年出版的《Bottoms Up!》，找到遗言那一页。把金酒改成梅斯卡尔，另外三样原封不动，四份等量，就凑齐了 Difford 所列的结案陈词。这两页酒谱能看出改法，至于最早是谁换的，还没有定论。'],
+  trial:['Use the same lime, maraschino and green Chartreuse for both versions. Taste the gin version first. In the mezcal one, is it easier or harder to find the herbs after the citrus fades?',
+   '两杯共用一份青柠汁、马拉斯奇诺樱桃利口酒和绿查特酒的混合液。先尝金酒版。换到梅斯卡尔那杯，青柠味过去后，草本香更容易认出来了吗？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/3448/closing-argument','Difford’s Guide · Closing Argument'],['https://www.diffordsguide.com/cocktails/recipe/1133/last-word','Difford’s Guide · Last Word']]
+ },
+ R619:{
+  title:['When the Fancy Free wore a sugar rim','逍遥也有过一道糖边'],
+  story:['Crosby Gaige’s 1940 book calls for a cocktail glass edged with lemon and fine sugar. The bartender shakes the whiskey, bitters and maraschino. Difford’s modern version is stirred and served on a large cube, with the cherry liqueur doing the sweetening inside the glass.',
+   'Crosby Gaige 在 1940 年写的逍遥，要用柠檬汁给杯口蘸一圈细糖，威士忌、苦精和马拉斯奇诺樱桃利口酒则放进壶里摇。Difford 今天的做法改成搅拌，杯里加一块大冰。糖边省了，甜味全在酒里。'],
+  trial:['Sugar just half the rim of a small glass and pour in the stirred drink. Alternate sides. Does the sweetness reach you at the same moment as the whiskey?',
+   '照现在的方子搅一杯，只在半边杯口蘸细糖。换着两边喝，留意甜味到来的时机。是嘴唇刚碰杯就有了，还是和威士忌一起来的？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/738/fancy-free','Gaige, 1940 · Difford’s Guide']]
+ },
+ R620:{
+  title:['Two whiskeys, two cherries','两瓶威士忌，两瓶樱桃酒'],
+  story:['Simon Difford dates his Cherry Manhattan to January 2022 at the Clocktower in Rye, England. The whiskey is split between Bourbon and rye. Read two lines further and you’ll find another pair, maraschino and a cherry brandy liqueur. The last measure is just four drops of vanilla bitters.',
+   'Simon Difford 写道，这杯酒是他 2022 年 1 月在英国赖伊的 Clocktower 调出来的。威士忌拆成了波本和黑麦。往下再读两行，樱桃也拆成了两瓶，马拉斯奇诺和樱桃白兰地利口酒。最后的香草苦精要数着滴，四滴。'],
+  trial:['Taste each cherry liqueur diluted with a spoonful of water. Which suggests fresh fruit? Which reminds you of a cherry stone? Look for those two flavours again after adding the whiskey.',
+   '两瓶樱桃酒各取一点，分别兑一勺水。一杯更像咬开果肉，一杯让人想到果核，你会怎么分？回头再到曼哈顿里找找这两种味道。'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/11110/cherry-manhattan','Simon Difford · Cherry Manhattan']]
+ },
+ R621:{
+  title:['The absinthe you pour away','为什么要把苦艾酒倒掉？'],
+  story:['Maks Pazuniak took this drink from the Counting Room to Jupiter Disco in Brooklyn. The original recipe reproduced by Difford calls for an absinthe rinse. The excess goes down the drain. The peated whisky, on the other hand, goes into the mixing glass with the rum.',
+   'Maks Pazuniak 从布鲁克林的 Counting Room 到 Jupiter Disco，也把百年雪茄带了过去。看 Difford 刊出的原方，苦艾酒只在杯壁转一圈，多的倒掉。另一瓶香气很重的泥煤威士忌却进了搅拌杯，和朗姆一起搅冷。'],
+  trial:['Smell the empty rinsed glass, then the drink in the mixing glass. Pour and smell again. Can you separate the anise on the rim from the smoke in the drink?',
+   '先闻刚润过的空杯，再闻搅拌杯里的酒。等酒倒进杯里，再闻一次。还能分得出哪股是杯壁上的茴香，哪股是酒里的烟熏吗？'],
+  sources:[['https://www.diffordsguide.com/cocktails/recipe/5811/100-year-old-cigar','Maks Pazuniak · Difford’s Guide']]
+ },
+}; // End of historical entries.
+
+function originLeaf(d){
+ const entry=d?.id&&originLeaves[boundRoot(d.id)];
+ if(!entry?.sources)return '';
+ const txt=words=>e(measure(bi(...words)));
+ const links=entry.sources.map(([url,en,zh])=>ext(url,e(bi(en,zh||en)))).join('');
+ return `<details class="boFold orLeaf" translate="no"><summary><span>${txt(entry.title)}</span><small>${bi('Story','来历')}</small></summary>
+ <div class="boInside"><div class="orCopy">
+ <p>${txt(entry.story)}</p>
+ <p class="orTry"><span>${bi('Try it','试一口')}</span>${txt(entry.trial)}</p>
+ <div class="orSources"><span>${bi('Sources','出处')}</span><div>${links}</div></div>
+ </div></div></details>`
+}
 
 // Short moments are read against the engraved plate. The paragraphs below it
 // distinguish a result in the literature from something to try at the bar.
@@ -31596,11 +32391,14 @@ function sipLabTeaser(t){
 }
 function sipLabTake(t,s,n){
  const {id,mix,style,profile:p}=t;
- const pct=x=>sipLabSign(x,1)+'%';
  if(id==='acid'){
   if(!s.v)return bi('Same dose in both. Try them blind.','两杯一样。先盲尝一轮。');
-  const diff=pct((n.b/n.a-1)*100);
-  return bi('Juice '+diff+'. '+(n.base?'Citric acid from this juice per ml '+pct(n.contribution)+'.':'The rest of this drink can’t be measured exactly.'),'果汁量 '+diff+'。'+(n.base?'折算到每毫升，果汁带来的柠檬酸 '+pct(n.contribution)+'。':'其余原料的量还算不准。'))
+  const drops=sipLabDrop(Math.abs(s.v));
+  const fruit=style==='lime'?bi('lime','青柠汁'):bi('lemon','柠檬汁');
+  const action=bi('B gets '+drops+(s.v>0?' more ':' less ')+fruit,'B 杯'+fruit+(s.v>0?'多放 ':'少放 ')+drops);
+  if(!n.base)return action+bi('.','。');
+  if(s.mode)return action+bi(' and '+drops+(s.v>0?' less':' more')+' water.','，清水就'+(s.v>0?'少放 ':'多放 ')+drops+'。');
+  return action+bi('. Keep the water the same.','，两杯加一样多的水。')
  }
  if(id==='sugar'){
   const w=sipLabWeight(n.b),splash=sipLabWeight(n.added);
@@ -31613,10 +32411,13 @@ function sipLabTake(t,s,n){
 function sipLabWords(t,s,n){
  const {id,profile:p}=t;
  if(id==='acid'){
-  return [
-   bi('Draw both portions from the same fruit. Alternate sips, then switch the order. Has the finish gone dry, or has the fruit simply got louder?','两杯用同一批果汁。轮流抿一口，再换个顺序。试着分清，收口更干了，还是果香更明显了？'),
-   bi('Make room for the juice by changing the water in B. Both drinks now carry the same sugar and alcohol per ml. Does the first sip still surprise you?','把 B 杯的清水也跟着调一调。两杯一样多，每一口里的糖和酒精也就差不多了。现在第一口的差别还大吗？')
-  ][s.mode]
+  if(!s.v)return bi('Ask a friend to hand you one without telling you which. Do they still seem different?', '请朋友把顺序打乱，看看自己还会不会觉得有一杯更酸。');
+  const common=bi('Juice from the same batch, please. Taste both, then reverse the order. Did the finish get sharper, or is the fruit simply easier to smell?', '两杯用同一批果汁，轮流抿一口，再换个顺序。试着分清，收口更酸了，还是果香更明显了？');
+  if(!n.base)return common;
+  const ratio=sipLabPct(Math.abs(n.contribution)),more=n.contribution>0;
+  const water=s.mode?bi('Use '+sipLabDrop(n.wa)+' of cold water in A and '+sipLabDrop(n.wb)+' in B. Both finish at '+sipLabDrop(n.va)+'.','A 杯加 '+sipLabDrop(n.wa)+' 冷水，B 杯加 '+sipLabDrop(n.wb)+'，两杯都是 '+sipLabDrop(n.va)+'。'):
+   bi('Both get '+sipLabDrop(n.wa)+' of cold water. B now holds '+sipLabDrop(Math.abs(s.v))+(s.v>0?' more.':' less.'),'各加 '+sipLabDrop(n.wa)+' 冷水，B 杯总量就'+(s.v>0?'多':'少')+'了 '+sipLabDrop(Math.abs(s.v))+'。');
+  return water+bi(' Each sip of B now carries about '+ratio+(more?' more':' less')+' citric acid from the juice. How different does it taste?', '同样大小的一口，B 杯里由果汁带来的柠檬酸估计'+(more?'多':'少')+'了 '+ratio+'。你尝到的差别也有这么大吗？')
  }
  if(id==='sugar')return [
   bi('With plain white sugar, try to tell them apart. A useful check on the scales.','两瓶都用白砂糖熬。兑完以后，两杯糖和水一样多。这时再试一次，很适合检查称量准不准。'),
@@ -31717,6 +32518,97 @@ function sipLabSet(button){
   math.innerHTML=sipLabMethod(t,s,n);
   if(opened&&math.querySelector('details'))math.querySelector('details').open=true
  }
+}
+
+// One question continues the reader's chosen thread. Link to the real
+// comparison, lesson or edition-aware experiment, without loading a player.
+function dailyThread(id){
+ const d=sourceFor(getVer(byId.get(id))),card=dailyBook.card(id);
+ const lesson=tastingFor(d),key=myKey(d);
+ if(card.topic==='film'&&lesson)return [id+'/watch',bi('Film notes','视频笔记'),reelLang(lesson.question),'film'];
+ if(card.topic==='editions')return [id+'/editions',bi('Compare recipes','对照酒谱'),bi('Equal parts, or half gin? See what else changes.','金酒从三分之一加到一半，苦味会怎么变？'),'editions'];
+ let section=['acid','water'].includes(card.topic)?card.topic:'temperature';
+ const lab=sipLabEntry('taste-lab/'+section+'/'+key);
+ // If a later source omits a quantity, keep the question on this drink.
+ if(lab.card!==lab.home)section='temperature';
+ const acid=lab.style==='lime'?bi('lime','青柠汁'):bi('lemon','柠檬汁');
+ const prompt=section==='acid'?bi('Can you taste an extra teaspoon of '+acid+'?','多加一小勺'+acid+'，尝得出差别吗？'):
+  section==='water'?bi('What opens up with a spoonful of water?','添一勺水，香气也会变淡吗？'):
+  bi('Try a second sip a few degrees warmer. What changed?','等酒回温几度，第二口喝起来有什么不同？');
+ return ['taste-lab/'+section+'/'+key,bi('Taste test','对照试喝'),prompt,section==='acid'&&lab.style==='lemon'?'lemon':section]
+}
+function trailMark(kind){
+ const sheet='<path d="M19 15 68 10 77 58 27 64Z" fill="#ebddb8"/><path d="M17 12Q39 9 69 10L74 57 23 62Z" fill="#fff9e8"/>';
+ const rule='<path d="M32 24 59 21M34 30 52 28M35 36 60 34M35 43 54 41M36 49 47 48" stroke="#926c45" stroke-width="1.16"/>';
+ const art=kind==='film'?`<g transform="rotate(-7 46 43)">
+ <path d="M21 26H75L74 59Q59 61 21 59Z" fill="#fdf6df"/><path d="M22 28H74V34H22Z" fill="#4c7060"/>
+ <path d="m20 26-2-8L70 7l2 8Z" fill="#325a50"/>
+ <path d="m27 16 6 7m6-10 6 7m5-10 7 7m4-9 7 7M30 29l-5 5m17-5-5 5m17-5-5 5m17-5-5 5" stroke="#f9f2d9" stroke-width="3.4"/>
+ <path d="M43 40 54 46 43 52Z" fill="#cc6337"/>
+ <circle cx="24" cy="21" r="1.7" fill="#f9ce75"/></g>`:
+ kind==='editions'?sheet+rule+'<g transform="translate(15 4) rotate(10 47 36) scale(.9)">'+sheet+rule+'<path d="M34 36Q53 33 59 35" stroke="#be5436" stroke-width="2.6"/></g>':
+ kind==='temperature'?`<g transform="rotate(24 48 38)"><path d="M43 47V14C43 7 53 7 53 14V47A10 10 0 1 1 43 47Z" fill="#fffdf0"/>
+ <path d="M48 51V28" stroke="#bf5030" stroke-width="4"/><circle cx="48" cy="55" r="6.5" stroke="none" fill="#bf5030"/>
+ <path d="M57 16h8m-8 7h4m-4 7h8m-8 7h4m-4 7h8"/><path d="M44 53q0-3 4-3" stroke="#fff0da"/></g>`:
+ `<g transform="rotate(-12 46 37)"><path d="M26 11Q43 7 65 11L51 40 60 58Q46 63 31 58L41 40Z" fill="#e8dfc7"/>
+ <path d="M31 13 44 39 38 58M54 13 47 39 51 58" stroke="#fffcf0" stroke-width="4"/>
+ <path d="M62 13 51 39 57 58 50 58 46 40Z" fill="#52746e" opacity=".75"/>
+ <path d="M40 39q6 2 12 0M40 42q6 2 12 0"/><ellipse cx="45.5" cy="11" rx="19.5" ry="3" fill="#d2b075"/></g>
+ ${kind==='acid'||kind==='lemon'?'<path d="M52 51Q69 42 84 40A17 17 0 0 1 52 51Z" fill="'+(kind==='lemon'?'#f3c744':'#c6cb57')+'"/><path d="M53 51Q68 64 83 41M69 46l-4 9m4-9 5 7" stroke="#fff6cb" stroke-width="2.2"/>':'<path d="M68 21Q84 38 70 38Q58 38 68 21Z" fill="#b8d8ce"/>'}`;
+ return `<svg class="cvInk" viewBox="0 0 96 74" stroke="#59412a" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" aria-hidden="true">
+ <path d="M9 62Q57 65 85 61M20 66h43M8 32h8m-4-4v8M80 19h5m-2.5-2.5v5" stroke="#ad7a38" stroke-width=".95" opacity=".76"/>${art}</svg>`
+}
+function dailyFoot(id){
+ const d=dailyBook.card(id),[url,label,question,kind]=dailyThread(id);
+ return a(url,trailMark(kind)+`<span><small>${e(bi(d.label,d.cnTitle))}<i aria-hidden="true"></i>${e(label)}</small><strong>${e(question)}</strong></span>`+ic('next'),'cvAfter')
+}
+// When the reader chooses the recipe first, carry the same question into
+// that exact edition. A different printing can have a different lesson.
+function recipeThread(d){
+ const card=dailyBook.card(d.id);
+ if(!card||!['acid','water','temp'].includes(card.topic)||myKey(d)!==myKey(sourceFor(getVer(byId.get(d.id)))))return '';
+ const [url,label,question,kind]=dailyThread(d.id);
+ return a(url,trailMark(kind)+`<span class="boPrompt"><small>${label}</small>${e(question)}</span>`+ic('next'),'boTrail','translate="no"')
+}
+function glassTools(button){
+ const tray=$('#cvTray');
+ if(!tray)return;
+ tray.hidden=!tray.hidden;
+ button.setAttribute('aria-expanded',String(!tray.hidden));
+}
+function placeFive(){
+ const bar=$('.cvBrowse'),tray=$('#cvTray');
+ if(bar&&tray){
+  const label=bi('View by glass, compare two drinks or switch views','看杯识酒、碰杯与切换视图');
+  bar.insertAdjacentHTML('beforeend',btn('glassTools','<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-width="3" d="M4 12h.1M12 12h.1M20 12h.1"/></svg>','cvTools',`aria-controls="cvTray" aria-expanded="false" title="${label}" aria-label="${label}"`));
+  bar.appendChild(tray)
+ }
+ // Only an intentional expansion moves the paper. Preserve browser Back.
+ for(const chapter of $$('.cvChapter')){
+  chapter.querySelector('summary').addEventListener('click',()=>{
+   if(chapter.open)return;
+   requestAnimationFrame(()=>{
+    if(!chapter.isConnected||!chapter.open)return;
+    for(const other of $$('.cvChapter[open]'))if(other!==chapter)other.open=false;
+    const r=chapter.getBoundingClientRect();
+    if(r.top<0||r.bottom>innerHeight&&r.top>innerHeight*.27)chapter.scrollIntoView({block:'start',behavior:noMotion()?'instant':'smooth'})
+   })
+  })
+ }
+ const note=$('#cvFoot');
+ if(note)note.innerHTML=dailyFoot(featured[0][0]);
+}
+function refreshFive(){
+ const holder=$('#sixClassics'),foot=$('#cvFoot');
+ if(!holder||dailyBook.today()||document.hidden||courting||glassDrag||holder.contains(document.activeElement)||foot?.contains(document.activeElement))return;
+ if(!dailyBook.fill())return;
+ holder.innerHTML=featured.map(printedRow).join('');
+ if(foot)foot.innerHTML=dailyFoot(featured[0][0])
+}
+if(document.documentElement){
+ document.addEventListener('visibilitychange',refreshFive);
+ window.addEventListener('pageshow',refreshFive);
+ window.setInterval?.(refreshFive,60000)
 }
 
 // A quiet index for readers who arrive without a search term.
@@ -32135,6 +33027,54 @@ function tpFindLink(){
 // These are instrument diagrams. Clip times select a passage, never an inferred
 // YouTube playhead or a measured position. The dotted track inside steel is an idea.
 const maFilms={
+ white:{
+  cue:68,
+  scenes:[
+   [32,'Measure','量汁','Ease off just before the juice reaches the rim. Try it with water. How much more lands in the jigger after you start tipping the bottle back?','柠檬汁快到杯沿就收一点。拿水试试，瓶口已经抬起来了，空中那截水柱落进量杯，还差多少才满？'],
+   [53,'Shake','摇和','Ueno leaves out the egg white. Look for a fringe of bubbles as he pours. Shake a second White Lady with egg white and see which foam lasts longer.','上野这杯没放蛋白。等酒倒出来，看看杯边有没有一圈细泡。再试试站内加了蛋白的做法，放一会儿，哪杯的泡沫留得久？'],
+   [68,'Strain','过筛','Hold a fine strainer between the shaker and the glass. Give the last drops a moment. Look in the mesh for little chips of ice and strands of lemon pulp.','壶嘴和杯口之间架一把细筛，等最后几滴自己落下去。翻过筛子看看，哪些是碎冰，哪些是柠檬的果肉？']
+  ],
+  title:['Would you miss the little shards of ice?','少了那点碎冰，喝得出来吗？'],
+  text:['Pour a little straight from the shaker, then a little through a fine strainer. Alternate between glasses as you finish the pour. Taste straight away, while the ice still has an edge. Try the same pour with a Daiquiri.','两只杯子摆在一起，只有一只架上细筛。同一壶酒，左右轮着倒，每次倒一点。趁碎冰还没化，抿一口，留意嘴唇先碰到什么。下次摇得其利，也可以这样试。'],
+  refs:[['IBA · White Lady','https://iba-world.com/iba-cocktail/white-lady/']],
+  next:['taste-lab/texture','Compare two textures','试试口感的差别']
+ },
+ jam:{
+  cue:24,
+  scenes:[
+   [24,'Stir','搅开','Stir the marmalade into the gin and citrus before adding ice. Lift the spoon. If a lump comes up with it, some of the sweetness is still on the spoon.','趁还没加冰，先把果酱在酒里搅开。提起勺子看一眼。要是还挂着一团果酱，这一勺的甜味就没全进酒里。'],
+   [36,'Strain','滤酒','Catch the shreds of cooked peel as you strain. Taste a drop of the drink. How much of the orange can you already pick out?','滤酒时，留心那些煮过的橙皮丝。趁还没刨鲜橙皮，先尝一滴。光凭果酱和橙酒，你能尝出多少橙味？'],
+   [44,'Grate','刨皮','Hold the grater over the glass and draw the orange lightly across it. Stop when the white pith shows. Smell the drink again before you sip.','把刨刀横在杯口上方，拿橙子轻轻擦过去。露出白瓤就换个地方。先凑近闻一闻，再喝一口。']
+  ],
+  title:['Can you smell the marmalade?','你闻到的是果酱，还是鲜橙皮？'],
+  text:['Split the strained drink. Grate a little zest over just one glass, well away from the other. Smell the plain one first. If the second reminds you of peeling an orange, try the same trick over a spoonful of marmalade at breakfast.','滤好的酒分成两杯。把其中一杯拿远些，只在这杯上刨一点橙皮。先闻原来那杯，再闻加了皮的。要是闻着像刚剥开的橙子，明早吃吐司时，也给抹果酱的那一半刨一点。'],
+  refs:[['Salvatore Calabrese','https://salvatore-calabrese.co.uk/cocktails-and-drinks-breakfast-martini']],
+  next:['cinema/lemon/oil','Watch Mori express a lemon peel','看毛利怎么挤柠檬皮油']
+ },
+ limes:{
+  cue:333,
+  scenes:[
+   [298,'Light','浅色朗姆','To 60 ml of light rum, add 22.5 ml of lime juice and 15 ml of syrup. To make this syrup, use one and a half parts sugar to one part water.','60 ml 浅色朗姆，配 22.5 ml 青柠汁、15 ml 糖浆。做这份糖浆，每用一份水，就加一份半糖。'],
+   [311,'Dark','深色朗姆','The Jamaican rum gets 30 ml of lime. The syrup still comes to 15 ml, but this time it’s a richer syrup made with demerara sugar.','换成牙买加朗姆，青柠汁加到 30 ml。糖浆还量到原来那条线，这回用的却是更浓的德梅拉拉糖浆。'],
+   [333,'Compare','并排看','Line up the lime measures. That extra 7.5 ml is a quarter of the lime in the second drink. Both the rum and the syrup changed too. Which would you change back first?','两份青柠汁并排量，多出的 7.5 ml，刚好占第二杯青柠汁的四分之一。朗姆和糖浆也都换了。假如只换回一样，你想先试哪样？']
+  ],
+  title:['What if you only changed the syrup?','要单尝糖浆的区别呢？'],
+  text:['Make a small batch of the rum and lime mix and divide it equally. Give each half the same volume of a different syrup. Taste for sweetness first. On the next sip, look for a darker, toffee-like note. To compare the sugars alone, make both syrups at the same ratio by weight.','把同一瓶朗姆和青柠汁拌匀，平分两份。两种糖浆各量一样多，分开加。第一口比甜度，第二口再找找有没有太妃糖的香气。想单比糖的品种，就把两份糖浆按同样的糖水重量比来做。'],
+  refs:[['Anders Erickson','https://www.anderserickson.com/how-to-make-a-daiquiri']],
+  next:['taste-lab/sugar','Weigh the syrup','换糖浆时，水量怎么算？']
+ },
+ smoke:{
+  cue:252,
+  scenes:[
+   [195,'Syrup','姜糖浆','Devine measures 20 ml of honey and ginger syrup. If you cut that to 10 ml, what else would you lose along with half the honey?','Cara Devine 量了 20 ml 蜂蜜姜糖浆。假如嫌甜，只倒 10 ml，除了那一半蜂蜜，你还会少喝到什么？'],
+   [235,'Strain','双滤','The spring at the tin holds back the big cubes. A second, finer mesh catches chips on the way down. The large piece in the glass is fresh ice.','壶口的弹簧滤冰器挡住大冰块，下面的细筛再接住冰屑。杯子里另外放一块新冰，酒就滤在这块冰上。'],
+   [252,'Float','勺背淋酒','Turn a spoon upside down just above the drink. Trickle the peated whisky over the back so it spreads across the surface. Smell it before you stir.','勺背朝上，贴近酒面，慢慢淋上泥煤威士忌。让酒顺着勺背摊开。先别搅，端起来闻一闻。']
+  ],
+  title:['How long does the smoke stay with you?','烟熏味最明显的是哪一口？'],
+  text:['Divide one shaken drink between two glasses with similar ice. Float the same small measure of peated whisky on each, then stir just one. Smell both. Put each glass down between sips and see if the difference lasts until the third.','摇好一壶，分到两只杯子里，冰块尽量一样大。两杯都沿勺背淋上等量的泥煤威士忌，只搅匀其中一杯。先闻，再喝。每喝一口就把杯子放下，等到第三口，那股烟熏味还差得那么远吗？'],
+  refs:[['Behind the Bar · Cara Devine','https://www.youtube.com/watch?v=PpkIwygbvgg']],
+  next:['taste-lab/nose','Taste with your nose','试试鼻后闻香']
+ },
  uyeda:{
   cue:31,
   scenes:[
@@ -32199,7 +33139,7 @@ const maFilms={
 const maRound=n=>Math.round(n*10)/10,maTurn=2*Math.PI,maClamp=t=>Math.max(0,Math.min(1,t));
 const maAt=(x,y,r=0,s=1)=>`translate(${maRound(x)} ${maRound(y)}) rotate(${maRound(r)}) scale(${s})`;
 function maMark(x,y,label,color='#465348',side='start'){
- return `<text x="${x}" y="${y}" fill="${color}" stroke="none" font-size="13" text-anchor="${side}">${e(label)}</text>`
+ return `<text x="${x}" y="${y}" fill="${color}" stroke="none" font-size="13" text-anchor="${side}">${e(measure(label))}</text>`
 }
 function maIce(x,y,size=26,angle=-13){
  return `<g transform="${maAt(x,y,angle,maRound(size/26))}"><path fill="#d4e4d9" fill-opacity=".78" d="M-13 -9Q-13 -13 -8 -13L10 -12Q13 -12 13 -6L12 10Q11 13 5 13L-10 12Q-14 12 -13 5Z" stroke="#557970" stroke-width=".9"/><path d="M-10 -3L-9 -9 5 -9M4 9H8L9 2" stroke="#fffdf0" stroke-width="2.1"/><path d="m-6 9 4-4 3 2" stroke="#639187" stroke-width=".74"/></g>`
@@ -32324,22 +33264,214 @@ function maZest(t){
  <path d="M184 ${y-4} 219 67H284" stroke="#926440" stroke-width=".8"/>${maMark(284,82,bi('Outer skin','黄皮'),'#955124','end')}
  <path d="M121 123Q139 128 169 126" stroke="#dbd1a5" stroke-width=".7"/>`
 }
+// All positions on these plates belong to the drawing. A bar measure has a
+// nominal volume only where one is printed. The lime measures share a scale.
+function maBowl(t,c){
+ const y=maRound(109-15*t),x=maRound(16+31*t);
+ return `<path d="M94 88Q100 109 144 116Q151 118 148 133Q147 136 130 137Q121 140 151 140Q182 140 170 137Q153 136 152 133Q150 118 157 116Q200 109 206 88" fill="#fdf9e7" fill-opacity=".62" stroke-width="1.5"/>
+ <path d="M${150-x} ${y}Q150 ${y-4} ${150+x} ${y}Q150 ${228-y} ${150-x} ${y}" stroke="none" fill="${c}"/>
+ <ellipse cx="150" cy="${y}" rx="${x}" ry="${maRound(1+2*t)}" stroke="#ab803c" stroke-width=".7" fill="${c}"/>
+ <path d="M110 95q9 11 29 13" stroke-width="2.2" stroke="#fffdf3"/>
+ <ellipse cx="150" cy="88" rx="56" ry="4" stroke-width="1.35"/><path d="M91 139q18-2 38-1m44 0 32 1" stroke="#ac956c" stroke-width=".6"/>`
+}
+function maRocks(t){
+ const y=maRound(125-29*t);
+ return `<path d="M99 73L104 132Q102 142 151 141T196 132L201 73" fill="#f8f5de" stroke-width="1.5"/>
+ <path d="M105 131Q150 138 195 131M114 138L179 139" stroke="#819489"/>
+ <path d="M106 ${y}h88v5L192 129Q150 135 108 129Z" fill="#e5a345" stroke="none"/>
+ <ellipse cx="150" cy="${y}" rx="44" ry="3.8" fill="#f2c563" stroke="#b4742d" stroke-width=".9"/>
+ ${maIce(163,105,42,-7)}
+ <path d="M106 ${y}Q150 ${y+7} 194 ${y}L192 128Q150 134 108 128Z" fill="#e59a37" opacity=".45" stroke="none"/>
+ <ellipse cx="150" cy="73" rx="51" ry="4" stroke-width="1.4"/><path d="M105 79 109 114M111 119l.5 7" stroke-width="2.8" stroke="#fffdf1"/>`
+}
+// Two trays in section. The coarse spring stays at the lip of the tin.
+function maFilter(t,k){
+ const rocks=k==='smoke',jam=k==='jam',c=rocks?'#d79735':jam?'#e9a33a':'#e4ce77',u=maClamp(t*1.08);
+ const fall=(rocks?19:42-u*15),drop=maRound((t*6%1)**2*fall),flow=maRound(3.8-2*t);
+ const bits=Array.from({length:6},(_,i)=>{
+  const x=150+(i-2.5)*6,a=maClamp(t*4-i*.38),y=maRound(39+a*(21-Math.abs(i-2.5)*2));
+  return !a?'':jam?`<path transform="${maAt(x,y,i*55)}" d="M-6 -1Q-2 4 2 0T7 1" stroke="#c47223" stroke-width="2.6"/>`:
+   !rocks&&i%2?`<path d="M${x-3} ${y-3}q7 1 6 5l-5-1Z" stroke="#bf8929" fill="#f8dd81"/>`:maIce(x,y,7,15*i*t)
+ }).join('');
+ const mesh=Array.from({length:9},(_,i)=>`<path d="M${121+i*7} 48Q${132+i*4} 63 150 66"/>`).join('');
+ const label=jam?bi('Cooked peel','熟橙皮'):rocks?bi('Fine mesh','细筛'):bi('Ice & pulp','冰屑和果肉');
+ return `${rocks?maRocks(u):maBowl(u,c)}
+ <g transform="translate(1 1)"><path d="M65 7L143 12 137 38 61 29Q56 17 65 7Z" fill="#d5d9c9" stroke-width="1.45"/>
+ <path d="M64 10L139 15 137 23 61 17" fill="#fffbed" stroke="none"/>
+ <path d="M61 25 136 35M69 9Q62 16 65 28M132 12Q125 26 126 36" stroke="#778276"/>
+ <ellipse cx="140" cy="25" rx="6" ry="13" transform="rotate(13 140 25)" fill="#9eac9d" stroke-width="1.4"/>
+ ${rocks?Array.from({length:6},(_,i)=>`<ellipse cx="${146-i*.78}" cy="${15+i*3.5}" rx="4" ry="2" fill="#ebe4ce" stroke-width=".8"/>`).join(''):''}</g>
+ <path d="M141 36Q150 37 150 55" stroke="${c}" stroke-width="${flow}"/>
+ <path d="M150 65v${maRound((fall+2)*maClamp(t*6))}" stroke="${c}" stroke-width="${maRound(flow*maClamp((.8-t)*6))}"/>
+ <ellipse cx="150" cy="${maRound(67+drop)}" rx="1.7" ry="2.7" fill="${c}" stroke="none"/>
+ <path d="M179 45L234 35q6 0 5 3L181 49M118 47l-9 1" stroke-width="1.3" fill="#e2d4ad"/>
+ <path d="M118 47Q151 87 182 47Z" fill="#ebe5ce" stroke-width="1.5"/>
+ ${bits}<g stroke="#687665" stroke-width=".75">${mesh}<path d="M124 53Q150 58 176 53M131 59Q150 63 169 59"/></g>
+ <ellipse cx="150" cy="47" rx="32" ry="3.5" stroke-width="1.65"/>
+ ${maLine([[126,55],[94,65],[16,65]],'#977149',.82)}${maMark(16,59,label)}
+ ${rocks?maLine([[147,23],[172,19],[282,19]],'#977149',.82)+maMark(282,14,bi('Spring','弹簧滤冰器'),'#955124','end'):
+ maLine([[159,72],[216,63],[284,63]],'#977149',.82)+maMark(284,79,bi('Liquid','酒液'),'#955124','end')}`
+}
+function maDose(t,honey){
+ const u=1-(1-t)**2,y=maRound(91-u*35),x=maRound(12+24*u),c=honey?'#d29234':'#e5c658';
+ const tip=maClamp((t-.62)/.38);
+ const ingredient=honey?
+  `<g transform="translate(68 108) rotate(-16)" stroke="#966637">
+   <path d="M-28 -9Q-26 -15 -15 -13Q-6 -13 -8 -23Q-9 -31 1 -30Q10 -30 9 -22L7 -14Q16 -16 21 -9L26 -2L21 8Q8 5 6 12Q4 20 -5 17Q-12 15 -11 7Q-32 10 -28 -9Z" fill="#d7aa66" stroke-width="1.4"/>
+   <path d="M-19 -12Q-10 -1 -16 6M-14 -10Q-7 1 -12 5M-5 -20L7 -19M-4 -23L8 -22M-9 10L3 13M-6 10L3 10" stroke-width=".92"/>
+   <ellipse cx="20" cy="-1" rx="8" ry="10" fill="#f9d880"/><path d="M18 -7q-7 4 -2 11" stroke="#fffadf" stroke-width="2"/>
+  </g>`:
+  `<g transform="translate(68 102) rotate(-17)">
+   <path d="M-28 -3Q-25 17 -7 22L9 22Q25 18 29 -4Z" fill="#e4b93f" stroke="#8c6e30" stroke-width="1.35"/>
+   <path d="M-25 -1Q0 37 25 -2Z" fill="#f6de7a" stroke="#fff8d9" stroke-width="3"/>
+   <path d="M0 -2L-18 10M0 -2L-7 16M0 -2L6 16M0 -2L19 9" stroke="#fff9de" stroke-width="1.8"/>
+  </g>`;
+ return `<g transform="${maAt(150,25,11-tip*14,1)}">
+ <path d="M-91 -3L-83 21Q-48 22-34 11L-25 5H-4L-4 -5H-31Q-53 -14 -91 -3Z" fill="${honey?'#deb569':'#f3e8b8'}" stroke-width="1.4"/>
+ <path d="M-84 1Q-57 -5 -35 1L-5 -1V5H-25Q-39 7-44 14L-80 19Z" fill="${c}" stroke="none"/>
+ <path d="M-79 -1Q-58 -5 -46 -2M-30 -1H-11" stroke="#fff8df" stroke-width="2.4"/>
+ <path d="M-74 -4Q-67 4-67 20L-48 16Q-50 2-54 -6Z" fill="#faf2dc" stroke-width=".9"/>
+ <path d="M-66 2l8 -1M-64 6l9 -1M-62 11l6 -1" stroke="#a97437"/>
+ <path d="M-8 -7L-2 -6V7L-8 7Z" fill="#e8d6ab"/></g>
+ <path d="M147 28Q152 30 150 ${y}" opacity="${maRound(1-tip)}" stroke="${c}" stroke-width="${maRound((honey?5:3.5)*(1-tip))}"/>
+ <ellipse cx="150" cy="${maRound(30+(y-30)*(t*4%1)**2)}" rx="1.7" ry="2.5" fill="${c}" stroke="none"/>
+ <path d="M111 54L137 91Q142 95 138 100L124 126Q150 133 176 126L162 100Q158 95 163 91L189 54" fill="#d6dbcb" stroke-width="1.6"/>
+ <path d="M${150-x} ${y}L138 91Q150 95 162 91L${150+x} ${y}Z" fill="${c}" stroke="none"/>
+ <ellipse cx="150" cy="${y}" rx="${x}" ry="${maRound(1.8+1.5*u)}" fill="${c}" stroke="#a27433" stroke-width=".8"/>
+ <path d="M117 57L140 89M135 120L143 101" stroke="#fffbed" stroke-width="3.1"/>
+ <path d="M137 92Q150 96 163 92L162 98Q150 101 138 98Z" fill="#b49157"/>
+ <path d="M125 124Q149 129 175 124M151 101L151 122" stroke="#8b907c" stroke-width="1.1"/>
+ <ellipse cx="150" cy="54" rx="39" ry="3.5" stroke-width="1.55"/>
+ <path d="M99 56H246" stroke="#925029" stroke-dasharray="2 4"/>
+ ${maMark(284,60,honey?'20 ml':bi('Rim','杯沿'),'#955124','end')}
+ ${maMark(284,25,honey?bi('Honey & ginger','蜂蜜姜糖浆'):bi('Lemon juice','柠檬汁'),'#456b58','end')}
+ ${maLine([[158,31],[177,31],[284,31]],'#9b714e',.82)}
+ ${ingredient}<path d="M41 130q21 1 48 -1M96 132q42 1 62 0h48" stroke="#a08156" stroke-width=".7"/>`
+}
+function maWhite(sec,t){
+ if(sec===32)return maDose(t,false);
+ if(sec===68)return maFilter(t,'white');
+ const p=maTurn*2*t,x=86-24*Math.cos(p),y=74+7*Math.cos(p),a=-14+7*Math.sin(p);
+ const bubbles=Array.from({length:22},(_,i)=>{
+  const j=(i%7)-3,u=(t*1.55+i*.734)%1;
+  return `<circle cx="${maRound(231+j*9+2*Math.cos(p+i))}" cy="${maRound(88-Math.abs(j)*2-u*26)}" r="${maRound(1.7+i%4*.6)}" fill="#fdf6d8" stroke="#ab7b38" stroke-width=".92" opacity="${maRound(.4+.6*Math.sin(u*Math.PI))}"/>`
+ }).join('');
+ return `${maLine([[135,76],[192,68]],'#a5885c',1,'2 4')}
+ <g transform="${maAt(x,y,a,1.18)}">${maTin(t,false)}</g>
+ <path d="M48 36l44 -12M62 39l22 -6M94 115l36 -10" stroke="#9c8252"/>
+ <circle cx="231" cy="71" r="39" fill="#f9f4da" stroke="#657765" stroke-width="1.5"/>
+ <path d="M193 62Q210 57 231 61T269 62Q273 105 231 109Q189 106 193 62" fill="#ead28a" stroke="none"/>
+ ${bubbles}${maMark(231,130,bi('Fine bubbles','细泡示意'),'#955124','middle')}`
+}
+function maJam(sec,t){
+ if(sec===36)return maFilter(t,'jam');
+ if(sec===44){
+  const x=maRound(111+71*t),y=maRound(38-8*t);
+  const peel=Array.from({length:8},(_,i)=>{
+   const u=maClamp(t*3-i*.34);
+   if(!u)return '';
+   const ox=112+i*9,oy=62-i*1.45;
+   return `<path transform="${maAt(ox+u*(i%2?4:12),oy+(93+(i%3)*1.6-oy)*u*u,i*93+300*u)}" d="M-4 1q1 -4 4 -1t4 -2" stroke="#bd6721" stroke-width="1.9"/>`
+  }).join('');
+  return `${maBowl(1,'#f0b957')}
+  <g transform="translate(148 53) rotate(-8)">
+  <path d="M-64 -4H58V4H-65Q-70 0 -64-4Z" fill="#cad0c1" stroke-width="1.2"/>
+  <path d="M-63 1H54" stroke="#fefbed" stroke-width="1.6"/>
+  <path d="M53 -6Q86 -9 101 -5Q111 0 101 5Q87 9 53 6Z" fill="#8d5030" stroke-width="1.4"/>
+  <path d="M61 -3L97 -3" stroke="#c18656" stroke-width="2.2"/>
+  ${Array.from({length:18},(_,i)=>`<path d="M${-61+i*6} -2l3 -3v3" stroke-width=".92"/>`).join('')}</g>
+  <g transform="${maAt(x,y-6,-17+42*t)}">
+  <path d="M-24 -4Q-21 -23 1 -23Q21 -24 24 -5Q28 20 2 22Q-27 22 -24 -4Z" fill="#e89a38" stroke="#96551e" stroke-width="1.35"/>
+  <path d="M-18 -5Q-17 -16 -6 -17M-19 1l1 3" stroke="#ffe2a0" stroke-width="3.4"/>
+  <path d="M19 -1Q16 18 -1 18" stroke="#cb6c24" stroke-width="3"/>
+  <path d="M-4 -22Q4 -17 7 -22M-3 -20l5 3" stroke="#7a682f" stroke-width="2"/>
+  <path d="M-6 4l1 1M9 -12l1 1M-2 11l1 -1M13 5l1 -1" stroke="#b86827" stroke-width="1.9"/></g>
+  ${peel}${maMark(14,31,bi('Zest','鲜橙皮'),'#955124')}
+  ${maLine([[14,37],[61,37],[84,27]],'#9b7544',.9)}`
+ }
+ const p=maTurn*1.6*t,x=150+31*Math.cos(p),y=102+8*Math.sin(p);
+ const strips=Array.from({length:12},(_,i)=>{
+  const a=p+.49*i,r=.34+.66*maClamp(t*2-i*.055);
+  return `<path transform="${maAt(150+r*41*Math.cos(a),102+r*12*Math.sin(a),a*36)}" d="M-5 -1Q-3 3 1 1L5 -1" stroke="${i%3?'#bd681d':'#ffe5a3'}" stroke-width="2.1"/>`
+ }).join('');
+ return `<path d="M82 39L97 124Q150 137 203 124L218 39" fill="#e1e2d2" stroke-width="1.55"/>
+ <ellipse cx="150" cy="39" rx="68" ry="8" fill="#c4cdbf" stroke-width="1.55"/>
+ <path d="M94 85L100 122Q150 134 200 122L206 85" fill="#edbc65" stroke="none"/>
+ <ellipse cx="150" cy="85" rx="56" ry="8" fill="#f5cd70" stroke="#cb8634"/>
+ <path d="M89 49L101 112M205 48L197 95" stroke="#ffffed" stroke-width="3.3"/>
+ <g transform="${maAt(x,y,20+Math.cos(p)*8)}">
+ <path d="M0 -7V-93" stroke-width="4.1"/><path d="M0 -7V-93" stroke="#f2ead3" stroke-width="2.1"/>
+ ${Array.from({length:13},(_,i)=>`<path d="M-2 ${-14-i*6}l4 -3" stroke="#8f7850" stroke-width="1.4"/>`).join('')}
+ <ellipse rx="8" ry="14" fill="#d1d2ba" stroke-width="1.4"/>
+ <path d="M-4 -4q-4 10 4 14" stroke="#fffae9" stroke-width="1.8"/>
+ <path d="M-12 4Q-15 -11 -2 -9Q15 -12 12 3Q14 12 1 9T-12 4Z" fill="#d77c2d" stroke="#ae5728" opacity="${maRound(1-maClamp(t*1.51))}"/></g>
+ ${strips}
+ <path d="M117 78q-15 4 -10 9m63 2q24 -3 22 -8" stroke="#fff0b8" stroke-width="2.2"/>
+ ${maLine([[103,104],[77,91],[10,91]],'#9a764b',.85)}
+ ${maMark(10,86,bi('Peel','橙皮丝'),'#955124')}`
+}
+function maMeasure(x,t,ml,label,colour,band){
+ // A straight-sided graduate. 2.4 drawing units stand for 1 ml in both cups.
+ const y=maRound(103-ml*2.4*maClamp(t/.4));
+ return `<g transform="translate(${x} 0)">
+ <path d="M-33 21Q-38 17 -30 17H29Q34 17 33 25V103Q31 113 0 113T-33 103Z" fill="#faf4dd" fill-opacity=".6" stroke-width="1.5"/>
+ <path d="M-30 ${y}H30V103Q0 113 -30 103Z" fill="${colour}" stroke="none"/>
+ <ellipse cy="${y}" rx="30" ry="3.2" fill="${colour}" stroke="${band}" stroke-width=".95"/>
+ <ellipse cy="19" rx="33" ry="4.1" stroke-width="1.25"/>
+ <path d="M-26 28V96" stroke="#fffbe4" stroke-width="3.1"/>
+ ${[31,49,67,85].map((yy,i)=>`<path d="M33 ${yy}h${i%2?-8:-14}" stroke="#60553a" stroke-width="1.15"/>`).join('')}
+ <path d="M-39 113H41" stroke="#9b7d59" stroke-width=".72"/>
+ ${maMark(0,132,label,'#455744','middle')}</g>`
+}
+function maLimes(sec,t){
+ const both=sec===333,dark=sec===311,first=dark?30:22.5;
+ const a=maMeasure(65,both?t*4/3:t,first,bi('Lime','青柠')+' '+first+' ml','#c2cf82','#687743');
+ const b=both?maMeasure(235,t,30,bi('Lime','青柠')+' 30 ml','#c2cf82','#687743'):
+  maMeasure(235,t,15,bi('Syrup','糖浆')+' 15 ml',dark?'#bb6e35':'#ebd9a4','#9f6c39');
+ const mark=both?`<path d="M97 49H202M97 31H202" stroke="#8e673e" stroke-dasharray="2 4"/>
+  <path d="M146 31h8m-4 0v18m-4 0h8" stroke="#a2522c" stroke-width="1.6"/>
+  ${maMark(150,69,'+7.5 ml','#924b25','middle')}`:
+  `${maMark(150,45,bi('Sugar / water','糖 ∶ 水'),'#925028','middle')}
+  ${maMark(150,63,dark?'2 ∶ 1':'1.5 ∶ 1','#925028','middle')}
+  <path d="M177 59l12 0m-4 -4 4 4 -4 4" stroke="#a35c30"/>`;
+ const accent=maClamp((t-.4)/.6);
+ return a+b+mark+`<path d="M97 ${103-first*2.4}h${maRound(-57*accent)}M267 ${both?31:67}h${maRound(-57*accent)}" stroke="#8f4c29" stroke-dasharray="1.5 3"/>`
+}
+function maSmoke(sec,t){
+ if(sec===195)return maDose(t,true);
+ if(sec===235)return maFilter(t,'smoke');
+ const r=maClamp((t-.18)/.75),x=maRound(114+29*maClamp(r*2));
+ return `${maRocks(1)}
+ <path d="M149 19V64Q148 73 134 75T116 85Q114 88 114 95" stroke="#ba6c27" stroke-width="${maRound(3.2*maClamp(5-5*t))}"/>
+ <path d="M129 4L167 7L151 20L144 20Z" fill="#d7d7bf" stroke-width="1.25"/>
+ <path d="M136 10L159 11L149 18H144Z" fill="#d99532" stroke="none"/>
+ <g transform="translate(0 19)"><path d="M115 63Q126 39 162 58L251 31Q259 29 260 33Q261 36 253 37L164 62Q134 67 115 63Z" fill="#d0d8c8" stroke-width="1.45"/>
+ <path d="M123 59Q136 49 158 59L248 34" stroke="#fffdf0" stroke-width="2"/>
+ <path d="M116 64Q126 46 151 53" stroke="#b3722b" stroke-width="${maRound(1+1.7*Math.sin(Math.PI*t))}"/></g>
+ <path d="M114 96Q${maRound((114+x)/2)} ${maRound(96+4*r)} ${x} 98M143 99Q165 101 187 98L193 96" stroke="#ae5423" stroke-width="${maRound(3*r)}"/>
+ <ellipse cx="114" cy="${maRound(85+(t*5%1)**2*10)}" rx="1.8" ry="2.9" fill="#d89136" stroke="none"/>
+ ${maMark(11,30,bi('Peated whisky','泥煤威士忌'),'#955124')}
+ ${maLine([[12,36],[102,36],[143,32]],'#977149',.78)}
+ ${maMark(284,100,bi('Spoon back','勺背'),'#455744','end')}
+ ${maLine([[157,79],[204,85],[284,85]],'#977149',.78)}`
+}
 function maSketch(k,sec,t){
- const art=k==='zest'?(sec===60?maMix(t,false):sec===88?maDrain(t,false):maZest(t)):
+ const art=k==='white'?maWhite(sec,t):k==='jam'?maJam(sec,t):k==='limes'?maLimes(sec,t):k==='smoke'?maSmoke(sec,t):
+  k==='zest'?(sec===60?maMix(t,false):sec===88?maDrain(t,false):maZest(t)):
   k==='uyeda'&&sec!==55?maShake(t,sec===44):sec===55||sec===83?maDrain(t,sec===55):k==='mori'?maMix(t,sec===46):k==='soda'?maFizz(t,sec):maCitrus(t,sec);
  return `<svg viewBox="0 0 300 146" width="300" height="146" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#3e463a">${art}</svg>`
 }
 
 const maTimers=new WeakMap();
 const maArtist=k=>Object.prototype.hasOwnProperty.call(maFilms,k)?maFilms[k]:null;
-function maLeaf(k,aside=false){
+function maLeaf(k,aside=false,entry){
  const lesson=maArtist(k);if(!lesson)return '';
- const {scenes,cue}=lesson,frame=scenes.find(row=>row[0]===cue);
+ const {scenes}=lesson,cue=entry??lesson.cue,frame=scenes.find(row=>row[0]===cue);
  const board=`<div class="maLeaf" data-drawing="${k}" data-at="${cue}">
  <div class="maStops" role="group" aria-label="${bi('Study a movement','分段看动作')}">${scenes.map(([sec,en,zh],i)=>btn('maSelect',`<small>${two(i+1)}</small>${e(bi(en,zh))}`,'maChoose',`data-mark="${sec}" aria-pressed="${cue===sec}"`)).join('')}</div>
  <div class="maPaper">${maSketch(k,cue,.41)}</div>
  <div class="maRun">${btn('maMove',counterSymbol()+`<span>${bi('Slow study','慢放图解')}</span>`,'maMove','aria-pressed="false"')}<input class="maScrub" type="range" min="0" max="100" step="1" value="41" aria-label="${bi('Scrub the drawing','拖动图解看动作')}" aria-valuetext="41%"></div>
- <p class="maCaption" aria-live="polite">${e(bi(frame[3],frame[4]))}</p></div>`;
+ <p class="maCaption" aria-live="polite">${e(measure(bi(frame[3],frame[4])))}</p></div>`;
  return aside?leafFold(bi('Trace the movement','慢看动作图解'),board+maBasis(k),{cls:'maAside'}):board
 }
 function maBasis(k){
@@ -32347,13 +33479,13 @@ function maBasis(k){
  return leafFold(e(reelLang(m.title)),`<p>${e(reelLang(m.text))}</p>
  <nav>${m.refs.map(([name,url])=>reelOut(url,e(name))).join('')}</nav>${a(url,e(bi(en,cn))+ic('next'),'maNext')}`,{cls:'maBasis'})
 }
-function maPlayer(k,{d,f},play){
- const m=maArtist(k);
- const time=reelTime(m.cue),drawFirst=k==='soda'||k==='twist'||k==='zest';
- const yt=reelOut(reelUrl(d,m.cue),'YouTube<span class="cfYTtime"> '+time+'</span>','reelYoutube');
- const cuts=f.cuts.map(([s,t],i)=>reelControl(d,f,i,`${counterSymbol()}<span>${drawFirst?bi('Clip','原片'):bi('Watch '+(t-s)+' s','看这 '+(t-s)+' 秒')}</span> <small>${reelTime(s)}</small>`,'reelCue').replace('data-cut=',(m.cue===s?'':'hidden ')+'data-cut=')).join('');
+// Recipes open on the movement they borrow. The cinema can start earlier.
+function maPlayer(k,{d,f},play,cue=maArtist(k).cue){
+ const time=reelTime(cue),drawFirst=k!=='uyeda'&&k!=='mori';
+ const yt=reelOut(reelUrl(d,cue),'YouTube<span class="cfYTtime"> '+time+'</span>','reelYoutube');
+ const cuts=f.cuts.map(([s,t],i)=>reelControl(d,f,i,`${counterSymbol()}<span>${drawFirst?bi('Clip','原片'):bi('Watch '+(t-s)+' s','看这 '+(t-s)+' 秒')}</span> <small>${reelTime(s)}</small>`,'reelCue').replace('data-cut=',(cue===s?'':'hidden ')+'data-cut=')).join('');
  return `<div class="maSheet"${drawFirst?' data-draw-first':''}>
-  <div class="reelMount" hidden></div>${maLeaf(k)}
+  <div class="reelMount${d.portrait?' reelVertical':''}" hidden></div>${maLeaf(k,false,cue)}
   <div class="cfMoment" role="status" aria-live="polite" aria-atomic="true" hidden></div>
   <figcaption><div class="cfCuts">${cuts}</div>${play}${btn('reelOff',ic('close')+bi('Close','收起'),'reelOff','hidden')}${yt}</figcaption>
  </div>`
@@ -32394,7 +33526,7 @@ function maSet(w,sec){
   maPause(el);el.dataset.at=sec;
   el.querySelectorAll('.maChoose').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.mark)===sec)));
   maSeek(el,41);delete el.dataset.positioned;
-  el.querySelector('.maCaption').textContent=bi(frame[3],frame[4])
+  el.querySelector('.maCaption').textContent=measure(bi(frame[3],frame[4]))
  }
  if(w.querySelector('.maSheet')){
   const {f}=reelContext(w);
@@ -32420,6 +33552,14 @@ function maSelect(b){
 }
 function maSync(w,take){
  const el=w.querySelector('.maLeaf');if(!el)return;
+ // A phone can show the tall film and its controls together, but not the
+ // whole plate as well. Keep the controls next in the keyboard order too.
+ const portrait=w.querySelector('.maSheet .reelVertical');
+ if(portrait){
+  const sheet=portrait.parentElement,controls=sheet.querySelector('figcaption');
+  if(take===null)sheet.append(controls);
+  else portrait.after(controls)
+ }
  w.classList.toggle('maWatching',take!==null);
  w.classList.toggle('maPlaying',take!==null&&take!=='full');
  if(take==null||take==='full')return;
@@ -32570,10 +33710,7 @@ function render(keep=false,arrival=null){
   main.className=isFront?'':'wrap page';main.innerHTML=html;
   startMarket()
  }
- if(isFront&&document.documentElement){
-  const more=main.querySelector('.indexChoices'),bar=main.querySelector('.cvBrowse');
-  if(more&&bar)bar.appendChild(more)
- }
+ if(isFront&&document.documentElement)placeFive();
  pageEdges(drinkNow,id);boundCurrent();
  if(isFront)refreshRibbon();else if(!keep)noteLast(hash);
  startRail();
@@ -32652,6 +33789,7 @@ function setUnit(u){
 }
 function comparison(){$('#comparison').innerHTML=compareBottles(byId.get(route().split('/').slice(0,2).join('/')),amari[+$('#versus').value])}
 const acts={
+ glassTools,
  ...sipWindowActions,boundPick,sipLabSet,
  peachStep,
  plateMode,roomSwitch,walkOpen,walkResults(){find(walkCurrent?.q||'')},
@@ -32666,7 +33804,7 @@ const acts={
  ...batchActions,...creatorActions,...myActions,martini,menuPage,still:pausePrint,
  measures:gotoRecipe,watchReset,openPassage:()=>openPassage(),sharePassage(){if(drinkNow)copy(publicLink('#'+recipePath(drinkNow)+'/watch'),'Link')},
  recent:openRecent,forgetRecent:()=>resetRecent(false),toggleRecent:()=>resetRecent(true),
- language:toggleLanguage,welcome:()=>bookLeaf(true),letterLang(){toggleLanguage();bookLeaf(true,true)},
+ language:toggleLanguage,welcome:()=>bookLeaf(),letterLang(){toggleLanguage();bookLeaf(true)},
  flavorNote,
  clearIngredients(){if(route().startsWith('bottles/search/')){location.hash='bottles';return}guideQuery=$('#ingredientSearch').value='';fillIngredients()},
  viewPairs:browsePairs,
@@ -32765,7 +33903,6 @@ if(opening?.queued==='find')find();
 else if(opening?.queued==='recent')openRecent();
 else if(opening?.front&&opening.queued==='surprise')surprise($('.shakerBtn'));
 if(window.atlasPocket)window.atlasPocket.finish();
-if(opening?.front&&modal.classList?.contains?.('legacyModal')&&!opening.queued&&!$('#indexQuery')?.value&&$('#pourMenu')?.hidden&&document.activeElement===document.body)bookLeaf();
 needleDown();
 
 })();
