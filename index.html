@@ -4810,7 +4810,7 @@ html[data-face=original]:lang(zh) #main .rtHero h1{line-height:1.36;letter-spaci
 let chinese=/(?:\?|&)lang=zh(?:-(?:CN|Hans|TW|HK))?(?:&|$)/i.test(location.search||'')||
  (!/[?&]lang=/i.test(location.search||'')&&typeof navigator!=='undefined'&&/^zh\b/i.test(navigator.language||''));
 let face,calendarMonth,plateIndex,artStill,railStill,platesOpen=true;
-const {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,dailyBook,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass}=(()=>{
+const {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,drawVessel,coverGlass,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,dailyBook,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass}=(()=>{
 // Common drawing and navigation functions run as soon as the paper and type are ready.
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6007,6 +6007,242 @@ function drawServe(d,cls,tint=''){
  return `<svg class="${cls}" ${generic?'data-etch="true"':'data-study="'+style+'"'} viewBox="0 0 300 310" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`;
 }
 
+// Additional vessel plates. A 300 x 310 viewBox is shared by the index,
+// the reading plate, the comparison table and the miniature in the wheel.
+function drawVessel(d,cls,juice){
+ const mini=!/^(plateServe|glass|pairGlass|printGlass|guestGlass|bGlyph|surprisePortrait|homeGlass|pPlain|temperGlass)$/.test(cls);
+ const ink='#302a21',ivory='#fffbe9',dark='#725d46',clear='#fffdf2c9',line=mini?3.3:1.7;
+ const p=(shape,fill='none',color=ink,width=line)=>path(shape,fill,color,width);
+ const l=(shape,c=ink,n=1.2)=>p(shape,'none',c,n),fill=(shape,c)=>p(shape,c,'none',0);
+ const ring=(x,y,a,b,c='none',edge=ink,n=line)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke="${edge}" stroke-width="${n}"/>`;
+ const g=(str,x=0,y=0,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${str}</g>`;
+ let seed=1567;
+ const jitter=()=>((seed=seed*16807%2147483647)/2147483647);
+ const dot=(x,y,a,b,n,c=dark,w=1.05)=>mini?'':l(seq(n,()=>{let k=jitter()*6.283,r=Math.sqrt(jitter());return 'M'+(x+Math.cos(k)*r*a).toFixed(1)+' '+(y+Math.sin(k)*r*b).toFixed(1)+'h.1'}),c,w);
+ const hatch=(x,y,n,gap,dx,dy,c=dark,w=.82)=>mini?'':l(seq(n,i=>'M'+(x+i*gap).toFixed(1)+' '+(y+jitter()*2).toFixed(1)+'l'+dx+' '+(dy*(.5+jitter()*.7)).toFixed(1)),c,w);
+ const etch=(s)=>mini?'':s;
+ const shadow=(bottom=282,width=64,at=150)=>ring(at+17,bottom+6,width+20,6,'#765d3721','none')+ring(at,bottom+4,width,3,'#5848323d','none')
+   +l('M'+(at-width-17)+' '+(bottom+9)+'h26m5 -1h'+(2*width-20)+'m9 1h15m-14 3h25','#8a7254',.8)+hatch(at+width-17,bottom+10,12,3,4,-3);
+ const leaves=(x,y,r,s=1)=>g(p('M-1 3Q-18 -9 -18 -21L-15 -19L-16 -29L-12 -27L-12 -35L-8 -33L-7 -42L-4 -39L2 -51L6 -41L9 -42L10 -33L13 -36L14 -26L17 -27L15 -20L18 -21Q16 -5 -1 3Z','#638540',ink,1.45)
+ +fill('M0 0L1 -45L-4 -36L-8 -36L-6 -29L-10 -30L-11 -23L-15 -18Z','#91ad51')+l('M-1 4L2 -42M0 -5L-12 -17M1 -14L-10 -26M0 -10L11 -20M1 -21L10 -29','#e5e9af',1.2)+dot(9,-18,5,11,15,'#374f2c'),x,y,r,s);
+ const mint=(x,y,r=0,s=1)=>g(leaves(1,-2,-39,.95)+leaves(0,0,3,1.22)+leaves(2,1,49,1.04)+leaves(0,1,86,.75)+leaves(-1,2,-77,.72),x,y,r,s);
+ const iceShard=(x,y,r,s)=>g(p('M-15 -6L-8 -16L10 -13L16 0L5 14L-12 11Z','#fbfaeeed','#726c54',.88)
+   +fill('M-11 10L-2 -3L14 0L6 12Z','#b9d2c9')+fill('M-15 -6L-3 -2L10 -13L-6 -15Z','#fffef6')+l('M-14 -6L-2 -3L9 -12M-2 -3L3 12','#d3b478',1),x,y,r,s);
+ const snow=(x,y,wide,n=8)=>'<g class="inkIce">'+seq(n,i=>iceShard(x-wide+2*wide*i/(n-1),y-Math.round(jitter()*8),Math.round(jitter()*59)-30,(.58+jitter()*.41).toFixed(2)))+'</g>';
+ const orange=(x,y,r=0,s=1,c='#e6751e',f='#ffae2d')=>g(ring(0,0,35,35,c,ink,1.6)+ring(0,0,31,31,f,ivory,3)
+ +seq(10,i=>g(l('M0 -3L0 -28',ivory,1.3)+etch(l('M4 -11L6 -26M8 -14L12 -24',c,.9)),0,0,36*i))+ring(0,0,3,3,ivory,'none')+hatch(6,32,6,2,-2,-4,c),x,y,r,s);
+ const curl=(x,y,r,s=1,lime=false)=>g(p('M-38 6C-20 -18 16 -14 13 -2Q10 6 -9 11L-4 23Q19 13 29 22L35 13Q28 4 4 9C32 -7 5 -26 -36 -6Z',lime?'#94ac3b':'#ee8217',ink,1.25)
+   +l('M-35 0Q-2 -22 14 -9M-6 14Q21 5 32 15',lime?'#deeab2':'#ffd467',2.2)+dot(-14,-6,9,2,8),x,y,r,s);
+ const head=(x,y,r,s=1)=>g(p('M0 -10C-22 -30 -28 13 -2 17C18 20 27 -22 0 -10Z','#ac2033',ink,1.55)+l('M0 -6Q0 -30 22 -44',ink,1.9)+l('M-11 2Q-11 -7 -5 -7','#ffe0b2',3),x,y,r,s);
+ const wedge=(x,y,r,s=1)=>g(p('M-37 -24L37 -28Q43 21 0 35Z','#ffdb58',ink,1.65)
+   +p('M37 -28Q43 21 0 35L-3 28Q32 17 30 -28Z','#876e32',ink,1.2)+l('M-28 -19L21 -10M-25 -16L18 -4M-21 -10L14 9M-21 -15L21 -23','#e8a72c',1.6)
+   +l('M30 -18l7 2m-8 11 6 3m-10 7 5 4m-11 3 4 5m-11 2 4 4m-11 1 3 5','#f9d266',2)+dot(11,-9,10,14,16,'#b7822a',1.2),x,y,r,s);
+ const straw=(x,y,r,shade='#d15524')=>g(p('M-4 0V-79H4V0Z',ivory,ink,1.1)+seq(6,i=>fill('M-3 '+(-10-i*12)+'l6 -4v6l-6 4Z',shade))+ring(0,-79,4,1.4,ink,ink,1),x,y,r);
+ const stem=(bottom,w=49)=>ring(150,281,w,6,clear,ink,line*.8)+ring(150,280,w-4,4,'none',dark,.75)+p('M134 '+bottom+'Q148 '+(bottom+1)+' 147 '+(bottom+17)+'L146 269Q145 278 127 280Q149 284 173 280Q153 277 153 269L153 '+(bottom+17)+'Q151 '+(bottom+4)+' 166 '+bottom,ivory,ink,1.48)+l('M150 '+bottom+'V267Q151 275 156 277','#baa886',1.25)+hatch(161,283,7,2,3,-3);
+ const surface=(x,y,s)=>`<g class="inkSurface" data-center="${x} ${y}">${s}</g>`;
+ const shape=d.glass,info=(d.garnish||'').toLowerCase(),noice=/no ice|chilled|hot|room temperature/i.test(d.ice||''),frozen=d.ice==='Frozen';
+ let s='';
+ if(shape==='Zombie mug'){
+  // Wheel-thrown stoneware. Lines in the slip follow the elliptical rim.
+  const body='#80a68b',cool='#507969',darkClay='#315548',glaze='#bcd3a7',lit='#e4e8c1',ochre='#c78642',sand='#f4d792';
+  const band=(y,w,h,t)=>g(p('M-'+w+' 0Q0 19 '+w+' 0l-1 '+h+'Q0 '+(h+19)+' -'+(w-1)+' '+h+'Z',t,ink,1.32)
+    +l('M-'+(w-5)+' 3Q0 20 '+(w-6)+' 3','#fff0bc',1.55),150,y);
+  s+=shadow(282,61)+'<g class="inkLift">';
+  s+=p('M87 88Q84 96 89 109L94 183Q96 206 101 214L100 244Q96 255 101 264L104 277Q149 292 197 277L199 265Q204 255 200 244L199 214Q206 195 206 181L211 109Q216 96 213 88Z',body,ink,line*1.18);
+  s+=fill('M88 98L96 188L104 210L103 244L111 270L146 275L139 237Q129 201 132 107Z',glaze)
+   +fill('M182 104Q177 167 177 221L185 274L196 267L198 256L196 217L202 191L210 103Z',cool)
+   +fill('M202 103Q201 184 194 203L197 235L191 270L197 263L198 213L204 187L211 99Z',darkClay);
+  s+=p('M101 263Q146 278 199 263L196 277Q151 292 104 277Z',ochre,ink,1.5)
+   +l('M105 268Q146 281 190 269M113 275l18 3',sand,2.1)+hatch(158,282,14,2.25,3,-7,'#67401a');
+  s+=ring(150,85,65,14,glaze,ink,line)+ring(150,85,60,10,darkClay,ink,1.05)+ring(150,88,57,8,'#db8025','#73462a',.9)
+   +ring(150,89,54,5,'#ffcc54','none')+straw(120,85,-19,'#c87034')+mint(172,76,21,.97)+leaves(148,69,-23,.72)
+   +snow(150,72,35,7)+snow(151,81,51,9)+snow(141,85,35,6);
+  s+=p('M85 85Q91 100 151 100Q204 99 215 85L214 94Q208 109 151 109Q93 109 86 94Z',body,ink,1.65)
+   +l('M89 91Q105 104 165 102M178 102Q198 100 205 96',lit,2.3)+hatch(177,107,12,2.4,3,-6,darkClay);
+  s+=band(101,62,14,sand)+band(244,51,13,sand);
+  const chevrons=(size,yy,n,flat,dx)=>seq(n,i=>{
+   const z=(i-(n-1)*.5)/n*2,x=dx*Math.sin(z*1.3);
+   return g(p('M-7 4L0 -3L7 4L0 1Z',i%2?ochre:darkClay,'#604a29',.7)+ring(0,4,.95,1,'#583b24','none'),150+x,yy-flat*z*z,-13*z,size*(1-.45*z*z))
+  });
+  s+=chevrons(.98,116,9,9,62)+chevrons(.84,259,9,9,51);
+  const cheek=()=>{
+   let z=p('M95 124Q118 125 146 146L145 172Q143 195 122 195Q106 193 100 175Z',cool,darkClay,1.52);
+   z+=p('M103 154Q115 160 140 154Q136 183 119 182Q107 181 103 154Z',glaze,darkClay,1.14)
+      +l('M107 160Q119 175 136 161',darkClay,3.45)+l('M110 165Q122 177 134 166',lit,1.63);
+   z+=p('M92 129Q107 119 142 141L151 152L146 163Q124 141 98 148L96 163Z',body,ink,1.5)
+     +l('M97 133Q116 129 139 145',lit,3.1)+l('M98 142Q116 136 139 151',cool,1.4);
+   z+=l('M100 176L107 191Q116 201 132 195M103 196Q112 208 132 202',darkClay,1.4)
+      +l('M110 189Q121 199 136 186M102 168l3 10',lit,2.1);
+   z+=p('M103 202L126 213L129 241L108 232Z',glaze,darkClay,1.22)+l('M108 209l13 7 3 17-10-5-2-10 5 3 1 4',cool,2.5);
+   return z+etch(hatch(113,188,7,3,4,-5,darkClay)+dot(123,151,14,4,18,darkClay,1.09))
+  };
+  s+=cheek()+'<g transform="translate(300 0) scale(-1 1)">'+cheek()+'</g>';
+  s+=p('M144 155Q150 147 156 155L158 179L166 195Q152 207 134 195L142 178Z',glaze,darkClay,1.55)
+    +fill('M151 156L155 158L157 178L164 194L151 197Z',cool)
+    +l('M146 159L145 178L139 191',lit,2.35)+l('M143 194l7 -2 7 2',darkClay,1.5)
+    +p('M121 215Q150 207 179 215L174 231Q151 239 126 231Z',body,darkClay,1.6)
+    +l('M128 220Q150 226 172 220',darkClay,3.3)+l('M128 217Q150 212 172 217M136 228q13 4 25 0',lit,2.3)
+    +l('M130 241Q150 246 170 241M128 245Q150 252 173 245',darkClay,1.24)
+    +dot(151,138,12,6,16,cool)+dot(182,212,6,17,17,darkClay)+hatch(179,247,7,2,4,-9,darkClay);
+  s+=l('M91 118l2 21m2 18 3 22m6 31 1 19M107 249l20 3M103 124l14 3',ivory,2.25)+'</g>';
+ }
+ else if(d.temperate){
+  // The five tumblers are drawn at their own fill heights. The sixth
+  // drink is a lightly chilled Martini, whose stem is rendered in drawServe.
+  const drop={R622:153,R623:126,R625:180,R626:162,R627:159}[d.id]||154;
+  const baseY=258,y=drop;
+  s+=shadow(274,81);
+  s+='<g class="inkLift">';
+  const blown=d.id==='R625'||d.id==='R627',rim=blown?72:90,edge=150-rim,far=150+rim;
+  const skin=blown?'M78 83Q44 193 88 260Q97 278 150 278Q203 278 212 260Q256 193 222 83':'M60 83L71 264Q74 279 150 278Q226 279 229 264L240 83';
+  const L=blown?68:70+(y-130)*.05,R=300-L;
+  s+=p(skin+'Z',clear,ink,line)+ring(150,83,rim,13,'#fffdf575',ink,line*.88)
+   +ring(150,84,rim-3,10.5,'none','#b9a789',1.05)
+   +l('M'+(edge+10)+' 79Q135 66 '+(far-10)+' 79','#fffefb',3)
+   +fill(blown?`M68 ${y}Q63 225 94 252Q146 269 206 252Q237 225 232 ${y}Z`:`M${L} ${y}L78 246Q146 266 222 246L${R} ${y}Z`,juice)
+   +fill(blown?`M70 ${y+9}Q80 228 98 237Q173 261 215 214L232 ${y}Q237 220 206 252Q151 273 94 252Q68 226 70 ${y+9}Z`:`M${L} ${y+1}L78 246Q140 267 222 246L${R} ${y}L202 226Q140 244 96 227Z`,'#3f190c50')
+   +surface(150,y,ring(150,y,150-L,13,juice,'#58351a',1.5)+ring(150,y-1,147-L,11,'#fff8aa50','none')+l('M'+(L+7)+' '+y+'q14 -10 71 -10M'+(L+14)+' '+(y+7)+'q36 7 92 2','#ffe09b',1.6))
+   +l('M'+(edge+16)+' 103L'+(L+7)+' '+(y+1)+'M'+(far-10)+' 100L'+(R-5)+' '+(y+2),ivory,4);
+  if(blown){
+   s+=l('M89 114Q72 149 78 202M82 216Q90 245 106 251M215 195Q214 223 203 237','#fffaf295',4)
+    +l('M88 258Q145 277 212 258M97 263Q159 280 195 264M222 137Q230 160 227 174','#90775d',1.05)
+    +hatch(168,273,10,3,5,-7);
+  }else{
+   s+=p('M73 242Q148 269 227 241L225 266Q141 285 75 265Z','#f4e8c480','#705536',1.3)
+    +fill('M81 245L100 250L121 269L142 256L166 273L207 248L222 245L215 264Q119 280 85 262Z','#fff8e6b8')
+    +l('M77 264Q149 281 224 264M78 261Q134 274 177 269M187 267l29 -5','#806848',1.08);
+   if(!mini)s+=seq(11,i=>{
+    const x=80+14*i,off=(i-5)*1.4,dy=8*(1-Math.pow((i-5)/5,2)),hi=d.id==='R622'?22+15*(i%2):14;
+    return g(fill('M-6 -7L0 -'+hi+'L7 -8L2 3Z',i%2?'#fff9d132':'#491c0d27')+l('M-6 -5L0 -'+hi+'L6 -6L3 3','#fff6d4b5',1.2)+l('M-2 -4L2 -'+(hi-4),'#612d1655',1.15),x,252+dy,off)
+   });
+   s+=l('M77 115L83 226M86 136L87 159M220 101L212 234M206 211l-2 23','#fff7db98',4.5)+l('M89 107L92 149M82 170L85 212M225 185L221 238',ivory,1.8)
+    +hatch(178,275,12,2.8,4,-7)+dot(190,y+17,25,3,25,'#f3b765',1.25);
+  }
+  if(d.id==='R623'||d.id==='R627')s+=curl(190,86,-27,.91);
+  if(d.id==='R625')s+=curl(183,88,-12,.76);
+  s+='</g>';
+ }
+ else if(/^(Hurricane|Poco Grande|Goblet|Sling)$/.test(shape)){
+  const rounded=shape==='Goblet',thin=shape==='Sling',wide=shape==='Poco Grande',rim=rounded?70:thin?44:wide?65:53;
+  const x=150-rim,y=56,k=rounded?196:238;
+  const bowl=rounded?'M80 56C43 154 76 192 150 198C224 192 257 154 220 56':thin?'M106 56L112 224Q115 240 150 241Q185 240 188 224L194 56':
+    `M${x} 56C${x+42} 133 ${wide?34:48} 140 ${wide?84:97} 214C116 248 184 248 ${wide?216:203} 214C${wide?266:252} 140 ${300-x-42} 133 ${300-x} 56`;
+  const level=frozen?57:71,half=rim-(frozen?4:8);
+  const liquid=rounded?'M87 71Q39 185 150 193Q261 185 213 71':thin?'M114 71L117 220Q119 233 150 234Q181 233 183 220L186 71':
+    `M${150-half} ${level}C${x+43} 131 ${wide?42:56} 145 ${wide?89:101} 211C118 244 182 244 ${wide?211:199} 211C${wide?258:244} 145 ${300-x-43} 131 ${150+half} ${level}`;
+  s+=shadow(282,50)+'<g class="inkLift">'+stem(k,rounded?58:49)
+   +p(bowl+'Z',clear,'none')+ring(150,56,rim,9,clear,ink,line)
+   +fill(liquid+'Z',juice)+fill(wide?'M89 199Q136 236 211 188Q199 233 145 233Q103 228 89 199Z':rounded?'M74 143Q104 186 221 133Q211 190 150 192Q87 184 74 143Z':thin?'M117 211Q141 224 184 194L183 218Q145 249 117 218Z':'M96 178Q132 218 211 166Q207 231 151 232Q102 232 96 178Z','#5d270d3d')
+   +surface(150,level,ring(150,level,half,8,juice,'#846134',1.1)+ring(150,level,half-2,6,'#fff7dc70','none'))
+   +l(bowl,ink,line);
+  if(d.id==='R158')s+=ring(150,71,45,8,'#8d461cd9','#733c1c',1)+p('M106 71Q150 86 194 71L190 82Q150 97 110 82Z','#8d461cba','#9f5120',1);
+  if(frozen){
+   s+=g(p(`M-${half} 0Q-${half-9} -13 -28 -10Q-18 -21 -8 -17Q10 -23 20 -15Q${half-6} -12 ${half} 0Q10 17 -${half} 0`,juice,'#8c6c42',1.15)
+    +fill('M-31 -7Q-10 -21 8 -14L27 -6Q6 -3 -13 2Z','#fff8e885')+dot(0,-4,half-5,9,69,ivory,1.62),150,level)
+    +dot(150,103,24,31,75,'#fff8dec7',1.55)+dot(142,158,27,34,54,'#eee6c4',1.5)+dot(151,187,37,29,63,'#8250295c',1.15);
+  }else if(!noice){
+   const crushed=/crushed/i.test(d.ice||'');
+   s+='<g class="inkIce">'+seq(crushed?17:5,i=>{
+    const yy=(rounded?148:202)-Math.floor(i/(crushed?2:1))*(rounded?17:30);
+    return g(p('M-20 -12L-12 -19H16L20 12L13 20L-16 17Z','#fff9e655',ivory,.95)+fill('M-19 -12L-10 -19L16 -19L7 -9Z','#fffce4a8')+l('M-19 -12L8 -9L16 -17M8 -9L12 19',ivory,1),150+(i%2?1:-1)*(crushed?16:12),yy,i*67,crushed?.53:.88)
+   })+'</g>';
+   if(crushed)s+=snow(150,58,35,6)
+  }
+  s+=ring(150,y,rim,9,'none',ink,1.36)+l(rounded?'M90 65Q62 169 115 179M207 77Q222 110 214 136':thin?'M116 60L122 216M180 84L176 177':`M${x+12} 69Q${x+24} 97 ${x+9} 132M${wide?97:108} 147Q${wide?69:88} 191 ${wide?109:116} 216M${300-x-11} 73L${300-x-17} 97M${wide?204:191} 142q24 31 10 53`,'#fffdf5c9',4.6)
+   +l(`M${x+4} 56Q150 45 ${296-x} 56`,'#fffaf3',1.3)
+   +hatch(147,k-4,11,2,4,-6,'#79512b')+dot(164,144,16,28,29,'#fffddb',1.65);
+  if(info.includes('mint'))s+=mint(150+rim*.59,57,20,.82);
+  if(info.includes('nutmeg'))s+=dot(150,level-3,29,6,47,'#692f10',2.25);
+  if(info.includes('pineapple'))s+=wedge(x+9,54,14,1.02);
+  if(info.includes('orange'))s+=orange(x+9,58,-29,.95);
+  if(info.includes('cherry'))s+=head(188,64,7,.85);
+  if(info.includes('passion'))s+=g(ring(0,0,28,22,'#87432d',ink,1.7)+ring(0,0,24,18,'#ffc120',ivory,3)+dot(0,0,21,13,36,'#563018',2.65),191,54,17);
+  if(info.includes('strawberry'))s+=g(p('M-21 -3C-21 -29 21 -29 21 -2Q19 15 0 26Q-20 13 -21 -3Z','#dc3336',ink,1.43)+dot(0,0,16,17,27,'#ffe296',1.9)+fill('M-22 -17L-6 -19L-10 -27L1 -20L16 -25L10 -19L24 -18L9 -13L5 -6L-2 -14L-13 -9L-10 -16Z','#4d7540'),187,54,24);
+  if(info.includes('blackberry'))s+=g(seq(12,i=>ring(-11+(i%4)*7,Math.floor(i/4)*7,5,5,'#4c273d',ink,1)),183,49,19);
+  if(info.includes('anise'))s+=g(seq(8,i=>g(p('M0 0Q-9 -6 0 -17Q8 -10 0 0','#985b31',ink,1),0,0,i*45)),124,56);
+  s+='</g>';
+ }
+ else if(shape==='Julep cup'){
+  s+=shadow(277,69)+'<g class="inkLift">'+p('M62 96L84 257Q150 275 216 257L238 96Z','#c0c6bf')
+    +fill('M62 97L91 105L108 261L86 256ZM137 109L156 112L155 266L126 262ZM211 106L237 96L216 256L185 262Z','#6a7e7a')
+    +fill('M95 107L118 110L129 263L113 259ZM172 110L187 107L177 264L161 264Z',ivory)
+    +fill('M63 111Q122 131 233 108L225 152Q169 178 80 148ZM82 237L219 201L215 253Q152 278 85 253Z','#2a484335')
+    +l('M77 122L94 243M99 112L114 253M161 171V214M203 129L190 241',ivory,2.2)+dot(144,163,53,34,126,'#fffef5',1.88)
+    +ring(150,95,89,16,'#abb4a5',ink,line)+ring(150,94,80,11,'#6f614b',ink,1)
+    +snow(150,83,56,8)+mint(163,85,19,1.07)+mint(113,83,-19,.8)+snow(150,91,69,10)
+    +p('M60 95Q150 121 240 95L239 106Q154 134 61 106Z','#f0ead4',ink,1.45)
+    +p('M84 254Q148 278 216 254L222 269Q154 291 78 270Z','#c9d1c1',ink,1.6)
+    +l('M86 263Q147 281 217 262M97 271Q156 286 208 269',ivory,2.1)
+    +seq(mini?0:33,i=>ring(66+5.2*i,102+11.5*(1-((i-16)/16)**2),1.68,1.68,'#f9f5df',dark,.91))+hatch(161,279,15,3,-2,-5);
+  if(info.includes('orange'))s+=curl(179,99,-13,.79);
+  s+='</g>';
+ }
+ else if(/^(Toddy|Heatproof glass|Beer mug)$/.test(shape)){
+  const pint=shape==='Beer mug',creamy=/R006|R121|R518|R373/.test(d.id),cold=/chilled/i.test(d.ice||''),top=pint?43:creamy?61:76;
+  const bottom=pint?270:216,x=pint?67:74,b=bottom-12;
+  const coffee=/coffee/i.test(d.items.map(v=>v[0]).join(' '));
+  s+=shadow(pint?272:282,63)+'<g class="inkLift">';
+  if(!pint)s+=stem(214,59);
+  s+=g(p('M68 0Q150 -13 120 63Q103 104 62 96L65 79Q94 87 106 49Q121 7 69 18Z','#fff8e8',ink,1.75)
+    +l('M77 4Q139 -5 115 55Q97 94 70 89M80 12Q113 11 110 30','#b59972',1.5)+hatch(88,85,6,2,-4,-5),150,pint?84:97,0,pint?1.17:1);
+  const bowl=pint?'M67 43L71 259Q74 278 150 278Q228 278 229 259L233 43':`M74 ${top}L85 183Q89 215 150 219Q208 216 215 184L226 ${top}`;
+  const level=creamy?top+34:top+(pint?30:19);
+  s+=p(bowl+'Z',clear,ink,line)+ring(150,top,150-x,11,'#fffdf7',ink,line*.83)
+   +fill(pint?`M73 ${level}L79 246Q149 266 220 246L227 ${level}Z`:
+     `M83 ${level}L93 180Q98 205 150 207Q202 205 207 180L217 ${level}Z`,juice)
+   +fill(pint?'M76 102L103 117L108 248L80 244ZM222 115L214 238L172 256L192 207Z':'M87 119L113 173Q152 205 208 163Q190 223 116 200Q89 190 87 119Z','#531e0f57')
+   +surface(150,level,ring(150,level,pint?77:67,10,juice,'#784021',1.3)+ring(150,level-2,pint?71:61,7,coffee?'#995738':'#efb759','none'));
+  if(creamy||pint){
+   s+=p(`M${x+6} ${top+9}Q${x+9} ${top-6} 118 ${top+1}Q157 ${top-12} 184 ${top}Q${290-x} ${top-4} ${294-x} ${top+6}L${292-x} ${level}Q150 ${level+18} ${8+x} ${level}Z`,'#fff9de','#947e5b',1.06)
+     +dot(150,level-4,58,8,111,'#b6946b',1.46)+dot(147,top+9,57,5,60,'#dacba9',1.17);
+  }
+  if(pint){
+   s+=ring(150,257,75,13,'#cb9a3554',ink,1.12)+seq(7,i=>g(p('M-8 0L-8 141Q0 150 8 141L8 0Q0 -9 -8 0Z','#fff3c022','#9365348c',1)+l('M-5 4L-5 135','#fffbef99',2),87+i*21,91+8*(1-((i-3)/3)**2)))
+    +curl(106,53,5,1,true)+dot(152,157,56,77,63,ivory,1.67)
+  }else{
+   s+=l('M89 100L98 177Q102 191 117 194M208 113L203 165','#fffcdf90',4)+l('M84 104L92 186M105 187Q122 203 137 199',ivory,1.77)+hatch(151,214,16,2,3,-4);
+   if(!cold&&!mini)s+=g(l('M-28 0C-3 -11 -41 -22 -10 -38M0 2C33 -22 -16 -24 20 -55M30 4C49 -9 25 -12 41 -31','#9b765282',1.6),148,top-10)
+  }
+  s+=ring(150,top,150-x,11,'none',ink,1.09);
+  if(/lemon/.test(info))s+=orange(98,top+2,9,.85,'#ecb825','#ffe784');
+  if(/clove/.test(info))s+=seq(4,i=>g(l('M-2 0h4M0 -1v9','#573921',2.8),80+11*i,top-8+Math.abs(i-1)*3,(i-2)*22));
+  if(/cinnamon/.test(info))s+=g(p('M-7 0V-65H7V0Z','#bc7038',ink,1.3)+l('M-3 -58V-3M3 -60V-3','#f3ae63',1.1)+ring(0,-65,7,3,'#965429',ink,1.2),188,top+13,25,.81);
+  if(/nutmeg|cardamom|cinnamon/.test(info))s+=dot(145,top+14,36,5,53,'#7a4d27',1.9);
+  s+='</g>';
+ }
+ else if(/^Shot/.test(shape)){
+  const double=shape==='Shot & pint';
+  s+=shadow(274,double?97:58);
+  if(double){
+   s+=p('M96 42L112 247Q173 265 233 247L252 42Z','#fffbe6')
+    +fill('M103 65L119 234Q169 252 228 234L245 65Z','#ebaf32')
+    +p('M102 74L99 38Q126 14 165 29Q203 15 248 37L244 74Q180 93 102 74Z',ivory,ink,1.17)
+    +ring(174,42,78,10,'none',ink,1.5)+l('M116 65L133 224M230 76L217 214','#fff8c9',4)+dot(179,149,43,67,58,ivory,1.9)+dot(173,55,50,13,50,'#c08736',1.4);
+  }
+  let shot=p('M-68 0L-52 136Q0 151 52 136L68 0Z',clear)+ring(0,0,68,11,clear,ink,1.52);
+  if(d.id==='R283'){
+   shot+=fill('M-54 79L-50 117Q0 130 50 117L54 79Z','#472311')
+     +fill('M-58 46L-54 80Q0 93 54 80L58 46Z','#d5a775')
+     +fill('M-62 11L-58 47Q0 60 58 47L62 11Z','#e68c28')+ring(0,11,62,9,'#fbc255','#91480b',1.2)
+     +l('M-55 48Q-22 59 55 48M-52 80Q-12 91 53 80','#ffe5b1',2);
+  }else shot+=fill('M-62 20L-50 117Q0 131 50 117L62 20Z',juice)+ring(0,20,62,8,'#fff6b862',ink,.95);
+  shot+=l('M-51 6L-41 112M52 21L42 102','#fff9eabb',4)+l('M-47 127Q0 140 47 127M-38 118Q0 127 37 118',dark,.95)+hatch(4,138,14,2,2,-5);
+  if(d.id==='R322')shot+=g(l('M-66 0L83 0',ink,2.1)+ring(-11,0,22,16,'#a2a74b',ink,1.54)+ring(-24,0,5,8,'#b7461d',ink,1.13)+l('M-15 -9q5 -4 14 -1',ivory,2.6),12,-9,-23);
+  s+=g(shot,double?86:150,double?168:97,0,double?.79:1.24);
+ }
+ else if(shape==='Margarita'){
+  s+=shadow(282,59)+stem(176,57)+p('M27 54Q24 114 105 112C132 112 98 175 150 181C202 175 168 112 195 112Q276 114 273 54Z',clear)
+   +ring(150,54,123,12,'#fffaf5',ink,line*.9)
+   +fill('M34 66Q45 106 108 107C136 111 110 171 150 175C190 171 164 111 192 107Q255 106 266 66Z',juice)
+   +ring(150,66,116,10,'#f2eabe','#90764d',1)
+   +l('M46 71Q60 98 111 103M117 109Q125 116 125 133M134 144L140 161',ivory,3)
+   +dot(150,54,115,12,100,'#997650',1.6);
+  if(/lime/.test(info))s+=orange(233,51,-26,.87,'#7e9938','#bdd66b')
+ }
+
+ return `<svg class="${cls}" data-etch="true" data-vessel="${e(shape)}" viewBox="0 0 300 310" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`
+}
+
 // Editorial descriptors refer to ingredients and texture, independent of personal notes.
 const tastingWords={
  'season/persimmon':['Ripe persimmon · Maple · Vanilla oak · Gentle acidity · Full-bodied','熟柿 · 枫糖 · 香草橡木 · 柔酸 · 饱满'],
@@ -6161,10 +6397,10 @@ const tastingWords={
 
 // Keep a reader's edition of the day on this device. A new page load can
 // lead with another glass. Returning from a recipe never shuffles the page.
-const frontDrinks={"R061":{"id":"R061","cnTitle":"汤姆柯林斯","glass":"Highball","garnish":"Lemon wheel","ice":"Cubed ice","method":"Shake everything except the soda with ice. Strain and top with soda.","label":"Tom Collins","slot":0,"pair":"R061","cue":["Lemon fizz","柠檬汽水"],"voice":["Think fresh lemonade with a pour of Old Tom gin. Taste for juniper as the fizz settles.","一杯柠檬汽水能有多好喝？这里用老汤姆金酒，喝到最后还有杜松子的清香。"],"topic":"film"},"R070":{"id":"R070","cnTitle":"法兰西75","glass":"Flute","garnish":"Lemon twist","ice":"No ice","method":"Shake the gin, lemon and syrup with ice. Strain into a flute and top with Champagne.","label":"French 75","slot":0,"pair":"R070","cue":["Crisp fizz","干爽起泡"],"voice":["Twice as much Champagne as gin. Taste past the lemon for a hint of toast.","这杯里的香槟足有金酒的两倍。柠檬的酸很鲜明，后面还跟着一缕烤面包香。"],"topic":"acid"},"R130":{"id":"R130","cnTitle":"莫吉托","glass":"Highball","garnish":"","ice":"Cubed ice","method":"Press mint with sugar and lime. Loosen with soda, add ice and rum, then top with soda and lift gently from the bottom.","label":"Mojito","slot":0,"pair":"R130-iba","cue":["Cool mint","薄荷清凉"],"voice":["Take in the mint before your first sip. The lime and white rum arrive a second later.","薄荷有一半的妙处在杯口。凑近就闻得到，入口才轮到青柠和朗姆酒。"],"topic":"film"},"R178":{"id":"R178","cnTitle":"帕洛玛","glass":"Highball","garnish":"","ice":"Cubed ice","method":"Pour over fresh ice in a tall glass. Stir gently.","label":"Paloma","slot":0,"pair":"R178-iba","cue":["Salty citrus","西柚微咸"],"voice":["Tequila, lime and ice-cold grapefruit soda. A pinch of salt can bring the sweetness of the fruit forward.","冰西柚汽水里添龙舌兰和青柠，记得捏一撮盐。西柚的甜会更显眼些。"],"topic":"film"},"R250":{"id":"R250","cnTitle":"阿佩罗橙光","glass":"Wine glass","garnish":"Orange slice","ice":"Cubed ice","method":"Fill the glass with ice. Add the ingredients in order and stir gently.","label":"Aperol Spritz","slot":0,"pair":"R250","cue":["Bitter orange","橙香微苦"],"voice":["If you like the peel as much as the orange, try this. Prosecco keeps the finish brisk.","喜欢橙子，又不想喝得太甜？果皮的微苦跟起泡酒的酸很合得来。"],"topic":"film"},"R063":{"id":"R063","cnTitle":"拉莫斯金菲士","glass":"Highball","garnish":"None","ice":"Cubed ice","method":"Dry shake without soda, then shake again with ice. Strain over a splash of soda and ice. Let the foam settle before topping up.","label":"Ramos Gin Fizz","slot":0,"pair":"R063","cue":["Creamy fizz","橙花奶泡"],"voice":["Sip through that cap of foam. Under the orange blossom and cream there’s a bright, fizzy streak of citrus.","从白泡沫里抿一口，先是橙花和奶油，底下还有柠檬的酸和苏打的气。"],"topic":"temp"},"R037":{"id":"R037","cnTitle":"干马天尼","glass":"Martini","garnish":"Lemon twist","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Dry Martini","slot":1,"pair":"R037","cue":["Very dry","凛冽干爽"],"voice":["Try the gin at its coldest. Give the glass a minute, then look for the herbs in the vermouth.","趁冰凉先尝一口，搁一分钟再尝。刚才躲在杜松子后面的味美思，闻得出来了吗？"],"topic":"film"},"R039":{"id":"R039","cnTitle":"脏马天尼","glass":"Martini","garnish":"Green olive","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Dirty Martini","slot":1,"pair":"R039","cue":["Briny","橄榄咸鲜"],"voice":["Always eat the olive first? A little of its brine gives you that same savoury edge in every sip.","如果你总是先吃掉马天尼里的橄榄，不妨再往酒里添一点泡橄榄的盐水。"],"topic":"film"},"R001":{"id":"R001","cnTitle":"Leone 马天尼","glass":"Martini","garnish":"3 almond-stuffed olives","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Leone Martini","slot":1,"pair":"R001","cue":["Nutty & dry","干果花香"],"voice":["Look for orange blossom above the glass and the nutty edge of dry Marsala on the finish.","闻着有橙花的清香，喝到最后，马沙拉酒还留下一点烤坚果的味道。"],"topic":"temp"},"R002":{"id":"R002","cnTitle":"特浓脏马天尼","glass":"Martini","garnish":"Smoked olive","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Filthy Martini","slot":1,"pair":"R002","cue":["Smoky brine","烟熏咸鲜"],"voice":["Vodka and smoked olive brine. The salt gets there first. The smoke stays for a good while.","伏特加和烟熏橄榄水，两瓶就够。橄榄的咸味来得快，烟香倒是留了很久。"],"topic":"film"},"R043":{"id":"R043","cnTitle":"尼格罗尼","glass":"Rocks","garnish":"Orange twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Negroni","slot":1,"pair":"R043","cue":["Bittersweet","苦橙草本"],"voice":["Bitter orange first, then the spice of sweet vermouth. As the ice melts, can you pick out the juniper?","一口苦橙，接着是甜味美思的香料味。让冰再化一点，看看杜松香会不会更清楚。"],"topic":"editions"},"R085":{"id":"R085","cnTitle":"曼哈顿","glass":"Coupe","garnish":"","ice":"No ice","method":"Stir with ice until thoroughly cold. Strain into a chilled glass.","label":"Manhattan","slot":1,"pair":"R085-iba","cue":["Rye spice","黑麦辛香"],"voice":["Sweet vermouth brings a hint of raisins. Follow the next sip to the finish, where the rye comes through.","甜味美思让人想起葡萄干。等这股甜香过去，黑麦那点像胡椒的辛辣还在。"],"topic":"film"},"R082":{"id":"R082","cnTitle":"古典","glass":"Rocks","garnish":"Orange twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Old Fashioned","slot":1,"pair":"R082","cue":["Oak & spice","木香微甜"],"voice":["Bourbon, a touch of sugar and a few dashes of bitters. Take your time and see how the vanilla changes over ice.","想慢慢喝一杯波本，就添一点糖和苦精。等大冰块化开，再尝尝桶里的香草味。"],"topic":"film"},"R619":{"id":"R619","cnTitle":"逍遥","glass":"Old-fashioned","garnish":"Orange peel twist","ice":"Large cube","method":"Stir with ice until cold. Strain over one large cube in a chilled rocks glass and express the orange peel over the surface.","label":"Fancy Free","slot":1,"pair":"R619","cue":["Cherry stone","樱桃核香"],"voice":["Start with an Old Fashioned and let maraschino do the sweetening. There’s a trace of almond behind the bourbon.","把古典里的糖换成马拉斯奇诺樱桃酒。还是那口波本，收尾多了一点杏仁香。"],"topic":"temp"},"R620":{"id":"R620","cnTitle":"樱桃曼哈顿","glass":"Coupe","garnish":"Skewered maraschino cherry","ice":"No ice","method":"Count the vanilla bitters in drops. Stir everything over ice and double-strain into a chilled coupe.","label":"Cherry Manhattan","slot":1,"pair":"R620","cue":["Cherry spice","樱桃辛香"],"voice":["Two whiskies, two cherry liqueurs. Look past the rye and bourbon for a faint almond note from the cherry pits.","这里用了两种樱桃酒。第一口先尝黑麦和波本，等一等，再找那点果核香。"],"topic":"film"},"R128":{"id":"R128","cnTitle":"海明威特调","glass":"Coupe","garnish":"Grapefruit twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Hemingway Special","slot":2,"pair":"R128","cue":["Grapefruit","西柚清酸"],"voice":["A cousin of the Daiquiri with grapefruit and maraschino. Try it if you like a little bitterness with your lime.","爱喝得其利，又喜欢西柚皮的微苦，可以试试这杯。樱桃酒还给它添了些果核香。"],"topic":"acid"},"R127":{"id":"R127","cnTitle":"得其利","glass":"Coupe","garnish":"Lime twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Daiquiri","slot":2,"pair":"R127","cue":["Tart lime","青柠酸甜"],"voice":["Rum, lime and sugar. With so little else in the glass, you can taste what one more teaspoon of lime does.","只用白朗姆、青柠和糖。平常挤汁时多出来的那一小勺，在这杯里倒很容易尝出来。"],"topic":"acid"},"R172":{"id":"R172","cnTitle":"玛格丽特","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Margarita","slot":2,"pair":"R172-iba","cue":["Zesty lime","青柠橙香"],"voice":["Lime up front, orange just behind it. Try salting half the rim so you can taste it both ways.","青柠的酸里藏着一点橙香。不妨给半边杯沿抹上盐，两边各尝一口。"],"topic":"film"},"R205":{"id":"R205","cnTitle":"大都会","glass":"Martini","garnish":"Orange twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Cosmopolitan","slot":2,"pair":"R205","cue":["Tart berry","莓果酸甜"],"voice":["Cranberry gives it that blush. Smell the orange and lime first, then notice the little tug of cranberry at the finish.","看颜色会以为蔓越莓最抢眼，凑到鼻尖却先闻到橙皮。青柠的酸里带着些果涩。"],"topic":"acid"},"R226":{"id":"R226","cnTitle":"边车","glass":"Coupe","garnish":"Half sugar rim","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Sidecar","slot":2,"pair":"R226","cue":["Orange peel","橙香暖甜"],"voice":["Orange liqueur and lemon give the Cognac a light touch. Take another sip for the dried fruit and oak.","橙酒和柠檬把干邑衬得很轻。慢一点喝，能尝到葡萄干和一点木头香。"],"topic":"film"},"R100":{"id":"R100","cnTitle":"威士忌酸","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Whiskey Sour","slot":2,"pair":"R100-iba","cue":["Soft lemon","绵柔柠檬"],"voice":["Sip the bourbon and lemon through the foam. Come back as it settles and see if the sour edge feels sharper.","蛋白摇出的细泡贴着嘴唇，柠檬的酸也显得柔和。等泡沫散些，再喝一口比比。"],"topic":"film"},"R050":{"id":"R050","cnTitle":"蜂之膝","glass":"Coupe","garnish":"Lemon twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Bee’s Knees","slot":2,"pair":"R050","cue":["Lemon honey","柠蜜清甜"],"voice":["If you make honey lemonade at home, try it with gin. Look for a cool note of pine just past the honey.","喝惯了蜂蜜柠檬，不妨试试加金酒。闻得到花香，收口还带一点松针的清凉。"],"topic":"acid"},"R613":{"id":"R613","cnTitle":"血橙玛格丽特","glass":"Old-fashioned","garnish":"Blood orange wheel","ice":"Cubed ice","method":"Moisten the outside of the cold rim with citrus and dip it in salt. Shake the liquids with ice and strain over fresh cubes.","label":"Blood Orange Margarita","slot":2,"pair":"R613","cue":["Blood orange","血橙酸苦"],"voice":["Blood orange rounds off the lime. A measure of red bitter gives the tequila a distinctly pithy finish.","血橙比青柠圆润，红色苦酒又添一点果皮的苦。两样都尝得到，龙舌兰还在。"],"topic":"temp"},"R003":{"id":"R003","cnTitle":"柚子尼格罗尼","glass":"Rocks","garnish":"Lemon twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Yuzu Negroni","slot":3,"pair":"R003","cue":["Yuzu zest","柚香微苦"],"voice":["If you like a Negroni for its bitterness, try yuzu and gentian together. The peel and the root take turns.","喜欢尼格罗尼的苦，想换一种香气？找找柚子的清香，底下是龙胆根的苦。"],"topic":"water"},"R053":{"id":"R053","cnTitle":"飞行","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with cracked ice and strain into a chilled coupe.","label":"Aviation","slot":3,"pair":"R053-iba","cue":["Violet","紫罗兰香"],"voice":["One barspoon of violet liqueur perfumes the glass. Give the maraschino a moment to show its almond note.","一吧勺紫罗兰酒，整杯就有了花香。樱桃酒里那股杏仁味，得慢慢尝。"],"topic":"temp"},"R055":{"id":"R055","cnTitle":"遗言","glass":"Coupe","garnish":"None","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Last Word","slot":3,"pair":"R055","cue":["Herbal lime","草本浓香"],"voice":["Equal measures, very different voices. Which do you notice first, the fresh lime or the herbs in green Chartreuse?","四样原料各占一份，尝起来可分不出四等份。你先认出的是青柠，还是绿查特？"],"topic":"film"},"R058":{"id":"R058","cnTitle":"金酒罗勒碎","glass":"Rocks","garnish":"Basil tip","ice":"Large cube","method":"Lightly press the basil. Shake with ice and fine-strain.","label":"Gin Basil Smash","slot":3,"pair":"R058","cue":["Fresh basil","鲜罗勒"],"voice":["A dozen basil leaves go into one glass. The scent of a freshly torn leaf is lovely against the sharp lemon.","一杯金酒要用十二片罗勒叶。刚掐下来的那股青香，和柠檬格外搭。"],"topic":"film"},"R021":{"id":"R021","cnTitle":"纸飞机","glass":"Coupe","garnish":"None","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Paper Plane","slot":3,"pair":"R021","cue":["Soft bitters","杏香微苦"],"voice":["There’s no apricot here. Aperol and Nonino suggest ripe stone fruit, then the bourbon comes through.","明明没放杏子，阿佩罗和Nonino凑在一起，倒有点像熟杏。波本的甜香留在最后。"],"topic":"acid"},"R147":{"id":"R147","cnTitle":"丛林鸟","glass":"Rocks","garnish":"Pineapple frond","ice":"Large cube","method":"Shake with ice and fine-strain.","label":"Jungle Bird","slot":3,"pair":"R147","cue":["Pineapple","菠萝带苦"],"voice":["Ripe pineapple and dark rum lead the way. Campari catches up just as the fruit starts to taste very sweet.","喜欢菠萝，又怕果汁太甜？深色朗姆衬着熟果香，金巴利的苦把甜味收得刚好。"],"topic":"film"},"R615":{"id":"R615","cnTitle":"西西里尼格罗尼","glass":"Old-fashioned","garnish":"Slice of orange","ice":"Cubed ice","method":"Chill a rocks glass and add fresh cubes. Shake the three equal measures with ice and strain into the prepared glass.","label":"Sicilian Negroni","slot":3,"pair":"R615","cue":["Orange pith","血橙回苦"],"voice":["Blood orange juice takes the place of sweet vermouth. Plenty of fruit at first, then a little bite of pith.","把尼格罗尼里的甜味美思换成血橙汁。果汁很鲜，咽下去却像咬到了橙皮的白瓤。"],"topic":"temp"},"R616":{"id":"R616","cnTitle":"罗勒吉姆雷特","glass":"Coupe","garnish":"Express lime peel and discard. Float one basil leaf.","ice":"No ice","method":"Press the basil leaves and their stalks in the shaker. Add the remaining ingredients and ice. Shake and double-strain into a cold coupe.","label":"Basil Gimlet","slot":3,"pair":"R616","cue":["Basil & lime","罗勒青柠"],"voice":["Bruised basil on the nose, then two kinds of lime. See if you can taste the fresh juice alongside the cordial.","闻着是刚揉开的罗勒。喝起来又有两种青柠，一种像果酱，另一种像现挤的汁。"],"topic":"film"},"R617":{"id":"R617","cnTitle":"结案陈词","glass":"Coupe","garnish":"Twist of lime peel","ice":"No ice","method":"Shake with ice. Strain through a fine sieve into a chilled coupe, then twist a strip of lime peel over it.","label":"Closing Argument","slot":3,"pair":"R617","cue":["Herbal smoke","烟熏草本"],"voice":["A Last Word with mezcal in place of gin. The herbs and lime are familiar. The wisp of smoke lasts a little longer.","把遗言里的金酒换成梅斯卡尔。青柠和草药香还在，多出的那缕烟一直留到最后。"],"topic":"acid"},"R032":{"id":"R032","cnTitle":"意式浓缩马天尼","glass":"Coupe","garnish":"3 coffee beans","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Espresso Martini","slot":4,"pair":"R032","cue":["Espresso","浓咖啡"],"voice":["Like the crema on an espresso? Sip through the fresh foam, then taste the roast and sweetness underneath.","喜欢浓缩咖啡上那层细沫？趁刚摇好抿一口，再尝尝底下的烘烤香和甜味。"],"topic":"film"},"R004":{"id":"R004","cnTitle":"橄榄油酸","glass":"Coupe","garnish":"Grated nutmeg","ice":"No ice","method":"Dry shake, shake again with ice, then fine-strain.","label":"Olive Oil Sour","slot":4,"pair":"R004","cue":["Nutty & rich","绵滑坚果"],"voice":["Olive oil in a sour? Notice how it feels on your tongue, then try to pick out the walnut note of Oloroso.","杯里有橄榄油，也有雪莉酒。先试试酒液有多滑，再找蜂蜜底下那点核桃香。"],"topic":"film"},"R020":{"id":"R020","cnTitle":"盘尼西林","glass":"Rocks","garnish":"Candied ginger","ice":"Large cube","method":"Shake everything except the peated Scotch with ice. Strain, then float the Scotch over the back of a spoon.","label":"Penicillin","slot":4,"pair":"R020","cue":["Smoke & ginger","烟熏姜蜜"],"voice":["Smoke on the nose, then honey and ginger on the tongue. A little peated Scotch floats on the surface.","闻起来烟味挺重，喝下去却是蜂蜜和姜。那层泥煤威士忌，原来浮在上面。"],"topic":"film"},"R052":{"id":"R052","cnTitle":"三叶草俱乐部","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Clover Club","slot":4,"pair":"R052-iba","cue":["Raspberry","覆盆子泡沫"],"voice":["A spoonful of raspberry jam comes to mind. Under the foam, the gin and lemon taste surprisingly fresh.","隔着泡沫闻，很像覆盆子果酱。糖浆和柠檬汁等量，喝起来倒很清爽。"],"topic":"film"},"R101":{"id":"R101","cnTitle":"纽约酸","glass":"Rocks","garnish":"None","ice":"Large cube","method":"Shake everything except the wine with ice. Strain and float the red wine over a spoon.","label":"New York Sour","slot":4,"pair":"R101","cue":["Red wine","红酒果涩"],"voice":["Leave the red wine afloat. Taste a little from the surface, then take a sip of both layers. What happened to the tannin?","先别搅。贴着杯沿尝一点红酒，再让下面的威士忌酸一起入口，看看涩味去哪儿了。"],"topic":"film"},"R124":{"id":"R124","cnTitle":"杏仁酸","glass":"Rocks","garnish":"Lemon twist and cherry","ice":"Large cube","method":"Dry shake, shake again with ice, then fine-strain.","label":"Amaretto Sour","slot":4,"pair":"R124","cue":["Almond","杏仁绵甜"],"voice":["Imagine an almond biscuit dipped in lemon curd. A half measure of strong bourbon brings a little oak to the finish.","有点像杏仁饼干蘸柠檬酱。波本只用了杏仁酒的一半，木香却很清楚。"],"topic":"film"},"R614":{"id":"R614","cnTitle":"血橙蜂之膝","glass":"Coupe","garnish":"Twist of orange peel","ice":"No ice","method":"Use three parts honey to one part water by weight for the syrup. Shake all four ingredients with ice and double-strain into a cold coupe.","label":"Blooded Knees","slot":4,"pair":"R614","cue":["Orange honey","橙蜜柔酸"],"voice":["Blood orange joins lemon and honey. Smell the sweeter citrus first, then notice how much of the lemon still comes through.","蜂蜜柠檬里添些血橙汁。两样都是柑橘，闻着偏甜，入口还是柠檬的酸占上风。"],"topic":"acid"},"R621":{"id":"R621","cnTitle":"百年雪茄","glass":"Coupe","garnish":"None","ice":"No ice","method":"Coat a cold coupe with absinthe and pour off the excess. Stir the remaining ingredients with ice and strain into the rinsed glass.","label":"100 Year Old Cigar","slot":4,"pair":"R621","cue":["Rum & smoke","深焙烟香"],"voice":["No tobacco here. Aged rum, bitter herbs and a little peated malt can bring to mind the inside of a cigar box.","杯里没放烟草。陈年朗姆、苦酒和一点泥煤，凑在一起倒像打开了雪茄盒。"],"topic":"film"}};
+const frontDrinks={"R118":{"id":"R118","cnTitle":"威士忌高球","glass":"Highball","garnish":"Lemon twist","ice":"Cubed ice","method":"Fill the glass with ice. Add the ingredients in order and stir gently.","label":"Whisky Highball","slot":0,"pair":"R118","cue":["Malt & fizz","麦香气泡"],"voice":["One part whisky to three parts soda. Lemon oil greets your nose. Look for malt on the way down.","一份威士忌，三份苏打水。杯口拧过柠檬皮，先闻到的是清香，咽下去才有麦香。"],"topic":"film","tint":"#dc923d","items":[["Japanese whisky"],["Soda water"]]},"R064":{"id":"R064","cnTitle":"金汤力","glass":"Highball","garnish":"Lime wedge","ice":"Cubed ice","method":"Fill the glass with ice. Add the ingredients in order and stir gently.","label":"Gin & Tonic","slot":0,"pair":"R064","cue":["Lime & quinine","清苦青柠"],"voice":["Save a sip of tonic before you pour. How much of the bitterness in your G&T was already there?","先留一口汤力水单独尝。回头再喝金汤力，才好分辨哪股苦味原本就在水里。"],"topic":"film","tint":"#e4ece4","items":[["London dry gin"],["Tonic water"]]},"R061":{"id":"R061","cnTitle":"汤姆柯林斯","glass":"Highball","garnish":"Lemon wheel","ice":"Cubed ice","method":"Shake everything except the soda with ice. Strain and top with soda.","label":"Tom Collins","slot":0,"pair":"R061","cue":["Lemon fizz","柠檬汽水"],"voice":["Think fresh lemonade with a pour of Old Tom gin. Taste for juniper as the fizz settles.","一杯柠檬汽水能有多好喝？这里用老汤姆金酒，喝到最后还有杜松子的清香。"],"topic":"film"},"R070":{"id":"R070","cnTitle":"法兰西75","glass":"Flute","garnish":"Lemon twist","ice":"No ice","method":"Shake the gin, lemon and syrup with ice. Strain into a flute and top with Champagne.","label":"French 75","slot":0,"pair":"R070","cue":["Crisp fizz","干爽起泡"],"voice":["Twice as much Champagne as gin. Taste past the lemon for a hint of toast.","这杯里的香槟足有金酒的两倍。柠檬的酸很鲜明，后面还跟着一缕烤面包香。"],"topic":"acid"},"R130":{"id":"R130","cnTitle":"莫吉托","glass":"Highball","garnish":"","ice":"Cubed ice","method":"Press mint with sugar and lime. Loosen with soda, add ice and rum, then top with soda and lift gently from the bottom.","label":"Mojito","slot":0,"pair":"R130-iba","cue":["Cool mint","薄荷清凉"],"voice":["Take in the mint before your first sip. The lime and white rum arrive a second later.","薄荷有一半的妙处在杯口。凑近就闻得到，入口才轮到青柠和朗姆酒。"],"topic":"film"},"R178":{"id":"R178","cnTitle":"帕洛玛","glass":"Highball","garnish":"","ice":"Cubed ice","method":"Pour over fresh ice in a tall glass. Stir gently.","label":"Paloma","slot":0,"pair":"R178-iba","cue":["Salty citrus","西柚微咸"],"voice":["Tequila, lime and ice-cold grapefruit soda. A pinch of salt can bring the sweetness of the fruit forward.","冰西柚汽水里添龙舌兰和青柠，记得捏一撮盐。西柚的甜会更显眼些。"],"topic":"film"},"R250":{"id":"R250","cnTitle":"阿佩罗橙光","glass":"Wine glass","garnish":"Orange slice","ice":"Cubed ice","method":"Fill the glass with ice. Add the ingredients in order and stir gently.","label":"Aperol Spritz","slot":0,"pair":"R250","cue":["Bitter orange","橙香微苦"],"voice":["If you like the peel as much as the orange, try this. Prosecco keeps the finish brisk.","喜欢橙子，又不想喝得太甜？果皮的微苦跟起泡酒的酸很合得来。"],"topic":"film"},"R063":{"id":"R063","cnTitle":"拉莫斯金菲士","glass":"Highball","garnish":"None","ice":"Cubed ice","method":"Dry shake without soda, then shake again with ice. Strain over a splash of soda and ice. Let the foam settle before topping up.","label":"Ramos Gin Fizz","slot":0,"pair":"R063","cue":["Creamy fizz","橙花奶泡"],"voice":["Sip through that cap of foam. Under the orange blossom and cream there’s a bright, fizzy streak of citrus.","从白泡沫里抿一口，先是橙花和奶油，底下还有柠檬的酸和苏打的气。"],"topic":"temp"},"R037":{"id":"R037","cnTitle":"干马天尼","glass":"Martini","garnish":"Lemon twist","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Dry Martini","slot":1,"pair":"R037","cue":["Very dry","凛冽干爽"],"voice":["Try the gin at its coldest. Give the glass a minute, then look for the herbs in the vermouth.","趁冰凉先尝一口，搁一分钟再尝。刚才躲在杜松子后面的味美思，闻得出来了吗？"],"topic":"film"},"R039":{"id":"R039","cnTitle":"脏马天尼","glass":"Martini","garnish":"Green olive","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Dirty Martini","slot":1,"pair":"R039","cue":["Briny","橄榄咸鲜"],"voice":["Always eat the olive first? A little of its brine gives you that same savoury edge in every sip.","如果你总是先吃掉马天尼里的橄榄，不妨再往酒里添一点泡橄榄的盐水。"],"topic":"film"},"R001":{"id":"R001","cnTitle":"Leone 马天尼","glass":"Martini","garnish":"3 almond-stuffed olives","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Leone Martini","slot":1,"pair":"R001","cue":["Nutty & dry","干果花香"],"voice":["Look for orange blossom above the glass and the nutty edge of dry Marsala on the finish.","闻着有橙花的清香，喝到最后，马沙拉酒还留下一点烤坚果的味道。"],"topic":"temp"},"R002":{"id":"R002","cnTitle":"特浓脏马天尼","glass":"Martini","garnish":"Smoked olive","ice":"No ice","method":"Stir with ice until cold, then strain.","label":"Filthy Martini","slot":1,"pair":"R002","cue":["Smoky brine","烟熏咸鲜"],"voice":["Vodka and smoked olive brine. The salt gets there first. The smoke stays for a good while.","伏特加和烟熏橄榄水，两瓶就够。橄榄的咸味来得快，烟香倒是留了很久。"],"topic":"film"},"R043":{"id":"R043","cnTitle":"尼格罗尼","glass":"Rocks","garnish":"Orange twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Negroni","slot":1,"pair":"R043","cue":["Bittersweet","苦橙草本"],"voice":["Bitter orange first, then the spice of sweet vermouth. As the ice melts, can you pick out the juniper?","一口苦橙，接着是甜味美思的香料味。让冰再化一点，看看杜松香会不会更清楚。"],"topic":"editions"},"R085":{"id":"R085","cnTitle":"曼哈顿","glass":"Coupe","garnish":"","ice":"No ice","method":"Stir with ice until thoroughly cold. Strain into a chilled glass.","label":"Manhattan","slot":1,"pair":"R085-iba","cue":["Rye spice","黑麦辛香"],"voice":["Sweet vermouth brings a hint of raisins. Follow the next sip to the finish, where the rye comes through.","甜味美思让人想起葡萄干。等这股甜香过去，黑麦那点像胡椒的辛辣还在。"],"topic":"film"},"R082":{"id":"R082","cnTitle":"古典","glass":"Rocks","garnish":"Orange twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Old Fashioned","slot":1,"pair":"R082","cue":["Oak & spice","木香微甜"],"voice":["Bourbon, a touch of sugar and a few dashes of bitters. Take your time and see how the vanilla changes over ice.","想慢慢喝一杯波本，就添一点糖和苦精。等大冰块化开，再尝尝桶里的香草味。"],"topic":"film"},"R619":{"id":"R619","cnTitle":"逍遥","glass":"Old-fashioned","garnish":"Orange peel twist","ice":"Large cube","method":"Stir with ice until cold. Strain over one large cube in a chilled rocks glass and express the orange peel over the surface.","label":"Fancy Free","slot":1,"pair":"R619","cue":["Cherry stone","樱桃核香"],"voice":["Start with an Old Fashioned and let maraschino do the sweetening. There’s a trace of almond behind the bourbon.","把古典里的糖换成马拉斯奇诺樱桃酒。还是那口波本，收尾多了一点杏仁香。"],"topic":"temp"},"R620":{"id":"R620","cnTitle":"樱桃曼哈顿","glass":"Coupe","garnish":"Skewered maraschino cherry","ice":"No ice","method":"Count the vanilla bitters in drops. Stir everything over ice and double-strain into a chilled coupe.","label":"Cherry Manhattan","slot":1,"pair":"R620","cue":["Cherry spice","樱桃辛香"],"voice":["Two whiskies, two cherry liqueurs. Look past the rye and bourbon for a faint almond note from the cherry pits.","这里用了两种樱桃酒。第一口先尝黑麦和波本，等一等，再找那点果核香。"],"topic":"film"},"R128":{"id":"R128","cnTitle":"海明威特调","glass":"Coupe","garnish":"Grapefruit twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Hemingway Special","slot":2,"pair":"R128","cue":["Grapefruit","西柚清酸"],"voice":["A cousin of the Daiquiri with grapefruit and maraschino. Try it if you like a little bitterness with your lime.","爱喝得其利，又喜欢西柚皮的微苦，可以试试这杯。樱桃酒还给它添了些果核香。"],"topic":"acid"},"R127":{"id":"R127","cnTitle":"得其利","glass":"Coupe","garnish":"Lime twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Daiquiri","slot":2,"pair":"R127","cue":["Tart lime","青柠酸甜"],"voice":["Rum, lime and sugar. With so little else in the glass, you can taste what one more teaspoon of lime does.","只用白朗姆、青柠和糖。平常挤汁时多出来的那一小勺，在这杯里倒很容易尝出来。"],"topic":"acid"},"R172":{"id":"R172","cnTitle":"玛格丽特","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Margarita","slot":2,"pair":"R172-iba","cue":["Zesty lime","青柠橙香"],"voice":["Lime up front, orange just behind it. Try salting half the rim so you can taste it both ways.","青柠的酸里藏着一点橙香。不妨给半边杯沿抹上盐，两边各尝一口。"],"topic":"film"},"R205":{"id":"R205","cnTitle":"大都会","glass":"Martini","garnish":"Orange twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Cosmopolitan","slot":2,"pair":"R205","cue":["Tart berry","莓果酸甜"],"voice":["Cranberry gives it that blush. Smell the orange and lime first, then notice the little tug of cranberry at the finish.","看颜色会以为蔓越莓最抢眼，凑到鼻尖却先闻到橙皮。青柠的酸里带着些果涩。"],"topic":"acid"},"R226":{"id":"R226","cnTitle":"边车","glass":"Coupe","garnish":"Half sugar rim","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Sidecar","slot":2,"pair":"R226","cue":["Orange peel","橙香暖甜"],"voice":["Orange liqueur and lemon give the Cognac a light touch. Take another sip for the dried fruit and oak.","橙酒和柠檬把干邑衬得很轻。慢一点喝，能尝到葡萄干和一点木头香。"],"topic":"film"},"R100":{"id":"R100","cnTitle":"威士忌酸","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Whiskey Sour","slot":2,"pair":"R100-iba","cue":["Soft lemon","绵柔柠檬"],"voice":["Sip the bourbon and lemon through the foam. Come back as it settles and see if the sour edge feels sharper.","蛋白摇出的细泡贴着嘴唇，柠檬的酸也显得柔和。等泡沫散些，再喝一口比比。"],"topic":"film"},"R050":{"id":"R050","cnTitle":"蜂之膝","glass":"Coupe","garnish":"Lemon twist","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Bee’s Knees","slot":2,"pair":"R050","cue":["Lemon honey","柠蜜清甜"],"voice":["If you make honey lemonade at home, try it with gin. Look for a cool note of pine just past the honey.","喝惯了蜂蜜柠檬，不妨试试加金酒。闻得到花香，收口还带一点松针的清凉。"],"topic":"acid"},"R613":{"id":"R613","cnTitle":"血橙玛格丽特","glass":"Old-fashioned","garnish":"Blood orange wheel","ice":"Cubed ice","method":"Moisten the outside of the cold rim with citrus and dip it in salt. Shake the liquids with ice and strain over fresh cubes.","label":"Blood Orange Margarita","slot":2,"pair":"R613","cue":["Blood orange","血橙酸苦"],"voice":["Blood orange rounds off the lime. A measure of red bitter gives the tequila a distinctly pithy finish.","血橙比青柠圆润，红色苦酒又添一点果皮的苦。两样都尝得到，龙舌兰还在。"],"topic":"temp"},"R003":{"id":"R003","cnTitle":"柚子尼格罗尼","glass":"Rocks","garnish":"Lemon twist","ice":"Large cube","method":"Stir with ice until cold, then strain.","label":"Yuzu Negroni","slot":3,"pair":"R003","cue":["Yuzu zest","柚香微苦"],"voice":["If you like a Negroni for its bitterness, try yuzu and gentian together. The peel and the root take turns.","喜欢尼格罗尼的苦，想换一种香气？找找柚子的清香，底下是龙胆根的苦。"],"topic":"water"},"R053":{"id":"R053","cnTitle":"飞行","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with cracked ice and strain into a chilled coupe.","label":"Aviation","slot":3,"pair":"R053-iba","cue":["Violet","紫罗兰香"],"voice":["One barspoon of violet liqueur perfumes the glass. Give the maraschino a moment to show its almond note.","一吧勺紫罗兰酒，整杯就有了花香。樱桃酒里那股杏仁味，得慢慢尝。"],"topic":"temp"},"R055":{"id":"R055","cnTitle":"遗言","glass":"Coupe","garnish":"None","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Last Word","slot":3,"pair":"R055","cue":["Herbal lime","草本浓香"],"voice":["Equal measures, very different voices. Which do you notice first, the fresh lime or the herbs in green Chartreuse?","四样原料各占一份，尝起来可分不出四等份。你先认出的是青柠，还是绿查特？"],"topic":"film"},"R058":{"id":"R058","cnTitle":"金酒罗勒碎","glass":"Rocks","garnish":"Basil tip","ice":"Large cube","method":"Lightly press the basil. Shake with ice and fine-strain.","label":"Gin Basil Smash","slot":3,"pair":"R058","cue":["Fresh basil","鲜罗勒"],"voice":["A dozen basil leaves go into one glass. The scent of a freshly torn leaf is lovely against the sharp lemon.","一杯金酒要用十二片罗勒叶。刚掐下来的那股青香，和柠檬格外搭。"],"topic":"film"},"R021":{"id":"R021","cnTitle":"纸飞机","glass":"Coupe","garnish":"None","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Paper Plane","slot":3,"pair":"R021","cue":["Soft bitters","杏香微苦"],"voice":["There’s no apricot here. Aperol and Nonino suggest ripe stone fruit, then the bourbon comes through.","明明没放杏子，阿佩罗和Nonino凑在一起，倒有点像熟杏。波本的甜香留在最后。"],"topic":"acid"},"R147":{"id":"R147","cnTitle":"丛林鸟","glass":"Rocks","garnish":"Pineapple frond","ice":"Large cube","method":"Shake with ice and fine-strain.","label":"Jungle Bird","slot":3,"pair":"R147","cue":["Pineapple","菠萝带苦"],"voice":["Ripe pineapple and dark rum lead the way. Campari catches up just as the fruit starts to taste very sweet.","喜欢菠萝，又怕果汁太甜？深色朗姆衬着熟果香，金巴利的苦把甜味收得刚好。"],"topic":"film"},"R615":{"id":"R615","cnTitle":"西西里尼格罗尼","glass":"Old-fashioned","garnish":"Slice of orange","ice":"Cubed ice","method":"Chill a rocks glass and add fresh cubes. Shake the three equal measures with ice and strain into the prepared glass.","label":"Sicilian Negroni","slot":3,"pair":"R615","cue":["Orange pith","血橙回苦"],"voice":["Blood orange juice takes the place of sweet vermouth. Plenty of fruit at first, then a little bite of pith.","把尼格罗尼里的甜味美思换成血橙汁。果汁很鲜，咽下去却像咬到了橙皮的白瓤。"],"topic":"temp"},"R616":{"id":"R616","cnTitle":"罗勒吉姆雷特","glass":"Coupe","garnish":"Express lime peel and discard. Float one basil leaf.","ice":"No ice","method":"Press the basil leaves and their stalks in the shaker. Add the remaining ingredients and ice. Shake and double-strain into a cold coupe.","label":"Basil Gimlet","slot":3,"pair":"R616","cue":["Basil & lime","罗勒青柠"],"voice":["Bruised basil on the nose, then two kinds of lime. See if you can taste the fresh juice alongside the cordial.","闻着是刚揉开的罗勒。喝起来又有两种青柠，一种像果酱，另一种像现挤的汁。"],"topic":"film"},"R617":{"id":"R617","cnTitle":"结案陈词","glass":"Coupe","garnish":"Twist of lime peel","ice":"No ice","method":"Shake with ice. Strain through a fine sieve into a chilled coupe, then twist a strip of lime peel over it.","label":"Closing Argument","slot":3,"pair":"R617","cue":["Herbal smoke","烟熏草本"],"voice":["A Last Word with mezcal in place of gin. The herbs and lime are familiar. The wisp of smoke lasts a little longer.","把遗言里的金酒换成梅斯卡尔。青柠和草药香还在，多出的那缕烟一直留到最后。"],"topic":"acid"},"R154":{"id":"R154","cnTitle":"僵尸","glass":"Zombie mug","garnish":"Mint, optional","ice":"Crushed ice","method":"Suggested serve. Shake the seven ingredients briefly with ice. Strain into a Zombie mug filled with crushed ice.","label":"Zombie","slot":4,"pair":"R154","cue":["Tropical rum","热带浓果"],"voice":["Pineapple and passion fruit can hide quite a lot of rum. This version has four kinds, 20 ml of each.","菠萝和百香果很容易让人忘了杯里有多少朗姆。这份配方用了四种，各 20 ml。"],"topic":"film","tint":"#d88635","items":[["151 rum"],["Gold rum"],["Black rum"],["White rum"],["Passion fruit syrup"],["Lime juice"],["Pineapple juice"]]},"R032":{"id":"R032","cnTitle":"意式浓缩马天尼","glass":"Coupe","garnish":"3 coffee beans","ice":"No ice","method":"Shake with ice and fine-strain.","label":"Espresso Martini","slot":4,"pair":"R032","cue":["Espresso","浓咖啡"],"voice":["Like the crema on an espresso? Sip through the fresh foam, then taste the roast and sweetness underneath.","喜欢浓缩咖啡上那层细沫？趁刚摇好抿一口，再尝尝底下的烘烤香和甜味。"],"topic":"film"},"R004":{"id":"R004","cnTitle":"橄榄油酸","glass":"Coupe","garnish":"Grated nutmeg","ice":"No ice","method":"Dry shake, shake again with ice, then fine-strain.","label":"Olive Oil Sour","slot":4,"pair":"R004","cue":["Nutty & rich","绵滑坚果"],"voice":["Olive oil in a sour? Notice how it feels on your tongue, then try to pick out the walnut note of Oloroso.","杯里有橄榄油，也有雪莉酒。先试试酒液有多滑，再找蜂蜜底下那点核桃香。"],"topic":"film"},"R020":{"id":"R020","cnTitle":"盘尼西林","glass":"Rocks","garnish":"Candied ginger","ice":"Large cube","method":"Shake everything except the peated Scotch with ice. Strain, then float the Scotch over the back of a spoon.","label":"Penicillin","slot":4,"pair":"R020","cue":["Smoke & ginger","烟熏姜蜜"],"voice":["Smoke on the nose, then honey and ginger on the tongue. A little peated Scotch floats on the surface.","闻起来烟味挺重，喝下去却是蜂蜜和姜。那层泥煤威士忌，原来浮在上面。"],"topic":"film"},"R052":{"id":"R052","cnTitle":"三叶草俱乐部","glass":"Coupe","garnish":"","ice":"No ice","method":"Shake with ice, then strain into a chilled stemmed glass.","label":"Clover Club","slot":4,"pair":"R052-iba","cue":["Raspberry","覆盆子泡沫"],"voice":["A spoonful of raspberry jam comes to mind. Under the foam, the gin and lemon taste surprisingly fresh.","隔着泡沫闻，很像覆盆子果酱。糖浆和柠檬汁等量，喝起来倒很清爽。"],"topic":"film"},"R101":{"id":"R101","cnTitle":"纽约酸","glass":"Rocks","garnish":"None","ice":"Large cube","method":"Shake everything except the wine with ice. Strain and float the red wine over a spoon.","label":"New York Sour","slot":4,"pair":"R101","cue":["Red wine","红酒果涩"],"voice":["Leave the red wine afloat. Taste a little from the surface, then take a sip of both layers. What happened to the tannin?","先别搅。贴着杯沿尝一点红酒，再让下面的威士忌酸一起入口，看看涩味去哪儿了。"],"topic":"film"},"R124":{"id":"R124","cnTitle":"杏仁酸","glass":"Rocks","garnish":"Lemon twist and cherry","ice":"Large cube","method":"Dry shake, shake again with ice, then fine-strain.","label":"Amaretto Sour","slot":4,"pair":"R124","cue":["Almond","杏仁绵甜"],"voice":["Imagine an almond biscuit dipped in lemon curd. A half measure of strong bourbon brings a little oak to the finish.","有点像杏仁饼干蘸柠檬酱。波本只用了杏仁酒的一半，木香却很清楚。"],"topic":"film"},"R614":{"id":"R614","cnTitle":"血橙蜂之膝","glass":"Coupe","garnish":"Twist of orange peel","ice":"No ice","method":"Use three parts honey to one part water by weight for the syrup. Shake all four ingredients with ice and double-strain into a cold coupe.","label":"Blooded Knees","slot":4,"pair":"R614","cue":["Orange honey","橙蜜柔酸"],"voice":["Blood orange joins lemon and honey. Smell the sweeter citrus first, then notice how much of the lemon still comes through.","蜂蜜柠檬里添些血橙汁。两样都是柑橘，闻着偏甜，入口还是柠檬的酸占上风。"],"topic":"acid"},"R621":{"id":"R621","cnTitle":"百年雪茄","glass":"Coupe","garnish":"None","ice":"No ice","method":"Coat a cold coupe with absinthe and pour off the excess. Stir the remaining ingredients with ice and strain into the rinsed glass.","label":"100 Year Old Cigar","slot":4,"pair":"R621","cue":["Rum & smoke","深焙烟香"],"voice":["No tobacco here. Aged rum, bitter herbs and a little peated malt can bring to mind the inside of a cigar box.","杯里没放烟草。陈年朗姆、苦酒和一点泥煤，凑在一起倒像打开了雪茄盒。"],"topic":"film"}};
 const featured=[];
 const dailyBook=(()=>{
- const ring="FNQYgCJTejBLSZnDIUcmEHPXkAOVfiFKWblBMRahEGQdnDNTfmCJUbgAOSYhFHRclBLPekEIWaiDMVZgCKTbjANRXnEGQdhBMUfmDLWYjAJPakFOSZiCKVclDIRenEHTXgAGWfkBLSdiCNPZjFJQYhDKUelAOSbmCHVciBMQXkEITagDGRdnFOWflAJUYhENPZjBMRbmCLVXiFKSckDHQdgEITelCGUahAJWcjFOPXnBMVfiENSbmCKRegDHWahALTYlEIQZnBJPdkFMUcmDGRbjCLVelBNPXiAHSfnFOWZgDKQYhEITakCGUdiAJRfmFMPcjBNVbnDHQZlEOUXgALWekCGSdhFITblEKRfmDJVYnCNWajBMSciAOUXgEHQYhFLPZkDMTemBKRbgCISfjFGPchAOQalBNUdnELVZkDGTXiCJWYjFOPcmAHSbhEIVflDKRagBJQekCMTdnALWZiENUXjFOSYgDHRcmCIVbhBJTdlAGPfiFLQakCKWenEMUXjDNSYmBJRZhFOTdiEGPagCIQekAKUcnBLVflDHWbjFNSXgCMRYmBJQZiAKWfkEGTelDOVanBHUchCIPbjALSdiFNRagDMVXnEGWekAOPcmCHUYlBNQZhFITbgDMVdnEKSfjBJRekALPalCGQbmDHUYhFMTdiEIWZnAOSXgDNVcjCKUfmBLTdkFJQYiEHWXhAORZlDIPenCKSfjBJUakFGQcgENVYiAMTbmBLWehCKRZlEIPdkDOSXjFNUagAHTfnBLRcmEJVYhFGPbiDKQZlCMWejAIUcgBOSbmFNTdkEGQXnDLVahBHWflCKPeiFJRXgEMTYjAOUdnDIScmCGWZhFNRalBJVfkAHQbiCMPYjELSXmDGUdnBJTegFOWahANVclEHPZkDIQfmCKRYiBMTbjELVagDHSXnAJWehCGUdkFIQfiEKPZlAORcmBMVbgDLSYjFNUXnCIRakAGTfhBMQelEHPZiFKWbgDLVdkANScjCORXmBJPelEHTYnFNWZhDIQdiCMUamAGSfkBJPbjFKRclCLVYiDHTanEOUdgBGWbhFJQXkDMVcjCISfmALReiEKPZnBNQYlFOTagDHWehAJUXkEKQfjCGSbmBMVcgFOPZiALUdnCIRXlEGTehDNWYjBLQakAKScgCHVfnFOWZiDIUdlAJPbmEMRXjBNTYhCKSanDGUdiFLQcmEOVelBMPZgAHRbkFIWfhEJTamDNUXjCKPYiBMQenAGTckEISdgFOVflDHRZhBNWbjCLUXmAJQaiFITcnDKPelENVYhCGSdgAJRZkBHWfiDMVbjFLQahEOPXmCISelAKTcgBMRdnDGWZkFJUfjEHQYiCNRamALSZhBOVcnFIPblCKWegDHTXkEGUfjBNSbmAMPYhFORdiDJVZgEHQXkBLTelCKUanAIWfhDGPcm",size=ring.length/5;
+ const cycles={"current": "DNTelFLRaoGKShjCPYciHJTdqAMRbnEIWZkBOUhmFQXfqALVgpGNWaiDKYeoCOSblHIVdjBQRcnEKUfkGPXhmFMWgjANScpELVZoBOTaiDQYgqCMUdnHJVelGKTbkFPXZqEIUfoCLWepDORhmBJSdjAIYgkGNXcnHQUalDPVbiELTZmFKSfoAMRhpHOXejBQYciCNWfqEKVdkGPSamAJUZlFIWgnCMYhjDLRboBPTepHQXdiENVZmDOSflAKYbqGJUcnFIRakCMTdjBLWgiHNVepEQXhnAMScoGKTglCPUaqDORfkFIWbjHLYdmAJVZiBQSepENXhnFMRalGOUbqCPYgoDITekFKWZjBLVcnGJXdiHQTfqAPShmEORapCNUZkDIYdoGJWblHMVejALTgpBPRfnGKWhmDQUciEOXaqHNSZlCJYeoFIVckGMTbjAKUfqBPShpELXdmDNRgoHQYanBOWZiAJTclCKVekFPXfjGMSgnEIWhpBNUbqDLRdmHQYcoCOVfiAKSZlFJWgkENYamGITboBMRhnHOXeqDPUcjCLSdpGQRglAKVZiFMUakELTfmGJXhoBIWejDNYbqCPVgnHOSdpFQXfiEJUalAITZkGKWcqBLYboDMRhjCNTemHPSakFOWbpEKXdiAJUfnCQRglDPVZqFMYckAIXhjHLWepBOTdmDNSfiGQVboEJYalHLRcnCIUdqFMXeoAQSZmBKRhjGNUgkEOVbpHPWaiCLTZnDQYclAMVgqBOUemFJSfjEIXhoHKYdkDNTepGPRciEJWblCMShnAITajBLVfiGJUgoFQXZqHNYdmCORfkDPWhpEJVanGMTclBNXeoFLWgmAKSbjCQUZiDIYdlHORakBPVhpELXfnFJScqGOTbmAMYgjBKUelDPRZoEIWdpFQXaiHNVfkCOSgnAKWcqGJRbjDQYemHMTdoAIUZiCPVhpFNXanBLYgkEJTflGKWbqDMUhnFLScmBQRZjCOXeoHIUdqEPVbpGNTaiAKYglBJWhkCLRfnFMScoDOVZjAIUemHPXdiFNWcpBQSblEMYakCOTgqDLRfoGJXejAKShpHNUZlEIVdmDPWbiCQYaqFKRcnGMTgkHJVhoBPUepEQXZjALSfmCIRdlHOTckBNYaiFJWgqDKVenGISdmAMUhpFPXfiHQRZjBLTboDOWaqCNYgkEIVflFKUcnGJXhjAMRemEPWbpDLSZkBOYciHQTaoCNUgqGIXdnFMVblAJYhmEKTfkDQSepHLRZoBNWcjCPXdiGIVaqEJUZnAMTblFOSfmCKYejDLWgiHPRcoBQUhpANXfqFIValEJYdkGOTbnAMWemCLSZoDPRglHKVhnBOXdjFQScpEIWfiDNTZqGKRbkALYamCJUhoFMXenBPVgqHOSdjENUapCQTciGIRglBOYbkEMWhmAPXZi", "prior": "HPSajELVgmDNUbqFKWepGJRZnCQXhlHMYdoDOTckGISfqFPVhpELWdjCQUakHJTeoDNRgnGKYclFOXbjEMVdmCPTZqGISfkDOWhpFNYamCLRcnHQUblEMXeoFKTgqGJVZjCIYhnDNUflEPRbmHLSakFMWgoCQUdpEJXelDOSZnGKVcjFITfqHQYhoCLWakGPRbmDOTdpENXZlHMUenFJSfjGKVgoEIWckCLYemHQRZqDOXhlGPUdpEMTgjFJYckCNVaoGKSbqDLRfnHOWepFITdmENXgoDPRZlCJUhqHQYbjFMSakGKVcnEIWflCLThpHORemDPXdqFJSboGQWZjCNYgnEIUfkHKVdoGMThpFLXaqEPYcmDOUelCQWZjGJSakHNRbnFOVgpDMTdjEKUhmHIRekCQScoDPWfqGNXbnFIVZlELYamHQRepCJUdkGKXhoFMTcjDLSgnEOVfqCNYblGPWZmHQUajFJTepEKXdkDLVfoCIRhlHNScnEMYgqGOWZmFPUapDLTbkHQVflGIRcjEKSgnCMWeqDNXhoFJYdmHPUZjEOTapDLSblCMYhnGIVgoFQXcqDJWekEKRdmCNUflHPTcjFOXZqGIYgnCQRepEJWaoDPSbkHKVdjFOXfqGMUhmDLTgnCNRcoEISdpFJWakHOVflGKYbqCQUZjFPXemEMWhpDNVfnHLSalGJYZkCQTboFKRgqEMUhmDLWcnHISejGPXalCOVdpDNYgkEMTboGKRfnFQUZmHPWcjCJVhqDNTepGLXakHIRdlFMSboEOYgmCKWejDQUdpHPVfnGISZqFNXckDJYhoEMRglHLTZjGOVamCQWfqFKUepEIYbkHPTcoDLXhnCJSdlEORamGNUZpFIWfqDLVgjHQYckCPXeoGJRbnFKShpEMTalDOVdmGNXcjFJUZqCLYgkEIWfnHKShlGMRboCQTepDOXdjFNUamHPWZqEKTcnCIVhkDOSgoGJRblHMYdjFNXfnCPUemEQTZpDLRgoGJVaqHPYbkFKSflEOWcpCIUhnDLRdmHMTeoENXalFJVcqGQWfjDIYdkHLSZnFOXemEKUhpCNTglGMRbqDPSaoHQVcjFJYgkCLWZnGMShmEIUdpDOXejHQRblCNWfqEKTZoGIVgkFPYamDNScnCMUejEJXhqHQYblFKWfoCLRdpGOTZmDPVakEMUcqFIWflHNSepGQXgoDORbjCJTdnHKYhkGLVcpFPWZmEMRalDOSgqCIVenGKUfjHQXhoFJTbkDPYdmENWZpCLSclHKVeqFMRgoGPXakEIUfjCLTbnDJYhlFOXdmHNSckGQRZpEKUgoCMVejDOTfqFIYbnHLWhmGJSalEPTcpCNUbkDQXeqHKRdoEMYgjFJVZnGIWhmDPUdpCORakHQTflFLXbjGJSZnDNVgoEMWcqCKYhkFIRep", "joins": [94, 50, 36, 29, 245, 151, 69, 41, 54, 91, 245, 107, 16, 113, 25, 148, 92, 30, 54, 140, 22, 23, 29, 2, 165, 90, 45, 128, 29, 116, 172, 33, 60, 52, 142, 91, 242, 48, 63, 42, 43, 1, 236, 99, 137, 97, 97, 87, 197, 102, 199, 81, 135, 94, 87, 139, 59, 159, 79, 80, 71, 99, 100, 92, 133, 104, 282, 141, 89, 143, 177, 197, 76, 103, 159, 107, 108, 151, 115, 41, 85, 8, 129, 178, 113, 212, 262, 195, 97, 20, 118, 200, 208, 135, 36, 176, 285, 125, 41, 129, 114, 207, 191, 29, 271, 116, 192, 233, 234, 265, 147, 168, 124, 38, 208, 209, 136, 159, 159, 135, 129, 139, 242, 33, 133, 7, 168, 242, 181, 182, 265, 23, 178, 44, 159, 166, 194, 161, 198, 285, 263, 151, 166, 148, 23, 202, 250, 196, 197, 190, 208, 237, 212, 251, 276, 171, 259, 38, 204, 248, 177, 168, 203, 179, 53, 208, 10, 273, 216, 244, 253, 28, 39, 106, 70, 279, 44, 262, 257, 194, 216, 207, 207, 215, 131, 80, 231, 36, 20, 207, 264, 203, 193, 283, 161, 252, 121, 224, 263, 283, 244, 203, 248, 208, 225, 53, 247, 235, 211, 264, 2, 144, 216, 65, 282, 282, 283, 13, 244, 6, 257, 267, 232, 264, 228, 38, 229, 240, 232, 233, 252, 189, 19, 9, 52, 110, 256, 229, 35, 61, 62, 276, 257, 89, 15, 273, 121, 20, 29, 86, 209, 286, 94, 9, 18, 57, 107, 285, 94, 12, 62, 104, 280, 282, 26, 278, 61, 128, 41, 18, 282, 133, 21, 62, 1, 41, 94, 100, 20, 37, 169, 17, 74, 59, 36, 234, 287, 32]},ring=cycles.current,size=ring.length/5;
  const ids=Object.keys(frontDrinks),alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
  const draw=n=>Math.floor(Math.random()*n);
  const whole=(n,max)=>Number.isInteger(n)&&n>=0&&n<max;
@@ -6177,25 +6413,31 @@ const dailyBook=(()=>{
   }
   try{saved=JSON.parse(value)||{}}catch{}
  }
- const start=whole(saved.start,size)?saved.start:store?draw(size):0;
- const onPage=n=>Array.from(ring.slice(5*n,5*n+5),k=>ids[alphabet.indexOf(k)]);
+ let start=whole(saved.start,size)?saved.start:store?draw(size):0;
+ const wrap=n=>((n%size)+size)%size;
+ const onPage=(n,cards=ring)=>Array.from(cards.slice(5*n,5*n+5),k=>ids[alphabet.indexOf(k)]);
  const dayNo=now=>Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
- let date,number,page,lead,written=false;
+ let date,number,page,lead,written=false,keepFirst=false;
  function fill(now=new Date(),show=true){
   const n=dayNo(now),changed=n!==number;
   if(changed){
    date=now;number=n;written=false;
-   page=((n+start)%size+size)%size;
-   const list=onPage(page);
-   const choices=[0,1,2,3,4].filter(i=>saved.page!==page||saved.lead!==i);
+   const first=saved.rev!==2&&whole(saved.start,size)&&whole(saved.page,size)&&whole(saved.lead,5);
+   const gap=first?wrap(n+start-saved.page):null;
+   keepFirst=gap===0;
+   if(first&&gap>0&&gap<=3)start=wrap(cycles.joins[saved.page]+gap-1-n);
+   page=wrap(n+start);
+   const list=onPage(page,keepFirst?cycles.prior:ring);
+   const choices=[0,1,2,3,4].filter(i=>saved.page!==page||first!==keepFirst||saved.lead!==i);
    lead=choices[draw(choices.length)];
    list.unshift(list.splice(lead,1)[0]);
    featured.splice(0,featured.length,...list.map(id=>[id,frontDrinks[id].label]))
   }
   if(show&&!written){
-   saved={start,page,lead};written=true;
-   if(store==='local')try{localStorage.setItem('fa-five-v1',JSON.stringify({start,page,lead}))}catch{}
-   else if(store==='tab')try{sessionStorage.setItem('fa-five-v1',JSON.stringify({start,page,lead}))}catch{}
+   const rev=keepFirst?1:2;
+   saved={start,page,lead,rev};written=true;
+   if(store==='local')try{localStorage.setItem('fa-five-v1',JSON.stringify({start,page,lead,rev}))}catch{}
+   else if(store==='tab')try{sessionStorage.setItem('fa-five-v1',JSON.stringify({start,page,lead,rev}))}catch{}
   }
   return changed
  }
@@ -6209,6 +6451,11 @@ const dailyBook=(()=>{
  return {fill,stamp,size,onPage,card:id=>frontDrinks[id],today:()=>number===dayNo(new Date())}
 })();
 
+// The short front and the complete recipe share the same drawing routines.
+function coverGlass(d){
+ if(d.glass==='Zombie mug')return drawVessel(d,'homeGlass',d.tint);
+ return drawServe(d,'homeGlass',d.tint)
+}
 // A single link per drink works for mouse, keyboard, touch and the two-glass study.
 function printedRow([id,name]){
  const d=frontDrinks[id],first=id===featured[0][0],title=chinese?d.cnTitle:name;
@@ -6217,10 +6464,10 @@ function printedRow([id,name]){
  const length=chinese?Array.from(title).reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.56),0):Math.max(title.length*.59,...title.split(' ').map(s=>s.length));
  const cut=length>(chinese?6:9)?'long':length>(chinese?4:6)?'medium':'short';
  // Let long Chinese titles break at a word boundary on the four small plates.
- const split=chinese&&!first&&({R003:2,R616:2,R032:4,R063:3,R615:3,R052:3,R002:2,R613:2,R614:2,R058:2,R128:3,R620:2,R621:2})[id];
+ const split=chinese&&!first&&({R118:3,R003:2,R616:2,R032:4,R063:3,R615:3,R052:3,R002:2,R613:2,R614:2,R058:2,R128:3,R620:2,R621:2})[id];
  const captionName=split?e(title.slice(0,split))+'<wbr>'+e(title.slice(split)):e(title);
  const method=/^Stir/i.test(d.method)?bi('Stir','搅拌'):/^Pour|^Fill|^Press mint/i.test(d.method)?bi('Build','兑和'):bi('Shake','摇和');
- return a(id,`<span class="miniPrint">${first?coverDial():''}${drawServe(d,'homeGlass')}</span>
+ return a(id,`<span class="miniPrint">${first?coverDial():''}${coverGlass(d)}</span>
  <strong data-length="${cut}">${captionName}</strong><span class="styleNotes" translate="no">${note}</span>
  <span class="serveStyle">${method}</span>${ic('up')}${aside}`,'printedRow',`data-pick-glass="${d.pair}" draggable="false"`);
 }
@@ -6487,7 +6734,7 @@ function openCover(){
 }
 
 
-return {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,dailyBook,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass};
+return {$,$$,e,bi,ic,a,btn,nav,route,modal,typeCases,resolveFace,sketchRule,accentColors,colorMonth,titleCut,reelLabel,reelGlyph,mastHeader,shakerIcon,surpriseButton,clinkHint,owns,pine,paper,orange,seq,circle,path,olivePrint,martiniGlass,martini,dismissMartini,menuPage,keepMenuOpen,glassStudies,hasStudy,drawServe,drawVessel,coverGlass,tastingWords,seasonBook,marketIndex,monthlyPlates,thisPlate,quietScreen,foodInfo,refreshMonth,featuredPour,motionLabel,pausePrint,paintSeason,turnPour,startMarket,marketPrint,dailyBook,featured,printedRow,firstRows,openCover,bookLeaf,inBook,leaveBook,pageEdges,firstGlass};
 })();
 let handoff=face==='original'&&!(window.atlasPocket&&window.atlasPocket.active())?openCover():null;
 if(handoff&&window.atlasPocket)window.atlasPocket.cover();
@@ -12857,241 +13104,7 @@ function profile(d){
 const pol=(r,deg)=>[200+r*Math.sin(Math.PI*deg/180),200-r*Math.cos(Math.PI*deg/180)].map(n=>n.toFixed(2)).join(' ');
 const arc=(lo,hi,a,b)=>`M${pol(lo,a)}L${pol(hi,a)}A${hi} ${hi} 0 0 1 ${pol(hi,b)}L${pol(lo,b)}A${lo} ${lo} 0 0 0 ${pol(lo,a)}Z`;
 
-// Additional vessel plates. A 300 x 310 viewBox is shared by the index,
-// the reading plate, the comparison table and the miniature in the wheel.
-function cabinetPrint(d,cls){
- const mini=!/^(plateServe|glass|pairGlass|printGlass|guestGlass|bGlyph|surprisePortrait|homeGlass|pPlain|temperGlass)$/.test(cls);
- const ink='#302a21',ivory='#fffbe9',dark='#725d46',clear='#fffdf2c9',line=mini?3.3:1.7;
- const p=(shape,fill='none',color=ink,width=line)=>path(shape,fill,color,width);
- const l=(shape,c=ink,n=1.2)=>p(shape,'none',c,n),fill=(shape,c)=>p(shape,c,'none',0);
- const ring=(x,y,a,b,c='none',edge=ink,n=line)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}" stroke="${edge}" stroke-width="${n}"/>`;
- const g=(str,x=0,y=0,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${str}</g>`;
- let seed=1567;
- const jitter=()=>((seed=seed*16807%2147483647)/2147483647);
- const dot=(x,y,a,b,n,c=dark,w=1.05)=>mini?'':l(seq(n,()=>{let k=jitter()*6.283,r=Math.sqrt(jitter());return 'M'+(x+Math.cos(k)*r*a).toFixed(1)+' '+(y+Math.sin(k)*r*b).toFixed(1)+'h.1'}),c,w);
- const hatch=(x,y,n,gap,dx,dy,c=dark,w=.82)=>mini?'':l(seq(n,i=>'M'+(x+i*gap).toFixed(1)+' '+(y+jitter()*2).toFixed(1)+'l'+dx+' '+(dy*(.5+jitter()*.7)).toFixed(1)),c,w);
- const etch=(s)=>mini?'':s;
- const shadow=(bottom=282,width=64,at=150)=>ring(at+17,bottom+6,width+20,6,'#765d3721','none')+ring(at,bottom+4,width,3,'#5848323d','none')
-   +l('M'+(at-width-17)+' '+(bottom+9)+'h26m5 -1h'+(2*width-20)+'m9 1h15m-14 3h25','#8a7254',.8)+hatch(at+width-17,bottom+10,12,3,4,-3);
- const leaves=(x,y,r,s=1)=>g(p('M-1 3Q-18 -9 -18 -21L-15 -19L-16 -29L-12 -27L-12 -35L-8 -33L-7 -42L-4 -39L2 -51L6 -41L9 -42L10 -33L13 -36L14 -26L17 -27L15 -20L18 -21Q16 -5 -1 3Z','#638540',ink,1.45)
- +fill('M0 0L1 -45L-4 -36L-8 -36L-6 -29L-10 -30L-11 -23L-15 -18Z','#91ad51')+l('M-1 4L2 -42M0 -5L-12 -17M1 -14L-10 -26M0 -10L11 -20M1 -21L10 -29','#e5e9af',1.2)+dot(9,-18,5,11,15,'#374f2c'),x,y,r,s);
- const mint=(x,y,r=0,s=1)=>g(leaves(1,-2,-39,.95)+leaves(0,0,3,1.22)+leaves(2,1,49,1.04)+leaves(0,1,86,.75)+leaves(-1,2,-77,.72),x,y,r,s);
- const iceShard=(x,y,r,s)=>g(p('M-15 -6L-8 -16L10 -13L16 0L5 14L-12 11Z','#fbfaeeed','#726c54',.88)
-   +fill('M-11 10L-2 -3L14 0L6 12Z','#b9d2c9')+fill('M-15 -6L-3 -2L10 -13L-6 -15Z','#fffef6')+l('M-14 -6L-2 -3L9 -12M-2 -3L3 12','#d3b478',1),x,y,r,s);
- const snow=(x,y,wide,n=8)=>'<g class="inkIce">'+seq(n,i=>iceShard(x-wide+2*wide*i/(n-1),y-Math.round(jitter()*8),Math.round(jitter()*59)-30,(.58+jitter()*.41).toFixed(2)))+'</g>';
- const orange=(x,y,r=0,s=1,c='#e6751e',f='#ffae2d')=>g(ring(0,0,35,35,c,ink,1.6)+ring(0,0,31,31,f,ivory,3)
- +seq(10,i=>g(l('M0 -3L0 -28',ivory,1.3)+etch(l('M4 -11L6 -26M8 -14L12 -24',c,.9)),0,0,36*i))+ring(0,0,3,3,ivory,'none')+hatch(6,32,6,2,-2,-4,c),x,y,r,s);
- const curl=(x,y,r,s=1,lime=false)=>g(p('M-38 6C-20 -18 16 -14 13 -2Q10 6 -9 11L-4 23Q19 13 29 22L35 13Q28 4 4 9C32 -7 5 -26 -36 -6Z',lime?'#94ac3b':'#ee8217',ink,1.25)
-   +l('M-35 0Q-2 -22 14 -9M-6 14Q21 5 32 15',lime?'#deeab2':'#ffd467',2.2)+dot(-14,-6,9,2,8),x,y,r,s);
- const head=(x,y,r,s=1)=>g(p('M0 -10C-22 -30 -28 13 -2 17C18 20 27 -22 0 -10Z','#ac2033',ink,1.55)+l('M0 -6Q0 -30 22 -44',ink,1.9)+l('M-11 2Q-11 -7 -5 -7','#ffe0b2',3),x,y,r,s);
- const wedge=(x,y,r,s=1)=>g(p('M-37 -24L37 -28Q43 21 0 35Z','#ffdb58',ink,1.65)
-   +p('M37 -28Q43 21 0 35L-3 28Q32 17 30 -28Z','#876e32',ink,1.2)+l('M-28 -19L21 -10M-25 -16L18 -4M-21 -10L14 9M-21 -15L21 -23','#e8a72c',1.6)
-   +l('M30 -18l7 2m-8 11 6 3m-10 7 5 4m-11 3 4 5m-11 2 4 4m-11 1 3 5','#f9d266',2)+dot(11,-9,10,14,16,'#b7822a',1.2),x,y,r,s);
- const straw=(x,y,r,shade='#d15524')=>g(p('M-4 0V-79H4V0Z',ivory,ink,1.1)+seq(6,i=>fill('M-3 '+(-10-i*12)+'l6 -4v6l-6 4Z',shade))+ring(0,-79,4,1.4,ink,ink,1),x,y,r);
- const stem=(bottom,w=49)=>ring(150,281,w,6,clear,ink,line*.8)+ring(150,280,w-4,4,'none',dark,.75)+p('M134 '+bottom+'Q148 '+(bottom+1)+' 147 '+(bottom+17)+'L146 269Q145 278 127 280Q149 284 173 280Q153 277 153 269L153 '+(bottom+17)+'Q151 '+(bottom+4)+' 166 '+bottom,ivory,ink,1.48)+l('M150 '+bottom+'V267Q151 275 156 277','#baa886',1.25)+hatch(161,283,7,2,3,-3);
- const surface=(x,y,s)=>`<g class="inkSurface" data-center="${x} ${y}">${s}</g>`;
- const shape=d.glass,info=(d.garnish||'').toLowerCase(),noice=/no ice|chilled|hot|room temperature/i.test(d.ice||''),frozen=d.ice==='Frozen';
- let s='',juice=cabinetInk(d);
- if(shape==='Zombie mug'){
-  // Wheel-thrown stoneware. Lines in the slip follow the elliptical rim.
-  const body='#80a68b',cool='#507969',darkClay='#315548',glaze='#bcd3a7',lit='#e4e8c1',ochre='#c78642',sand='#f4d792';
-  const band=(y,w,h,t)=>g(p('M-'+w+' 0Q0 19 '+w+' 0l-1 '+h+'Q0 '+(h+19)+' -'+(w-1)+' '+h+'Z',t,ink,1.32)
-    +l('M-'+(w-5)+' 3Q0 20 '+(w-6)+' 3','#fff0bc',1.55),150,y);
-  s+=shadow(282,61)+'<g class="inkLift">';
-  s+=p('M87 88Q84 96 89 109L94 183Q96 206 101 214L100 244Q96 255 101 264L104 277Q149 292 197 277L199 265Q204 255 200 244L199 214Q206 195 206 181L211 109Q216 96 213 88Z',body,ink,line*1.18);
-  s+=fill('M88 98L96 188L104 210L103 244L111 270L146 275L139 237Q129 201 132 107Z',glaze)
-   +fill('M182 104Q177 167 177 221L185 274L196 267L198 256L196 217L202 191L210 103Z',cool)
-   +fill('M202 103Q201 184 194 203L197 235L191 270L197 263L198 213L204 187L211 99Z',darkClay);
-  s+=p('M101 263Q146 278 199 263L196 277Q151 292 104 277Z',ochre,ink,1.5)
-   +l('M105 268Q146 281 190 269M113 275l18 3',sand,2.1)+hatch(158,282,14,2.25,3,-7,'#67401a');
-  s+=ring(150,85,65,14,glaze,ink,line)+ring(150,85,60,10,darkClay,ink,1.05)+ring(150,88,57,8,'#db8025','#73462a',.9)
-   +ring(150,89,54,5,'#ffcc54','none')+straw(120,85,-19,'#c87034')+mint(172,76,21,.97)+leaves(148,69,-23,.72)
-   +snow(150,72,35,7)+snow(151,81,51,9)+snow(141,85,35,6);
-  s+=p('M85 85Q91 100 151 100Q204 99 215 85L214 94Q208 109 151 109Q93 109 86 94Z',body,ink,1.65)
-   +l('M89 91Q105 104 165 102M178 102Q198 100 205 96',lit,2.3)+hatch(177,107,12,2.4,3,-6,darkClay);
-  s+=band(101,62,14,sand)+band(244,51,13,sand);
-  const chevrons=(size,yy,n,flat,dx)=>seq(n,i=>{
-   const z=(i-(n-1)*.5)/n*2,x=dx*Math.sin(z*1.3);
-   return g(p('M-7 4L0 -3L7 4L0 1Z',i%2?ochre:darkClay,'#604a29',.7)+ring(0,4,.95,1,'#583b24','none'),150+x,yy-flat*z*z,-13*z,size*(1-.45*z*z))
-  });
-  s+=chevrons(.98,116,9,9,62)+chevrons(.84,259,9,9,51);
-  const cheek=()=>{
-   let z=p('M95 124Q118 125 146 146L145 172Q143 195 122 195Q106 193 100 175Z',cool,darkClay,1.52);
-   z+=p('M103 154Q115 160 140 154Q136 183 119 182Q107 181 103 154Z',glaze,darkClay,1.14)
-      +l('M107 160Q119 175 136 161',darkClay,3.45)+l('M110 165Q122 177 134 166',lit,1.63);
-   z+=p('M92 129Q107 119 142 141L151 152L146 163Q124 141 98 148L96 163Z',body,ink,1.5)
-     +l('M97 133Q116 129 139 145',lit,3.1)+l('M98 142Q116 136 139 151',cool,1.4);
-   z+=l('M100 176L107 191Q116 201 132 195M103 196Q112 208 132 202',darkClay,1.4)
-      +l('M110 189Q121 199 136 186M102 168l3 10',lit,2.1);
-   z+=p('M103 202L126 213L129 241L108 232Z',glaze,darkClay,1.22)+l('M108 209l13 7 3 17-10-5-2-10 5 3 1 4',cool,2.5);
-   return z+etch(hatch(113,188,7,3,4,-5,darkClay)+dot(123,151,14,4,18,darkClay,1.09))
-  };
-  s+=cheek()+'<g transform="translate(300 0) scale(-1 1)">'+cheek()+'</g>';
-  s+=p('M144 155Q150 147 156 155L158 179L166 195Q152 207 134 195L142 178Z',glaze,darkClay,1.55)
-    +fill('M151 156L155 158L157 178L164 194L151 197Z',cool)
-    +l('M146 159L145 178L139 191',lit,2.35)+l('M143 194l7 -2 7 2',darkClay,1.5)
-    +p('M121 215Q150 207 179 215L174 231Q151 239 126 231Z',body,darkClay,1.6)
-    +l('M128 220Q150 226 172 220',darkClay,3.3)+l('M128 217Q150 212 172 217M136 228q13 4 25 0',lit,2.3)
-    +l('M130 241Q150 246 170 241M128 245Q150 252 173 245',darkClay,1.24)
-    +dot(151,138,12,6,16,cool)+dot(182,212,6,17,17,darkClay)+hatch(179,247,7,2,4,-9,darkClay);
-  s+=l('M91 118l2 21m2 18 3 22m6 31 1 19M107 249l20 3M103 124l14 3',ivory,2.25)+'</g>';
- }
- else if(d.temperate){
-  // The five tumblers are drawn at their own fill heights. The sixth
-  // drink is a lightly chilled Martini, whose stem is rendered in drawServe.
-  const drop={R622:153,R623:126,R625:180,R626:162,R627:159}[d.id]||154;
-  const baseY=258,y=drop;
-  s+=shadow(274,81);
-  s+='<g class="inkLift">';
-  const blown=d.id==='R625'||d.id==='R627',rim=blown?72:90,edge=150-rim,far=150+rim;
-  const skin=blown?'M78 83Q44 193 88 260Q97 278 150 278Q203 278 212 260Q256 193 222 83':'M60 83L71 264Q74 279 150 278Q226 279 229 264L240 83';
-  const L=blown?68:70+(y-130)*.05,R=300-L;
-  s+=p(skin+'Z',clear,ink,line)+ring(150,83,rim,13,'#fffdf575',ink,line*.88)
-   +ring(150,84,rim-3,10.5,'none','#b9a789',1.05)
-   +l('M'+(edge+10)+' 79Q135 66 '+(far-10)+' 79','#fffefb',3)
-   +fill(blown?`M68 ${y}Q63 225 94 252Q146 269 206 252Q237 225 232 ${y}Z`:`M${L} ${y}L78 246Q146 266 222 246L${R} ${y}Z`,juice)
-   +fill(blown?`M70 ${y+9}Q80 228 98 237Q173 261 215 214L232 ${y}Q237 220 206 252Q151 273 94 252Q68 226 70 ${y+9}Z`:`M${L} ${y+1}L78 246Q140 267 222 246L${R} ${y}L202 226Q140 244 96 227Z`,'#3f190c50')
-   +surface(150,y,ring(150,y,150-L,13,juice,'#58351a',1.5)+ring(150,y-1,147-L,11,'#fff8aa50','none')+l('M'+(L+7)+' '+y+'q14 -10 71 -10M'+(L+14)+' '+(y+7)+'q36 7 92 2','#ffe09b',1.6))
-   +l('M'+(edge+16)+' 103L'+(L+7)+' '+(y+1)+'M'+(far-10)+' 100L'+(R-5)+' '+(y+2),ivory,4);
-  if(blown){
-   s+=l('M89 114Q72 149 78 202M82 216Q90 245 106 251M215 195Q214 223 203 237','#fffaf295',4)
-    +l('M88 258Q145 277 212 258M97 263Q159 280 195 264M222 137Q230 160 227 174','#90775d',1.05)
-    +hatch(168,273,10,3,5,-7);
-  }else{
-   s+=p('M73 242Q148 269 227 241L225 266Q141 285 75 265Z','#f4e8c480','#705536',1.3)
-    +fill('M81 245L100 250L121 269L142 256L166 273L207 248L222 245L215 264Q119 280 85 262Z','#fff8e6b8')
-    +l('M77 264Q149 281 224 264M78 261Q134 274 177 269M187 267l29 -5','#806848',1.08);
-   if(!mini)s+=seq(11,i=>{
-    const x=80+14*i,off=(i-5)*1.4,dy=8*(1-Math.pow((i-5)/5,2)),hi=d.id==='R622'?22+15*(i%2):14;
-    return g(fill('M-6 -7L0 -'+hi+'L7 -8L2 3Z',i%2?'#fff9d132':'#491c0d27')+l('M-6 -5L0 -'+hi+'L6 -6L3 3','#fff6d4b5',1.2)+l('M-2 -4L2 -'+(hi-4),'#612d1655',1.15),x,252+dy,off)
-   });
-   s+=l('M77 115L83 226M86 136L87 159M220 101L212 234M206 211l-2 23','#fff7db98',4.5)+l('M89 107L92 149M82 170L85 212M225 185L221 238',ivory,1.8)
-    +hatch(178,275,12,2.8,4,-7)+dot(190,y+17,25,3,25,'#f3b765',1.25);
-  }
-  if(d.id==='R623'||d.id==='R627')s+=curl(190,86,-27,.91);
-  if(d.id==='R625')s+=curl(183,88,-12,.76);
-  s+='</g>';
- }
- else if(/^(Hurricane|Poco Grande|Goblet|Sling)$/.test(shape)){
-  const rounded=shape==='Goblet',thin=shape==='Sling',wide=shape==='Poco Grande',rim=rounded?70:thin?44:wide?65:53;
-  const x=150-rim,y=56,k=rounded?196:238;
-  const bowl=rounded?'M80 56C43 154 76 192 150 198C224 192 257 154 220 56':thin?'M106 56L112 224Q115 240 150 241Q185 240 188 224L194 56':
-    `M${x} 56C${x+42} 133 ${wide?34:48} 140 ${wide?84:97} 214C116 248 184 248 ${wide?216:203} 214C${wide?266:252} 140 ${300-x-42} 133 ${300-x} 56`;
-  const level=frozen?57:71,half=rim-(frozen?4:8);
-  const liquid=rounded?'M87 71Q39 185 150 193Q261 185 213 71':thin?'M114 71L117 220Q119 233 150 234Q181 233 183 220L186 71':
-    `M${150-half} ${level}C${x+43} 131 ${wide?42:56} 145 ${wide?89:101} 211C118 244 182 244 ${wide?211:199} 211C${wide?258:244} 145 ${300-x-43} 131 ${150+half} ${level}`;
-  s+=shadow(282,50)+'<g class="inkLift">'+stem(k,rounded?58:49)
-   +p(bowl+'Z',clear,'none')+ring(150,56,rim,9,clear,ink,line)
-   +fill(liquid+'Z',juice)+fill(wide?'M89 199Q136 236 211 188Q199 233 145 233Q103 228 89 199Z':rounded?'M74 143Q104 186 221 133Q211 190 150 192Q87 184 74 143Z':thin?'M117 211Q141 224 184 194L183 218Q145 249 117 218Z':'M96 178Q132 218 211 166Q207 231 151 232Q102 232 96 178Z','#5d270d3d')
-   +surface(150,level,ring(150,level,half,8,juice,'#846134',1.1)+ring(150,level,half-2,6,'#fff7dc70','none'))
-   +l(bowl,ink,line);
-  if(d.id==='R158')s+=ring(150,71,45,8,'#8d461cd9','#733c1c',1)+p('M106 71Q150 86 194 71L190 82Q150 97 110 82Z','#8d461cba','#9f5120',1);
-  if(frozen){
-   s+=g(p(`M-${half} 0Q-${half-9} -13 -28 -10Q-18 -21 -8 -17Q10 -23 20 -15Q${half-6} -12 ${half} 0Q10 17 -${half} 0`,juice,'#8c6c42',1.15)
-    +fill('M-31 -7Q-10 -21 8 -14L27 -6Q6 -3 -13 2Z','#fff8e885')+dot(0,-4,half-5,9,69,ivory,1.62),150,level)
-    +dot(150,103,24,31,75,'#fff8dec7',1.55)+dot(142,158,27,34,54,'#eee6c4',1.5)+dot(151,187,37,29,63,'#8250295c',1.15);
-  }else if(!noice){
-   const crushed=/crushed/i.test(d.ice||'');
-   s+='<g class="inkIce">'+seq(crushed?17:5,i=>{
-    const yy=(rounded?148:202)-Math.floor(i/(crushed?2:1))*(rounded?17:30);
-    return g(p('M-20 -12L-12 -19H16L20 12L13 20L-16 17Z','#fff9e655',ivory,.95)+fill('M-19 -12L-10 -19L16 -19L7 -9Z','#fffce4a8')+l('M-19 -12L8 -9L16 -17M8 -9L12 19',ivory,1),150+(i%2?1:-1)*(crushed?16:12),yy,i*67,crushed?.53:.88)
-   })+'</g>';
-   if(crushed)s+=snow(150,58,35,6)
-  }
-  s+=ring(150,y,rim,9,'none',ink,1.36)+l(rounded?'M90 65Q62 169 115 179M207 77Q222 110 214 136':thin?'M116 60L122 216M180 84L176 177':`M${x+12} 69Q${x+24} 97 ${x+9} 132M${wide?97:108} 147Q${wide?69:88} 191 ${wide?109:116} 216M${300-x-11} 73L${300-x-17} 97M${wide?204:191} 142q24 31 10 53`,'#fffdf5c9',4.6)
-   +l(`M${x+4} 56Q150 45 ${296-x} 56`,'#fffaf3',1.3)
-   +hatch(147,k-4,11,2,4,-6,'#79512b')+dot(164,144,16,28,29,'#fffddb',1.65);
-  if(info.includes('mint'))s+=mint(150+rim*.59,57,20,.82);
-  if(info.includes('nutmeg'))s+=dot(150,level-3,29,6,47,'#692f10',2.25);
-  if(info.includes('pineapple'))s+=wedge(x+9,54,14,1.02);
-  if(info.includes('orange'))s+=orange(x+9,58,-29,.95);
-  if(info.includes('cherry'))s+=head(188,64,7,.85);
-  if(info.includes('passion'))s+=g(ring(0,0,28,22,'#87432d',ink,1.7)+ring(0,0,24,18,'#ffc120',ivory,3)+dot(0,0,21,13,36,'#563018',2.65),191,54,17);
-  if(info.includes('strawberry'))s+=g(p('M-21 -3C-21 -29 21 -29 21 -2Q19 15 0 26Q-20 13 -21 -3Z','#dc3336',ink,1.43)+dot(0,0,16,17,27,'#ffe296',1.9)+fill('M-22 -17L-6 -19L-10 -27L1 -20L16 -25L10 -19L24 -18L9 -13L5 -6L-2 -14L-13 -9L-10 -16Z','#4d7540'),187,54,24);
-  if(info.includes('blackberry'))s+=g(seq(12,i=>ring(-11+(i%4)*7,Math.floor(i/4)*7,5,5,'#4c273d',ink,1)),183,49,19);
-  if(info.includes('anise'))s+=g(seq(8,i=>g(p('M0 0Q-9 -6 0 -17Q8 -10 0 0','#985b31',ink,1),0,0,i*45)),124,56);
-  s+='</g>';
- }
- else if(shape==='Julep cup'){
-  s+=shadow(277,69)+'<g class="inkLift">'+p('M62 96L84 257Q150 275 216 257L238 96Z','#c0c6bf')
-    +fill('M62 97L91 105L108 261L86 256ZM137 109L156 112L155 266L126 262ZM211 106L237 96L216 256L185 262Z','#6a7e7a')
-    +fill('M95 107L118 110L129 263L113 259ZM172 110L187 107L177 264L161 264Z',ivory)
-    +fill('M63 111Q122 131 233 108L225 152Q169 178 80 148ZM82 237L219 201L215 253Q152 278 85 253Z','#2a484335')
-    +l('M77 122L94 243M99 112L114 253M161 171V214M203 129L190 241',ivory,2.2)+dot(144,163,53,34,126,'#fffef5',1.88)
-    +ring(150,95,89,16,'#abb4a5',ink,line)+ring(150,94,80,11,'#6f614b',ink,1)
-    +snow(150,83,56,8)+mint(163,85,19,1.07)+mint(113,83,-19,.8)+snow(150,91,69,10)
-    +p('M60 95Q150 121 240 95L239 106Q154 134 61 106Z','#f0ead4',ink,1.45)
-    +p('M84 254Q148 278 216 254L222 269Q154 291 78 270Z','#c9d1c1',ink,1.6)
-    +l('M86 263Q147 281 217 262M97 271Q156 286 208 269',ivory,2.1)
-    +seq(mini?0:33,i=>ring(66+5.2*i,102+11.5*(1-((i-16)/16)**2),1.68,1.68,'#f9f5df',dark,.91))+hatch(161,279,15,3,-2,-5);
-  if(info.includes('orange'))s+=curl(179,99,-13,.79);
-  s+='</g>';
- }
- else if(/^(Toddy|Heatproof glass|Beer mug)$/.test(shape)){
-  const pint=shape==='Beer mug',creamy=/R006|R121|R518|R373/.test(d.id),cold=/chilled/i.test(d.ice||''),top=pint?43:creamy?61:76;
-  const bottom=pint?270:216,x=pint?67:74,b=bottom-12;
-  const coffee=/coffee/i.test(d.items.map(v=>v[0]).join(' '));
-  s+=shadow(pint?272:282,63)+'<g class="inkLift">';
-  if(!pint)s+=stem(214,59);
-  s+=g(p('M68 0Q150 -13 120 63Q103 104 62 96L65 79Q94 87 106 49Q121 7 69 18Z','#fff8e8',ink,1.75)
-    +l('M77 4Q139 -5 115 55Q97 94 70 89M80 12Q113 11 110 30','#b59972',1.5)+hatch(88,85,6,2,-4,-5),150,pint?84:97,0,pint?1.17:1);
-  const bowl=pint?'M67 43L71 259Q74 278 150 278Q228 278 229 259L233 43':`M74 ${top}L85 183Q89 215 150 219Q208 216 215 184L226 ${top}`;
-  const level=creamy?top+34:top+(pint?30:19);
-  s+=p(bowl+'Z',clear,ink,line)+ring(150,top,150-x,11,'#fffdf7',ink,line*.83)
-   +fill(pint?`M73 ${level}L79 246Q149 266 220 246L227 ${level}Z`:
-     `M83 ${level}L93 180Q98 205 150 207Q202 205 207 180L217 ${level}Z`,juice)
-   +fill(pint?'M76 102L103 117L108 248L80 244ZM222 115L214 238L172 256L192 207Z':'M87 119L113 173Q152 205 208 163Q190 223 116 200Q89 190 87 119Z','#531e0f57')
-   +surface(150,level,ring(150,level,pint?77:67,10,juice,'#784021',1.3)+ring(150,level-2,pint?71:61,7,coffee?'#995738':'#efb759','none'));
-  if(creamy||pint){
-   s+=p(`M${x+6} ${top+9}Q${x+9} ${top-6} 118 ${top+1}Q157 ${top-12} 184 ${top}Q${290-x} ${top-4} ${294-x} ${top+6}L${292-x} ${level}Q150 ${level+18} ${8+x} ${level}Z`,'#fff9de','#947e5b',1.06)
-     +dot(150,level-4,58,8,111,'#b6946b',1.46)+dot(147,top+9,57,5,60,'#dacba9',1.17);
-  }
-  if(pint){
-   s+=ring(150,257,75,13,'#cb9a3554',ink,1.12)+seq(7,i=>g(p('M-8 0L-8 141Q0 150 8 141L8 0Q0 -9 -8 0Z','#fff3c022','#9365348c',1)+l('M-5 4L-5 135','#fffbef99',2),87+i*21,91+8*(1-((i-3)/3)**2)))
-    +curl(106,53,5,1,true)+dot(152,157,56,77,63,ivory,1.67)
-  }else{
-   s+=l('M89 100L98 177Q102 191 117 194M208 113L203 165','#fffcdf90',4)+l('M84 104L92 186M105 187Q122 203 137 199',ivory,1.77)+hatch(151,214,16,2,3,-4);
-   if(!cold&&!mini)s+=g(l('M-28 0C-3 -11 -41 -22 -10 -38M0 2C33 -22 -16 -24 20 -55M30 4C49 -9 25 -12 41 -31','#9b765282',1.6),148,top-10)
-  }
-  s+=ring(150,top,150-x,11,'none',ink,1.09);
-  if(/lemon/.test(info))s+=orange(98,top+2,9,.85,'#ecb825','#ffe784');
-  if(/clove/.test(info))s+=seq(4,i=>g(l('M-2 0h4M0 -1v9','#573921',2.8),80+11*i,top-8+Math.abs(i-1)*3,(i-2)*22));
-  if(/cinnamon/.test(info))s+=g(p('M-7 0V-65H7V0Z','#bc7038',ink,1.3)+l('M-3 -58V-3M3 -60V-3','#f3ae63',1.1)+ring(0,-65,7,3,'#965429',ink,1.2),188,top+13,25,.81);
-  if(/nutmeg|cardamom|cinnamon/.test(info))s+=dot(145,top+14,36,5,53,'#7a4d27',1.9);
-  s+='</g>';
- }
- else if(/^Shot/.test(shape)){
-  const double=shape==='Shot & pint';
-  s+=shadow(274,double?97:58);
-  if(double){
-   s+=p('M96 42L112 247Q173 265 233 247L252 42Z','#fffbe6')
-    +fill('M103 65L119 234Q169 252 228 234L245 65Z','#ebaf32')
-    +p('M102 74L99 38Q126 14 165 29Q203 15 248 37L244 74Q180 93 102 74Z',ivory,ink,1.17)
-    +ring(174,42,78,10,'none',ink,1.5)+l('M116 65L133 224M230 76L217 214','#fff8c9',4)+dot(179,149,43,67,58,ivory,1.9)+dot(173,55,50,13,50,'#c08736',1.4);
-  }
-  let shot=p('M-68 0L-52 136Q0 151 52 136L68 0Z',clear)+ring(0,0,68,11,clear,ink,1.52);
-  if(d.id==='R283'){
-   shot+=fill('M-54 79L-50 117Q0 130 50 117L54 79Z','#472311')
-     +fill('M-58 46L-54 80Q0 93 54 80L58 46Z','#d5a775')
-     +fill('M-62 11L-58 47Q0 60 58 47L62 11Z','#e68c28')+ring(0,11,62,9,'#fbc255','#91480b',1.2)
-     +l('M-55 48Q-22 59 55 48M-52 80Q-12 91 53 80','#ffe5b1',2);
-  }else shot+=fill('M-62 20L-50 117Q0 131 50 117L62 20Z',juice)+ring(0,20,62,8,'#fff6b862',ink,.95);
-  shot+=l('M-51 6L-41 112M52 21L42 102','#fff9eabb',4)+l('M-47 127Q0 140 47 127M-38 118Q0 127 37 118',dark,.95)+hatch(4,138,14,2,2,-5);
-  if(d.id==='R322')shot+=g(l('M-66 0L83 0',ink,2.1)+ring(-11,0,22,16,'#a2a74b',ink,1.54)+ring(-24,0,5,8,'#b7461d',ink,1.13)+l('M-15 -9q5 -4 14 -1',ivory,2.6),12,-9,-23);
-  s+=g(shot,double?86:150,double?168:97,0,double?.79:1.24);
- }
- else if(shape==='Margarita'){
-  s+=shadow(282,59)+stem(176,57)+p('M27 54Q24 114 105 112C132 112 98 175 150 181C202 175 168 112 195 112Q276 114 273 54Z',clear)
-   +ring(150,54,123,12,'#fffaf5',ink,line*.9)
-   +fill('M34 66Q45 106 108 107C136 111 110 171 150 175C190 171 164 111 192 107Q255 106 266 66Z',juice)
-   +ring(150,66,116,10,'#f2eabe','#90764d',1)
-   +l('M46 71Q60 98 111 103M117 109Q125 116 125 133M134 144L140 161',ivory,3)
-   +dot(150,54,115,12,100,'#997650',1.6);
-  if(/lime/.test(info))s+=orange(233,51,-26,.87,'#7e9938','#bdd66b')
- }
-
- return `<svg class="${cls}" data-etch="true" data-vessel="${e(shape)}" viewBox="0 0 300 310" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${s}</svg>`
-}
+function cabinetPrint(d,cls){return drawVessel(d,cls,cabinetInk(d))}
 function cabinetInk(d){
  const shades={C006:'#eacf7c',R154:'#d88635',R622:'#bf6019',R623:'#d97a29',R624:'#e9e2bc',R625:'#6a291a',R626:'#84522d',R627:'#9a4023',
  R145:'#fae4ab',R138:'#eda431',R146:'#f1b55b',R149:'#db5c30',R150:'#bd5126',R157:'#deb451',R158:'#d2933a',R167:'#926344',R168:'#3bb2c4',R169:'#db4860',R545:'#f4dfaf',R561:'#eaae5c',R006:'#66351c',R121:'#331c12',R122:'#d08426',R166:'#a55821',R231:'#c4762b',R279:'#432014',R322:'#e8efcc',R343:'#d97c18',R373:'#ddb474',R422:'#f29a27',R518:'#412014',R520:'#8b4316',C005:'#edac42',C007:'#c9ce67'};
